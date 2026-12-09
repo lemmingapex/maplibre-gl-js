@@ -20741,8 +20741,11 @@ const POLYGON = 3;
 *
 * A line's kernel spreads past the tile edge, so the segment itself must stop at the edge: the
 * neighbouring tile draws the rest of the line, and the two pieces add up to exactly the whole.
+* A segment that runs along the tile's right or bottom edge is left to the tile beside it, which
+* holds it on its own left or top edge, so that it is drawn once rather than by both tiles.
 */
 function clipSegmentToTile(a, b) {
+	if (a.x === 8192 && b.x === 8192 || a.y === 8192 && b.y === 8192) return null;
 	const dx = b.x - a.x;
 	const dy = b.y - a.y;
 	let t0 = 0;
@@ -21116,7 +21119,8 @@ var HeatmapStyleLayer = class extends StyleLayer {
 	* outlines with `line`, and over their area with `polygon`.
 	*/
 	drawsLines() {
-		return this.layout.get("heatmap-geometry-mode") !== "point";
+		const mode = this.layout.get("heatmap-geometry-mode");
+		return mode === "line" || mode === "polygon";
 	}
 	/** Whether polygons are drawn over their area, with `heatmap-geometry-mode: polygon`. */
 	drawsPolygons() {
@@ -21129,13 +21133,13 @@ var HeatmapStyleLayer = class extends StyleLayer {
 		return Math.max(pointRadius, heatmapBucket.lineProgramConfigurations.get(this.id).getMaxValue("heatmap-radius"), heatmapBucket.fillProgramConfigurations.get(this.id).getMaxValue("heatmap-radius"));
 	}
 	/**
-	* With `heatmap-geometry-mode: polygon`, a polygon is hit anywhere inside it; with `line`, within
-	* the radius of its outline. With either, a line is hit anywhere within its radius. Points, and
-	* every feature with `point`, are hit within the radius of a vertex.
+	* With `heatmap-geometry-mode: line`, lines and polygon outlines are hit anywhere within their
+	* radius, and with `polygon` so is anywhere inside a polygon, since its heat spreads that far past
+	* its edge. Points, and every feature with `point`, are hit within the radius of a vertex.
 	*/
 	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
 		const radius = this.paint.get("heatmap-radius").evaluate(feature, featureState) * pixelsToTileUnits;
-		if (this.drawsPolygons() && feature.type === 3) return polygonIntersectsMultiPolygon(queryGeometry, geometry);
+		if (this.drawsPolygons() && feature.type === 3 && polygonIntersectsMultiPolygon(queryGeometry, geometry)) return true;
 		if (this.drawsLines() && feature.type !== 1) return polygonIntersectsBufferedMultiLine(queryGeometry, geometry, radius);
 		return circleIntersection({
 			queryGeometry,

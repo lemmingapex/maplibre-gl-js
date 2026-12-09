@@ -25387,8 +25387,11 @@ const POLYGON = 3;
 *
 * A line's kernel spreads past the tile edge, so the segment itself must stop at the edge: the
 * neighbouring tile draws the rest of the line, and the two pieces add up to exactly the whole.
+* A segment that runs along the tile's right or bottom edge is left to the tile beside it, which
+* holds it on its own left or top edge, so that it is drawn once rather than by both tiles.
 */
 function clipSegmentToTile(a, b) {
+	if (a.x === 8192 && b.x === 8192 || a.y === 8192 && b.y === 8192) return null;
 	const dx = b.x - a.x;
 	const dy = b.y - a.y;
 	let t0 = 0;
@@ -25666,7 +25669,8 @@ var HeatmapStyleLayer = class extends StyleLayer {
 	* outlines with `line`, and over their area with `polygon`.
 	*/
 	drawsLines() {
-		return this.layout.get("heatmap-geometry-mode") !== "point";
+		const mode = this.layout.get("heatmap-geometry-mode");
+		return mode === "line" || mode === "polygon";
 	}
 	/** Whether polygons are drawn over their area, with `heatmap-geometry-mode: polygon`. */
 	drawsPolygons() {
@@ -25679,13 +25683,13 @@ var HeatmapStyleLayer = class extends StyleLayer {
 		return Math.max(pointRadius, heatmapBucket.lineProgramConfigurations.get(this.id).getMaxValue("heatmap-radius"), heatmapBucket.fillProgramConfigurations.get(this.id).getMaxValue("heatmap-radius"));
 	}
 	/**
-	* With `heatmap-geometry-mode: polygon`, a polygon is hit anywhere inside it; with `line`, within
-	* the radius of its outline. With either, a line is hit anywhere within its radius. Points, and
-	* every feature with `point`, are hit within the radius of a vertex.
+	* With `heatmap-geometry-mode: line`, lines and polygon outlines are hit anywhere within their
+	* radius, and with `polygon` so is anywhere inside a polygon, since its heat spreads that far past
+	* its edge. Points, and every feature with `point`, are hit within the radius of a vertex.
 	*/
 	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
 		const radius = this.paint.get("heatmap-radius").evaluate(feature, featureState) * pixelsToTileUnits;
-		if (this.drawsPolygons() && feature.type === 3) return polygonIntersectsMultiPolygon(queryGeometry, geometry);
+		if (this.drawsPolygons() && feature.type === 3 && polygonIntersectsMultiPolygon(queryGeometry, geometry)) return true;
 		if (this.drawsLines() && feature.type !== 1) return polygonIntersectsBufferedMultiLine(queryGeometry, geometry, radius);
 		return circleIntersection({
 			queryGeometry,
@@ -46297,10 +46301,10 @@ const shaders = {
 	backgroundPattern: prepare(background_pattern_fragment_glsl_g_default, background_pattern_vertex_glsl_g_default),
 	circle: prepare(circle_fragment_glsl_g_default, circle_vertex_glsl_g_default),
 	clippingMask: prepare(clipping_mask_fragment_glsl_g_default, "layout(location=0) in vec2 a_pos;void main() {gl_Position=projectTile(a_pos,a_pos);}"),
-	heatmap: prepare("uniform highp float u_intensity;in vec2 v_extrude;\n#pragma maplibre: define highp float weight\n#define GAUSS_COEF 0.3989422804014327\nvoid main() {\n#pragma maplibre: initialize highp float weight\nfloat d=-0.5*3.0*3.0*dot(v_extrude,v_extrude);float val=weight*u_intensity*GAUSS_COEF*exp(d);fragColor=vec4(val,1.0,1.0,1.0);\n#ifdef OVERDRAW_INSPECTOR\nfragColor=vec4(1.0);\n#endif\n}", "uniform float u_extrude_scale;uniform float u_opacity;uniform float u_intensity;uniform highp float u_globe_extrude_scale;layout(location=0) in ivec2 a_pos;out vec2 v_extrude;\n#pragma maplibre: define highp float weight\n#pragma maplibre: define mediump float radius\nconst highp float ZERO=1.0/255.0/16.0;\n#define GAUSS_COEF 0.3989422804014327\nvoid main(void) {\n#pragma maplibre: initialize highp float weight\n#pragma maplibre: initialize mediump float radius\nivec2 pos_raw=a_pos+32768;vec2 unscaled_extrude=vec2(pos_raw & 7)/7.0*2.0-1.0;float S=sqrt(-2.0*log(ZERO/weight/u_intensity/GAUSS_COEF))/3.0;v_extrude=S*unscaled_extrude;vec2 extrude=v_extrude*radius*u_extrude_scale;vec2 circle_center=vec2(pos_raw >> 3);\n#ifdef GLOBE\nvec2 angles=v_extrude*radius*u_globe_extrude_scale;vec3 center_vector=projectToSphereOffset(circle_center);vec3 corner_vector=globeRotateVectorOffset(circle_center,center_vector,angles);gl_Position=interpolateProjection(circle_center+extrude,corner_vector,0.0);\n#else\ngl_Position=projectTileFor3D(circle_center+extrude,get_elevation(circle_center));\n#endif\n}"),
+	heatmap: prepare("uniform highp float u_intensity;in vec2 v_extrude;\n#pragma maplibre: define highp float weight\n#define GAUSS_COEF 0.3989422804014327\nvoid main() {\n#pragma maplibre: initialize highp float weight\nfloat d=-0.5*3.0*3.0*dot(v_extrude,v_extrude);float val=weight*u_intensity*GAUSS_COEF*exp(d);fragColor=vec4(val,1.0,1.0,1.0);\n#ifdef OVERDRAW_INSPECTOR\nfragColor=vec4(1.0);\n#endif\n}", "uniform float u_extrude_scale;uniform float u_opacity;uniform float u_intensity;uniform highp float u_globe_extrude_scale;layout(location=0) in ivec2 a_pos;out vec2 v_extrude;\n#pragma maplibre: define highp float weight\n#pragma maplibre: define mediump float radius\nconst highp float ZERO=1.0/255.0/16.0;\n#define GAUSS_COEF 0.3989422804014327\nvoid main(void) {\n#pragma maplibre: initialize highp float weight\n#pragma maplibre: initialize mediump float radius\nivec2 pos_raw=a_pos+32768;vec2 unscaled_extrude=vec2(pos_raw & 7)/7.0*2.0-1.0;float S=sqrt(-2.0*log(ZERO/weight/u_intensity/GAUSS_COEF))/3.0;v_extrude=S*unscaled_extrude;vec2 extrude=v_extrude*radius*u_extrude_scale;vec2 circle_center=vec2(pos_raw >> 3);\n#ifdef GLOBE\nvec2 angles=v_extrude*radius*u_globe_extrude_scale;vec3 center_vector=projectToSphereOffset(circle_center);vec3 corner_vector=globeRotateVectorOffset(circle_center,center_vector,angles);gl_Position=interpolateProjection(circle_center+extrude,corner_vector,get_elevation(circle_center));\n#else\ngl_Position=projectTileFor3D(circle_center+extrude,get_elevation(circle_center));\n#endif\n}"),
 	heatmapTexture: prepare("uniform sampler2D u_image;uniform sampler2D u_color_ramp;uniform float u_opacity;in vec2 v_pos;void main() {float t=texture(u_image,v_pos).r;vec4 color=texture(u_color_ramp,vec2(t,0.5));fragColor=color*u_opacity;\n#ifdef OVERDRAW_INSPECTOR\nfragColor=vec4(0.0);\n#endif\n}", "uniform mat4 u_matrix;layout(location=0) in vec2 a_pos;out vec2 v_pos;void main() {gl_Position=u_matrix*vec4(a_pos*u_world_size,0,1);v_pos.x=a_pos.x;v_pos.y=1.0-a_pos.y;}"),
-	heatmapLine: prepare("uniform highp float u_intensity;in highp vec2 v_coord;in highp float v_length;\n#pragma maplibre: define highp float weight\n#define INV_SQRT2 0.7071067811865476\nfloat erf_approx(float x) {float a=abs(x);float t=1.0/(1.0+0.3275911*a);float y=1.0-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*exp(-a*a);return sign(x)*y;}void main() {\n#pragma maplibre: initialize highp float weight\nfloat across=exp(-0.5*v_coord.y*v_coord.y);float along=0.5*(erf_approx((v_length-v_coord.x)*INV_SQRT2)+erf_approx(v_coord.x*INV_SQRT2));fragColor=vec4(weight*u_intensity*across*along,1.0,1.0,1.0);\n#ifdef OVERDRAW_INSPECTOR\nfragColor=vec4(1.0);\n#endif\n}", "uniform float u_extrude_scale;uniform float u_intensity;layout(location=0) in vec4 a_segment;in vec2 a_corner;out vec2 v_coord;out float v_length;\n#pragma maplibre: define highp float weight\n#pragma maplibre: define mediump float radius\nconst highp float ZERO=1.0/255.0/16.0;void main(void) {\n#pragma maplibre: initialize highp float weight\n#pragma maplibre: initialize mediump float radius\nvec2 start=a_segment.xy;vec2 end=a_segment.zw;float sigma=radius/3.0*u_extrude_scale*projectLineThickness((start.y+end.y)*0.5);float reach=sqrt(max(-2.0*log(ZERO/(weight*u_intensity)),0.0));float len=length(end-start);vec2 dir=(end-start)/len;vec2 normal=vec2(-dir.y,dir.x);float along=a_corner.x*len+(a_corner.x*2.0-1.0)*reach*sigma;float across=a_corner.y*reach*sigma;vec2 pos=start+dir*along+normal*across;v_coord=vec2(along,across)/sigma;v_length=len/sigma;float startElevation=get_elevation(start);float elevation=startElevation+(get_elevation(end)-startElevation)*along/len;gl_Position=projectTileFor3D(pos,elevation);}"),
-	heatmapFill: prepare("uniform highp float u_intensity;\n#pragma maplibre: define highp float weight\nvoid main() {\n#pragma maplibre: initialize highp float weight\nfragColor=vec4(weight*u_intensity,1.0,1.0,1.0);\n#ifdef OVERDRAW_INSPECTOR\nfragColor=vec4(1.0);\n#endif\n}", "layout(location=0) in vec2 a_pos;\n#pragma maplibre: define highp float weight\nvoid main() {\n#pragma maplibre: initialize highp float weight\n#ifdef TERRAIN3D\ngl_Position=projectTileFor3D(a_pos,get_elevation(a_pos));\n#else\ngl_Position=projectTile(a_pos,a_pos);\n#endif\n}"),
+	heatmapLine: prepare("uniform highp float u_intensity;in highp vec2 v_coord;in highp float v_length;\n#pragma maplibre: define highp float weight\n#define INV_SQRT2 0.7071067811865476\nfloat erf_approx(float x) {float a=abs(x);float t=1.0/(1.0+0.3275911*a);float y=1.0-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*exp(-a*a);return sign(x)*y;}void main() {\n#pragma maplibre: initialize highp float weight\nfloat across=exp(-0.5*v_coord.y*v_coord.y);float along=0.5*(erf_approx((v_length-v_coord.x)*INV_SQRT2)+erf_approx(v_coord.x*INV_SQRT2));fragColor=vec4(weight*u_intensity*across*along,1.0,1.0,1.0);\n#ifdef OVERDRAW_INSPECTOR\nfragColor=vec4(1.0);\n#endif\n}", "uniform float u_extrude_scale;uniform float u_intensity;layout(location=0) in vec4 a_segment;in vec2 a_corner;out vec2 v_coord;out float v_length;\n#pragma maplibre: define highp float weight\n#pragma maplibre: define mediump float radius\nconst highp float ZERO=1.0/255.0/16.0;void main(void) {\n#pragma maplibre: initialize highp float weight\n#pragma maplibre: initialize mediump float radius\nvec2 start=a_segment.xy;vec2 end=a_segment.zw;float sigma=radius/3.0*u_extrude_scale*projectLineThickness((start.y+end.y)*0.5);float reach=sqrt(max(-2.0*log(ZERO/(weight*u_intensity)),0.0));float len=length(end-start);vec2 dir=(end-start)/len;vec2 normal=vec2(-dir.y,dir.x);float along=a_corner.x*len+(a_corner.x*2.0-1.0)*reach*sigma;float across=a_corner.y*reach*sigma;vec2 pos=start+dir*along+normal*across;v_coord=vec2(along,across)/sigma;v_length=len/sigma;float startElevation=get_elevation(start);float elevation=startElevation+(get_elevation(end)-startElevation)*along/len;gl_Position=projectTileWithElevation(pos,elevation);}"),
+	heatmapFill: prepare("uniform highp float u_intensity;\n#pragma maplibre: define highp float weight\nvoid main() {\n#pragma maplibre: initialize highp float weight\nfragColor=vec4(weight*u_intensity,1.0,1.0,1.0);\n#ifdef OVERDRAW_INSPECTOR\nfragColor=vec4(1.0);\n#endif\n}", "layout(location=0) in vec2 a_pos;\n#pragma maplibre: define highp float weight\nvoid main() {\n#pragma maplibre: initialize highp float weight\nfloat elevation=get_elevation(a_pos);\n#ifdef GLOBE\ngl_Position=interpolateProjection(a_pos,projectToSphereOffset(a_pos,a_pos),elevation);\n#else\ngl_Position=projectTileWithElevation(a_pos,elevation);if (a_pos.y <-32767.5 || a_pos.y > 32766.5) {gl_Position.z=-10000000.0;}\n#endif\n}"),
 	heatmapBlur: prepare("uniform sampler2D u_image;uniform highp vec2 u_step;uniform highp float u_sigma;in vec2 v_pos;void main() {if (u_sigma < 0.01) {fragColor=vec4(texture(u_image,v_pos).r,1.0,1.0,1.0);return;}int reach=min(int(ceil(3.0*u_sigma)),32);highp float sum=0.0;highp float total=0.0;for (int i=-reach; i <=reach; i++) {float offset=float(i);float w=exp(-0.5*offset*offset/(u_sigma*u_sigma));sum+=w*texture(u_image,v_pos+offset*u_step).r;total+=w;}fragColor=vec4(sum/total,1.0,1.0,1.0);}", "layout(location=0) in vec2 a_pos;out vec2 v_pos;void main() {gl_Position=vec4(a_pos*2.0-1.0,0.0,1.0);v_pos=a_pos;}"),
 	collisionBox: prepare("in float v_placed;in float v_notUsed;void main() {float alpha=0.5;fragColor=vec4(1.0,0.0,0.0,1.0)*alpha;if (v_placed > 0.5) {fragColor=vec4(0.0,0.0,1.0,0.5)*alpha;}if (v_notUsed > 0.5) {fragColor*=.1;}}", "layout(location=0) in vec2 a_anchor_pos;layout(location=1) in vec2 a_placed;layout(location=2) in vec2 a_box_real;out float v_placed;out float v_notUsed;void main() {gl_Position=projectTileWithElevation(a_anchor_pos,get_elevation(a_anchor_pos));gl_Position.xy=((a_box_real+0.5)*u_pixel_extrude_scale*2.0-1.0)*vec2(1.0,-1.0)*gl_Position.w;if (gl_Position.z/gl_Position.w < 1.1) {gl_Position.z=0.5;}v_placed=a_placed.x;v_notUsed=a_placed.y;}"),
 	collisionCircle: prepare("in float v_radius;in vec2 v_extrude;in float v_collision;void main() {float alpha=0.5;float stroke_radius=0.9;float distance_to_center=length(v_extrude);float distance_to_edge=abs(distance_to_center-v_radius);float opacity_t=smoothstep(-stroke_radius,0.0,-distance_to_edge);vec4 color=mix(vec4(0.0,0.0,1.0,0.5),vec4(1.0,0.0,0.0,1.0),v_collision);fragColor=color*alpha*opacity_t;}", "layout(location=0) in vec2 a_pos;layout(location=1) in float a_radius;layout(location=2) in vec2 a_flags;out float v_radius;out vec2 v_extrude;out float v_collision;void main() {float radius=a_radius;float collision=a_flags.x;float vertexIdx=a_flags.y;vec2 quadVertexOffset=vec2(mix(-1.0,1.0,float(vertexIdx >=2.0)),mix(-1.0,1.0,float(vertexIdx >=1.0 && vertexIdx <=2.0)));vec2 quadVertexExtent=quadVertexOffset*radius;float padding_factor=1.2;v_radius=radius;v_extrude=quadVertexExtent*padding_factor;v_collision=collision;gl_Position=vec4((a_pos/u_viewport_size*2.0-1.0)*vec2(1.0,-1.0),0.0,1.0)+vec4(quadVertexExtent*padding_factor/u_viewport_size*2.0,0.0,0.0);}"),
@@ -50708,8 +50712,6 @@ const MAX_POLYGON_SCALE = 16;
 * to each side. Past this the polygon textures get coarser rather than the blur getting cut short.
 */
 const MAX_POLYGON_BLUR_TEXELS = 10;
-/** The radius polygons are blurred with when `heatmap-radius` depends on feature properties. */
-const DEFAULT_HEATMAP_RADIUS = latest.paint_heatmap["heatmap-radius"].default;
 const POLYGON_COVERAGE_FBO_KEY = "polygon-coverage";
 const POLYGON_BLUR_FBO_KEY = "polygon-blur";
 function drawHeatmap(painter, tileManager, layer, tileIDs, frameRenderContext) {
@@ -50824,10 +50826,16 @@ function prepareLinesAndPolygonsFlat(painter, tileManager, layer, coords, frameR
 }
 /**
 * Returns the radius, in pixels, that polygons are blurred with. Polygons are blurred once for the
-* whole layer, so a radius that depends on feature properties gives way to its default.
+* whole layer, so a radius that depends on feature properties gives way to the largest radius of
+* the polygons in `buckets`. That largest radius is as each tile's paint arrays hold it: with a
+* radius that also depends on zoom, the larger of its values at the tile's zoom and one zoom above.
 */
-function polygonBlurRadius(layer) {
-	return layer.paint.get("heatmap-radius").constantOr(DEFAULT_HEATMAP_RADIUS);
+function polygonBlurRadius(layer, buckets) {
+	const radius = layer.paint.get("heatmap-radius");
+	if (radius.value.kind === "constant") return radius.value.value;
+	let largest = 0;
+	for (const { bucket } of buckets) largest = Math.max(largest, bucket.fillProgramConfigurations.get(layer.id).getMaxValue("heatmap-radius"));
+	return Math.max(largest, 1);
 }
 /**
 * Returns the polygon blur's spread in screen pixels: a third of the radius, as for the point kernel.
@@ -50836,8 +50844,8 @@ function polygonBlurRadius(layer) {
 * units and shrinks with distance, so under pitch or on the globe a polygon's edge fades over more
 * of the map towards the horizon than a line of the same radius does.
 */
-function polygonBlurSigma(layer, frameRenderContext) {
-	return polygonBlurRadius(layer) / 3 * frameRenderContext.data.pixelRatio;
+function polygonBlurSigma(layer, buckets, frameRenderContext) {
+	return polygonBlurRadius(layer, buckets) / 3 * frameRenderContext.data.pixelRatio;
 }
 /**
 * Draws polygon coverage into a texture sized from the blur, then blurs it in two passes, the
@@ -50852,7 +50860,7 @@ function drawPolygonDensityFlat(painter, layer, buckets, target, frameRenderCont
 	}
 	const context = frameRenderContext.context;
 	const gl = context.gl;
-	const sigma = polygonBlurSigma(layer, frameRenderContext);
+	const sigma = polygonBlurSigma(layer, withPolygons, frameRenderContext);
 	const scale = polygonTextureScale(sigma);
 	const width = Math.ceil(painter.width / scale);
 	const height = Math.ceil(painter.height / scale);
