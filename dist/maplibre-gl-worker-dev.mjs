@@ -20725,6 +20725,151 @@ const layout$3 = createLayout([{
 const members$3 = layout$3.members;
 layout$3.size;
 layout$3.alignment;
+// src/symbol/clip_line.ts
+/**
+* Returns the part of a multiline that intersects with the provided rectangular box.
+*
+* @param lines - the lines to check
+* @param x1 - the left edge of the box
+* @param y1 - the top edge of the box
+* @param x2 - the right edge of the box
+* @param y2 - the bottom edge of the box
+* @returns lines
+*/
+function clipLine(lines, x1, y1, x2, y2) {
+	const clippedLines = [];
+	for (const line of lines) {
+		let clippedLine;
+		for (let i = 0; i < line.length - 1; i++) {
+			let p0 = line[i];
+			let p1 = line[i + 1];
+			if (p0.x < x1 && p1.x < x1) continue;
+			else if (p0.x < x1) p0 = new Point(x1, p0.y + (p1.y - p0.y) * ((x1 - p0.x) / (p1.x - p0.x)))._round();
+			else if (p1.x < x1) p1 = new Point(x1, p0.y + (p1.y - p0.y) * ((x1 - p0.x) / (p1.x - p0.x)))._round();
+			if (p0.y < y1 && p1.y < y1) continue;
+			else if (p0.y < y1) p0 = new Point(p0.x + (p1.x - p0.x) * ((y1 - p0.y) / (p1.y - p0.y)), y1)._round();
+			else if (p1.y < y1) p1 = new Point(p0.x + (p1.x - p0.x) * ((y1 - p0.y) / (p1.y - p0.y)), y1)._round();
+			if (p0.x >= x2 && p1.x >= x2) continue;
+			else if (p0.x >= x2) p0 = new Point(x2, p0.y + (p1.y - p0.y) * ((x2 - p0.x) / (p1.x - p0.x)))._round();
+			else if (p1.x >= x2) p1 = new Point(x2, p0.y + (p1.y - p0.y) * ((x2 - p0.x) / (p1.x - p0.x)))._round();
+			if (p0.y >= y2 && p1.y >= y2) continue;
+			else if (p0.y >= y2) p0 = new Point(p0.x + (p1.x - p0.x) * ((y2 - p0.y) / (p1.y - p0.y)), y2)._round();
+			else if (p1.y >= y2) p1 = new Point(p0.x + (p1.x - p0.x) * ((y2 - p0.y) / (p1.y - p0.y)), y2)._round();
+			if (!clippedLine || !p0.equals(clippedLine[clippedLine.length - 1])) {
+				clippedLine = [p0];
+				clippedLines.push(clippedLine);
+			}
+			clippedLine.push(p1);
+		}
+	}
+	return clippedLines;
+}
+/**
+* Clips the geometry to the given bounds.
+* @param geometry - the geometry to clip
+* @param type - the geometry type (1=POINT, 2=LINESTRING, 3=POLYGON)
+* @param x1 - the left edge of the clipping box
+* @param y1 - the top edge of the clipping box
+* @param x2 - the right edge of the clipping box
+* @param y2 - the bottom edge of the clipping box
+* @returns the clipped geometry
+*/
+function clipGeometry(geometry, type, x1, y1, x2, y2) {
+	let clippedGeometry = clipGeometryOnAxis(geometry, type, x1, x2, 0);
+	clippedGeometry = clipGeometryOnAxis(clippedGeometry, type, y1, y2, 1);
+	return clippedGeometry;
+}
+/**
+* Clip features between two vertical or horizontal axis-parallel lines:
+* ```
+*     |        |
+*  ___|___     |     /
+* /   |   \____|____/
+*     |        |
+*```
+* @param geometry - the geometry to clip
+* @param type - the geometry type (1=POINT, 2=LINESTRING, 3=POLYGON)
+* @param start - the start line coordinate (x or y) to clip against
+* @param end - the end line coordinate (x or y) to clip against
+* @param axis - the axis to clip on (X or Y)
+* @returns the clipped geometry
+*/
+function clipGeometryOnAxis(geometry, type, start, end, axis) {
+	switch (type) {
+		case 1: return clipPoints(geometry, start, end, axis);
+		case 2: return clipLines(geometry, start, end, axis, false);
+		case 3: return clipLines(geometry, start, end, axis, true);
+	}
+	return [];
+}
+function clipPoints(geometry, start, end, axis) {
+	const newGeometry = [];
+	for (const ring of geometry) for (const point of ring) {
+		const a = axis === 0 ? point.x : point.y;
+		if (a >= start && a <= end) newGeometry.push([point]);
+	}
+	return newGeometry;
+}
+/**
+* Clips a line to the given start and end coordinates.
+* @param line - the line to clip
+* @param start - the start line coordinate (x or y) to clip against
+* @param end - the end line coordinate (x or y) to clip against
+* @param axis - the axis to clip on (X or Y)
+* @param isPolygon - whether the line is part of a polygon
+* @returns the clipped line(s)
+*/
+function clipLineInternal(line, start, end, axis, isPolygon) {
+	const intersectionPoint = axis === 0 ? intersectionPointX : intersectionPointY;
+	let slice = [];
+	const newLine = [];
+	for (let i = 0; i < line.length - 1; i++) {
+		const p1 = line[i];
+		const p2 = line[i + 1];
+		const pos1 = axis === 0 ? p1.x : p1.y;
+		const pos2 = axis === 0 ? p2.x : p2.y;
+		let exited = false;
+		if (pos1 < start) {
+			if (pos2 >= start) slice.push(intersectionPoint(p1, p2, start));
+		} else if (pos1 > end) {
+			if (pos2 <= end) slice.push(intersectionPoint(p1, p2, end));
+		} else slice.push(p1);
+		if (pos2 < start && pos1 >= start) {
+			slice.push(intersectionPoint(p1, p2, start));
+			exited = true;
+		}
+		if (pos2 > end && pos1 <= end) {
+			slice.push(intersectionPoint(p1, p2, end));
+			exited = true;
+		}
+		if (!isPolygon && exited) {
+			newLine.push(slice);
+			slice = [];
+		}
+	}
+	const last = line.length - 1;
+	const lastPos = axis === 0 ? line[last].x : line[last].y;
+	if (lastPos >= start && lastPos <= end) slice.push(line[last]);
+	if (isPolygon && slice.length > 0 && !slice[0].equals(slice[slice.length - 1])) slice.push(new Point(slice[0].x, slice[0].y));
+	if (slice.length > 0) newLine.push(slice);
+	return newLine;
+}
+function clipLines(geometry, start, end, axis, isPolygon) {
+	const newGeometry = [];
+	for (const line of geometry) {
+		const clippedLines = clipLineInternal(line, start, end, axis, isPolygon);
+		if (clippedLines.length > 0) newGeometry.push(...clippedLines);
+	}
+	return newGeometry;
+}
+function intersectionPointX(p1, p2, x) {
+	const t = (x - p1.x) / (p2.x - p1.x);
+	return new Point(x, p1.y + (p2.y - p1.y) * t);
+}
+function intersectionPointY(p1, p2, y) {
+	const t = (y - p1.y) / (p2.y - p1.y);
+	return new Point(p1.x + (p2.x - p1.x) * t, y);
+}
 // src/data/bucket/heatmap_bucket.ts
 const EARCUT_MAX_RINGS = 500;
 /**
@@ -20737,85 +20882,52 @@ const MIN_SHAPE_GRANULARITY = 16;
 const LINE_STRING = 2;
 const POLYGON = 3;
 /**
-* Returns the part of the segment from `a` to `b` that lies inside the tile, or `null` when none of it does.
-*
-* A line's kernel spreads past the tile edge, so the segment itself must stop at the edge: the
-* neighbouring tile draws the rest of the line, and the two pieces add up to exactly the whole.
-* A segment that runs along the tile's right or bottom edge is left to the tile beside it, which
-* holds it on its own left or top edge, so that it is drawn once rather than by both tiles.
-*/
-function clipSegmentToTile(a, b) {
-	if (a.x === 8192 && b.x === 8192 || a.y === 8192 && b.y === 8192) return null;
-	const dx = b.x - a.x;
-	const dy = b.y - a.y;
-	let t0 = 0;
-	let t1 = 1;
-	const edges = [
-		[-dx, a.x],
-		[dx, EXTENT$1 - a.x],
-		[-dy, a.y],
-		[dy, EXTENT$1 - a.y]
-	];
-	for (const [p, q] of edges) {
-		if (p === 0) {
-			if (q < 0) return null;
-			continue;
-		}
-		const t = q / p;
-		if (p < 0) t0 = Math.max(t0, t);
-		else t1 = Math.min(t1, t);
-		if (t0 > t1) return null;
-	}
-	return [new Point(a.x + t0 * dx, a.y + t0 * dy), new Point(a.x + t1 * dx, a.y + t1 * dy)];
-}
-/**
-* Returns the part of a polygon ring inside the tile, clipping it against each tile edge in turn,
-* or an empty ring when none of it is inside.
-*
-* Each ring of a polygon can be clipped on its own because the tile is convex. Every vertex of the
-* result lies inside the tile, where the terrain under it is known, so a polygon can be drawn at
-* its elevation.
+* Returns the part of a polygon ring inside the tile, as a closed ring, or an empty ring when none
+* of it is inside. Every vertex of the result lies inside the tile, where the terrain under it is
+* known, so a polygon can be drawn at its elevation.
 */
 function clipRingToTile(ring) {
-	const edges = [
-		{
-			inside: (p) => p.x >= 0,
-			cross: (a, b) => new Point(0, a.y + (b.y - a.y) * (0 - a.x) / (b.x - a.x))
-		},
-		{
-			inside: (p) => p.x <= EXTENT$1,
-			cross: (a, b) => new Point(EXTENT$1, a.y + (b.y - a.y) * (EXTENT$1 - a.x) / (b.x - a.x))
-		},
-		{
-			inside: (p) => p.y >= 0,
-			cross: (a, b) => new Point(a.x + (b.x - a.x) * (0 - a.y) / (b.y - a.y), 0)
-		},
-		{
-			inside: (p) => p.y <= EXTENT$1,
-			cross: (a, b) => new Point(a.x + (b.x - a.x) * (EXTENT$1 - a.y) / (b.y - a.y), EXTENT$1)
-		}
-	];
-	let points = ring;
-	for (const { inside, cross } of edges) {
-		const clipped = [];
-		for (let i = 0; i < points.length; i++) {
-			const current = points[i];
-			const previous = points[(i + points.length - 1) % points.length];
-			if (inside(current)) {
-				if (!inside(previous)) clipped.push(cross(previous, current));
-				clipped.push(current);
-			} else if (inside(previous)) clipped.push(cross(previous, current));
-		}
-		points = clipped;
-		if (!points.length) break;
-	}
-	return points.map((p) => new Point(Math.round(p.x), Math.round(p.y)));
+	return (clipGeometry([ring], 3, 0, 0, 8192, 8192)[0] ?? []).map((p) => p.round());
 }
 /** Returns `ring` ending at its first point, so that drawn as a line it goes all the way round. */
 function closeRing(ring) {
 	if (ring.length < 2 || ring[0].equals(ring[ring.length - 1])) return ring;
 	return [...ring, ring[0]];
 }
+/**
+* The geometry of one kind of shape in a heatmap bucket, its lines or its polygons: triangles with
+* their vertices, the GPU buffers they are uploaded to, and their paint attributes.
+*/
+var HeatmapBuffers = class {
+	constructor(layoutVertexArray, programConfigurations) {
+		this.layoutVertexArray = layoutVertexArray;
+		this.indexArray = new TriangleIndexArray();
+		this.segments = new SegmentVector();
+		this.programConfigurations = programConfigurations;
+	}
+	isEmpty() {
+		return this.layoutVertexArray.length === 0;
+	}
+	update(states, vtLayer, layers, imagePositions) {
+		this.programConfigurations.updatePaintArrays(states, vtLayer, layers, { imagePositions });
+	}
+	upload(context, attributes) {
+		if (this.isEmpty()) return;
+		if (!this.layoutVertexBuffer) {
+			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, attributes);
+			this.indexBuffer = context.createIndexBuffer(this.indexArray);
+		}
+		this.programConfigurations.upload(context);
+	}
+	destroy() {
+		if (!this.layoutVertexBuffer) return;
+		this.layoutVertexBuffer.destroy();
+		this.indexBuffer.destroy();
+		this.programConfigurations.destroy();
+		this.segments.destroy();
+	}
+};
+register("HeatmapBuffers", HeatmapBuffers);
 /**
 * The bucket of a `heatmap` layer.
 *
@@ -20828,14 +20940,8 @@ function closeRing(ring) {
 var HeatmapBucket = class extends CircleBucket {
 	constructor(options) {
 		super(options);
-		this.lineLayoutVertexArray = new HeatmapLineLayoutArray();
-		this.lineIndexArray = new TriangleIndexArray();
-		this.lineSegments = new SegmentVector();
-		this.lineProgramConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
-		this.fillLayoutVertexArray = new FillLayoutArray();
-		this.fillIndexArray = new TriangleIndexArray();
-		this.fillSegments = new SegmentVector();
-		this.fillProgramConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
+		this.lines = new HeatmapBuffers(new HeatmapLineLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
+		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
 	}
 	populate(features, options, canonical) {
 		this.subdivisionGranularity = options.subdivisionGranularity;
@@ -20844,9 +20950,9 @@ var HeatmapBucket = class extends CircleBucket {
 	}
 	addFeature(feature, geometry, index, canonical, granularity = 1) {
 		const layer = this.layers[0];
-		if (layer.drawsPolygons() && feature.type === POLYGON) this.addPolygonFeature(feature, geometry, index, canonical);
-		else if (layer.drawsLines() && feature.type === POLYGON) this.addLineFeature(feature, geometry.map(closeRing), index, canonical);
-		else if (layer.drawsLines() && feature.type === LINE_STRING) this.addLineFeature(feature, geometry, index, canonical);
+		if (layer.isFillingPolygons() && feature.type === POLYGON) this.addPolygonFeature(feature, geometry, index, canonical);
+		else if (layer.isSpreadingLines() && feature.type === POLYGON) this.addLineFeature(feature, geometry.map(closeRing), index, canonical);
+		else if (layer.isSpreadingLines() && feature.type === LINE_STRING) this.addLineFeature(feature, geometry, index, canonical);
 		else super.addFeature(feature, geometry, index, canonical, granularity);
 	}
 	/**
@@ -20856,14 +20962,9 @@ var HeatmapBucket = class extends CircleBucket {
 	*/
 	addLineFeature(feature, geometry, index, canonical) {
 		const granularity = Math.max(this.subdivisionGranularity?.line.getGranularityForZoomLevel(canonical.z) ?? 1, MIN_SHAPE_GRANULARITY);
-		for (const line of geometry) {
-			const points = subdivideVertexLine(line, granularity);
-			for (let i = 0; i < points.length - 1; i++) {
-				const clipped = clipSegmentToTile(points[i], points[i + 1]);
-				if (clipped) this.addLineSegment(clipped[0], clipped[1]);
-			}
-		}
-		this.lineProgramConfigurations.populatePaintArrays(this.lineLayoutVertexArray.length, feature, index, {
+		const subdivided = geometry.map((line) => subdivideVertexLine(line, granularity));
+		for (const points of clipLine(subdivided, 0, 0, EXTENT$1, EXTENT$1)) for (let i = 0; i < points.length - 1; i++) this.addLineSegment(points[i], points[i + 1]);
+		this.lines.programConfigurations.populatePaintArrays(this.lines.layoutVertexArray.length, feature, index, {
 			imagePositions: {},
 			canonical
 		});
@@ -20871,28 +20972,29 @@ var HeatmapBucket = class extends CircleBucket {
 	addLineSegment(a, b) {
 		const x0 = Math.round(a.x), y0 = Math.round(a.y), x1 = Math.round(b.x), y1 = Math.round(b.y);
 		if (x0 === x1 && y0 === y1) return;
-		const segment = this.lineSegments.prepareSegment(4, this.lineLayoutVertexArray, this.lineIndexArray);
+		const { layoutVertexArray, indexArray, segments } = this.lines;
+		const segment = segments.prepareSegment(4, layoutVertexArray, indexArray);
 		const first = segment.vertexLength;
-		this.lineLayoutVertexArray.emplaceBack(x0, y0, x1, y1, 0, -1);
-		this.lineLayoutVertexArray.emplaceBack(x0, y0, x1, y1, 0, 1);
-		this.lineLayoutVertexArray.emplaceBack(x0, y0, x1, y1, 1, -1);
-		this.lineLayoutVertexArray.emplaceBack(x0, y0, x1, y1, 1, 1);
-		this.lineIndexArray.emplaceBack(first, first + 1, first + 2);
-		this.lineIndexArray.emplaceBack(first + 1, first + 3, first + 2);
+		layoutVertexArray.emplaceBack(x0, y0, x1, y1, 0, -1);
+		layoutVertexArray.emplaceBack(x0, y0, x1, y1, 0, 1);
+		layoutVertexArray.emplaceBack(x0, y0, x1, y1, 1, -1);
+		layoutVertexArray.emplaceBack(x0, y0, x1, y1, 1, 1);
+		indexArray.emplaceBack(first, first + 1, first + 2);
+		indexArray.emplaceBack(first + 1, first + 3, first + 2);
 		segment.vertexLength += 4;
 		segment.primitiveLength += 2;
 	}
 	/** Triangulates the part of each polygon inside the tile, subdivided to follow the globe and the terrain. */
 	addPolygonFeature(feature, geometry, index, canonical) {
 		const granularity = Math.max(this.subdivisionGranularity?.fill.getGranularityForZoomLevel(canonical.z) ?? 1, MIN_SHAPE_GRANULARITY);
-		const vertexArray = this.fillLayoutVertexArray;
+		const { layoutVertexArray: vertexArray, indexArray, segments } = this.fills;
 		for (const polygon of classifyRings$1(geometry, EARCUT_MAX_RINGS)) {
 			const outer = clipRingToTile(polygon[0]);
-			if (outer.length < 3) continue;
-			const subdivided = subdividePolygon([outer, ...polygon.slice(1).map(clipRingToTile).filter((ring) => ring.length >= 3)], canonical, granularity, false);
-			fillLargeMeshArrays((x, y) => vertexArray.emplaceBack(x, y), this.fillSegments, vertexArray, this.fillIndexArray, subdivided.verticesFlattened, subdivided.indicesTriangles);
+			if (outer.length < 4) continue;
+			const subdivided = subdividePolygon([outer, ...polygon.slice(1).map(clipRingToTile).filter((ring) => ring.length >= 4)], canonical, granularity, false);
+			fillLargeMeshArrays((x, y) => vertexArray.emplaceBack(x, y), segments, vertexArray, indexArray, subdivided.verticesFlattened, subdivided.indicesTriangles);
 		}
-		this.fillProgramConfigurations.populatePaintArrays(vertexArray.length, feature, index, {
+		this.fills.programConfigurations.populatePaintArrays(vertexArray.length, feature, index, {
 			imagePositions: {},
 			canonical
 		});
@@ -20900,37 +21002,23 @@ var HeatmapBucket = class extends CircleBucket {
 	update(states, vtLayer, imagePositions) {
 		super.update(states, vtLayer, imagePositions);
 		if (!this.stateDependentLayers.length) return;
-		this.lineProgramConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, { imagePositions });
-		this.fillProgramConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, { imagePositions });
+		this.lines.update(states, vtLayer, this.stateDependentLayers, imagePositions);
+		this.fills.update(states, vtLayer, this.stateDependentLayers, imagePositions);
 	}
 	isEmpty() {
-		return super.isEmpty() && this.lineLayoutVertexArray.length === 0 && this.fillLayoutVertexArray.length === 0;
+		return super.isEmpty() && this.lines.isEmpty() && this.fills.isEmpty();
 	}
 	uploadPending() {
-		return super.uploadPending() || this.lineProgramConfigurations.needsUpload || this.fillProgramConfigurations.needsUpload;
+		return super.uploadPending() || this.lines.programConfigurations.needsUpload || this.fills.programConfigurations.needsUpload;
 	}
 	upload(context) {
-		if (!this.uploaded) {
-			this.lineLayoutVertexBuffer = context.createVertexBuffer(this.lineLayoutVertexArray, members$3);
-			this.lineIndexBuffer = context.createIndexBuffer(this.lineIndexArray);
-			this.fillLayoutVertexBuffer = context.createVertexBuffer(this.fillLayoutVertexArray, members$5);
-			this.fillIndexBuffer = context.createIndexBuffer(this.fillIndexArray);
-		}
-		this.lineProgramConfigurations.upload(context);
-		this.fillProgramConfigurations.upload(context);
+		this.lines.upload(context, members$3);
+		this.fills.upload(context, members$5);
 		super.upload(context);
 	}
 	destroy() {
-		if (this.lineLayoutVertexBuffer) {
-			this.lineLayoutVertexBuffer.destroy();
-			this.lineIndexBuffer.destroy();
-			this.fillLayoutVertexBuffer.destroy();
-			this.fillIndexBuffer.destroy();
-			this.lineProgramConfigurations.destroy();
-			this.fillProgramConfigurations.destroy();
-			this.lineSegments.destroy();
-			this.fillSegments.destroy();
-		}
+		this.lines.destroy();
+		this.fills.destroy();
 		super.destroy();
 	}
 };
@@ -21114,23 +21202,23 @@ var HeatmapStyleLayer = class extends StyleLayer {
 		this.heatmapFbos.clear();
 	}
 	/**
-	* Whether lines are drawn along their length rather than at their vertices, with
-	* `heatmap-geometry-mode: line` or `polygon`. Polygons are then drawn too: along their
+	* Whether lines are spread along their length rather than drawn at their vertices, with
+	* `heatmap-geometry-mode: line` or `polygon`. Polygons are then spread too: along their
 	* outlines with `line`, and over their area with `polygon`.
 	*/
-	drawsLines() {
+	isSpreadingLines() {
 		const mode = this.layout.get("heatmap-geometry-mode");
 		return mode === "line" || mode === "polygon";
 	}
-	/** Whether polygons are drawn over their area, with `heatmap-geometry-mode: polygon`. */
-	drawsPolygons() {
+	/** Whether polygons are filled over their area rather than drawn as outlines, with `heatmap-geometry-mode: polygon`. */
+	isFillingPolygons() {
 		return this.layout.get("heatmap-geometry-mode") === "polygon";
 	}
 	queryRadius(bucket) {
 		const heatmapBucket = bucket;
 		const pointRadius = getMaximumPaintValue("heatmap-radius", this, heatmapBucket);
-		if (!this.drawsLines() || this.paint.get("heatmap-radius").value.kind === "constant") return pointRadius;
-		return Math.max(pointRadius, heatmapBucket.lineProgramConfigurations.get(this.id).getMaxValue("heatmap-radius"), heatmapBucket.fillProgramConfigurations.get(this.id).getMaxValue("heatmap-radius"));
+		if (!this.isSpreadingLines() || this.paint.get("heatmap-radius").value.kind === "constant") return pointRadius;
+		return Math.max(pointRadius, heatmapBucket.lines.programConfigurations.get(this.id).getMaxValue("heatmap-radius"), heatmapBucket.fills.programConfigurations.get(this.id).getMaxValue("heatmap-radius"));
 	}
 	/**
 	* With `heatmap-geometry-mode: line`, lines and polygon outlines are hit anywhere within their
@@ -21139,8 +21227,8 @@ var HeatmapStyleLayer = class extends StyleLayer {
 	*/
 	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
 		const radius = this.paint.get("heatmap-radius").evaluate(feature, featureState) * pixelsToTileUnits;
-		if (this.drawsPolygons() && feature.type === 3 && polygonIntersectsMultiPolygon(queryGeometry, geometry)) return true;
-		if (this.drawsLines() && feature.type !== 1) return polygonIntersectsBufferedMultiLine(queryGeometry, geometry, radius);
+		if (this.isFillingPolygons() && feature.type === 3 && polygonIntersectsMultiPolygon(queryGeometry, geometry)) return true;
+		if (this.isSpreadingLines() && feature.type !== 1) return polygonIntersectsBufferedMultiLine(queryGeometry, geometry, radius);
 		return circleIntersection({
 			queryGeometry,
 			size: radius,
@@ -28580,151 +28668,6 @@ function resample(line, offset, spacing, angleWindowSize, maxAngle, labelLength,
 	}
 	if (!placeAtMiddle && !anchors.length && !isLineContinued) anchors = resample(line, distance / 2, spacing, angleWindowSize, maxAngle, labelLength, isLineContinued, true, tileExtent);
 	return anchors;
-}
-// src/symbol/clip_line.ts
-/**
-* Returns the part of a multiline that intersects with the provided rectangular box.
-*
-* @param lines - the lines to check
-* @param x1 - the left edge of the box
-* @param y1 - the top edge of the box
-* @param x2 - the right edge of the box
-* @param y2 - the bottom edge of the box
-* @returns lines
-*/
-function clipLine(lines, x1, y1, x2, y2) {
-	const clippedLines = [];
-	for (const line of lines) {
-		let clippedLine;
-		for (let i = 0; i < line.length - 1; i++) {
-			let p0 = line[i];
-			let p1 = line[i + 1];
-			if (p0.x < x1 && p1.x < x1) continue;
-			else if (p0.x < x1) p0 = new Point(x1, p0.y + (p1.y - p0.y) * ((x1 - p0.x) / (p1.x - p0.x)))._round();
-			else if (p1.x < x1) p1 = new Point(x1, p0.y + (p1.y - p0.y) * ((x1 - p0.x) / (p1.x - p0.x)))._round();
-			if (p0.y < y1 && p1.y < y1) continue;
-			else if (p0.y < y1) p0 = new Point(p0.x + (p1.x - p0.x) * ((y1 - p0.y) / (p1.y - p0.y)), y1)._round();
-			else if (p1.y < y1) p1 = new Point(p0.x + (p1.x - p0.x) * ((y1 - p0.y) / (p1.y - p0.y)), y1)._round();
-			if (p0.x >= x2 && p1.x >= x2) continue;
-			else if (p0.x >= x2) p0 = new Point(x2, p0.y + (p1.y - p0.y) * ((x2 - p0.x) / (p1.x - p0.x)))._round();
-			else if (p1.x >= x2) p1 = new Point(x2, p0.y + (p1.y - p0.y) * ((x2 - p0.x) / (p1.x - p0.x)))._round();
-			if (p0.y >= y2 && p1.y >= y2) continue;
-			else if (p0.y >= y2) p0 = new Point(p0.x + (p1.x - p0.x) * ((y2 - p0.y) / (p1.y - p0.y)), y2)._round();
-			else if (p1.y >= y2) p1 = new Point(p0.x + (p1.x - p0.x) * ((y2 - p0.y) / (p1.y - p0.y)), y2)._round();
-			if (!clippedLine || !p0.equals(clippedLine[clippedLine.length - 1])) {
-				clippedLine = [p0];
-				clippedLines.push(clippedLine);
-			}
-			clippedLine.push(p1);
-		}
-	}
-	return clippedLines;
-}
-/**
-* Clips the geometry to the given bounds.
-* @param geometry - the geometry to clip
-* @param type - the geometry type (1=POINT, 2=LINESTRING, 3=POLYGON)
-* @param x1 - the left edge of the clipping box
-* @param y1 - the top edge of the clipping box
-* @param x2 - the right edge of the clipping box
-* @param y2 - the bottom edge of the clipping box
-* @returns the clipped geometry
-*/
-function clipGeometry(geometry, type, x1, y1, x2, y2) {
-	let clippedGeometry = clipGeometryOnAxis(geometry, type, x1, x2, 0);
-	clippedGeometry = clipGeometryOnAxis(clippedGeometry, type, y1, y2, 1);
-	return clippedGeometry;
-}
-/**
-* Clip features between two vertical or horizontal axis-parallel lines:
-* ```
-*     |        |
-*  ___|___     |     /
-* /   |   \____|____/
-*     |        |
-*```
-* @param geometry - the geometry to clip
-* @param type - the geometry type (1=POINT, 2=LINESTRING, 3=POLYGON)
-* @param start - the start line coordinate (x or y) to clip against
-* @param end - the end line coordinate (x or y) to clip against
-* @param axis - the axis to clip on (X or Y)
-* @returns the clipped geometry
-*/
-function clipGeometryOnAxis(geometry, type, start, end, axis) {
-	switch (type) {
-		case 1: return clipPoints(geometry, start, end, axis);
-		case 2: return clipLines(geometry, start, end, axis, false);
-		case 3: return clipLines(geometry, start, end, axis, true);
-	}
-	return [];
-}
-function clipPoints(geometry, start, end, axis) {
-	const newGeometry = [];
-	for (const ring of geometry) for (const point of ring) {
-		const a = axis === 0 ? point.x : point.y;
-		if (a >= start && a <= end) newGeometry.push([point]);
-	}
-	return newGeometry;
-}
-/**
-* Clips a line to the given start and end coordinates.
-* @param line - the line to clip
-* @param start - the start line coordinate (x or y) to clip against
-* @param end - the end line coordinate (x or y) to clip against
-* @param axis - the axis to clip on (X or Y)
-* @param isPolygon - whether the line is part of a polygon
-* @returns the clipped line(s)
-*/
-function clipLineInternal(line, start, end, axis, isPolygon) {
-	const intersectionPoint = axis === 0 ? intersectionPointX : intersectionPointY;
-	let slice = [];
-	const newLine = [];
-	for (let i = 0; i < line.length - 1; i++) {
-		const p1 = line[i];
-		const p2 = line[i + 1];
-		const pos1 = axis === 0 ? p1.x : p1.y;
-		const pos2 = axis === 0 ? p2.x : p2.y;
-		let exited = false;
-		if (pos1 < start) {
-			if (pos2 >= start) slice.push(intersectionPoint(p1, p2, start));
-		} else if (pos1 > end) {
-			if (pos2 <= end) slice.push(intersectionPoint(p1, p2, end));
-		} else slice.push(p1);
-		if (pos2 < start && pos1 >= start) {
-			slice.push(intersectionPoint(p1, p2, start));
-			exited = true;
-		}
-		if (pos2 > end && pos1 <= end) {
-			slice.push(intersectionPoint(p1, p2, end));
-			exited = true;
-		}
-		if (!isPolygon && exited) {
-			newLine.push(slice);
-			slice = [];
-		}
-	}
-	const last = line.length - 1;
-	const lastPos = axis === 0 ? line[last].x : line[last].y;
-	if (lastPos >= start && lastPos <= end) slice.push(line[last]);
-	if (isPolygon && slice.length > 0 && !slice[0].equals(slice[slice.length - 1])) slice.push(new Point(slice[0].x, slice[0].y));
-	if (slice.length > 0) newLine.push(slice);
-	return newLine;
-}
-function clipLines(geometry, start, end, axis, isPolygon) {
-	const newGeometry = [];
-	for (const line of geometry) {
-		const clippedLines = clipLineInternal(line, start, end, axis, isPolygon);
-		if (clippedLines.length > 0) newGeometry.push(...clippedLines);
-	}
-	return newGeometry;
-}
-function intersectionPointX(p1, p2, x) {
-	const t = (x - p1.x) / (p2.x - p1.x);
-	return new Point(x, p1.y + (p2.y - p1.y) * t);
-}
-function intersectionPointY(p1, p2, y) {
-	const t = (y - p1.y) / (p2.y - p1.y);
-	return new Point(p1.x + (p2.x - p1.x) * t, y);
 }
 // src/symbol/quads.ts
 const border = 1;
