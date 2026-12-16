@@ -10,12 +10,12 @@ import {ProgramCache} from '../webgl/program_cache.ts';
 import {StencilMode} from '../webgl/stencil_mode.ts';
 import {ColorMode} from '../webgl/color_mode.ts';
 import {CullFaceMode} from '../webgl/cull_face_mode.ts';
-import {Texture} from '../webgl/texture.ts';
 import {Color} from '@maplibre/maplibre-gl-style-spec';
 import {selectDebugSource, webglDrawFunctions, type DrawFunctions} from '../webgl/draw/index.ts';
 import {layerBlendsInShader} from '../webgl/draw/draw_layer_composite.ts';
 import {getGroundFogOpacity, getLastDrapedLayerIndex} from '../webgl/draw/draw_fog.ts';
 import {Mesh} from './mesh.ts';
+import {TERRAIN_MINIFICATION} from './texture_settings.ts';
 import {FrameRenderContext, type FrameRenderData} from './frame_render_context.ts';
 import {updateFrameUniformBuffer} from '../webgl/frame_uniform_buffer.ts';
 import {releaseProjectionUniformBuffers} from '../webgl/projection_uniform_buffer.ts';
@@ -33,6 +33,7 @@ import {isBackgroundStyleLayer} from '../style/style_layer/background_style_laye
 import {isCustomStyleLayer} from '../style/style_layer/custom_style_layer.ts';
 import {subscribeToSlice} from '../store/map_state.ts';
 
+import type {Texture} from '../webgl/texture.ts';
 import type {OverscaledTileID} from '../tile/tile_id.ts';
 import type {TileManager} from '../tile/tile_manager.ts';
 import type {Style} from '../style/style.ts';
@@ -357,7 +358,7 @@ export class Painter {
         // Draw all other layers bottom-to-top.
         frameRenderContext.currentPass = 'translucent';
 
-        const fogOpacity = getGroundFogOpacity(frameRenderContext);
+        const fogOpacity = getGroundFogOpacity(data.sky, projectedCamera, data.projectionTransition);
         const fogLayerIndex = fogOpacity > 0 ? getLastDrapedLayerIndex(layerIds, style._layers, projectedCamera.zoom) : -1;
         let fogDrawn = false;
         let globeDepthRendered = false;
@@ -503,24 +504,19 @@ export class Painter {
     }
 
     acquireRTT(size: number): RTTObject {
-        const gl = this.context.gl;
         const obj = this._rttObjectRecyclePool.pop();
         if (obj) {
             if (obj.size !== size) {
                 obj.texture.update({width: size, height: size, data: null}, {premultiply: false, useMipmap: true});
-                obj.texture.bind(gl.LINEAR, gl.CLAMP_TO_EDGE, gl.LINEAR_MIPMAP_LINEAR);
-                if (this.context.extTextureFilterAnisotropic) {
-                    gl.texParameterf(gl.TEXTURE_2D, this.context.extTextureFilterAnisotropic.TEXTURE_MAX_ANISOTROPY_EXT, this.context.extTextureFilterAnisotropicMax);
-                }
+                obj.texture.bind('linear', 'clamp-to-edge', TERRAIN_MINIFICATION);
+                obj.texture.enableAnisotropicFiltering();
                 obj.size = size;
             }
             return obj;
         }
-        const texture = new Texture(this.context, {width: size, height: size, data: null}, gl.RGBA, {premultiply: false, useMipmap: true});
-        texture.bind(gl.LINEAR, gl.CLAMP_TO_EDGE, gl.LINEAR_MIPMAP_LINEAR);
-        if (this.context.extTextureFilterAnisotropic) {
-            gl.texParameterf(gl.TEXTURE_2D, this.context.extTextureFilterAnisotropic.TEXTURE_MAX_ANISOTROPY_EXT, this.context.extTextureFilterAnisotropicMax);
-        }
+        const texture = this.context.createTexture({width: size, height: size, data: null}, 'rgba', {premultiply: false, useMipmap: true});
+        texture.bind('linear', 'clamp-to-edge', TERRAIN_MINIFICATION);
+        texture.enableAnisotropicFiltering();
         return {texture, size};
     }
 
@@ -604,8 +600,7 @@ export class Painter {
             this.debugOverlayCanvas = document.createElement('canvas');
             this.debugOverlayCanvas.width = 512;
             this.debugOverlayCanvas.height = 512;
-            const gl = this.context.gl;
-            this.debugOverlayTexture = new Texture(this.context, this.debugOverlayCanvas, gl.RGBA);
+            this.debugOverlayTexture = this.context.createTexture(this.debugOverlayCanvas, 'rgba');
         }
     }
 

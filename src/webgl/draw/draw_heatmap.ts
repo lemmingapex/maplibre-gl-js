@@ -1,4 +1,3 @@
-import {Texture} from '../texture.ts';
 import {Color} from '@maplibre/maplibre-gl-style-spec';
 import {DepthMode} from '../depth_mode.ts';
 import {StencilMode} from '../stencil_mode.ts';
@@ -16,6 +15,7 @@ import {getCameraMath} from '../../camera/camera_math_factory.ts';
 import {pixelsToTileUnits} from '../../source/pixels_to_tile_units.ts';
 import {clamp} from '../../util/util.ts';
 
+import type {Texture} from '../texture.ts';
 import type {FrameRenderContext} from '../../render/frame_render_context.ts';
 import type {Context} from '../context.ts';
 import type {Framebuffer} from '../framebuffer.ts';
@@ -341,7 +341,7 @@ function renderHeatmapFlat(painter: Painter, layer: HeatmapStyleLayer, frameRend
 
     context.activeTexture.set(gl.TEXTURE1);
     const colorRampTexture = getColorRampTexture(context, layer);
-    colorRampTexture.bind(gl.LINEAR, gl.CLAMP_TO_EDGE);
+    colorRampTexture.bind('linear', 'clamp-to-edge');
 
     frameRenderContext.useProgram('heatmapTexture').draw(context, gl.TRIANGLES,
         DepthMode.disabled, StencilMode.disabled, frameRenderContext.colorModeForRenderPass(), CullFaceMode.disabled,
@@ -406,7 +406,7 @@ function renderHeatmapTerrain(painter: Painter, layer: HeatmapStyleLayer, coord:
     gl.bindTexture(gl.TEXTURE_2D, fbo.colorAttachment.get());
 
     context.activeTexture.set(gl.TEXTURE1);
-    colorRampTexture.bind(gl.LINEAR, gl.CLAMP_TO_EDGE);
+    colorRampTexture.bind('linear', 'clamp-to-edge');
 
     const projectionData = frameRenderContext.getProjectionDataForTile(coord, {applyTerrainMatrix: frameRenderContext.data.isRenderingGlobe});
 
@@ -463,8 +463,7 @@ function useFramebuffer(context: Context, fbo: Framebuffer) {
 }
 
 function createHeatmapFbo(context: Context, width: number, height: number): Framebuffer {
-    const gl = context.gl;
-    const texture = context.createRenderTexture(gl.RGBA16F, width, height, gl.LINEAR);
+    const texture = context.createRenderTexture('rgba16float', width, height, 'linear');
 
     const fbo = context.createFramebuffer(width, height, false, false);
     fbo.colorAttachment.set(texture);
@@ -473,6 +472,6 @@ function createHeatmapFbo(context: Context, width: number, height: number): Fram
 }
 
 function getColorRampTexture(context: Context, layer: HeatmapStyleLayer): Texture {
-    layer.colorRampTexture ||= new Texture(context, layer.colorRamp, context.gl.RGBA);
+    layer.colorRampTexture ||= context.createTexture(layer.colorRamp, 'rgba');
     return layer.colorRampTexture;
 }
