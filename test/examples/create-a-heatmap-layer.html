@@ -51,6 +51,7 @@
         <div id="ramp"></div>
         <label for="radius">Radius (px) <output id="radius-value"></output></label>
         <input id="radius" type="range" min="1" max="60" step="1" value="15">
+        <label><input type="checkbox" id="radius-by-category"><span>Scale radius by storm category</span></label>
         <label for="top">Top colour at <output id="top-value"></output></label>
         <input id="top" type="range" min="1" max="100" step="1" value="15">
         <label for="opacity">Opacity <output id="opacity-value"></output></label>
@@ -117,7 +118,11 @@
         // 0.4 of its weight: landfalls start at 2.5 so that a landfall, a track and a swath count about the same.
         map.setPaintProperty('storms', 'heatmap-weight', ['match', ['geometry-type'],
             'Point', value('Point'), 'LineString', value('LineString'), value('Polygon')]);
-        map.setPaintProperty('storms', 'heatmap-radius', value('radius'));
+        // With the box ticked, the radius comes from each feature: half the slider's value for a
+        // tropical storm (category 0) up to twice it for a category 5 hurricane.
+        map.setPaintProperty('storms', 'heatmap-radius', control('radius-by-category').checked ?
+            ['interpolate', ['linear'], ['get', 'category'], 0, value('radius') / 2, 5, value('radius') * 2] :
+            value('radius'));
         // The density that reaches the top of the colour ramp is 1 / intensity.
         map.setPaintProperty('storms', 'heatmap-intensity', 1 / value('top'));
         map.setPaintProperty('storms', 'heatmap-opacity', value('opacity'));

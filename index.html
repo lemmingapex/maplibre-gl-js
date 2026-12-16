@@ -11,10 +11,12 @@
 </head>
 <body>
     <h1><code>heatmap-geometry-mode</code> demos</h1>
-    <p>Live builds of the MapLibre GL JS <code>heatmap-geometry</code> branch.</p>
+    <p>Live builds of the MapLibre GL JS <code>heatmap-geometry</code> and <code>heatmap-radius-levels</code> branches.</p>
     <ul>
         <li><a href="test/examples/create-a-heatmap-layer.html">Create a heatmap layer</a>: Atlantic storm wind swaths, tracks and landfalls, with colour, radius, intensity and opacity controls and a <code>heatmap-geometry-mode</code> switch</li>
+        <li><a href="radius-levels/test/examples/create-a-heatmap-layer.html">Create a heatmap layer, radius levels</a>: the same example built from the <code>heatmap-radius-levels</code> branch, where each polygon is blurred with its own <code>heatmap-radius</code></li>
     </ul>
+    <p>To compare them, tick <em>Scale radius by storm category</em> in both. On the first, every wind swath is blurred with the largest radius among the swaths on screen; on the second, each swath is blurred with the radius of its own category.</p>
     <p>Storm data derived from NOAA National Hurricane Center HURDAT2 and best track archives; not an official NHC product.</p>
 </body>
 </html>

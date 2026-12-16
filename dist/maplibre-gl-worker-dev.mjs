@@ -1,6 +1,6 @@
 /**
 * MapLibre GL JS
-* @license 3-Clause BSD. Full text of license: https://github.com/maplibre/maplibre-gl-js/blob/v6.21.0/LICENSE.txt
+* @license 3-Clause BSD. Full text of license: https://github.com/maplibre/maplibre-gl-js/blob/v6.22.0/LICENSE.txt
 */
 // \0rolldown/runtime.js
 var __create = Object.create;
@@ -11,12 +11,14 @@ var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -1775,7 +1777,7 @@ var TransferableGridIndex = class TransferableGridIndex {
 		return new TransferableGridIndex(serialized.buffer);
 	}
 };
-// ../maplibre-style-spec/dist/reference/v8.json.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/reference/v8.json.mjs
 var v8_default = {
 	$version: 8,
 	$root: {
@@ -3025,7 +3027,8 @@ var v8_default = {
 				"zoom",
 				"feature",
 				"pitch",
-				"bearing"
+				"bearing",
+				"distance-from-camera"
 			]
 		},
 		"property-type": "data-driven"
@@ -3154,6 +3157,18 @@ var v8_default = {
 			"type": "number",
 			"property-type": "data-constant",
 			"default": .5,
+			"minimum": 0,
+			"maximum": 1,
+			"expression": {
+				"interpolated": true,
+				"parameters": ["zoom"]
+			},
+			"transition": true
+		},
+		"shadow-intensity": {
+			"type": "number",
+			"property-type": "data-constant",
+			"default": 0,
 			"minimum": 0,
 			"maximum": 1,
 			"expression": {
@@ -4663,9 +4678,9 @@ var v8_default = {
 		}
 	}
 };
-// ../maplibre-style-spec/dist/reference/latest.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/reference/latest.mjs
 const latest = v8_default;
-// ../maplibre-style-spec/dist/util/ref_properties.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/ref_properties.mjs
 const refProperties = [
 	"type",
 	"source",
@@ -4675,7 +4690,7 @@ const refProperties = [
 	"filter",
 	"layout"
 ];
-// ../maplibre-style-spec/dist/error/validation_error.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/error/validation_error.mjs
 var ValidationError = class {
 	constructor(key, value, message, identifier, severity = "error") {
 		this.message = (key ? `${key}: ` : "") + message;
@@ -4684,7 +4699,7 @@ var ValidationError = class {
 		if (typeof value?.__line__ === "number" && value.__line__) this.line = value.__line__;
 	}
 };
-// ../maplibre-style-spec/dist/expression/parsing_error.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/parsing_error.mjs
 var ExpressionParsingError = class extends Error {
 	constructor(key, message) {
 		super(message);
@@ -4692,7 +4707,7 @@ var ExpressionParsingError = class extends Error {
 		this.key = key;
 	}
 };
-// ../maplibre-style-spec/dist/expression/scope.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/scope.mjs
 /**
 * Tracks `let` bindings during expression parsing.
 * @private
@@ -4715,7 +4730,7 @@ var Scope = class Scope {
 		return this.parent ? this.parent.has(name) : false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/types.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types.mjs
 const NullType = { kind: "null" };
 const NumberType = { kind: "number" };
 const StringType = { kind: "string" };
@@ -4810,7 +4825,7 @@ function verifyType(provided, sample) {
 	if (provided.kind === "array" && sample.kind === "array") return provided.itemType.kind === sample.itemType.kind && typeof provided.N === "number";
 	return provided.kind === sample.kind;
 }
-// ../maplibre-style-spec/dist/expression/types/color_spaces.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/color_spaces.mjs
 const Xn = .96422;
 const Yn = 1;
 const Zn = .82521;
@@ -4918,7 +4933,7 @@ const linearSrgbToXyz = [
 	[
 		7918 / 409605,
 		87881 / 737289,
-		1001167 / 1053270
+		0xf46cf / 1053270
 	]
 ];
 const xyzToLinearSrgb = [
@@ -5103,7 +5118,7 @@ const linearDisplayP3ToXyz = [
 	[
 		608311 / 1250200,
 		189793 / 714400,
-		198249 / 1000160
+		198249 / 0xf42e0
 	],
 	[
 		35783 / 156275,
@@ -5165,14 +5180,14 @@ function rgbToDisplayP3([r, g, b, alpha]) {
 		alpha
 	];
 }
-// ../maplibre-style-spec/dist/util/get_own.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/get_own.mjs
 const hasOwnProperty = Object.hasOwn || function hasOwnProperty(object, key) {
 	return Object.prototype.hasOwnProperty.call(object, key);
 };
 function getOwn(object, key) {
 	return hasOwnProperty(object, key) ? object[key] : void 0;
 }
-// ../maplibre-style-spec/dist/expression/types/parse_css_color.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/parse_css_color.mjs
 /**
 * CSS color parser compliant with CSS Color 4 Specification.
 * Supports: named colors, `transparent` keyword, all rgb hex notations,
@@ -6126,7 +6141,7 @@ const namedColors = {
 		50
 	]
 };
-// ../maplibre-style-spec/dist/util/interpolate-primitives.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/interpolate-primitives.mjs
 function interpolateNumber(from, to, t) {
 	return from + t * (to - from);
 }
@@ -6135,7 +6150,7 @@ function interpolateArray(from, to, t) {
 		return interpolateNumber(d, to[i], t);
 	});
 }
-// ../maplibre-style-spec/dist/expression/types/color.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/color.mjs
 /**
 * Checks whether the specified color space is one of the supported interpolation color spaces.
 *
@@ -6395,7 +6410,7 @@ var Color = class Color {
 		}
 	}
 };
-// ../maplibre-style-spec/dist/expression/types/collator.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/collator.mjs
 var Collator = class {
 	constructor(caseSensitive, diacriticSensitive, locale) {
 		if (caseSensitive) this.sensitivity = diacriticSensitive ? "variant" : "case";
@@ -6413,7 +6428,7 @@ var Collator = class {
 		return new Intl.Collator(this.locale ? this.locale : []).resolvedOptions().locale;
 	}
 };
-// ../maplibre-style-spec/dist/expression/types/formatted.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/formatted.mjs
 const VERTICAL_ALIGN_OPTIONS = [
 	"bottom",
 	"center",
@@ -6449,7 +6464,7 @@ var Formatted = class Formatted {
 		return this.sections.map((section) => section.text).join("");
 	}
 };
-// ../maplibre-style-spec/dist/expression/types/padding.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/padding.mjs
 /**
 * A set of four numbers representing padding around a box. Create instances from
 * bare arrays or numeric values using the static method `Padding.parse`.
@@ -6508,7 +6523,7 @@ var Padding = class Padding {
 		return new Padding(interpolateArray(from.values, to.values, t));
 	}
 };
-// ../maplibre-style-spec/dist/expression/types/number_array.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/number_array.mjs
 /**
 * An array of numbers. Create instances from
 * bare arrays or numeric values using the static method `NumberArray.parse`.
@@ -6537,7 +6552,7 @@ var NumberArray = class NumberArray {
 		return new NumberArray(interpolateArray(from.values, to.values, t));
 	}
 };
-// ../maplibre-style-spec/dist/expression/types/color_array.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/color_array.mjs
 /**
 * An array of colors. Create instances from
 * bare arrays or strings using the static method `ColorArray.parse`.
@@ -6579,7 +6594,7 @@ var ColorArray = class ColorArray {
 		return new ColorArray(colors);
 	}
 };
-// ../maplibre-style-spec/dist/expression/runtime_error.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/runtime_error.mjs
 var RuntimeError = class extends Error {
 	constructor(message, path) {
 		super(message);
@@ -6590,7 +6605,7 @@ var RuntimeError = class extends Error {
 		return this.message;
 	}
 };
-// ../maplibre-style-spec/dist/expression/types/variable_anchor_offset_collection.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/variable_anchor_offset_collection.mjs
 /** Set of valid anchor positions, as a set for validation */
 const anchors = /* @__PURE__ */ new Set([
 	"center",
@@ -6641,7 +6656,7 @@ var VariableAnchorOffsetCollection = class VariableAnchorOffsetCollection {
 		return new VariableAnchorOffsetCollection(output);
 	}
 };
-// ../maplibre-style-spec/dist/expression/types/resolved_image.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/resolved_image.mjs
 var ResolvedImage = class ResolvedImage {
 	constructor(options) {
 		this.name = options.name;
@@ -6658,7 +6673,7 @@ var ResolvedImage = class ResolvedImage {
 		});
 	}
 };
-// ../maplibre-style-spec/dist/expression/types/projection_definition.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/types/projection_definition.mjs
 var ProjectionDefinition = class ProjectionDefinition {
 	constructor(from, to, transition) {
 		this.from = from;
@@ -6683,7 +6698,7 @@ var ProjectionDefinition = class ProjectionDefinition {
 		if (typeof input === "string") return new ProjectionDefinition(input, input, 1);
 	}
 };
-// ../maplibre-style-spec/dist/expression/values.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/values.mjs
 function validateRGBA(r, g, b, a) {
 	if (!(typeof r === "number" && r >= 0 && r <= 255 && typeof g === "number" && g >= 0 && g <= 255 && typeof b === "number" && b >= 0 && b <= 255)) return `Invalid rgba value [${(typeof a === "number" ? [
 		r,
@@ -6749,7 +6764,7 @@ function valueToString(value) {
 	else if (value instanceof Color || value instanceof ProjectionDefinition || value instanceof Formatted || value instanceof Padding || value instanceof NumberArray || value instanceof ColorArray || value instanceof VariableAnchorOffsetCollection || value instanceof ResolvedImage) return value.toString();
 	else return JSON.stringify(value);
 }
-// ../maplibre-style-spec/dist/expression/definitions/literal.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/literal.mjs
 var Literal = class Literal {
 	constructor(type, value) {
 		this.type = type;
@@ -6772,7 +6787,7 @@ var Literal = class Literal {
 		return true;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/assertion.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/assertion.mjs
 const types$1 = {
 	string: StringType,
 	number: NumberType,
@@ -6832,7 +6847,7 @@ var Assertion = class Assertion {
 		return this.args.every((arg) => arg.outputDefined());
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/coercion.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/coercion.mjs
 const types = {
 	"to-boolean": BooleanType,
 	"to-color": ColorType,
@@ -6951,7 +6966,7 @@ var Coercion = class Coercion {
 		return this.args.every((arg) => arg.outputDefined());
 	}
 };
-// ../maplibre-style-spec/dist/expression/evaluation_context.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/evaluation_context.mjs
 const geometryTypes = [
 	"Unknown",
 	"Point",
@@ -6992,7 +7007,7 @@ var EvaluationContext = class {
 		return cached;
 	}
 };
-// ../maplibre-style-spec/dist/expression/parsing_context.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/parsing_context.mjs
 /**
 * State associated parsing at a given point in an expression tree.
 * @private
@@ -7113,7 +7128,7 @@ var ParsingContext = class ParsingContext {
 		return error;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/let.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/let.mjs
 var Let = class Let {
 	constructor(bindings, result) {
 		this.type = result.type;
@@ -7146,7 +7161,7 @@ var Let = class Let {
 		return this.result.outputDefined();
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/var.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/var.mjs
 var Var = class Var {
 	constructor(name, boundExpression) {
 		this.type = boundExpression.type;
@@ -7167,7 +7182,7 @@ var Var = class Var {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/at.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/at.mjs
 var At = class At {
 	constructor(type, index, input, key) {
 		this.type = type;
@@ -7199,7 +7214,7 @@ var At = class At {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/in.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/in.mjs
 var In = class In {
 	constructor(needle, haystack, key) {
 		this.needle = needle;
@@ -7242,7 +7257,7 @@ var In = class In {
 		return true;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/index_of.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/index_of.mjs
 var IndexOf = class IndexOf {
 	constructor(needle, haystack, key, fromIndex) {
 		this.needle = needle;
@@ -7296,7 +7311,7 @@ var IndexOf = class IndexOf {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/match.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/match.mjs
 var Match = class Match {
 	constructor(inputType, outputType, input, cases, outputs, otherwise) {
 		this.inputType = inputType;
@@ -7354,7 +7369,7 @@ var Match = class Match {
 		return this.outputs.every((out) => out.outputDefined()) && this.otherwise.outputDefined();
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/case.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/case.mjs
 var Case = class Case {
 	constructor(type, branches, otherwise) {
 		this.type = type;
@@ -7395,7 +7410,7 @@ var Case = class Case {
 		return this.branches.every(([_, out]) => out.outputDefined()) && this.otherwise.outputDefined();
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/slice.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/slice.mjs
 var Slice = class Slice {
 	constructor(type, input, beginIndex, key, endIndex) {
 		this.type = type;
@@ -7438,7 +7453,7 @@ var Slice = class Slice {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/stops.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/stops.mjs
 /**
 * Returns the index of the last stop <= input, or 0 if it doesn't exist.
 * @private
@@ -7461,7 +7476,7 @@ function findStopLessThanOrEqualTo(stops, input, key) {
 	}
 	return 0;
 }
-// ../maplibre-style-spec/dist/expression/definitions/step.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/step.mjs
 var Step = class Step {
 	constructor(type, input, stops, key) {
 		this.type = type;
@@ -7514,7 +7529,7 @@ var Step = class Step {
 		return this.outputs.every((out) => out.outputDefined());
 	}
 };
-// ../maplibre-style-spec/dist/node_modules/@mapbox/unitbezier/index.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/@mapbox/unitbezier/index.mjs
 function unitBezier(p1x, p1y, p2x, p2y) {
 	const cx = 3 * p1x;
 	const bx = 3 * (p2x - p1x) - cx;
@@ -7546,7 +7561,7 @@ function unitBezier(p1x, p1y, p2x, p2y) {
 		return ((ay * t + by) * t + cy) * t;
 	};
 }
-// ../maplibre-style-spec/dist/util/unbundle_jsonlint.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/unbundle_jsonlint.mjs
 /**
 * Checks whether a value is a boxed `Number`, `String` or `Boolean`, as created by jsonlint-lines-primitives.
 * `instanceof` on its own is not enough: given `{"__proto__": 1}` jsonlint creates an object that merely
@@ -7574,7 +7589,7 @@ function deepUnbundle(value) {
 	if (unbundled instanceof Object) return Object.fromEntries(Object.entries(unbundled).map(([key, child]) => [key, deepUnbundle(child)]));
 	return unbundled;
 }
-// ../maplibre-style-spec/dist/util/to_display_string.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/to_display_string.mjs
 /**
 * Formats an untrusted style value for use in an error message.
 *
@@ -7587,7 +7602,7 @@ function toDisplayString(value) {
 	const unbundled = unbundle(value);
 	return typeof unbundled === "object" && unbundled !== null ? JSON.stringify(unbundled) : String(unbundled);
 }
-// ../maplibre-style-spec/dist/expression/definitions/interpolate.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/interpolate.mjs
 var Interpolate = class Interpolate {
 	constructor(type, operator, interpolation, input, stops, key) {
 		this.type = type;
@@ -7756,7 +7771,7 @@ const interpolateFactory = {
 	variableAnchorOffsetCollection: VariableAnchorOffsetCollection.interpolate,
 	array: interpolateArray
 };
-// ../maplibre-style-spec/dist/expression/definitions/coalesce.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/coalesce.mjs
 var Coalesce = class Coalesce {
 	constructor(type, args) {
 		this.type = type;
@@ -7800,7 +7815,7 @@ var Coalesce = class Coalesce {
 		return this.args.every((arg) => arg.outputDefined());
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/comparison.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/comparison.mjs
 function isComparableType(op, type) {
 	if (op === "==" || op === "!=") return type.kind === "boolean" || type.kind === "string" || type.kind === "number" || type.kind === "null" || type.kind === "value";
 	else return type.kind === "string" || type.kind === "number" || type.kind === "value";
@@ -7922,7 +7937,7 @@ const LessThan = makeComparison("<", lt, ltCollate);
 const GreaterThan = makeComparison(">", gt, gtCollate);
 const LessThanOrEqual = makeComparison("<=", lteq, lteqCollate);
 const GreaterThanOrEqual = makeComparison(">=", gteq, gteqCollate);
-// ../maplibre-style-spec/dist/expression/definitions/collator.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/collator.mjs
 var CollatorExpression = class CollatorExpression {
 	constructor(caseSensitive, diacriticSensitive, locale) {
 		this.type = CollatorType;
@@ -7957,7 +7972,7 @@ var CollatorExpression = class CollatorExpression {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/number_format.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/number_format.mjs
 var NumberFormat = class NumberFormat {
 	constructor(number, locale, currency, unit, minFractionDigits, maxFractionDigits) {
 		this.type = StringType;
@@ -7991,12 +8006,12 @@ var NumberFormat = class NumberFormat {
 		}
 		if (currency && unit) return context.error("NumberFormat options `currency` and `unit` are mutually exclusive");
 		let minFractionDigits = null;
-		if (options["min-fraction-digits"]) {
+		if (options["min-fraction-digits"] != null) {
 			minFractionDigits = context.parse(options["min-fraction-digits"], 1, NumberType);
 			if (!minFractionDigits) return null;
 		}
 		let maxFractionDigits = null;
-		if (options["max-fraction-digits"]) {
+		if (options["max-fraction-digits"] != null) {
 			maxFractionDigits = context.parse(options["max-fraction-digits"], 1, NumberType);
 			if (!maxFractionDigits) return null;
 		}
@@ -8023,7 +8038,7 @@ var NumberFormat = class NumberFormat {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/format.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/format.mjs
 var FormatExpression = class FormatExpression {
 	constructor(sections) {
 		this.type = FormattedType;
@@ -8103,7 +8118,7 @@ var FormatExpression = class FormatExpression {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/image.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/image.mjs
 var ImageExpression = class ImageExpression {
 	constructor(input) {
 		this.type = ResolvedImageType;
@@ -8128,7 +8143,7 @@ var ImageExpression = class ImageExpression {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/length.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/length.mjs
 var Length = class Length {
 	constructor(input, key) {
 		this.input = input;
@@ -8155,7 +8170,7 @@ var Length = class Length {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/util/geojson.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/geojson.mjs
 /**
 * How deep positions are nested in the `coordinates` of each geometry type.
 */
@@ -8206,7 +8221,7 @@ function getSimpleGeometries(geojson) {
 	else if (candidate?.type !== "GeometryCollection") return null;
 	return geometries;
 }
-// ../maplibre-style-spec/dist/util/geometry_util.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/geometry_util.mjs
 const EXTENT = 8192;
 function getTileCoordinates(p, canonical) {
 	const x = mercatorXfromLng$1(p[0]);
@@ -8301,7 +8316,7 @@ function twoSided(p1, p2, q1, q2) {
 	if (det1 > 0 && det2 < 0 || det1 < 0 && det2 > 0) return true;
 	return false;
 }
-// ../maplibre-style-spec/dist/expression/definitions/within.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/within.mjs
 function getTilePolygon(coordinates, bbox, canonical) {
 	const polygon = [];
 	for (let i = 0; i < coordinates.length; i++) {
@@ -8462,7 +8477,7 @@ var Within = class Within {
 		return true;
 	}
 };
-// ../maplibre-style-spec/dist/node_modules/tinyqueue/index.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/tinyqueue/index.mjs
 var TinyQueue$1 = class {
 	constructor(data = [], compare = (a, b) => a < b ? -1 : a > b ? 1 : 0) {
 		this.data = data;
@@ -8514,7 +8529,7 @@ var TinyQueue$1 = class {
 		data[pos] = item;
 	}
 };
-// ../maplibre-style-spec/dist/node_modules/quickselect/index.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/node_modules/quickselect/index.mjs
 /**
 * Rearranges items so that all items in the [left, k] are the smallest.
 * The k-th element will have the (k - left + 1)-th smallest value in [left, right].
@@ -8578,7 +8593,7 @@ function swap$2(arr, i, j) {
 function defaultCompare(a, b) {
 	return a < b ? -1 : a > b ? 1 : 0;
 }
-// ../maplibre-style-spec/dist/util/classify_rings.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/classify_rings.mjs
 /**
 * Classifies an array of rings into polygons with outer rings and holes
 * @param rings - the rings to classify
@@ -8628,7 +8643,7 @@ function calculateSignedArea(ring) {
 	}
 	return sum;
 }
-// ../maplibre-style-spec/dist/util/cheap_ruler.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/cheap_ruler.mjs
 const RE = 6378.137;
 const E2 = .0066943799901413165;
 const RAD = Math.PI / 180;
@@ -8710,7 +8725,7 @@ var CheapRuler = class {
 		return deg;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/distance.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/distance.mjs
 const MinPointsSize = 100;
 const MinLinePointsSize = 50;
 function compareDistPair(a, b) {
@@ -9073,7 +9088,7 @@ var Distance = class Distance {
 		return true;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/semiliteral.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/semiliteral.mjs
 var Semiliteral = class Semiliteral {
 	constructor(arr) {
 		let elementType = null;
@@ -9113,7 +9128,7 @@ var Semiliteral = class Semiliteral {
 		return this.arr.every((arg) => arg.outputDefined());
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/global_state.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/global_state.mjs
 var GlobalState = class GlobalState {
 	constructor(key) {
 		this.key = key;
@@ -9136,7 +9151,7 @@ var GlobalState = class GlobalState {
 		return false;
 	}
 };
-// ../maplibre-style-spec/dist/expression/definitions/index.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/definitions/index.mjs
 const expressions$1 = {
 	"==": Equals,
 	"!=": NotEquals,
@@ -9179,7 +9194,17 @@ const expressions$1 = {
 	distance: Distance,
 	"global-state": GlobalState
 };
-// ../maplibre-style-spec/dist/expression/compound_expression.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/compound_expression.mjs
+/**
+* The expressions that read the camera, which only symbol placement can supply: they are supported only in the
+* filters of symbol layers.
+*/
+const cameraExpressions = [
+	"pitch",
+	"bearing",
+	"distance-from-camera"
+];
+const cameraExpressionsError = "\"pitch\", \"bearing\" and \"distance-from-camera\" expressions are only supported in symbol layer filters.";
 var CompoundExpression = class CompoundExpression {
 	constructor(name, type, evaluate, args, key) {
 		this.name = name;
@@ -9366,6 +9391,11 @@ CompoundExpression.register(expressions$1, {
 		NumberType,
 		[],
 		(ctx) => ctx.globals.bearing || 0
+	],
+	"distance-from-camera": [
+		NumberType,
+		[],
+		(ctx) => ctx.globals.distanceFromCamera ?? 1
 	],
 	"heatmap-density": [
 		NumberType,
@@ -9722,8 +9752,7 @@ function isExpressionConstant(expression) {
 	if (!childrenConstant) return false;
 	return isFeatureConstant(expression) && isGlobalPropertyConstant(expression, [
 		"zoom",
-		"pitch",
-		"bearing",
+		...cameraExpressions,
 		"heatmap-density",
 		"elevation",
 		"line-progress",
@@ -9765,7 +9794,7 @@ function isGlobalPropertyConstant(e, properties) {
 	});
 	return result;
 }
-// ../maplibre-style-spec/dist/util/result.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/result.mjs
 function success(value) {
 	return {
 		result: "success",
@@ -9778,7 +9807,7 @@ function error(value) {
 		value
 	};
 }
-// ../maplibre-style-spec/dist/util/properties.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/properties.mjs
 function supportsPropertyExpression(spec) {
 	return spec["property-type"] === "data-driven" || spec["property-type"] === "cross-faded-data-driven";
 }
@@ -9792,7 +9821,7 @@ function supportsInterpolation(spec) {
 * Matches a `<property>-transition` key and captures the property it belongs to.
 */
 const transitionPropertyRegExp = /^(.*)-transition$/;
-// ../maplibre-style-spec/dist/util/get_type.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/get_type.mjs
 function getType(val) {
 	if (isBoxed(val, Number)) return "number";
 	else if (isBoxed(val, String)) return "string";
@@ -9801,7 +9830,7 @@ function getType(val) {
 	else if (val === null) return "null";
 	else return typeof val;
 }
-// ../maplibre-style-spec/dist/function/index.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/function/index.mjs
 function isFunction$1(value) {
 	return typeof value === "object" && value !== null && !Array.isArray(value) && typeOf(value) === ObjectType;
 }
@@ -10011,7 +10040,7 @@ function interpolationFactor(input, base, lowerValue, upperValue) {
 	else if (base === 1) return progress / difference;
 	else return (Math.pow(base, progress) - 1) / (Math.pow(base, difference) - 1);
 }
-// ../maplibre-style-spec/dist/expression/index.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/index.mjs
 var StyleExpression = class {
 	constructor(expression, rootKey, propertySpec, globalState) {
 		this.expression = expression;
@@ -10149,7 +10178,7 @@ function createPropertyExpression(expressionInput, rootKey, propertySpec, global
 	if (!isFeatureConstantResult && !supportsPropertyExpression(propertySpec)) return error([new ExpressionParsingError("", "data expressions not supported")]);
 	const isZoomConstant = isGlobalPropertyConstant(parsed, ["zoom"]);
 	if (!isZoomConstant && !supportsZoomExpression(propertySpec)) return error([new ExpressionParsingError("", "zoom expressions not supported")]);
-	if (!isGlobalPropertyConstant(parsed, ["pitch", "bearing"])) return error([new ExpressionParsingError("", "\"pitch\" and \"bearing\" expressions are only supported in symbol layer filters.")]);
+	if (!isGlobalPropertyConstant(parsed, cameraExpressions)) return error([new ExpressionParsingError("", cameraExpressionsError)]);
 	const zoomCurve = findZoomCurve(parsed);
 	if (!zoomCurve && !isZoomConstant) return error([new ExpressionParsingError("", "\"zoom\" expression may only be used as input to a top-level \"step\" or \"interpolate\" expression.")]);
 	else if (zoomCurve instanceof ExpressionParsingError) return error([zoomCurve]);
@@ -10290,11 +10319,12 @@ function getDefaultValue(spec) {
 	}
 }
 function addGlobalState(globals, globalState) {
-	const { zoom, pitch, bearing, heatmapDensity, elevation, lineProgress, isSupportedScript, accumulated } = globals ?? {};
+	const { zoom, pitch, bearing, distanceFromCamera, heatmapDensity, elevation, lineProgress, isSupportedScript, accumulated } = globals ?? {};
 	return {
 		zoom,
 		pitch,
 		bearing,
+		distanceFromCamera,
 		heatmapDensity,
 		elevation,
 		lineProgress,
@@ -10303,7 +10333,7 @@ function addGlobalState(globals, globalState) {
 		globalState
 	};
 }
-// ../maplibre-style-spec/dist/feature_filter/index.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/feature_filter/index.mjs
 function classifyChildren(children) {
 	let sawLegacy = false;
 	for (const child of children) {
@@ -10432,7 +10462,8 @@ const filterSpec = {
 			"zoom",
 			"feature",
 			"pitch",
-			"bearing"
+			"bearing",
+			"distance-from-camera"
 		]
 	}
 };
@@ -10462,9 +10493,30 @@ function featureFilter(filter, rootKey, globalState) {
 	else return {
 		filter: (globalProperties, feature, canonical) => compiled.value.evaluate(globalProperties, feature, {}, canonical),
 		needGeometry: geometryNeeded(filter),
-		needCamera: !isGlobalPropertyConstant(compiled.value.expression, ["pitch", "bearing"]),
+		needCamera: !isGlobalPropertyConstant(compiled.value.expression, cameraExpressions),
 		getGlobalStateRefs: () => findGlobalStateRefs(compiled.value.expression)
 	};
+}
+/**
+* Returns the part of a filter that can be applied before the camera is known: the conditions of its top-level `all`
+* that don't read the camera. A feature that fails it fails the whole filter, so a renderer can drop the feature when
+* it builds a tile and leave the rest of the filter to symbol placement. Two filters with the same camera-independent
+* part build the same tiles.
+* @param filter - the filter, in either syntax
+* @param rootKey - where the filter is in the style, e.g. `layers[3].filter`
+* @returns the filter itself when it doesn't read the camera or doesn't compile, the conditions of its top-level `all`
+* that don't read the camera, or `undefined` when no condition is left
+*/
+function getCameraIndependentFilter(filter, rootKey) {
+	if (filter === null || filter === void 0) return void 0;
+	if (!isExpressionFilter(filter)) return filter;
+	const compiled = createExpression(filter, rootKey, filterSpec);
+	if (compiled.result === "error") return filter;
+	const expression = compiled.value.expression;
+	if (isGlobalPropertyConstant(expression, cameraExpressions)) return filter;
+	if (!(expression instanceof CompoundExpression && expression.name === "all")) return void 0;
+	const cameraIndependent = filter.slice(1).filter((_, index) => isGlobalPropertyConstant(expression.args[index], cameraExpressions));
+	return cameraIndependent.length > 0 ? ["all", ...cameraIndependent] : void 0;
 }
 function compare(a, b) {
 	return a < b ? -1 : a > b ? 1 : 0;
@@ -10522,7 +10574,7 @@ function convertHasOp$1(property) {
 function convertNegation(filter) {
 	return ["!", filter];
 }
-// ../maplibre-style-spec/dist/group_by_layout.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/group_by_layout.mjs
 function stringify$1(obj) {
 	const type = typeof obj;
 	if (type === "number" || type === "boolean" || type === "string" || obj === void 0 || obj === null) return JSON.stringify(obj);
@@ -10568,14 +10620,14 @@ function groupByLayout(layers, cachedKeys) {
 	for (const k in groups) result.push(groups[k]);
 	return result;
 }
-// ../maplibre-style-spec/dist/validate/validate_constants.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_constants.mjs
 function validateConstants(options) {
 	const key = options.key;
 	const constants = options.value;
 	if (constants) return [new ValidationError(key, constants, "constants have been deprecated as of v8")];
 	else return [];
 }
-// ../maplibre-style-spec/dist/validate/validate_object.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_object.mjs
 function validateObject(options) {
 	const key = options.key;
 	const object = options.value;
@@ -10618,7 +10670,7 @@ function validateObject(options) {
 	}
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_array.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_array.mjs
 function validateArray(options) {
 	const array = options.value;
 	const arraySpec = options.valueSpec;
@@ -10648,7 +10700,7 @@ function validateArray(options) {
 	}));
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_number.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_number.mjs
 function validateNumber(options) {
 	const key = options.key;
 	const value = options.value;
@@ -10660,7 +10712,7 @@ function validateNumber(options) {
 	if ("maximum" in valueSpec && value > valueSpec.maximum) return [new ValidationError(key, value, `${value} is greater than the maximum value ${valueSpec.maximum}`)];
 	return [];
 }
-// ../maplibre-style-spec/dist/validate/validate_function.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_function.mjs
 function validateFunction(options) {
 	const functionValueSpec = options.valueSpec;
 	const functionType = unbundle(options.value.type);
@@ -10785,7 +10837,7 @@ function validateFunction(options) {
 		});
 	}
 }
-// ../maplibre-style-spec/dist/validate/validate_expression.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_expression.mjs
 function validateExpression(options) {
 	const expression = (options.expressionContext === "property" ? createPropertyExpression : createExpression)(deepUnbundle(options.value), options.key, options.valueSpec);
 	if (expression.result === "error") return expression.value.map((error) => {
@@ -10795,14 +10847,14 @@ function validateExpression(options) {
 	if (options.expressionContext === "property" && options.propertyKey === "text-font" && !expressionObj.outputDefined()) return [new ValidationError(options.key, options.value, `Invalid data expression for "${options.propertyKey}". Output values must be contained as literals within the expression.`)];
 	if (options.expressionContext === "property" && options.propertyType === "layout" && !isStateConstant(expressionObj)) return [new ValidationError(options.key, options.value, "\"feature-state\" data expressions are not supported with layout properties.")];
 	if (options.expressionContext === "filter" && !isStateConstant(expressionObj)) return [new ValidationError(options.key, options.value, "\"feature-state\" data expressions are not supported with filters.")];
-	if (!(options.expressionContext === "filter" && options.layerType === "symbol") && !isGlobalPropertyConstant(expressionObj, ["pitch", "bearing"])) return [new ValidationError(options.key, options.value, "\"pitch\" and \"bearing\" expressions are only supported in symbol layer filters.")];
+	if (!(options.expressionContext === "filter" && options.layerType === "symbol") && !isGlobalPropertyConstant(expressionObj, cameraExpressions)) return [new ValidationError(options.key, options.value, cameraExpressionsError)];
 	if (options.expressionContext && options.expressionContext.indexOf("cluster") === 0) {
 		if (!isGlobalPropertyConstant(expressionObj, ["zoom", "feature-state"])) return [new ValidationError(options.key, options.value, "\"zoom\" and \"feature-state\" expressions are not supported with cluster properties.")];
 		if (options.expressionContext === "cluster-initial" && !isFeatureConstant(expressionObj)) return [new ValidationError(options.key, options.value, "Feature data expressions are not supported with initial expression part of cluster properties.")];
 	}
 	return [];
 }
-// ../maplibre-style-spec/dist/validate/validate_boolean.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_boolean.mjs
 function validateBoolean(options) {
 	const value = options.value;
 	const key = options.key;
@@ -10810,7 +10862,7 @@ function validateBoolean(options) {
 	if (type !== "boolean") return [new ValidationError(key, value, `boolean expected, ${type} found`)];
 	return [];
 }
-// ../maplibre-style-spec/dist/validate/validate_color.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_color.mjs
 function validateColor(options) {
 	const key = options.key;
 	const value = options.value;
@@ -10819,7 +10871,7 @@ function validateColor(options) {
 	if (!Color.parse(String(value))) return [new ValidationError(key, value, `color expected, "${value}" found`)];
 	return [];
 }
-// ../maplibre-style-spec/dist/validate/validate_enum.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_enum.mjs
 function validateEnum(options) {
 	const key = options.key;
 	const value = options.value;
@@ -10830,7 +10882,7 @@ function validateEnum(options) {
 	} else if (Object.keys(valueSpec.values).indexOf(unbundle(value)) === -1) errors.push(new ValidationError(key, value, `expected one of [${Object.keys(valueSpec.values).join(", ")}], ${JSON.stringify(value)} found`));
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_filter.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_filter.mjs
 function getValueAtPath(value, path) {
 	let current = value;
 	for (const index of path) current = current[index];
@@ -10914,7 +10966,7 @@ function validateNonExpressionFilter(options) {
 	}
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_property.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_property.mjs
 function validateProperty(options, propertyType) {
 	const key = options.key;
 	const validateSpec = options.validateSpec;
@@ -10951,15 +11003,15 @@ function validateProperty(options, propertyType) {
 		propertyKey
 	}));
 }
-// ../maplibre-style-spec/dist/validate/validate_paint_property.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_paint_property.mjs
 function validatePaintProperty(options) {
 	return validateProperty(options, "paint");
 }
-// ../maplibre-style-spec/dist/validate/validate_layout_property.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_layout_property.mjs
 function validateLayoutProperty(options) {
 	return validateProperty(options, "layout");
 }
-// ../maplibre-style-spec/dist/validate/validate_layer.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_layer.mjs
 function validateLayer(options) {
 	let errors = [];
 	const layer = options.value;
@@ -11076,7 +11128,7 @@ function validateLayer(options) {
 	}));
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_string.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_string.mjs
 function validateString(options) {
 	const value = options.value;
 	const key = options.key;
@@ -11084,7 +11136,7 @@ function validateString(options) {
 	if (type !== "string") return [new ValidationError(key, value, `string expected, ${type} found`)];
 	return [];
 }
-// ../maplibre-style-spec/dist/validate/validate_raster_dem_source.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_raster_dem_source.mjs
 function validateRasterDEMSource(options) {
 	const sourceName = options.sourceName ?? "";
 	const rasterDEM = options.value;
@@ -11118,7 +11170,7 @@ function validateRasterDEMSource(options) {
 	else errors.push(new ValidationError(key, rasterDEM[key], `unknown property "${key}"`));
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_source.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_source.mjs
 const objectElementValidators = { promoteId: validatePromoteId };
 function validateSource(options) {
 	const value = options.value;
@@ -11242,7 +11294,7 @@ function validatePromoteId({ key, value }) {
 		return errors;
 	}
 }
-// ../maplibre-style-spec/dist/validate/validate_light.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_light.mjs
 function validateLight(options) {
 	const light = options.value;
 	const styleSpec = options.styleSpec;
@@ -11277,7 +11329,7 @@ function validateLight(options) {
 	}
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_sky.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_sky.mjs
 function validateSky(options) {
 	const sky = options.value;
 	const styleSpec = options.styleSpec;
@@ -11307,7 +11359,7 @@ function validateSky(options) {
 	}
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_terrain.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_terrain.mjs
 function validateTerrain(options) {
 	const terrain = options.value;
 	const styleSpec = options.styleSpec;
@@ -11331,17 +11383,17 @@ function validateTerrain(options) {
 	else errors = errors.concat([new ValidationError(key, terrain[key], `unknown property "${key}"`)]);
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_formatted.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_formatted.mjs
 function validateFormatted(options) {
 	if (validateString(options).length === 0) return [];
 	return validateExpression(options);
 }
-// ../maplibre-style-spec/dist/validate/validate_image.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_image.mjs
 function validateImage(options) {
 	if (validateString(options).length === 0) return [];
 	return validateExpression(options);
 }
-// ../maplibre-style-spec/dist/validate/validate_padding.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_padding.mjs
 function validatePadding(options) {
 	const key = options.key;
 	const value = options.value;
@@ -11362,7 +11414,7 @@ function validatePadding(options) {
 		valueSpec: {}
 	});
 }
-// ../maplibre-style-spec/dist/validate/validate_number_array.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_number_array.mjs
 function validateNumberArray(options) {
 	const key = options.key;
 	const value = options.value;
@@ -11383,7 +11435,7 @@ function validateNumberArray(options) {
 		valueSpec: {}
 	});
 }
-// ../maplibre-style-spec/dist/validate/validate_color_array.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_color_array.mjs
 function validateColorArray(options) {
 	const key = options.key;
 	const value = options.value;
@@ -11402,7 +11454,7 @@ function validateColorArray(options) {
 		valueSpec: {}
 	});
 }
-// ../maplibre-style-spec/dist/validate/validate_variable_anchor_offset_collection.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_variable_anchor_offset_collection.mjs
 function validateVariableAnchorOffsetCollection(options) {
 	const key = options.key;
 	const value = options.value;
@@ -11430,7 +11482,7 @@ function validateVariableAnchorOffsetCollection(options) {
 	}
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_sprite.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_sprite.mjs
 function validateSprite(options) {
 	let errors = [];
 	const sprite = options.value;
@@ -11470,7 +11522,7 @@ function validateSprite(options) {
 		return errors;
 	}
 }
-// ../maplibre-style-spec/dist/validate/validate_projection.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_projection.mjs
 function validateProjection(options) {
 	const projection = options.value;
 	const styleSpec = options.styleSpec;
@@ -11490,7 +11542,7 @@ function validateProjection(options) {
 	else errors = errors.concat([new ValidationError(key, projection[key], `unknown property "${key}"`)]);
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate_projectiondefinition.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_projectiondefinition.mjs
 function validateProjectionDefinition(options) {
 	const key = options.key;
 	let value = options.value;
@@ -11511,16 +11563,16 @@ function isPropertyValueSpecification(value) {
 function isProjectionDefinitionValue(value) {
 	return Array.isArray(value) && value.length === 3 && typeof value[0] === "string" && typeof value[1] === "string" && typeof value[2] === "number";
 }
-// ../maplibre-style-spec/dist/util/is_object_literal.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/util/is_object_literal.mjs
 function isObjectLiteral(anything) {
 	return Boolean(anything) && anything.constructor === Object;
 }
-// ../maplibre-style-spec/dist/validate/validate_state.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_state.mjs
 function validateState(options) {
 	if (!isObjectLiteral(options.value)) return [new ValidationError(options.key, options.value, `object expected, ${getType(options.value)} found`)];
 	return [];
 }
-// ../maplibre-style-spec/dist/validate/validate_font_faces.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_font_faces.mjs
 const MAX_CODE_POINT = 1114111;
 /**
 * A single unicode range, as described by the [CSS descriptor with the same name](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/unicode-range):
@@ -11586,7 +11638,7 @@ function validateFontFaces(options) {
 	}
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate/validate.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate.mjs
 const VALIDATORS = {
 	"*"() {
 		return [];
@@ -11647,7 +11699,7 @@ function validate(options) {
 		valueSpec: valueSpec.type ? styleSpec[valueSpec.type] : valueSpec
 	});
 }
-// ../maplibre-style-spec/dist/validate/validate_glyphs_url.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate/validate_glyphs_url.mjs
 function validateGlyphsUrl(options) {
 	const value = options.value;
 	const key = options.key;
@@ -11657,7 +11709,7 @@ function validateGlyphsUrl(options) {
 	if (value.indexOf("{range}") === -1) errors.push(new ValidationError(key, value, "\"glyphs\" url must include a \"{range}\" token"));
 	return errors;
 }
-// ../maplibre-style-spec/dist/validate_style.min.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/validate_style.min.mjs
 /**
 * Validate a MapLibre style against the style specification.
 * Use this when running in the browser.
@@ -11722,7 +11774,7 @@ function wrapCleanErrors(inner) {
 		return sortErrors(inner.apply(this, args));
 	};
 }
-// ../maplibre-style-spec/dist/expression/visibility.mjs
+// node_modules/@maplibre/maplibre-gl-style-spec/dist/expression/visibility.mjs
 const visibilitySpec = {
 	type: "enum",
 	"property-type": "data-constant",
@@ -12202,7 +12254,7 @@ var Actor = class {
 	*/
 	sendAsync(message, abortController) {
 		return new Promise((resolve, reject) => {
-			const id = Math.round(Math.random() * 0xde0b6b3a7640000).toString(36).substring(0, 10);
+			const id = Math.round(Math.random() * 1e18).toString(36).substring(0, 10);
 			const subscription = abortController ? subscribe(abortController.signal, "abort", () => {
 				subscription?.unsubscribe();
 				delete this.resolveRejects[id];
@@ -12928,9 +12980,19 @@ var StyleLayer = class extends Evented {
 			this.paint = new PossiblyEvaluated(properties.paint);
 		}
 	}
+	/** Sets the layer's filter, or throws and keeps the current one if the new filter does not compile. */
 	setFilter(filter) {
-		this.filter = filter;
 		this._featureFilter = featureFilter(filter, `layers[${this.id}].filter`, this._globalState);
+		this.filter = filter;
+	}
+	/**
+	* Returns the part of the filter that is applied when a tile is built: the whole filter, unless it reads the
+	* camera, in which case symbol placement applies the rest.
+	*/
+	getTileFilter() {
+		if (!this._featureFilter.needCamera) return this._featureFilter;
+		const rootKey = `layers[${this.id}].filter`;
+		return featureFilter(getCameraIndependentFilter(this.filter, rootKey), rootKey, this._globalState);
 	}
 	getCrossfadeParameters() {
 		return this._crossfadeParameters;
@@ -14511,16 +14573,16 @@ var require_murmurhash3_gc = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 	* @return {number} 32-bit positive integer hash 
 	*/
 	function murmurhash3_32_gc(key, seed) {
-		var remainder = key.length & 3, bytes = key.length - remainder, h1 = seed, h1b, c1 = 3432918353, c2 = 461845907, k1, i = 0;
+		var remainder = key.length & 3, bytes = key.length - remainder, h1 = seed, h1b, c1 = 0xcc9e2d51, c2 = 461845907, k1, i = 0;
 		while (i < bytes) {
 			k1 = key.charCodeAt(i) & 255 | (key.charCodeAt(++i) & 255) << 8 | (key.charCodeAt(++i) & 255) << 16 | (key.charCodeAt(++i) & 255) << 24;
 			++i;
-			k1 = (k1 & 65535) * c1 + (((k1 >>> 16) * c1 & 65535) << 16) & 4294967295;
+			k1 = (k1 & 65535) * c1 + (((k1 >>> 16) * c1 & 65535) << 16) & 0xffffffff;
 			k1 = k1 << 15 | k1 >>> 17;
-			k1 = (k1 & 65535) * c2 + (((k1 >>> 16) * c2 & 65535) << 16) & 4294967295;
+			k1 = (k1 & 65535) * c2 + (((k1 >>> 16) * c2 & 65535) << 16) & 0xffffffff;
 			h1 ^= k1;
 			h1 = h1 << 13 | h1 >>> 19;
-			h1b = (h1 & 65535) * 5 + (((h1 >>> 16) * 5 & 65535) << 16) & 4294967295;
+			h1b = (h1 & 65535) * 5 + (((h1 >>> 16) * 5 & 65535) << 16) & 0xffffffff;
 			h1 = (h1b & 65535) + 27492 + (((h1b >>> 16) + 58964 & 65535) << 16);
 		}
 		k1 = 0;
@@ -14529,16 +14591,16 @@ var require_murmurhash3_gc = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 			case 2: k1 ^= (key.charCodeAt(i + 1) & 255) << 8;
 			case 1:
 				k1 ^= key.charCodeAt(i) & 255;
-				k1 = (k1 & 65535) * c1 + (((k1 >>> 16) * c1 & 65535) << 16) & 4294967295;
+				k1 = (k1 & 65535) * c1 + (((k1 >>> 16) * c1 & 65535) << 16) & 0xffffffff;
 				k1 = k1 << 15 | k1 >>> 17;
-				k1 = (k1 & 65535) * c2 + (((k1 >>> 16) * c2 & 65535) << 16) & 4294967295;
+				k1 = (k1 & 65535) * c2 + (((k1 >>> 16) * c2 & 65535) << 16) & 0xffffffff;
 				h1 ^= k1;
 		}
 		h1 ^= key.length;
 		h1 ^= h1 >>> 16;
-		h1 = (h1 & 65535) * 2246822507 + (((h1 >>> 16) * 2246822507 & 65535) << 16) & 4294967295;
+		h1 = (h1 & 65535) * 0x85ebca6b + (((h1 >>> 16) * 0x85ebca6b & 65535) << 16) & 0xffffffff;
 		h1 ^= h1 >>> 13;
-		h1 = (h1 & 65535) * 3266489909 + (((h1 >>> 16) * 3266489909 & 65535) << 16) & 4294967295;
+		h1 = (h1 & 65535) * 0xc2b2ae35 + (((h1 >>> 16) * 0xc2b2ae35 & 65535) << 16) & 0xffffffff;
 		h1 ^= h1 >>> 16;
 		return h1 >>> 0;
 	}
@@ -14562,10 +14624,10 @@ var require_murmurhash2_gc = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 		var l = str.length, h = seed ^ l, i = 0, k;
 		while (l >= 4) {
 			k = str.charCodeAt(i) & 255 | (str.charCodeAt(++i) & 255) << 8 | (str.charCodeAt(++i) & 255) << 16 | (str.charCodeAt(++i) & 255) << 24;
-			k = (k & 65535) * 1540483477 + (((k >>> 16) * 1540483477 & 65535) << 16);
+			k = (k & 65535) * 0x5bd1e995 + (((k >>> 16) * 0x5bd1e995 & 65535) << 16);
 			k ^= k >>> 24;
-			k = (k & 65535) * 1540483477 + (((k >>> 16) * 1540483477 & 65535) << 16);
-			h = (h & 65535) * 1540483477 + (((h >>> 16) * 1540483477 & 65535) << 16) ^ k;
+			k = (k & 65535) * 0x5bd1e995 + (((k >>> 16) * 0x5bd1e995 & 65535) << 16);
+			h = (h & 65535) * 0x5bd1e995 + (((h >>> 16) * 0x5bd1e995 & 65535) << 16) ^ k;
 			l -= 4;
 			++i;
 		}
@@ -14574,10 +14636,10 @@ var require_murmurhash2_gc = /* @__PURE__ */ __commonJSMin(((exports, module) =>
 			case 2: h ^= (str.charCodeAt(i + 1) & 255) << 8;
 			case 1:
 				h ^= str.charCodeAt(i) & 255;
-				h = (h & 65535) * 1540483477 + (((h >>> 16) * 1540483477 & 65535) << 16);
+				h = (h & 65535) * 0x5bd1e995 + (((h >>> 16) * 0x5bd1e995 & 65535) << 16);
 		}
 		h ^= h >>> 13;
-		h = (h & 65535) * 1540483477 + (((h >>> 16) * 1540483477 & 65535) << 16);
+		h = (h & 65535) * 0x5bd1e995 + (((h >>> 16) * 0x5bd1e995 & 65535) << 16);
 		h ^= h >>> 15;
 		return h >>> 0;
 	}
@@ -15603,11 +15665,7 @@ function lineIntersectsLine(lineA, lineB) {
 	for (let i = 0; i < lineA.length - 1; i++) {
 		const a0 = lineA[i];
 		const a1 = lineA[i + 1];
-		for (let j = 0; j < lineB.length - 1; j++) {
-			const b0 = lineB[j];
-			const b1 = lineB[j + 1];
-			if (lineSegmentIntersectsLineSegment(a0, a1, b0, b1)) return true;
-		}
+		for (let j = 0; j < lineB.length - 1; j++) if (lineSegmentIntersectsLineSegment(a0, a1, lineB[j], lineB[j + 1])) return true;
 	}
 	return false;
 }
@@ -15617,10 +15675,7 @@ function lineSegmentIntersectsLineSegment(a0, a1, b0, b1) {
 function pointIntersectsBufferedLine(p, line, radius) {
 	const radiusSquared = radius * radius;
 	if (line.length === 1) return p.distSqr(line[0]) < radiusSquared;
-	for (let i = 1; i < line.length; i++) {
-		const v = line[i - 1], w = line[i];
-		if (distToSegmentSquared(p, v, w) < radiusSquared) return true;
-	}
+	for (let i = 1; i < line.length; i++) if (distToSegmentSquared(p, line[i - 1], line[i]) < radiusSquared) return true;
 	return false;
 }
 function distToSegmentSquared(p, v, w) {
@@ -15663,11 +15718,7 @@ function polygonIntersectsBox(ring, boxX1, boxY1, boxX2, boxY2) {
 	if (ring.length > 2) {
 		for (const corner of corners) if (polygonContainsPoint(ring, corner)) return true;
 	}
-	for (let i = 0; i < ring.length - 1; i++) {
-		const p1 = ring[i];
-		const p2 = ring[i + 1];
-		if (edgeIntersectsBox(p1, p2, corners)) return true;
-	}
+	for (let i = 0; i < ring.length - 1; i++) if (edgeIntersectsBox(ring[i], ring[i + 1], corners)) return true;
 	return false;
 }
 function edgeIntersectsBox(e1, e2, corners) {
@@ -15768,7 +15819,7 @@ var LngLat = class LngLat {
 		const lat1 = this.lat * rad;
 		const lat2 = lngLat.lat * rad;
 		const a = Math.sin(lat1) * Math.sin(lat2) + Math.cos(lat1) * Math.cos(lat2) * Math.cos((lngLat.lng - this.lng) * rad);
-		return earthRadius * Math.acos(Math.min(a, 1));
+		return earthRadius * Math.acos(clamp$2(a, -1, 1));
 	}
 	/**
 	* Converts an array of two numbers or an object with `lng` and `lat` or `lon` and `lat` properties
@@ -17801,6 +17852,7 @@ function raisedSurfaceVector(lngLat, elevation) {
 function rayParameter(origin, direction, point) {
 	return dot$5(subtract$2(createVec3f64(), point, origin), direction);
 }
+const IDENTITY_FOG_MATRIX = createIdentityMat4f32();
 /** @internal The {@link CameraMath} of the vertical perspective projection, which draws the planet as a sphere. */
 var VerticalPerspectiveCameraMath = class {
 	getProjectionData(projectedCamera, params) {
@@ -17904,10 +17956,7 @@ var VerticalPerspectiveCameraMath = class {
 		};
 	}
 	calculateFogMatrix(_data, _unwrappedTileID) {
-		warnOnce("calculateFogMatrix is not supported on globe projection.");
-		const m = createMat4f64();
-		identity$2(m);
-		return m;
+		return IDENTITY_FOG_MATRIX;
 	}
 	/** Globe has no wrap. */
 	getVisibleUnwrappedCoordinates(_projectedCamera, _worldCoordinateHelper, tileID) {
@@ -18133,8 +18182,9 @@ var GlobeCameraMath = class {
 	transformLightDirection(projectedCamera, dir) {
 		return this._renderedMath(projectedCamera).transformLightDirection(renderedProjectedCamera(projectedCamera), dir);
 	}
+	/** Vertical perspective's fog matrix on the full globe; mercator's during and after the transition. */
 	calculateFogMatrix(projectedCamera, unwrappedTileID) {
-		return this._renderedMath(projectedCamera).calculateFogMatrix(renderedProjectedCamera(projectedCamera), unwrappedTileID);
+		return projectedCamera.globeness >= 1 ? this._verticalPerspective.calculateFogMatrix(projectedCamera.verticalPerspective, unwrappedTileID) : this._mercator.calculateFogMatrix(projectedCamera.mercator, unwrappedTileID);
 	}
 	getVisibleUnwrappedCoordinates(projectedCamera, worldCoordinateHelper, tileID) {
 		return this._renderedMath(projectedCamera).getVisibleUnwrappedCoordinates(renderedProjectedCamera(projectedCamera), worldCoordinateHelper, tileID);
@@ -18201,10 +18251,10 @@ function getCameraMath(projectedCamera) {
 	}
 }
 // src/style/query_utils.ts
-function getMaximumPaintValue(property, layer, bucket) {
+function getMaximumPaintValue(property, layer, buffers) {
 	const value = layer.paint.get(property).value;
 	if (value.kind === "constant") return value.value;
-	else return bucket.programConfigurations.get(layer.id).getMaxValue(property);
+	else return buffers.programConfigurations.get(layer.id).getMaxValue(property);
 }
 function translateDistance(translate) {
 	return Math.sqrt(translate[0] * translate[0] + translate[1] * translate[1]);
@@ -18616,8 +18666,7 @@ function eliminateHole(hole, outerNode) {
 	const bridge = findHoleBridge(hole, outerNode);
 	if (!bridge) return outerNode;
 	const bridgeReverse = splitPolygon(bridge, hole);
-	const bridge2 = bridgeReverse.next;
-	indexSegment(bridge, bridge2.next);
+	indexSegment(bridge, bridgeReverse.next.next);
 	filterPoints(bridgeReverse, bridgeReverse.next);
 	return filterPoints(bridge, bridge.next);
 }
@@ -18811,14 +18860,14 @@ function radixPass(n, src, srcZ, dst, dstZ, shift) {
 function zOrder(x, y, minX, minY, invSize) {
 	x = (x - minX) * invSize | 0;
 	y = (y - minY) * invSize | 0;
-	x = (x | x << 8) & 16711935;
-	x = (x | x << 4) & 252645135;
+	x = (x | x << 8) & 0xff00ff;
+	x = (x | x << 4) & 0xf0f0f0f;
 	x = (x | x << 2) & 858993459;
-	x = (x | x << 1) & 1431655765;
-	y = (y | y << 8) & 16711935;
-	y = (y | y << 4) & 252645135;
+	x = (x | x << 1) & 0x55555555;
+	y = (y | y << 8) & 0xff00ff;
+	y = (y | y << 4) & 0xf0f0f0f;
 	y = (y | y << 2) & 858993459;
-	y = (y | y << 1) & 1431655765;
+	y = (y | y << 1) & 0x55555555;
 	return x | y << 1;
 }
 /** @param {Node} start @returns {Node} */
@@ -20417,8 +20466,6 @@ var VectorTile = class {
 		this.layers = layers;
 	}
 };
-// src/data/bucket/fill_extrusion_bucket.ts
-const EARCUT_MAX_RINGS$1 = 500;
 const FACTOR = Math.pow(2, 13);
 function addVertex$1(vertexArray, x, y, nx, ny, nz, t, e) {
 	vertexArray.emplaceBack(x, y, Math.floor(nx * FACTOR) * 2 + t, ny * FACTOR * 2, nz * FACTOR * 2, Math.round(e));
@@ -20497,31 +20544,22 @@ var FillExtrusionBucket = class {
 		this.centroidVertexBuffer.destroy();
 	}
 	addFeature(feature, geometry, index, canonical, imagePositions, subdivisionGranularity) {
-		for (const polygon of classifyRings$1(geometry, EARCUT_MAX_RINGS$1)) {
-			const centroid = {
-				x: 0,
-				y: 0,
-				sampleCount: 0
-			};
+		for (const polygon of classifyRings$1(geometry, 500)) {
 			const oldVertexCount = this.layoutVertexArray.length;
-			this.processPolygon(centroid, canonical, feature, polygon, subdivisionGranularity);
+			this.processPolygon(canonical, feature, polygon, subdivisionGranularity);
 			const addedVertices = this.layoutVertexArray.length - oldVertexCount;
-			const centroidX = Math.floor(centroid.x / centroid.sampleCount);
-			const centroidY = Math.floor(centroid.y / centroid.sampleCount);
-			for (let i = 0; i < addedVertices; i++) this.centroidVertexArray.emplaceBack(centroidX, centroidY);
+			if (addedVertices === 0) continue;
+			const centroid = getFillExtrusionPolygonCentroid(polygon);
+			for (let i = 0; i < addedVertices; i++) this.centroidVertexArray.emplaceBack(centroid.x, centroid.y);
 		}
 		this.programConfigurations.populatePaintArrays(this.layoutVertexArray.length, feature, index, {
 			imagePositions,
 			canonical
 		});
 	}
-	processPolygon(centroid, canonical, feature, polygon, subdivisionGranularity) {
+	processPolygon(canonical, feature, polygon, subdivisionGranularity) {
 		if (polygon.length < 1) return;
 		if (isEntirelyOutside(polygon[0])) return;
-		for (const ring of polygon) {
-			if (ring.length === 0) continue;
-			accumulatePointsToCentroid(centroid, ring);
-		}
 		const segmentReference = { segment: this.segments.prepareSegment(4, this.layoutVertexArray, this.indexArray) };
 		const granularity = subdivisionGranularity.fill.getGranularityForZoomLevel(canonical.z);
 		const isPolygon = VectorTileFeature.types[feature.type] === "Polygon";
@@ -20570,6 +20608,30 @@ var FillExtrusionBucket = class {
 		}
 	}
 };
+/**
+* The point, in tile coordinates, at which the terrain elevation that raises an extruded polygon is sampled: the
+* centroid of the vertices of the un-subdivided polygon, rounded down to whole tile units.
+* The renderer raises the whole polygon by the elevation at this point, so querying must use the same point.
+*/
+function getFillExtrusionPolygonCentroid(polygon) {
+	const centroid = {
+		x: 0,
+		y: 0,
+		sampleCount: 0
+	};
+	for (const ring of polygon) {
+		if (ring.length === 0) continue;
+		accumulatePointsToCentroid(centroid, ring);
+	}
+	if (centroid.sampleCount === 0) return {
+		x: 0,
+		y: 0
+	};
+	return {
+		x: Math.floor(centroid.x / centroid.sampleCount),
+		y: Math.floor(centroid.y / centroid.sampleCount)
+	};
+}
 /**
 * Accumulates geometry to centroid. Geometry can be either a polygon ring, a line string or a closed line string.
 * In case of a polygon ring or line ring, the last vertex is ignored if it is the same as the first vertex.
@@ -20629,14 +20691,45 @@ var FillExtrusionStyleLayer = class extends StyleLayer {
 	is3D() {
 		return true;
 	}
-	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID }) {
+	/**
+	* Tests whether the query geometry intersects an extruded feature in clip space.
+	*
+	* When terrain is active, the query geometry was mapped onto the terrain surface and is projected
+	* back from that elevation to recover its screen position. Each polygon's base and height are
+	* clamped to ground level and raised by the terrain elevation at its centroid (with a 10 m
+	* basement for ground-level bases), matching `fill_extrusion.vertex.glsl`.
+	*/
+	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
 		const translatedPolygon = translate(queryGeometry, this.paint.get("fill-extrusion-translate"), this.paint.get("fill-extrusion-translate-anchor"), -projectedCamera.bearingInRadians, pixelsToTileUnits);
 		const height = this.paint.get("fill-extrusion-height").evaluate(feature, featureState);
 		const base = this.paint.get("fill-extrusion-base").evaluate(feature, featureState);
-		const projectedQueryGeometry = translatedPolygon.map((p) => projectPoint(p, 0, projectedCamera, unwrappedTileID));
-		return checkIntersection(geometry.map((ring) => ring.map((p) => projectPoint(p, base, projectedCamera, unwrappedTileID))), geometry.map((ring) => ring.map((p) => projectPoint(p, height, projectedCamera, unwrappedTileID))), projectedQueryGeometry);
+		const projectedQueryGeometry = translatedPolygon.map((p) => projectPoint(p, getElevation ? getElevation(p.x, p.y) : 0, projectedCamera, unwrappedTileID));
+		const terrainOffsets = getElevation ? getRingTerrainElevations(geometry, getElevation) : void 0;
+		const projectedBase = [];
+		const projectedTop = [];
+		for (const ring of geometry) {
+			const terrainElevation = terrainOffsets?.get(ring) ?? 0;
+			const baseElevation = Math.max(0, base) + terrainElevation - (getElevation && !(base > 0) ? 10 : 0);
+			const topElevation = Math.max(0, height) + terrainElevation;
+			projectedBase.push(ring.map((p) => projectPoint(p, baseElevation, projectedCamera, unwrappedTileID)));
+			projectedTop.push(ring.map((p) => projectPoint(p, topElevation, projectedCamera, unwrappedTileID)));
+		}
+		return checkIntersection(projectedBase, projectedTop, projectedQueryGeometry);
 	}
 };
+/**
+* The terrain elevation that the renderer raises each ring of a feature by: the elevation at the centroid of the
+* polygon the ring belongs to, see `FillExtrusionBucket.addFeature`.
+*/
+function getRingTerrainElevations(geometry, getElevation) {
+	const elevations = /* @__PURE__ */ new Map();
+	for (const polygon of classifyRings$1(geometry, 500)) {
+		const centroid = getFillExtrusionPolygonCentroid(polygon);
+		const elevation = getElevation(centroid.x, centroid.y);
+		for (const ring of polygon) elevations.set(ring, elevation);
+	}
+	return elevations;
+}
 /**
 * Projects a point in tile coordinates at `elevation` to clip space, with the distance from the camera as its `z`.
 */
@@ -21216,9 +21309,11 @@ var HeatmapStyleLayer = class extends StyleLayer {
 	}
 	queryRadius(bucket) {
 		const heatmapBucket = bucket;
-		const pointRadius = getMaximumPaintValue("heatmap-radius", this, heatmapBucket);
-		if (!this.isSpreadingLines() || this.paint.get("heatmap-radius").value.kind === "constant") return pointRadius;
-		return Math.max(pointRadius, heatmapBucket.lines.programConfigurations.get(this.id).getMaxValue("heatmap-radius"), heatmapBucket.fills.programConfigurations.get(this.id).getMaxValue("heatmap-radius"));
+		return Math.max(...[
+			heatmapBucket,
+			heatmapBucket.lines,
+			heatmapBucket.fills
+		].map((buffers) => getMaximumPaintValue("heatmap-radius", this, buffers)));
 	}
 	/**
 	* With `heatmap-geometry-mode: line`, lines and polygon outlines are hit anywhere within their
@@ -22428,11 +22523,11 @@ const MAX_ZOOM = 30;
 * Projected coordinates, which are 0 to 1 inside the world, are stored as integers with this many steps per world,
 * so that they take half the memory of doubles. One step is ~4 cm at the equator.
 */
-const SCALE = 1073741824;
+const SCALE = 0x40000000;
 /**
 * The largest value a 32-bit integer holds.
 */
-const MAX_INTEGER = 2147483647;
+const MAX_INTEGER = 0x7fffffff;
 /**
 * A projected coordinate in steps from the center of the world, see `SCALE`.
 */
@@ -23104,7 +23199,7 @@ function addLine(result, coords, offset, first, ringEnd, size, tile, tolerance, 
 */
 function projectRing(coords, offset, first, ringEnd, tolerance, numKept, isReversed, frame, CoordArray = frame.CoordArray) {
 	const sqTolerance = tolerance * tolerance;
-	const limit = CoordArray === Int16Array ? 32767 : 2147483647;
+	const limit = CoordArray === Int16Array ? 32767 : 0x7fffffff;
 	const ring = new CoordArray(numKept * 2);
 	let next = isReversed ? ring.length - 2 : 0;
 	for (let i = first; i < ringEnd; i += 3) if (tolerance === 0 || coords[i + 2] > sqTolerance) {
@@ -23178,7 +23273,7 @@ function project(position, t, frame) {
 * @param offset - what to add to every x of `positions`
 */
 function projectCoords(positions, offset, frame, CoordArray = frame.CoordArray) {
-	const limit = CoordArray === Int16Array ? 32767 : 2147483647;
+	const limit = CoordArray === Int16Array ? 32767 : 0x7fffffff;
 	const coords = new CoordArray(positions.length / 3 * 2);
 	for (let i = 0, j = 0; i < positions.length; i += 3, j += 2) {
 		const x = project(positions[i] + offset, frame.tx, frame);
@@ -23666,7 +23761,7 @@ lineLayoutAttributesOffset.size;
 lineLayoutAttributesOffset.alignment;
 // src/data/bucket/line_bucket.ts
 const EXTRUDE_SCALE = 63;
-const COS_HALF_SHARP_CORNER = Math.cos(75 / 2 * (Math.PI / 180));
+const COS_HALF_SHARP_CORNER = Math.cos(37.5 * (Math.PI / 180));
 const SHARP_CORNER_OFFSET = 15;
 const DEG_PER_TRIANGLE = 20;
 /**
@@ -23709,7 +23804,7 @@ function offsetNormalNearJoin(normal, offsetNormal) {
 function dashesOffsetLine(layer) {
 	return !!layer.paint.get("line-dasharray").constantOr(1) && layer.paint.get("line-offset").constantOr(1) !== 0;
 }
-const LINE_DISTANCE_SCALE = 1 / 2;
+const LINE_DISTANCE_SCALE = .5;
 const MAX_LINE_DISTANCE = Math.pow(2, 14) / LINE_DISTANCE_SCALE;
 /**
 * @internal
@@ -26876,11 +26971,18 @@ function processStyledBidirectionalText(text, styleIndices, lineBreakPoints) {
 const SHIFT_LEFT_32 = 4294967296;
 const SHIFT_RIGHT_32 = 1 / SHIFT_LEFT_32;
 const TEXT_DECODER_MIN_LENGTH$1 = 12;
-const utf8TextDecoder$1 = typeof TextDecoder === "undefined" ? null : new TextDecoder("utf-8");
+const TEXT_DECODER_MIN_LENGTH_NON_ASCII = 32;
+const utf8TextDecoder$1 = new TextDecoder();
 const PBF_VARINT = 0;
 const PBF_FIXED64 = 1;
 const PBF_BYTES = 2;
 const PBF_FIXED32 = 5;
+/**
+* The type of objects accepted by write functions in generated code: any subset of fields, recursively.
+* @template T
+* @typedef {T extends Uint8Array ? T : T extends (infer U)[] ? DeepPartial<U>[] :
+*     T extends object ? {[K in keyof T]?: DeepPartial<T[K]>} : T} DeepPartial
+*/
 var PbfReader = class {
 	/**
 	* @param {Uint8Array | ArrayBuffer} buf
@@ -26965,6 +27067,7 @@ var PbfReader = class {
 	}
 	readSVarint() {
 		const num = this.readVarint();
+		if (num < 4294967296) return num >>> 1 ^ -(num & 1);
 		return num % 2 === 1 ? (num + 1) / -2 : num / 2;
 	}
 	readBoolean() {
@@ -26974,7 +27077,7 @@ var PbfReader = class {
 		const end = this.readVarint() + this.pos;
 		const pos = this.pos;
 		this.pos = end;
-		if (end - pos >= TEXT_DECODER_MIN_LENGTH$1 && utf8TextDecoder$1) return utf8TextDecoder$1.decode(this.buf.subarray(pos, end));
+		if (end - pos >= (this.buf[pos] < 128 ? TEXT_DECODER_MIN_LENGTH$1 : TEXT_DECODER_MIN_LENGTH_NON_ASCII)) return utf8TextDecoder$1.decode(this.buf.subarray(pos, end));
 		return readUtf8$1(this.buf, pos, end);
 	}
 	readBytes() {
@@ -26988,7 +27091,26 @@ var PbfReader = class {
 	*/
 	readPackedVarint(arr = [], isSigned) {
 		const end = this.readPackedEnd();
-		while (this.pos < end) arr.push(this.readVarint(isSigned));
+		const buf = this.buf;
+		let pos = this.pos;
+		while (pos < end) {
+			const b0 = buf[pos];
+			if (b0 < 128) {
+				arr.push(b0);
+				pos++;
+				continue;
+			}
+			const b1 = buf[pos + 1];
+			if (b1 < 128) {
+				arr.push(b0 & 127 | b1 << 7);
+				pos += 2;
+				continue;
+			}
+			this.pos = pos;
+			arr.push(this.readVarint(isSigned));
+			pos = this.pos;
+		}
+		this.pos = pos;
 		return arr;
 	}
 	/** @param {number[]} [arr] */
@@ -27132,18 +27254,16 @@ var PbfWriter = class {
 			this.buf[this.pos++] = val;
 			return;
 		}
-		if (val > 268435455 || val < 0) {
+		if (val > 0xfffffff || val < 0) {
 			writeBigVarint(val, this);
 			return;
 		}
 		this.realloc(4);
-		this.buf[this.pos++] = val & 127 | (val > 127 ? 128 : 0);
-		if (val <= 127) return;
-		this.buf[this.pos++] = (val >>>= 7) & 127 | (val > 127 ? 128 : 0);
-		if (val <= 127) return;
-		this.buf[this.pos++] = (val >>>= 7) & 127 | (val > 127 ? 128 : 0);
-		if (val <= 127) return;
-		this.buf[this.pos++] = val >>> 7 & 127;
+		while (val > 127) {
+			this.buf[this.pos++] = val & 127 | 128;
+			val >>>= 7;
+		}
+		this.buf[this.pos++] = val;
 	}
 	/** @param {number} val */
 	writeSVarint(val) {
@@ -27410,7 +27530,7 @@ function writeBigVarint(val, pbf) {
 	} else {
 		low = ~(-val % 4294967296);
 		high = ~(-val / 4294967296);
-		if (low ^ 4294967295) low = low + 1 | 0;
+		if (low ^ 0xffffffff) low = low + 1 | 0;
 		else {
 			low = 0;
 			high = high + 1 | 0;
@@ -27461,7 +27581,7 @@ function writeBigVarintHigh(high, pbf) {
 * @param {PbfWriter} pbf
 */
 function makeRoomForExtraLength(startPos, len, pbf) {
-	const extraLen = len <= 16383 ? 1 : len <= 2097151 ? 2 : len <= 268435455 ? 3 : Math.floor(Math.log(len) / (Math.LN2 * 7));
+	const extraLen = len <= 16383 ? 1 : len <= 2097151 ? 2 : len <= 0xfffffff ? 3 : 4;
 	pbf.realloc(extraLen);
 	pbf.buf.copyWithin(startPos + extraLen, startPos, pbf.pos);
 }
@@ -27550,63 +27670,52 @@ function writePackedSFixed64(arr, pbf) {
 	for (let i = 0; i < arr.length; i++) pbf.writeSFixed64(arr[i]);
 }
 /**
+* Decodes valid 1–3 byte UTF-8 sequences, handing anything else (invalid bytes, 4-byte chars) to TextDecoder.
 * @param {Uint8Array} buf
 * @param {number} pos
 * @param {number} end
 */
 function readUtf8$1(buf, pos, end) {
 	let str = "";
-	let i = pos;
-	while (i < end) {
-		const b0 = buf[i];
-		let c = null;
-		let bytesPerSequence = b0 > 239 ? 4 : b0 > 223 ? 3 : b0 > 191 ? 2 : 1;
-		if (i + bytesPerSequence > end) break;
-		let b1, b2, b3;
-		if (bytesPerSequence === 1) {
-			if (b0 < 128) c = b0;
-		} else if (bytesPerSequence === 2) {
-			b1 = buf[i + 1];
-			if ((b1 & 192) === 128) {
-				c = (b0 & 31) << 6 | b1 & 63;
-				if (c <= 127) c = null;
-			}
-		} else if (bytesPerSequence === 3) {
-			b1 = buf[i + 1];
-			b2 = buf[i + 2];
-			if ((b1 & 192) === 128 && (b2 & 192) === 128) {
-				c = (b0 & 15) << 12 | (b1 & 63) << 6 | b2 & 63;
-				if (c <= 2047 || c >= 55296 && c <= 57343) c = null;
-			}
-		} else if (bytesPerSequence === 4) {
-			b1 = buf[i + 1];
-			b2 = buf[i + 2];
-			b3 = buf[i + 3];
-			if ((b1 & 192) === 128 && (b2 & 192) === 128 && (b3 & 192) === 128) {
-				c = (b0 & 15) << 18 | (b1 & 63) << 12 | (b2 & 63) << 6 | b3 & 63;
-				if (c <= 65535 || c >= 1114112) c = null;
-			}
-		}
-		if (c === null) {
-			c = 65533;
-			bytesPerSequence = 1;
-		} else if (c > 65535) {
-			c -= 65536;
-			str += String.fromCharCode(c >>> 10 & 1023 | 55296);
-			c = 56320 | c & 1023;
+	for (let i = pos; i < end; i++) {
+		let c = buf[i];
+		if (c > 127) {
+			const b1 = buf[i + 1] ^ 128;
+			const b2 = buf[i + 2] ^ 128;
+			if (c >= 194 && c < 224 && b1 < 64 && i + 1 < end) {
+				c = (c & 31) << 6 | b1;
+				i++;
+			} else if ((c & 240) === 224 && b1 < 64 && b2 < 64 && i + 2 < end && (c = (c & 15) << 12 | b1 << 6 | b2) >= 2048 && (c < 55296 || c > 57343)) i += 2;
+			else return utf8TextDecoder$1.decode(buf.subarray(pos, end));
 		}
 		str += String.fromCharCode(c);
-		i += bytesPerSequence;
 	}
 	return str;
 }
 /**
+* ASCII fast path, kept small so V8 inlines it into writeString; the general encoder takes over from
+* the first non-ASCII char.
 * @param {Uint8Array} buf
 * @param {string} str
 * @param {number} pos
 */
 function writeUtf8(buf, str, pos) {
-	for (let i = 0, c, lead; i < str.length; i++) {
+	for (let i = 0; i < str.length; i++) {
+		const c = str.charCodeAt(i);
+		if (c >= 128) return writeUtf8From(buf, str, pos, i);
+		buf[pos++] = c;
+	}
+	return pos;
+}
+/**
+* @param {Uint8Array} buf
+* @param {string} str
+* @param {number} pos
+* @param {number} i
+*/
+function writeUtf8From(buf, str, pos, i) {
+	let lead;
+	for (let c; i < str.length; i++) {
 		c = str.charCodeAt(i);
 		if (c > 55295 && c < 57344) {
 			if (lead) {
@@ -27617,11 +27726,11 @@ function writeUtf8(buf, str, pos) {
 					lead = c;
 					continue;
 				} else {
-					c = lead - 55296 << 10 | c - 56320 | 65536;
+					c = (lead - 55296 << 10 | c - 56320) + 65536;
 					lead = null;
 				}
 			} else {
-				if (c > 56319 || i + 1 === str.length) {
+				if (c > 56319) {
 					buf[pos++] = 239;
 					buf[pos++] = 191;
 					buf[pos++] = 189;
@@ -27647,6 +27756,11 @@ function writeUtf8(buf, str, pos) {
 			}
 			buf[pos++] = c & 63 | 128;
 		}
+	}
+	if (lead) {
+		buf[pos++] = 239;
+		buf[pos++] = 191;
+		buf[pos++] = 189;
 	}
 	return pos;
 }
@@ -28324,9 +28438,7 @@ function shapeLines(shaping, glyphMap, glyphPositions, imagePositions, lines, li
 }
 function shapeTextSection(section, key, vertical, lineShapingSize, glyphMap, glyphPositions) {
 	const variant = vertical && glyphMap[section.fontStack]?.vertical?.[key] ? "vertical" : "default";
-	const glyphPosition = glyphPositions[section.fontStack]?.[variant]?.[key];
-	const glyph = glyphMap[section.fontStack]?.[variant]?.[key];
-	const rectAndMetrics = getRectAndMetrics(glyphPosition, glyph);
+	const rectAndMetrics = getRectAndMetrics(glyphPositions[section.fontStack]?.[variant]?.[key], glyphMap[section.fontStack]?.[variant]?.[key]);
 	if (rectAndMetrics === null) return null;
 	let baselineOffset;
 	if (vertical) baselineOffset = lineShapingSize.verticalLineContentWidth - section.scale * 24;
@@ -28614,7 +28726,7 @@ function getLineLength(line) {
 	return lineLength;
 }
 function getAngleWindowSize(shapedText, glyphSize, boxScale) {
-	return shapedText ? 3 / 5 * glyphSize * boxScale : 0;
+	return shapedText ? .6 * glyphSize * boxScale : 0;
 }
 function getShapedLabelLength(shapedText, shapedIcon) {
 	return Math.max(shapedText ? shapedText.right - shapedText.left : 0, shapedIcon ? shapedIcon.right - shapedIcon.left : 0);
@@ -29430,8 +29542,7 @@ function addSymbol(bucket, anchor, line, shapedTextOrientations, shapedIcon, ima
 	let key = (0, import_murmurhash_js.default)("");
 	if (bucket.allowVerticalPlacement && shapedTextOrientations.vertical) {
 		const verticalTextRotation = layer.layout.get("text-rotate").evaluate(feature, {}, canonical) + 90;
-		const verticalShaping = shapedTextOrientations.vertical;
-		verticalTextCollisionFeature = new CollisionFeature(collisionBoxArray, anchor, featureIndex, sourceLayerIndex, bucketIndex, verticalShaping, textBoxScale, textPadding, textAlongLine, verticalTextRotation);
+		verticalTextCollisionFeature = new CollisionFeature(collisionBoxArray, anchor, featureIndex, sourceLayerIndex, bucketIndex, shapedTextOrientations.vertical, textBoxScale, textPadding, textAlongLine, verticalTextRotation);
 		if (verticallyShapedIcon) verticalIconCollisionFeature = new CollisionFeature(collisionBoxArray, anchor, featureIndex, sourceLayerIndex, bucketIndex, verticallyShapedIcon, iconBoxScale, iconPadding, textAlongLine, verticalTextRotation);
 	}
 	if (shapedIcon) {
@@ -29734,10 +29845,11 @@ var SymbolBucket = class {
 		const availableImages = options.availableImages;
 		const globalProperties = new EvaluationParameters(this.zoom);
 		const keepUpright = layout.get("text-keep-upright");
+		const tileFilter = layer.getTileFilter();
+		const { needGeometry } = tileFilter;
 		for (const { feature, id, index, sourceLayerIndex } of features) {
-			const { needGeometry, needCamera } = layer._featureFilter;
 			const evaluationFeature = toEvaluationFeature(feature, needGeometry);
-			if (!needCamera && !layer._featureFilter.filter(globalProperties, evaluationFeature, canonical)) continue;
+			if (!tileFilter.filter(globalProperties, evaluationFeature, canonical)) continue;
 			if (!needGeometry) evaluationFeature.geometry = loadGeometry(feature);
 			if (pointPlacement && feature.type === 1 && isEveryPointOutsideTile(evaluationFeature.geometry)) continue;
 			let text;
@@ -30195,10 +30307,7 @@ var FormatSectionOverride = class {
 		return this.defaultValue.property.specification.default;
 	}
 	eachChild(fn) {
-		if (!this.defaultValue.isConstant()) {
-			const expr = this.defaultValue.value;
-			fn(expr._styleExpression.expression);
-		}
+		if (!this.defaultValue.isConstant()) fn(this.defaultValue.value._styleExpression.expression);
 	}
 	outputDefined() {
 		return false;
@@ -30398,7 +30507,8 @@ function writeFeature(context, pbf) {
 }
 function writeProperties(context, pbf) {
 	for (const key in context.feature?.properties) {
-		let value = context.feature.properties[key];
+		const property = context.feature.properties[key];
+		let value = property instanceof Date ? property.toJSON() : property;
 		let keyIndex = context.keycache[key];
 		if (value == null) continue;
 		if (typeof keyIndex === "undefined") {
@@ -30772,7 +30882,7 @@ var PhysicalLevelTechnique;
 */
 const masks = /* @__PURE__ */ new Uint32Array(33);
 masks[0] = 0;
-for (let bitWidth = 1; bitWidth <= 32; bitWidth++) masks[bitWidth] = bitWidth === 32 ? 4294967295 : 4294967295 >>> 32 - bitWidth;
+for (let bitWidth = 1; bitWidth <= 32; bitWidth++) masks[bitWidth] = bitWidth === 32 ? 0xffffffff : 0xffffffff >>> 32 - bitWidth;
 const MASKS = masks;
 const DEFAULT_PAGE_SIZE = 65536;
 function greatestMultiple(value, factor) {
@@ -32190,62 +32300,58 @@ function decodeVarintInt64Value(bytes, pos) {
 	pos.set(index);
 	return value;
 }
+/**
+* Decodes `numValues` unsigned varints of up to 64 bits into doubles, which hold them exactly up to 53 bits, and
+* moves `offset` past the last one. The low 32 bits and the bits above them are accumulated separately, since the
+* bitwise operators only keep 32 bits. Based on https://github.com/mapbox/pbf/blob/main/index.js
+* @throws If a varint is longer than 10 bytes, or if `src` ends before all values are decoded. A varint takes at
+* least one byte, so a `src` with fewer bytes left than `numValues` throws before anything is allocated or decoded.
+*/
 function decodeVarintFloat64(src, offset, numValues) {
+	let position = offset.get();
+	if (numValues > src.length - position) throw truncatedVarintsError(src, numValues);
 	const dst = new Float64Array(numValues);
-	for (let i = 0; i < numValues; i++) dst[i] = decodeVarintFloat64Value(src, offset);
+	for (let i = 0; i < numValues; i++) {
+		let b = src[position++];
+		let low = b & 127;
+		if (b < 128) {
+			dst[i] = low;
+			continue;
+		}
+		b = src[position++];
+		low |= (b & 127) << 7;
+		if (b < 128) {
+			dst[i] = low;
+			continue;
+		}
+		b = src[position++];
+		low |= (b & 127) << 14;
+		if (b < 128) {
+			dst[i] = low;
+			continue;
+		}
+		b = src[position++];
+		low |= (b & 127) << 21;
+		if (b < 128) {
+			dst[i] = low;
+			continue;
+		}
+		b = src[position++];
+		low |= (b & 15) << 28;
+		let high = (b & 112) >> 4;
+		for (let shift = 3; b >= 128; shift += 7) {
+			if (shift > 31) throw new Error("Expected varint not more than 10 bytes");
+			b = src[position++];
+			high |= (b & 127) << shift;
+		}
+		dst[i] = (high >>> 0) * 4294967296 + (low >>> 0);
+	}
+	if (position > src.length) throw truncatedVarintsError(src, numValues);
+	offset.set(position);
 	return dst;
 }
-function decodeVarintFloat64Value(buf, offset) {
-	let val;
-	let b;
-	b = buf[offset.get()];
-	offset.increment();
-	val = b & 127;
-	if (b < 128) return val;
-	b = buf[offset.get()];
-	offset.increment();
-	val |= (b & 127) << 7;
-	if (b < 128) return val;
-	b = buf[offset.get()];
-	offset.increment();
-	val |= (b & 127) << 14;
-	if (b < 128) return val;
-	b = buf[offset.get()];
-	offset.increment();
-	val |= (b & 127) << 21;
-	if (b < 128) return val;
-	b = buf[offset.get()];
-	val |= (b & 15) << 28;
-	return decodeVarintRemainder(val, buf, offset);
-}
-function decodeVarintRemainder(l, buf, offset) {
-	let h;
-	let b;
-	b = buf[offset.get()];
-	offset.increment();
-	h = (b & 112) >> 4;
-	if (b < 128) return h * 4294967296 + (l >>> 0);
-	b = buf[offset.get()];
-	offset.increment();
-	h |= (b & 127) << 3;
-	if (b < 128) return h * 4294967296 + (l >>> 0);
-	b = buf[offset.get()];
-	offset.increment();
-	h |= (b & 127) << 10;
-	if (b < 128) return h * 4294967296 + (l >>> 0);
-	b = buf[offset.get()];
-	offset.increment();
-	h |= (b & 127) << 17;
-	if (b < 128) return h * 4294967296 + (l >>> 0);
-	b = buf[offset.get()];
-	offset.increment();
-	h |= (b & 127) << 24;
-	if (b < 128) return h * 4294967296 + (l >>> 0);
-	b = buf[offset.get()];
-	offset.increment();
-	h |= (b & 1) << 31;
-	if (b < 128) return h * 4294967296 + (l >>> 0);
-	throw new Error("Expected varint not more than 10 bytes");
+function truncatedVarintsError(src, numValues) {
+	return /* @__PURE__ */ new Error(`Unexpected end of buffer while decoding varints (expected ${numValues} values, buffer length ${src.length})`);
 }
 function decodeFastPfor(encodedBytes, expectedValueCount, encodedByteLength, offset) {
 	return decodeFastPforWithWorkspace(encodedBytes, expectedValueCount, encodedByteLength, offset, createFastPforWireDecodeWorkspace(encodedByteLength >>> 2));
@@ -32503,8 +32609,7 @@ function decodeZigZagDeltaOfDeltaInt32(data) {
 	decodedData[1] = decodeZigZagInt32Value(data[0]);
 	let deltaSum = decodedData[1];
 	for (let i = 2; i !== decodedData.length; ++i) {
-		const zigZagValue = data[i - 1];
-		const delta = decodeZigZagInt32Value(zigZagValue);
+		const delta = decodeZigZagInt32Value(data[i - 1]);
 		deltaSum += delta;
 		decodedData[i] = decodedData[i - 1] + deltaSum;
 	}
@@ -32557,8 +32662,7 @@ function decodeDeltaRleInt32(data, numRuns, numValues) {
 	let previousValue = 0;
 	for (let i = 0; i < numRuns; i++) {
 		const runLength = data[i];
-		const zigZagDelta = data[i + numRuns];
-		const delta = decodeZigZagInt32Value(zigZagDelta);
+		const delta = decodeZigZagInt32Value(data[i + numRuns]);
 		for (let j = 0; j < runLength; j++) {
 			previousValue += delta;
 			result[outPos++] = previousValue;
@@ -32575,8 +32679,7 @@ function decodeDeltaRleInt64(data, numRuns, numValues) {
 	let previousValue = 0n;
 	for (let i = 0; i < numRuns; i++) {
 		const runLength = Number(data[i]);
-		const zigZagDelta = data[i + numRuns];
-		const delta = decodeZigZagInt64Value(zigZagDelta);
+		const delta = decodeZigZagInt64Value(data[i + numRuns]);
 		for (let j = 0; j < runLength; j++) {
 			previousValue += delta;
 			result[outPos++] = previousValue;
@@ -32828,8 +32931,11 @@ var BitVector = class {
 };
 // node_modules/@maplibre/mlt/dist/decoding/unpackNullableUtils.js
 /**
-* Generic unpacking function.
-* Reconstructs the full array by inserting default values at null positions.
+* Reconstructs the full array of a nullable column, placing each value of the compact data stream at the position of
+* its presence bit and the default value at the positions that have none.
+*
+* The presence bits are read a byte at a time, so that eight absent positions cost one comparison and a byte that
+* holds values only visits its set bits.
 *
 * @param dataStream The compact data stream containing only non-null values
 * @param presentBits BitVector indicating which positions have values (null if non-nullable)
@@ -32839,10 +32945,21 @@ var BitVector = class {
 function unpackNullable(dataStream, presentBits, defaultValue) {
 	if (!presentBits) return dataStream;
 	const size = presentBits.size();
-	const constructor = dataStream.constructor;
-	const result = new constructor(size);
+	const result = new dataStream.constructor(size);
+	if (defaultValue !== 0 && defaultValue !== 0n) result.fill(defaultValue);
+	const presence = presentBits.getBuffer();
+	const numBytes = size + 7 >> 3;
+	const lastByteMask = 255 >> (numBytes << 3) - size;
 	let counter = 0;
-	for (let i = 0; i < size; i++) result[i] = presentBits.get(i) ? dataStream[counter++] : defaultValue;
+	for (let byteIndex = 0; byteIndex < numBytes; byteIndex++) {
+		const position = byteIndex << 3;
+		let bits = presence[byteIndex] & (byteIndex === numBytes - 1 ? lastByteMask : 255);
+		while (bits !== 0) {
+			const bit = 31 - Math.clz32(bits & -bits);
+			result[position + bit] = dataStream[counter++];
+			bits &= bits - 1;
+		}
+	}
 	return result;
 }
 /**
@@ -32935,7 +33052,7 @@ function decodeUint64sLE(encodedValues, pos, numValues) {
 	return values;
 }
 const TEXT_DECODER_MIN_LENGTH = 12;
-const utf8TextDecoder = new TextDecoder();
+const utf8TextDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
 function decodeString$2(buf, pos, end) {
 	if (end - pos >= TEXT_DECODER_MIN_LENGTH) return utf8TextDecoder.decode(buf.subarray(pos, end));
 	return readUtf8(buf, pos, end);
@@ -33225,8 +33342,7 @@ function getVectorType(streamMetadata, sizeOrNullabilityBuffer, data, offset, va
 		if (isDeltaRleSequenceVarintWidth(data, offset, varintWidth)) return VectorType.SEQUENCE;
 		return streamMetadata.numValues === 1 ? VectorType.CONST : VectorType.FLAT;
 	}
-	const byteOffset = offset.get();
-	const values = new Int32Array(data.buffer, data.byteOffset + byteOffset, 4);
+	const values = decodePhysicalLevelTechnique(data, offset, streamMetadata);
 	offset.set(savedOffset);
 	const zigZagOne = 2;
 	if (values[2] === zigZagOne && values[3] === zigZagOne) return VectorType.SEQUENCE;
@@ -33323,8 +33439,7 @@ function convertGeometryVector(geometryVector) {
 						x = vertexBuffer[vertexBufferOffset++];
 						y = vertexBuffer[vertexBufferOffset++];
 					} else if (geometryVector.vertexBufferType === VertexBufferType.MORTON) {
-						const mortonCode = vertexBuffer[vertexOffsets[vertexOffsetsOffset++]];
-						const vertex = decodeZOrderCurve(mortonCode, mortonSettings.numBits, mortonSettings.coordinateShift);
+						const vertex = decodeZOrderCurve(vertexBuffer[vertexOffsets[vertexOffsetsOffset++]], mortonSettings.numBits, mortonSettings.coordinateShift);
 						x = vertex.x;
 						y = vertex.y;
 					} else {
@@ -33502,8 +33617,7 @@ function decodeVec2DictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertex
 function decodeMortonDictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing, mortonSettings) {
 	const vertices = new Array(isRing ? numVertices + 1 : numVertices);
 	for (let i = 0; i < numVertices; i++) {
-		const mortonEncodedVertex = vertexBuffer[vertexOffsets[vertexOffset + i]];
-		const vertex = decodeZOrderCurve(mortonEncodedVertex, mortonSettings.numBits, mortonSettings.coordinateShift);
+		const vertex = decodeZOrderCurve(vertexBuffer[vertexOffsets[vertexOffset + i]], mortonSettings.numBits, mortonSettings.coordinateShift);
 		vertices[i] = new Point(vertex.x, vertex.y);
 	}
 	if (isRing) vertices[vertices.length - 1] = vertices[0];
@@ -33537,8 +33651,7 @@ var GeometryVector = class {
 	getVertex(index) {
 		if (this.vertexOffsets && this.mortonSettings) {
 			const vertexOffset = this.vertexOffsets[index];
-			const mortonEncodedVertex = this.vertexBuffer[vertexOffset];
-			const vertex = decodeZOrderCurve(mortonEncodedVertex, this.mortonSettings.numBits, this.mortonSettings.coordinateShift);
+			const vertex = decodeZOrderCurve(this.vertexBuffer[vertexOffset], this.mortonSettings.numBits, this.mortonSettings.coordinateShift);
 			return [vertex.x, vertex.y];
 		}
 		const offset = this.vertexOffsets ? this.vertexOffsets[index] * 2 : index * 2;
@@ -34723,7 +34836,7 @@ function mapScalarType(typeCode) {
 	};
 }
 // node_modules/@maplibre/mlt/dist/metadata/tileset/embeddedTilesetMetadataDecoder.js
-const textDecoder = new TextDecoder();
+const textDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
 const SUPPORTED_COLUMN_TYPES = "0-3(ID), 4(GEOMETRY), 10-29(scalars), 30(STRUCT), 31(MAP)";
 const SUPPORTED_FIELD_TYPES = "10-29(scalars), 30(STRUCT), 31(MAP)";
 /**
@@ -34911,9 +35024,11 @@ function decodeIdColumn(tile, columnMetadata, offset, columnName, idDataStreamMe
 	}
 	throw new Error("Vector type not supported for id column.");
 }
+new TextEncoder();
 const PAGE_SIZE = normalizePageSize(DEFAULT_PAGE_SIZE);
 PAGE_SIZE / 32 * 4;
 3 * PAGE_SIZE / 256 + PAGE_SIZE | 0;
+BigInt(Number.MAX_SAFE_INTEGER);
 // src/source/vector_tile_mlt.ts
 /** Returns a copy of an MLT feature's properties with every `bigint` turned into a `number`. */
 function toNumberProperties(properties) {
