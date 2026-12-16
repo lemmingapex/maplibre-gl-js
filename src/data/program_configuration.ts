@@ -197,7 +197,10 @@ class CrossFadedConstantBinder implements UniformBinder {
 class SourceExpressionBinder implements AttributeBinder {
     expression: SourceExpression;
     type: string;
+    /** The largest absolute value written to the paint array so far. */
     maxValue: number;
+    /** The smallest absolute value written to the paint array so far, or `Infinity` before any. */
+    minValue: number;
 
     paintVertexArray: StructArray;
     paintVertexAttributes: StructArrayMember[];
@@ -209,6 +212,7 @@ class SourceExpressionBinder implements AttributeBinder {
         this.expression = expression;
         this.type = type;
         this.maxValue = 0;
+        this.minValue = Infinity;
         this.paintVertexAttributes = names.map((name) => ({
             name: `a_${name}`,
             type: 'Float32',
@@ -241,6 +245,7 @@ class SourceExpressionBinder implements AttributeBinder {
                 this.paintVertexArray.emplace(i, value);
             }
             this.maxValue = Math.max(this.maxValue, Math.abs(value));
+            this.minValue = Math.min(this.minValue, Math.abs(value));
         }
     }
 
@@ -267,7 +272,10 @@ class CompositeExpressionBinder implements AttributeBinder, UniformBinder {
     type: string;
     useIntegerZoom: boolean;
     zoom: number;
+    /** The largest absolute value written to the paint array so far, at either of its zooms. */
     maxValue: number;
+    /** The smallest absolute value written to the paint array so far, at either of its zooms, or `Infinity` before any. */
+    minValue: number;
 
     paintVertexArray: StructArray;
     paintVertexAttributes: StructArrayMember[];
@@ -282,6 +290,7 @@ class CompositeExpressionBinder implements AttributeBinder, UniformBinder {
         this.useIntegerZoom = useIntegerZoom;
         this.zoom = zoom;
         this.maxValue = 0;
+        this.minValue = Infinity;
         this.paintVertexAttributes = names.map((name) => ({
             name: `a_${name}`,
             type: 'Float32',
@@ -317,6 +326,7 @@ class CompositeExpressionBinder implements AttributeBinder, UniformBinder {
                 this.paintVertexArray.emplace(i, min, max);
             }
             this.maxValue = Math.max(this.maxValue, Math.abs(min), Math.abs(max));
+            this.minValue = Math.min(this.minValue, Math.abs(min), Math.abs(max));
         }
     }
 
@@ -542,6 +552,15 @@ export class ProgramConfiguration {
     getMaxValue(property: string): number {
         const binder = this.binders[property];
         return binder instanceof SourceExpressionBinder || binder instanceof CompositeExpressionBinder ? binder.maxValue : 0;
+    }
+
+    /**
+     * Returns the smallest absolute value of a data-driven numeric property among the features in
+     * the paint arrays, or `Infinity` when the property is not data-driven or no feature has been added.
+     */
+    getMinValue(property: string): number {
+        const binder = this.binders[property];
+        return binder instanceof SourceExpressionBinder || binder instanceof CompositeExpressionBinder ? binder.minValue : Infinity;
     }
 
     populatePaintArrays(newLength: number, feature: Feature, options: PaintOptions): void {
