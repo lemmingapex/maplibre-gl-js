@@ -18313,7 +18313,24 @@ var UniformMatrix4f = class extends Uniform {
 		}
 	}
 };
-// src/data/program_configuration.ts
+/** The highest level a binder records a value at; a larger value is recorded at this one. */
+const MAX_VALUE_LEVEL = 30;
+/**
+* Returns the levels that the values from `a` to `b` lie on or between, as a bitmask with bit `k`
+* for level `k`: for a single value, the level just below it and the one just above, which are
+* one and the same when it lies on a level. A value under 1 counts as 1.
+*/
+function valueLevels(a, b) {
+	const first = valueLevel(Math.min(a, b));
+	const last = valueLevel(Math.max(a, b));
+	let levels = 0;
+	for (let level = Math.floor(first); level <= Math.ceil(last); level++) levels |= 1 << level;
+	return levels;
+}
+/** Returns `value` as a level of `VALUE_LEVELS_PER_DOUBLING` to each doubling, between 0 and `MAX_VALUE_LEVEL`. */
+function valueLevel(value) {
+	return clamp$2(2 * Math.log2(Math.max(value, 1)), 0, MAX_VALUE_LEVEL);
+}
 function packColor(color) {
 	return [packUint8ToFloat(255 * color.r, 255 * color.g), packUint8ToFloat(255 * color.b, 255 * color.a)];
 }
@@ -18375,11 +18392,13 @@ var CrossFadedConstantBinder = class {
 	}
 };
 var SourceExpressionBinder = class {
-	constructor(expression, names, type, PaintVertexArray) {
+	constructor(expression, names, type, PaintVertexArray, recordsLevels = false) {
 		this.expression = expression;
 		this.type = type;
 		this.maxValue = 0;
 		this.minValue = 1e400;
+		this.recordsLevels = recordsLevels;
+		this.levels = 0;
 		this.paintVertexAttributes = names.map((name) => ({
 			name: `a_${name}`,
 			type: "Float32",
@@ -18406,6 +18425,7 @@ var SourceExpressionBinder = class {
 			for (let i = start; i < end; i++) this.paintVertexArray.emplace(i, value);
 			this.maxValue = Math.max(this.maxValue, Math.abs(value));
 			this.minValue = Math.min(this.minValue, value);
+			if (this.recordsLevels) this.levels |= valueLevels(value, value);
 		}
 	}
 	upload(context) {
@@ -18419,7 +18439,7 @@ var SourceExpressionBinder = class {
 	}
 };
 var CompositeExpressionBinder = class {
-	constructor(expression, names, type, useIntegerZoom, zoom, PaintVertexArray) {
+	constructor(expression, names, type, useIntegerZoom, zoom, PaintVertexArray, recordsLevels = false) {
 		this.expression = expression;
 		this.uniformNames = names.map((name) => `u_${name}_t`);
 		this.type = type;
@@ -18427,6 +18447,8 @@ var CompositeExpressionBinder = class {
 		this.zoom = zoom;
 		this.maxValue = 0;
 		this.minValue = 1e400;
+		this.recordsLevels = recordsLevels;
+		this.levels = 0;
 		this.paintVertexAttributes = names.map((name) => ({
 			name: `a_${name}`,
 			type: "Float32",
@@ -18456,6 +18478,7 @@ var CompositeExpressionBinder = class {
 			for (let i = start; i < end; i++) this.paintVertexArray.emplace(i, min, max);
 			this.maxValue = Math.max(this.maxValue, Math.abs(min), Math.abs(max));
 			this.minValue = Math.min(this.minValue, min, max);
+			if (this.recordsLevels) this.levels |= valueLevels(min, max);
 		}
 	}
 	upload(context) {
@@ -18567,7 +18590,11 @@ var CrossFadedDasharrayBinder = class extends CrossFadedBinder {
 * level and feature property data.
 */
 var ProgramConfiguration = class {
-	constructor(layer, zoom, filterProperties) {
+	/**
+	* @param filterProperties - Says which paint properties to bind.
+	* @param recordsLevels - Says which paint properties to record the levels of, for `getValueLevels`.
+	*/
+	constructor(layer, zoom, filterProperties, recordsLevels = () => false) {
 		this.binders = {};
 		this._buffers = [];
 		const keys = [];
@@ -18586,11 +18613,11 @@ var ProgramConfiguration = class {
 				keys.push(`/u_${property}`);
 			} else if (expression.kind === "source" || isCrossFaded) {
 				const StructArrayLayout = layoutType(property, type, "source");
-				this.binders[property] = isCrossFaded ? property === "line-dasharray" ? new CrossFadedDasharrayBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new CrossFadedPatternBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new SourceExpressionBinder(expression, names, type, StructArrayLayout);
+				this.binders[property] = isCrossFaded ? property === "line-dasharray" ? new CrossFadedDasharrayBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new CrossFadedPatternBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new SourceExpressionBinder(expression, names, type, StructArrayLayout, recordsLevels(property));
 				keys.push(`/a_${property}`);
 			} else {
 				const StructArrayLayout = layoutType(property, type, "composite");
-				this.binders[property] = new CompositeExpressionBinder(expression, names, type, useIntegerZoom, zoom, StructArrayLayout);
+				this.binders[property] = new CompositeExpressionBinder(expression, names, type, useIntegerZoom, zoom, StructArrayLayout, recordsLevels(property));
 				keys.push(`/z_${property}`);
 			}
 		}
@@ -18626,6 +18653,19 @@ var ProgramConfiguration = class {
 			min: 1e400,
 			max: -1e400
 		};
+	}
+	/**
+	* Returns the levels, as `valueLevels` gives them, that a numeric property is drawn with for the
+	* features in the paint arrays: those of the features' values when it depends on feature
+	* properties, which are recorded only for a property the configuration was built to record the
+	* levels of and are none otherwise, and those of the constant the arrays were built with when it
+	* does not.
+	*/
+	getValueLevels(property) {
+		const binder = this.binders[property];
+		if (binder instanceof SourceExpressionBinder || binder instanceof CompositeExpressionBinder) return binder.levels;
+		if (binder instanceof ConstantBinder) return valueLevels(binder.value, binder.value);
+		return 0;
 	}
 	populatePaintArrays(newLength, feature, options) {
 		for (const property in this.binders) {
@@ -18739,9 +18779,13 @@ var ProgramConfiguration = class {
 	}
 };
 var ProgramConfigurationSet = class {
-	constructor(layers, zoom, filterProperties = () => true) {
+	/**
+	* @param filterProperties - Says which paint properties to bind.
+	* @param recordsLevels - Says which paint properties to record the levels of, for `ProgramConfiguration.getValueLevels`.
+	*/
+	constructor(layers, zoom, filterProperties = () => true, recordsLevels = () => false) {
 		this.programConfigurations = {};
-		for (const layer of layers) this.programConfigurations[layer.id] = new ProgramConfiguration(layer, zoom, filterProperties);
+		for (const layer of layers) this.programConfigurations[layer.id] = new ProgramConfiguration(layer, zoom, filterProperties, recordsLevels);
 		this.needsUpload = false;
 		this._featureMap = new FeaturePositionMap();
 		this._bufferOffset = 0;
@@ -25617,7 +25661,7 @@ var HeatmapBucket = class extends CircleBucket {
 	constructor(options) {
 		super(options);
 		this.lines = new HeatmapBuffers(new HeatmapLineLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
-		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
+		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom, () => true, (property) => property === "heatmap-radius"));
 	}
 	populate(features, options, canonical) {
 		this.subdivisionGranularity = options.subdivisionGranularity;
@@ -51047,11 +51091,11 @@ const MAX_POLYGON_SCALE = 16;
 */
 const MAX_POLYGON_BLUR_TEXELS = 10;
 /**
-* How many polygon blur levels there are to each doubling of the radius, unless the radii span more
-* than `MAX_POLYGON_BLURS` allows. A radius between two levels is drawn as a mix of the blurs at
-* both, which is close to a blur at the radius itself when the levels are this close together.
+* The most blurs a layer's polygons are drawn with in a frame. Each one draws every polygon again
+* and blurs the whole screen, so when the polygons use more levels than this at
+* `VALUE_LEVELS_PER_DOUBLING`, they are drawn at levels spaced further apart instead.
 */
-const LEVELS_PER_DOUBLING = 2;
+const MAX_POLYGON_BLURS = 8;
 /** The start of the keys in `heatmapFbos` of the polygon coverage and blur textures. */
 const POLYGON_FBO_PREFIX = "polygon-";
 function drawHeatmap(painter, tileManager, layer, tileIDs, frameRenderContext) {
@@ -51168,12 +51212,12 @@ function prepareLinesAndPolygonsFlat(painter, tileManager, layer, coords, frameR
 * Returns the blurs that polygons are drawn with.
 *
 * A radius that does not depend on feature properties is a single blur at exactly that radius, as
-* is one that does when every polygon in `buckets` has the same radius. Otherwise the radii are
-* spread over a ladder of fixed radii, `LEVELS_PER_DOUBLING` to each doubling from 1 px or fewer
-* if `MAX_POLYGON_BLURS` calls for it, running from the level at or below the smallest radius of
-* the polygons in `buckets` to the level at or above the largest. Each polygon is drawn into the
-* two levels around its own radius, so how it looks depends on its radius alone, and not on which
-* other polygons are loaded.
+* is one that does when every polygon in `buckets` has the same radius. Otherwise the polygons are
+* drawn at a ladder of fixed radii, `VALUE_LEVELS_PER_DOUBLING` to each doubling from 1 px, and each
+* polygon into the two levels around its own radius, so how it looks depends on its radius alone,
+* and not on which other polygons are loaded. Only the levels some polygon is drawn into are
+* blurred, and if there are more of those than `MAX_POLYGON_BLURS`, the ladder is spaced further
+* apart, so that the smallest radius to the largest spans no more than that many levels.
 *
 * Radii are held between 1 px and the longer side of the screen, `screenSize` pixels, which keeps
 * an infinite radius from calling for infinitely many levels, and a polygon with a radius outside
@@ -51184,35 +51228,61 @@ function polygonBlurs(layer, buckets, screenSize) {
 	if (radius.value.kind === "constant") return exactPolygonBlur(Math.max(radius.value.value, 1));
 	let smallest = 1e400;
 	let largest = -1e400;
+	let levels = 0;
 	for (const { bucket } of buckets) {
-		const range = bucket.fills.programConfigurations.get(layer.id).getValueRange("heatmap-radius");
+		const programConfiguration = bucket.fills.programConfigurations.get(layer.id);
+		const range = programConfiguration.getValueRange("heatmap-radius");
 		smallest = Math.min(smallest, range.min);
 		largest = Math.max(largest, range.max);
+		levels |= programConfiguration.getValueLevels("heatmap-radius");
 	}
 	if (!(smallest <= largest)) return {
-		levelsPerDoubling: LEVELS_PER_DOUBLING,
+		levelsPerDoubling: 2,
 		blurs: []
 	};
 	smallest = clamp$2(smallest, 1, screenSize);
 	largest = clamp$2(largest, 1, screenSize);
 	if (smallest === largest) return exactPolygonBlur(smallest);
-	const levelsPerDoubling = Math.min(LEVELS_PER_DOUBLING, 6 / Math.log2(largest / smallest));
-	const blurs = [];
-	for (let level = Math.floor(levelsPerDoubling * Math.log2(smallest)); level <= Math.ceil(levelsPerDoubling * Math.log2(largest)); level++) blurs.push({
-		level,
-		radius: 2 ** (level / levelsPerDoubling)
-	});
+	const fine = polygonBlurLadder(levels, 2, smallest, largest);
+	if (fine.blurs.length <= MAX_POLYGON_BLURS) return fine;
+	return polygonBlurLadder(levels, 6 / Math.log2(largest / smallest), smallest, largest);
+}
+/**
+* Returns the ladder of `levelsPerDoubling` levels to each doubling that runs from the level at or
+* below `smallest` to the one at or above `largest`, with a blur at each level that a polygon drawn
+* at one of `levels` is drawn into. `levels` is a bitmask of the levels at `VALUE_LEVELS_PER_DOUBLING`,
+* as `ProgramConfiguration.getValueLevels` gives it, and a level outside the ladder is drawn at its
+* nearer end.
+*
+* At `VALUE_LEVELS_PER_DOUBLING` the levels are the ones in `levels`. On a coarser ladder, level `k`
+* of `levels` stands for radii anywhere between level `k - 1` and level `k + 1`, so it calls for
+* every level of the ladder that those radii are drawn into.
+*/
+function polygonBlurLadder(levels, levelsPerDoubling, smallest, largest) {
+	const first = Math.floor(levelsPerDoubling * Math.log2(smallest));
+	const last = Math.ceil(levelsPerDoubling * Math.log2(largest));
+	const scale = levelsPerDoubling / 2;
+	const used = /* @__PURE__ */ new Set();
+	for (let level = 0; levels >> level; level++) {
+		if (!(levels & 1 << level)) continue;
+		const lowest = scale === 1 ? level : Math.floor((level - 1) * scale);
+		const highest = scale === 1 ? level : Math.ceil((level + 1) * scale);
+		for (let rung = lowest; rung <= highest; rung++) used.add(clamp$2(rung, first, last));
+	}
 	return {
 		levelsPerDoubling,
-		blurs
+		blurs: [...used].sort((a, b) => a - b).map((level) => ({
+			level,
+			radius: 2 ** (level / levelsPerDoubling)
+		}))
 	};
 }
 /** Returns a ladder of the one blur at `radius`, which every polygon is drawn with in full. */
 function exactPolygonBlur(radius) {
 	return {
-		levelsPerDoubling: LEVELS_PER_DOUBLING,
+		levelsPerDoubling: 2,
 		blurs: [{
-			level: LEVELS_PER_DOUBLING * Math.log2(radius),
+			level: 2 * Math.log2(radius),
 			radius
 		}]
 	};

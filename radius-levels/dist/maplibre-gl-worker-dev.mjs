@@ -14806,7 +14806,24 @@ var UniformColor = class extends Uniform {
 		}
 	}
 };
-// src/data/program_configuration.ts
+/** The highest level a binder records a value at; a larger value is recorded at this one. */
+const MAX_VALUE_LEVEL = 30;
+/**
+* Returns the levels that the values from `a` to `b` lie on or between, as a bitmask with bit `k`
+* for level `k`: for a single value, the level just below it and the one just above, which are
+* one and the same when it lies on a level. A value under 1 counts as 1.
+*/
+function valueLevels(a, b) {
+	const first = valueLevel(Math.min(a, b));
+	const last = valueLevel(Math.max(a, b));
+	let levels = 0;
+	for (let level = Math.floor(first); level <= Math.ceil(last); level++) levels |= 1 << level;
+	return levels;
+}
+/** Returns `value` as a level of `VALUE_LEVELS_PER_DOUBLING` to each doubling, between 0 and `MAX_VALUE_LEVEL`. */
+function valueLevel(value) {
+	return clamp$2(2 * Math.log2(Math.max(value, 1)), 0, MAX_VALUE_LEVEL);
+}
 function packColor(color) {
 	return [packUint8ToFloat(255 * color.r, 255 * color.g), packUint8ToFloat(255 * color.b, 255 * color.a)];
 }
@@ -14868,11 +14885,13 @@ var CrossFadedConstantBinder = class {
 	}
 };
 var SourceExpressionBinder = class {
-	constructor(expression, names, type, PaintVertexArray) {
+	constructor(expression, names, type, PaintVertexArray, recordsLevels = false) {
 		this.expression = expression;
 		this.type = type;
 		this.maxValue = 0;
 		this.minValue = 1e400;
+		this.recordsLevels = recordsLevels;
+		this.levels = 0;
 		this.paintVertexAttributes = names.map((name) => ({
 			name: `a_${name}`,
 			type: "Float32",
@@ -14899,6 +14918,7 @@ var SourceExpressionBinder = class {
 			for (let i = start; i < end; i++) this.paintVertexArray.emplace(i, value);
 			this.maxValue = Math.max(this.maxValue, Math.abs(value));
 			this.minValue = Math.min(this.minValue, value);
+			if (this.recordsLevels) this.levels |= valueLevels(value, value);
 		}
 	}
 	upload(context) {
@@ -14912,7 +14932,7 @@ var SourceExpressionBinder = class {
 	}
 };
 var CompositeExpressionBinder = class {
-	constructor(expression, names, type, useIntegerZoom, zoom, PaintVertexArray) {
+	constructor(expression, names, type, useIntegerZoom, zoom, PaintVertexArray, recordsLevels = false) {
 		this.expression = expression;
 		this.uniformNames = names.map((name) => `u_${name}_t`);
 		this.type = type;
@@ -14920,6 +14940,8 @@ var CompositeExpressionBinder = class {
 		this.zoom = zoom;
 		this.maxValue = 0;
 		this.minValue = 1e400;
+		this.recordsLevels = recordsLevels;
+		this.levels = 0;
 		this.paintVertexAttributes = names.map((name) => ({
 			name: `a_${name}`,
 			type: "Float32",
@@ -14949,6 +14971,7 @@ var CompositeExpressionBinder = class {
 			for (let i = start; i < end; i++) this.paintVertexArray.emplace(i, min, max);
 			this.maxValue = Math.max(this.maxValue, Math.abs(min), Math.abs(max));
 			this.minValue = Math.min(this.minValue, min, max);
+			if (this.recordsLevels) this.levels |= valueLevels(min, max);
 		}
 	}
 	upload(context) {
@@ -15060,7 +15083,11 @@ var CrossFadedDasharrayBinder = class extends CrossFadedBinder {
 * level and feature property data.
 */
 var ProgramConfiguration = class {
-	constructor(layer, zoom, filterProperties) {
+	/**
+	* @param filterProperties - Says which paint properties to bind.
+	* @param recordsLevels - Says which paint properties to record the levels of, for `getValueLevels`.
+	*/
+	constructor(layer, zoom, filterProperties, recordsLevels = () => false) {
 		this.binders = {};
 		this._buffers = [];
 		const keys = [];
@@ -15079,11 +15106,11 @@ var ProgramConfiguration = class {
 				keys.push(`/u_${property}`);
 			} else if (expression.kind === "source" || isCrossFaded) {
 				const StructArrayLayout = layoutType(property, type, "source");
-				this.binders[property] = isCrossFaded ? property === "line-dasharray" ? new CrossFadedDasharrayBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new CrossFadedPatternBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new SourceExpressionBinder(expression, names, type, StructArrayLayout);
+				this.binders[property] = isCrossFaded ? property === "line-dasharray" ? new CrossFadedDasharrayBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new CrossFadedPatternBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new SourceExpressionBinder(expression, names, type, StructArrayLayout, recordsLevels(property));
 				keys.push(`/a_${property}`);
 			} else {
 				const StructArrayLayout = layoutType(property, type, "composite");
-				this.binders[property] = new CompositeExpressionBinder(expression, names, type, useIntegerZoom, zoom, StructArrayLayout);
+				this.binders[property] = new CompositeExpressionBinder(expression, names, type, useIntegerZoom, zoom, StructArrayLayout, recordsLevels(property));
 				keys.push(`/z_${property}`);
 			}
 		}
@@ -15119,6 +15146,19 @@ var ProgramConfiguration = class {
 			min: 1e400,
 			max: -1e400
 		};
+	}
+	/**
+	* Returns the levels, as `valueLevels` gives them, that a numeric property is drawn with for the
+	* features in the paint arrays: those of the features' values when it depends on feature
+	* properties, which are recorded only for a property the configuration was built to record the
+	* levels of and are none otherwise, and those of the constant the arrays were built with when it
+	* does not.
+	*/
+	getValueLevels(property) {
+		const binder = this.binders[property];
+		if (binder instanceof SourceExpressionBinder || binder instanceof CompositeExpressionBinder) return binder.levels;
+		if (binder instanceof ConstantBinder) return valueLevels(binder.value, binder.value);
+		return 0;
 	}
 	populatePaintArrays(newLength, feature, options) {
 		for (const property in this.binders) {
@@ -15232,9 +15272,13 @@ var ProgramConfiguration = class {
 	}
 };
 var ProgramConfigurationSet = class {
-	constructor(layers, zoom, filterProperties = () => true) {
+	/**
+	* @param filterProperties - Says which paint properties to bind.
+	* @param recordsLevels - Says which paint properties to record the levels of, for `ProgramConfiguration.getValueLevels`.
+	*/
+	constructor(layers, zoom, filterProperties = () => true, recordsLevels = () => false) {
 		this.programConfigurations = {};
-		for (const layer of layers) this.programConfigurations[layer.id] = new ProgramConfiguration(layer, zoom, filterProperties);
+		for (const layer of layers) this.programConfigurations[layer.id] = new ProgramConfiguration(layer, zoom, filterProperties, recordsLevels);
 		this.needsUpload = false;
 		this._featureMap = new FeaturePositionMap();
 		this._bufferOffset = 0;
@@ -21065,7 +21109,7 @@ var HeatmapBucket = class extends CircleBucket {
 	constructor(options) {
 		super(options);
 		this.lines = new HeatmapBuffers(new HeatmapLineLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
-		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
+		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom, () => true, (property) => property === "heatmap-radius"));
 	}
 	populate(features, options, canonical) {
 		this.subdivisionGranularity = options.subdivisionGranularity;
