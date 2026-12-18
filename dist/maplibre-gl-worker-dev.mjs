@@ -1,6 +1,6 @@
 /**
 * MapLibre GL JS
-* @license 3-Clause BSD. Full text of license: https://github.com/maplibre/maplibre-gl-js/blob/v6.22.0/LICENSE.txt
+* @license 3-Clause BSD. Full text of license: https://github.com/maplibre/maplibre-gl-js/blob/v6.23.0/LICENSE.txt
 */
 // \0rolldown/runtime.js
 var __create = Object.create;
@@ -426,32 +426,6 @@ function create$6() {
 	return out;
 }
 /**
-* Copy the values from one mat4 to another
-*
-* @param {mat4} out the receiving matrix
-* @param {ReadonlyMat4} a the source matrix
-* @returns {mat4} out
-*/
-function copy$5(out, a) {
-	out[0] = a[0];
-	out[1] = a[1];
-	out[2] = a[2];
-	out[3] = a[3];
-	out[4] = a[4];
-	out[5] = a[5];
-	out[6] = a[6];
-	out[7] = a[7];
-	out[8] = a[8];
-	out[9] = a[9];
-	out[10] = a[10];
-	out[11] = a[11];
-	out[12] = a[12];
-	out[13] = a[13];
-	out[14] = a[14];
-	out[15] = a[15];
-	return out;
-}
-/**
 * Set a mat4 to the identity matrix
 *
 * @param {mat4} out the receiving matrix
@@ -617,19 +591,6 @@ function create$4() {
 	return out;
 }
 /**
-* Creates a new vec3 initialized with values from an existing vector
-*
-* @param {ReadonlyVec3} a vector to clone
-* @returns {vec3} a new 3D vector
-*/
-function clone$5(a) {
-	var out = new ARRAY_TYPE(3);
-	out[0] = a[0];
-	out[1] = a[1];
-	out[2] = a[2];
-	return out;
-}
-/**
 * Calculates the length of a vec3
 *
 * @param {ReadonlyVec3} a vector to calculate length of
@@ -654,63 +615,6 @@ function fromValues$4(x, y, z) {
 	out[0] = x;
 	out[1] = y;
 	out[2] = z;
-	return out;
-}
-/**
-* Adds two vec3's
-*
-* @param {vec3} out the receiving vector
-* @param {ReadonlyVec3} a the first operand
-* @param {ReadonlyVec3} b the second operand
-* @returns {vec3} out
-*/
-function add$4(out, a, b) {
-	out[0] = a[0] + b[0];
-	out[1] = a[1] + b[1];
-	out[2] = a[2] + b[2];
-	return out;
-}
-/**
-* Subtracts vector b from vector a
-*
-* @param {vec3} out the receiving vector
-* @param {ReadonlyVec3} a the first operand
-* @param {ReadonlyVec3} b the second operand
-* @returns {vec3} out
-*/
-function subtract$2(out, a, b) {
-	out[0] = a[0] - b[0];
-	out[1] = a[1] - b[1];
-	out[2] = a[2] - b[2];
-	return out;
-}
-/**
-* Scales a vec3 by a scalar number
-*
-* @param {vec3} out the receiving vector
-* @param {ReadonlyVec3} a the vector to scale
-* @param {Number} b amount to scale the vector by
-* @returns {vec3} out
-*/
-function scale$4(out, a, b) {
-	out[0] = a[0] * b;
-	out[1] = a[1] * b;
-	out[2] = a[2] * b;
-	return out;
-}
-/**
-* Adds two vec3's after scaling the second operand by a scalar value
-*
-* @param {vec3} out the receiving vector
-* @param {ReadonlyVec3} a the first operand
-* @param {ReadonlyVec3} b the second operand
-* @param {Number} scale the amount to scale b by before adding
-* @returns {vec3} out
-*/
-function scaleAndAdd$2(out, a, b, scale) {
-	out[0] = a[0] + b[0] * scale;
-	out[1] = a[1] + b[1] * scale;
-	out[2] = a[2] + b[2] * scale;
 	return out;
 }
 /**
@@ -758,29 +662,6 @@ function cross$2(out, a, b) {
 	return out;
 }
 /**
-* Performs a linear interpolation between two vec3's
-*
-* @param {vec3} out the receiving vector
-* @param {ReadonlyVec3} a the first operand
-* @param {ReadonlyVec3} b the second operand
-* @param {Number} t interpolation amount, in the range [0-1], between the two inputs
-* @returns {vec3} out
-*/
-function lerp$5(out, a, b, t) {
-	var ax = a[0];
-	var ay = a[1];
-	var az = a[2];
-	out[0] = ax + t * (b[0] - ax);
-	out[1] = ay + t * (b[1] - ay);
-	out[2] = az + t * (b[2] - az);
-	return out;
-}
-/**
-* Alias for {@link vec3.subtract}
-* @function
-*/
-var sub$2 = subtract$2;
-/**
 * Alias for {@link vec3.length}
 * @function
 */
@@ -825,36 +706,6 @@ function create$3() {
 	return out;
 }
 /**
-* Multiplies two vec4's
-*
-* @param {vec4} out the receiving vector
-* @param {ReadonlyVec4} a the first operand
-* @param {ReadonlyVec4} b the second operand
-* @returns {vec4} out
-*/
-function multiply$4(out, a, b) {
-	out[0] = a[0] * b[0];
-	out[1] = a[1] * b[1];
-	out[2] = a[2] * b[2];
-	out[3] = a[3] * b[3];
-	return out;
-}
-/**
-* Scales a vec4 by a scalar number
-*
-* @param {vec4} out the receiving vector
-* @param {ReadonlyVec4} a the vector to scale
-* @param {Number} b amount to scale the vector by
-* @returns {vec4} out
-*/
-function scale$3(out, a, b) {
-	out[0] = a[0] * b;
-	out[1] = a[1] * b;
-	out[2] = a[2] * b;
-	out[3] = a[3] * b;
-	return out;
-}
-/**
 * Normalize a vec4
 *
 * @param {vec4} out the receiving vector
@@ -890,11 +741,6 @@ function transformMat4$1(out, a, m) {
 	out[3] = m[3] * x + m[7] * y + m[11] * z + m[15] * w;
 	return out;
 }
-/**
-* Alias for {@link vec4.multiply}
-* @function
-*/
-var mul$3 = multiply$4;
 (function() {
 	var vec = create$3();
 	return function(a, stride, offset, count, fn, arg) {
@@ -1148,30 +994,6 @@ function ensureError(e) {
 	return new Error(typeof e === "string" ? e : String(e));
 }
 /**
-* Returns a new 64 bit float vec4 of zeroes.
-*/
-function createVec4f64() {
-	return /* @__PURE__ */ new Float64Array(4);
-}
-/**
-* Returns a new 64 bit float vec3 of zeroes.
-*/
-function createVec3f64() {
-	return /* @__PURE__ */ new Float64Array(3);
-}
-/**
-* Returns a new 64 bit float mat4 of zeroes.
-*/
-function createMat4f64() {
-	return /* @__PURE__ */ new Float64Array(16);
-}
-/**
-* Returns a new 32 bit float mat4 of zeroes.
-*/
-function createMat4f32() {
-	return /* @__PURE__ */ new Float32Array(16);
-}
-/**
 * Returns a new 32 bit float mat4 set to identity.
 */
 function createIdentityMat4f32() {
@@ -1180,54 +1002,11 @@ function createIdentityMat4f32() {
 	return m;
 }
 /**
-* Returns the signed distance between a point and a plane.
-* @param plane - The plane equation, in the form where the first three components are the normal and the fourth component is the plane's distance from origin along normal.
-* @param point - The point whose distance from plane is returned.
-* @returns Signed distance of the point from the plane. Positive distances are in the half space where the plane normal points to, negative otherwise.
-*/
-function pointPlaneSignedDistance(plane, point) {
-	return plane[0] * point[0] + plane[1] * point[1] + plane[2] * point[2] + plane[3];
-}
-/**
-* Returns a parameter `t` such that the point obtained by
-* `origin + direction * t` lies on the given plane.
-* If the ray is parallel to the plane, returns null.
-* Returns a negative value if the ray is pointing away from the plane.
-* Direction does not need to be normalized.
-*/
-function rayPlaneIntersection(origin, direction, plane) {
-	const dotOriginPlane = origin[0] * plane[0] + origin[1] * plane[1] + origin[2] * plane[2];
-	const dotDirectionPlane = direction[0] * plane[0] + direction[1] * plane[1] + direction[2] * plane[2];
-	if (dotDirectionPlane === 0) return null;
-	return (-dotOriginPlane - plane[3]) / dotDirectionPlane;
-}
-/**
-* For two angles in degrees, returns how many degrees to add to the first angle in order to obtain the second angle.
-* The returned difference value is always the shorted of the two - its absolute value is never greater than 180°.
-*/
-function differenceOfAnglesDegrees(degreesA, degreesB) {
-	const a = mod(degreesA, 360);
-	const b = mod(degreesB, 360);
-	const diff1 = b - a;
-	const diff2 = b > a ? diff1 - 360 : diff1 + 360;
-	if (Math.abs(diff1) < Math.abs(diff2)) return diff1;
-	else return diff2;
-}
-/**
 * Modulo function, as opposed to javascript's `%`, which is a remainder.
 * This functions will return positive values, even if the first operand is negative.
 */
 function mod(n, m) {
 	return (n % m + m) % m;
-}
-/**
-* Linearly interpolate between two values, similar to `mix` function from GLSL. No clamping is done.
-* @param a - The first value to interpolate. This value is returned when mix=0.
-* @param b - The second value to interpolate. This value is returned when mix=1.
-* @param mix - The interpolation factor. Range 0..1 interpolates between `a` and `b`, but values outside this range are also accepted.
-*/
-function lerp(a, b, mix) {
-	return a * (1 - mix) + b * mix;
 }
 /**
 * Given a value `t` that varies between 0 and 1, return
@@ -1490,16 +1269,6 @@ function subscribe(target, message, listener, options) {
 		target.removeEventListener(message, listener, options);
 	} };
 }
-/**
-* This method converts degrees to radians.
-* The return value is the radian value.
-* @param degrees - The number of degrees
-* @returns radians
-*/
-function degreesToRadians(degrees) {
-	return degrees * Math.PI / 180;
-}
-const MAX_VALID_LATITUDE = 85.051129;
 // src/util/evented.ts
 function _addEventListener(type, listener, listenerList) {
 	if (!listenerList[type]?.includes(listener)) {
@@ -3169,6 +2938,26 @@ var v8_default = {
 			"type": "number",
 			"property-type": "data-constant",
 			"default": 0,
+			"minimum": 0,
+			"maximum": 1,
+			"expression": {
+				"interpolated": true,
+				"parameters": ["zoom"]
+			},
+			"transition": true
+		},
+		"ambient-color": {
+			"type": "color",
+			"property-type": "data-constant",
+			"expression": {
+				"interpolated": true,
+				"parameters": ["zoom"]
+			},
+			"transition": true
+		},
+		"ambient-intensity": {
+			"type": "number",
+			"property-type": "data-constant",
 			"minimum": 0,
 			"maximum": 1,
 			"expression": {
@@ -8600,7 +8389,7 @@ function defaultCompare(a, b) {
 * @param maxRings - the maximum number of rings to include in a polygon, use 0 to include all rings
 * @returns an array of polygons with internal rings as holes
 */
-function classifyRings$1(rings, maxRings) {
+function classifyRings$2(rings, maxRings) {
 	if (rings.length <= 1) return [rings];
 	const polygons = [];
 	let polygon;
@@ -9021,7 +8810,7 @@ function lineStringToGeometryDistance(ctx, geometries) {
 function polygonToGeometryDistance(ctx, geometries) {
 	const tilePolygon = ctx.geometry();
 	if (tilePolygon.length === 0 || tilePolygon[0].length === 0) return NaN;
-	const polygons = classifyRings$1(tilePolygon, 0).map((polygon) => {
+	const polygons = classifyRings$2(tilePolygon, 0).map((polygon) => {
 		return polygon.map((ring) => {
 			return ring.map((p) => getLngLatFromTileCoord([p.x, p.y], ctx.canonical));
 		});
@@ -12168,9 +11957,9 @@ function serialize(input, transferables) {
 	if (classRegistryKey !== "Object") properties.$name = classRegistryKey;
 	return properties;
 }
-function deserialize(input) {
+function deserialize$1(input) {
 	if (isSerializeHandledByBuiltin(input)) return input;
-	if (Array.isArray(input)) return input.map(deserialize);
+	if (Array.isArray(input)) return input.map(deserialize$1);
 	if (typeof input !== "object") throw new Error(`can't deserialize object of type ${typeof input}`);
 	const classRegistryKey = getClassRegistryKey(input) || "Object";
 	if (!registry[classRegistryKey]) throw new Error(`can't deserialize unregistered class ${classRegistryKey}`);
@@ -12181,7 +11970,7 @@ function deserialize(input) {
 	for (const key of Object.keys(input)) {
 		if (key === "$name") continue;
 		const value = input[key];
-		result[key] = registry[classRegistryKey].shallow.includes(key) ? value : deserialize(value);
+		result[key] = registry[classRegistryKey].shallow.includes(key) ? value : deserialize$1(value);
 	}
 	return result;
 }
@@ -12331,15 +12120,15 @@ var Actor = class {
 			const resolveReject = this.resolveRejects[id];
 			delete this.resolveRejects[id];
 			if (!resolveReject) return;
-			if (task.error) resolveReject.reject(ensureError(deserialize(task.error)));
-			else resolveReject.resolve(deserialize(task.data));
+			if (task.error) resolveReject.reject(ensureError(deserialize$1(task.error)));
+			else resolveReject.resolve(deserialize$1(task.data));
 			return;
 		}
 		if (!this.messageHandlers[task.type]) {
 			this.completeTask(id, null, null);
 			return;
 		}
-		const params = deserialize(task.data);
+		const params = deserialize$1(task.data);
 		const abortController = new AbortController();
 		this.abortControllers[id] = abortController;
 		try {
@@ -12759,7 +12548,12 @@ var DataConstantProperty = class {
 		if (value.isDataDriven()) throw new Error("Value should not be data driven");
 		return value.expression.evaluate(parameters);
 	}
+	/**
+	* Interpolates between two evaluated values. Returns `undefined` if either end is unset so the
+	* caller can apply its own fallback instead of interpolating against `undefined`.
+	*/
 	interpolate(a, b, t) {
+		if (a === void 0 || b === void 0) return;
 		if (isNonInterpolableArrayChange(a, b)) {
 			warnOnce(`Property "${this.name}" is trying to interpolate arrays of different lengths. Rendering may 'jump'.`);
 			return b;
@@ -13162,6 +12956,1110 @@ var StyleLayer = class extends Evented {
 			if ((value.value.kind === "source" || value.value.kind === "composite") && value.value.isStateDependent) return true;
 		}
 		return false;
+	}
+};
+// src/util/intersection_tests.ts
+function polygonIntersectsPolygon(polygonA, polygonB) {
+	for (const point of polygonA) if (polygonContainsPoint(polygonB, point)) return true;
+	for (const point of polygonB) if (polygonContainsPoint(polygonA, point)) return true;
+	return lineIntersectsLine(polygonA, polygonB);
+}
+function polygonIntersectsBufferedPoint(polygon, point, radius) {
+	if (polygonContainsPoint(polygon, point)) return true;
+	return pointIntersectsBufferedLine(point, polygon, radius);
+}
+function polygonIntersectsMultiPolygon(polygon, multiPolygon) {
+	if (polygon.length === 1) return multiPolygonContainsPoint(multiPolygon, polygon[0]);
+	for (const ring of multiPolygon) for (const point of ring) if (polygonContainsPoint(polygon, point)) return true;
+	for (const point of polygon) if (multiPolygonContainsPoint(multiPolygon, point)) return true;
+	for (const ring of multiPolygon) if (lineIntersectsLine(polygon, ring)) return true;
+	return false;
+}
+function polygonIntersectsBufferedMultiLine(polygon, multiLine, radius) {
+	for (const line of multiLine) {
+		if (polygon.length >= 3) {
+			for (const point of line) if (polygonContainsPoint(polygon, point)) return true;
+		}
+		if (lineIntersectsBufferedLine(polygon, line, radius)) return true;
+	}
+	return false;
+}
+function lineIntersectsBufferedLine(lineA, lineB, radius) {
+	if (lineA.length > 1) {
+		if (lineIntersectsLine(lineA, lineB)) return true;
+		for (const point of lineB) if (pointIntersectsBufferedLine(point, lineA, radius)) return true;
+	}
+	for (const point of lineA) if (pointIntersectsBufferedLine(point, lineB, radius)) return true;
+	return false;
+}
+function lineIntersectsLine(lineA, lineB) {
+	if (lineA.length === 0 || lineB.length === 0) return false;
+	for (let i = 0; i < lineA.length - 1; i++) {
+		const a0 = lineA[i];
+		const a1 = lineA[i + 1];
+		for (let j = 0; j < lineB.length - 1; j++) if (lineSegmentIntersectsLineSegment(a0, a1, lineB[j], lineB[j + 1])) return true;
+	}
+	return false;
+}
+function lineSegmentIntersectsLineSegment(a0, a1, b0, b1) {
+	return isCounterClockwise(a0, b0, b1) !== isCounterClockwise(a1, b0, b1) && isCounterClockwise(a0, a1, b0) !== isCounterClockwise(a0, a1, b1);
+}
+function pointIntersectsBufferedLine(p, line, radius) {
+	const radiusSquared = radius * radius;
+	if (line.length === 1) return p.distSqr(line[0]) < radiusSquared;
+	for (let i = 1; i < line.length; i++) if (distToSegmentSquared(p, line[i - 1], line[i]) < radiusSquared) return true;
+	return false;
+}
+function distToSegmentSquared(p, v, w) {
+	const l2 = v.distSqr(w);
+	if (l2 === 0) return p.distSqr(v);
+	const t = ((p.x - v.x) * (w.x - v.x) + (p.y - v.y) * (w.y - v.y)) / l2;
+	if (t < 0) return p.distSqr(v);
+	if (t > 1) return p.distSqr(w);
+	return p.distSqr(w.sub(v)._mult(t)._add(v));
+}
+function multiPolygonContainsPoint(rings, p) {
+	let c = false, ring, p1, p2;
+	for (const currentRing of rings) {
+		ring = currentRing;
+		for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+			p1 = ring[i];
+			p2 = ring[j];
+			if (p1.y > p.y !== p2.y > p.y && p.x < (p2.x - p1.x) * (p.y - p1.y) / (p2.y - p1.y) + p1.x) c = !c;
+		}
+	}
+	return c;
+}
+function polygonContainsPoint(ring, p) {
+	let c = false;
+	for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+		const p1 = ring[i];
+		const p2 = ring[j];
+		if (p1.y > p.y !== p2.y > p.y && p.x < (p2.x - p1.x) * (p.y - p1.y) / (p2.y - p1.y) + p1.x) c = !c;
+	}
+	return c;
+}
+function polygonIntersectsBox(ring, boxX1, boxY1, boxX2, boxY2) {
+	for (const p of ring) if (boxX1 <= p.x && boxY1 <= p.y && boxX2 >= p.x && boxY2 >= p.y) return true;
+	const corners = [
+		new Point(boxX1, boxY1),
+		new Point(boxX1, boxY2),
+		new Point(boxX2, boxY2),
+		new Point(boxX2, boxY1)
+	];
+	if (ring.length > 2) {
+		for (const corner of corners) if (polygonContainsPoint(ring, corner)) return true;
+	}
+	for (let i = 0; i < ring.length - 1; i++) if (edgeIntersectsBox(ring[i], ring[i + 1], corners)) return true;
+	return false;
+}
+function edgeIntersectsBox(e1, e2, corners) {
+	const tl = corners[0];
+	const br = corners[2];
+	if (e1.x < tl.x && e2.x < tl.x || e1.x > br.x && e2.x > br.x || e1.y < tl.y && e2.y < tl.y || e1.y > br.y && e2.y > br.y) return false;
+	const dir = isCounterClockwise(e1, e2, corners[0]);
+	return dir !== isCounterClockwise(e1, e2, corners[1]) || dir !== isCounterClockwise(e1, e2, corners[2]) || dir !== isCounterClockwise(e1, e2, corners[3]);
+}
+// src/geo/bounds.ts
+/** A 2-d bounding box covering an X and Y range. */
+var Bounds = class Bounds {
+	constructor() {
+		this.minX = 1e400;
+		this.maxX = -1e400;
+		this.minY = 1e400;
+		this.maxY = -1e400;
+	}
+	/**
+	* Expands this bounding box to include point.
+	*
+	* @param point - The point to include in this bounding box
+	* @returns This mutated bounding box
+	*/
+	extend(point) {
+		this.minX = Math.min(this.minX, point.x);
+		this.minY = Math.min(this.minY, point.y);
+		this.maxX = Math.max(this.maxX, point.x);
+		this.maxY = Math.max(this.maxY, point.y);
+		return this;
+	}
+	/**
+	* Expands this bounding box by a fixed amount in each direction.
+	*
+	* @param amount - The amount to expand the box by, or contract if negative
+	* @returns This mutated bounding box
+	*/
+	expandBy(amount) {
+		this.minX -= amount;
+		this.minY -= amount;
+		this.maxX += amount;
+		this.maxY += amount;
+		if (this.minX > this.maxX || this.minY > this.maxY) {
+			this.minX = 1e400;
+			this.maxX = -1e400;
+			this.minY = 1e400;
+			this.maxY = -1e400;
+		}
+		return this;
+	}
+	/**
+	* Shrinks this bounding box by a fixed amount in each direction.
+	*
+	* @param amount - The amount to shrink the box by
+	* @returns This mutated bounding box
+	*/
+	shrinkBy(amount) {
+		return this.expandBy(-amount);
+	}
+	/**
+	* Returns a new bounding box that contains all of the corners of this bounding
+	* box with a transform applied. Does not modify this bounding box.
+	*
+	* @param fn - The function to apply to each corner
+	* @returns A new bounding box containing all of the mapped points.
+	*/
+	map(fn) {
+		const result = new Bounds();
+		result.extend(fn(new Point(this.minX, this.minY)));
+		result.extend(fn(new Point(this.maxX, this.minY)));
+		result.extend(fn(new Point(this.minX, this.maxY)));
+		result.extend(fn(new Point(this.maxX, this.maxY)));
+		return result;
+	}
+	/**
+	* Creates a new bounding box that includes all points provided.
+	*
+	* @param points - The points to include inside the bounding box
+	* @returns The new bounding box
+	*/
+	static fromPoints(points) {
+		const result = new Bounds();
+		for (const p of points) result.extend(p);
+		return result;
+	}
+	contains(point) {
+		return point.x >= this.minX && point.x <= this.maxX && point.y >= this.minY && point.y <= this.maxY;
+	}
+	empty() {
+		return this.minX > this.maxX;
+	}
+	width() {
+		return this.maxX - this.minX;
+	}
+	height() {
+		return this.maxY - this.minY;
+	}
+	covers(other) {
+		return !this.empty() && !other.empty() && other.minX >= this.minX && other.maxX <= this.maxX && other.minY >= this.minY && other.maxY <= this.maxY;
+	}
+	intersects(other) {
+		return !this.empty() && !other.empty() && other.minX <= this.maxX && other.maxX >= this.minX && other.minY <= this.maxY && other.maxY >= this.minY;
+	}
+};
+// src/geo/lng_lat.ts
+const earthRadius = 6371008.8;
+/**
+* A `LngLat` object represents a given longitude and latitude coordinate, measured in degrees.
+* These coordinates are based on the [WGS84 (EPSG:4326) standard](https://en.wikipedia.org/wiki/World_Geodetic_System#WGS84).
+*
+* MapLibre GL JS uses longitude, latitude coordinate order (as opposed to latitude, longitude) to match the
+* [GeoJSON specification](https://tools.ietf.org/html/rfc7946).
+*
+* Note that any MapLibre GL JS method that accepts a `LngLat` object as an argument or option
+* can also accept an `Array` of two numbers and will perform an implicit conversion.
+* This flexible type is documented as {@link LngLatLike}.
+*
+* @group Geography and Geometry
+*
+* @example
+* ```ts
+* let ll = new LngLat(-123.9749, 40.7736);
+* ll.lng; // = -123.9749
+* ```
+* @see [Get coordinates of the mouse pointer](https://maplibre.org/maplibre-gl-js/docs/examples/get-coordinates-of-the-mouse-pointer/)
+*/
+var LngLat = class LngLat {
+	/**
+	* @param lng - Longitude, measured in degrees.
+	* @param lat - Latitude, measured in degrees.
+	*/
+	constructor(lng, lat) {
+		if (isNaN(lng) || isNaN(lat)) throw new Error(`Invalid LngLat object: (${lng}, ${lat})`);
+		this.lng = +lng;
+		this.lat = +lat;
+		if (this.lat > 90 || this.lat < -90) throw new Error("Invalid LngLat latitude value: must be between -90 and 90");
+	}
+	/**
+	* Returns a new `LngLat` object whose longitude is wrapped to the range (-180, 180).
+	*
+	* @returns The wrapped `LngLat` object.
+	* @example
+	* ```ts
+	* let ll = new LngLat(286.0251, 40.7736);
+	* let wrapped = ll.wrap();
+	* wrapped.lng; // = -73.9749
+	* ```
+	*/
+	wrap() {
+		return new LngLat(wrap$1(this.lng, -180, 180), this.lat);
+	}
+	/**
+	* Returns the coordinates represented as an array of two numbers.
+	*
+	* @returns The coordinates represented as an array of longitude and latitude.
+	* @example
+	* ```ts
+	* let ll = new LngLat(-73.9749, 40.7736);
+	* ll.toArray(); // = [-73.9749, 40.7736]
+	* ```
+	*/
+	toArray() {
+		return [this.lng, this.lat];
+	}
+	/**
+	* Returns the coordinates represent as a string.
+	*
+	* @returns The coordinates represented as a string of the format `'LngLat(lng, lat)'`.
+	* @example
+	* ```ts
+	* let ll = new LngLat(-73.9749, 40.7736);
+	* ll.toString(); // = "LngLat(-73.9749, 40.7736)"
+	* ```
+	*/
+	toString() {
+		return `LngLat(${this.lng}, ${this.lat})`;
+	}
+	/**
+	* Returns the approximate distance between a pair of coordinates in meters
+	* Uses the Haversine Formula (from R.W. Sinnott, "Virtues of the Haversine", Sky and Telescope, vol. 68, no. 2, 1984, p. 159)
+	*
+	* @param lngLat - coordinates to compute the distance to
+	* @returns Distance in meters between the two coordinates.
+	* @example
+	* ```ts
+	* let new_york = new LngLat(-74.0060, 40.7128);
+	* let los_angeles = new LngLat(-118.2437, 34.0522);
+	* new_york.distanceTo(los_angeles); // = 3935751.690893987, "true distance" using a non-spherical approximation is ~3966km
+	* ```
+	*/
+	distanceTo(lngLat) {
+		const rad = Math.PI / 180;
+		const lat1 = this.lat * rad;
+		const lat2 = lngLat.lat * rad;
+		const a = Math.sin(lat1) * Math.sin(lat2) + Math.cos(lat1) * Math.cos(lat2) * Math.cos((lngLat.lng - this.lng) * rad);
+		return earthRadius * Math.acos(clamp$2(a, -1, 1));
+	}
+	/**
+	* Converts an array of two numbers or an object with `lng` and `lat` or `lon` and `lat` properties
+	* to a `LngLat` object.
+	*
+	* If a `LngLat` object is passed in, the function returns it unchanged.
+	*
+	* @param input - An array of two numbers or object to convert, or a `LngLat` object to return.
+	* @returns A new `LngLat` object, if a conversion occurred, or the original `LngLat` object.
+	* @example
+	* ```ts
+	* let arr = [-73.9749, 40.7736];
+	* let ll = LngLat.convert(arr);
+	* ll;   // = LngLat {lng: -73.9749, lat: 40.7736}
+	* ```
+	*/
+	static convert(input) {
+		if (input instanceof LngLat) return input;
+		if (Array.isArray(input) && (input.length === 2 || input.length === 3)) return new LngLat(Number(input[0]), Number(input[1]));
+		if (!Array.isArray(input) && typeof input === "object" && input !== null) return new LngLat(Number("lng" in input ? input.lng : input.lon), Number(input.lat));
+		throw new Error("`LngLatLike` argument must be specified as a LngLat instance, an object {lng: <lng>, lat: <lat>}, an object {lon: <lng>, lat: <lat>}, or an array of [<lng>, <lat>]");
+	}
+};
+/**
+* @internal
+* The camera as the projection it is drawn with projects it: as it is, or for the globe as the vertical perspective
+* projects it while the globe renders and as mercator does once it has turned into mercator.
+*/
+function renderedProjectedCamera(projectedCamera) {
+	if (projectedCamera.projection !== "globe") return projectedCamera;
+	return projectedCamera.globeness > 0 ? projectedCamera.verticalPerspective : projectedCamera.mercator;
+}
+// src/geo/projection/tile_matrix_set.ts
+/** WGS84 spherical radius used by EPSG:3857, distinct from the mean earth radius MercatorCoordinate is built on. */
+const EPSG3857_RADIUS = 6378137;
+/**
+* @internal
+* The EPSG:3857 tile matrix set in meters, the grid of the mercator, globe and vertical-perspective projections:
+* tile 0/0/0 spans half the circumference in every direction from the origin.
+*/
+const mercatorTileMatrixSet = {
+	origin: [-Math.PI * EPSG3857_RADIUS, Math.PI * EPSG3857_RADIUS],
+	extentAtZoom0: 2 * Math.PI * EPSG3857_RADIUS
+};
+// src/geo/mercator_coordinate.ts
+const earthCircumference = 2 * Math.PI * earthRadius;
+function circumferenceAtLatitude(latitude) {
+	return earthCircumference * Math.cos(latitude * Math.PI / 180);
+}
+function mercatorXfromLng(lng) {
+	return (180 + lng) / 360;
+}
+function mercatorYfromLat(lat) {
+	return (180 - 180 / Math.PI * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))) / 360;
+}
+function mercatorZfromAltitude(altitude, lat) {
+	return altitude / circumferenceAtLatitude(lat);
+}
+function lngFromMercatorX(x) {
+	return x * 360 - 180;
+}
+function latFromMercatorY(y) {
+	const y2 = 180 - y * 360;
+	return 360 / Math.PI * Math.atan(Math.exp(y2 * Math.PI / 180)) - 90;
+}
+function altitudeFromMercatorZ(z, y) {
+	return z * circumferenceAtLatitude(latFromMercatorY(y));
+}
+/**
+* Determine the Mercator scale factor for a given latitude, see
+* https://en.wikipedia.org/wiki/Mercator_projection#Scale_factor
+*
+* At the equator the scale factor will be 1, which increases at higher latitudes.
+*
+* @param lat - Latitude
+* @returns scale factor
+*/
+function mercatorScale(lat) {
+	return 1 / Math.cos(lat * Math.PI / 180);
+}
+/**
+* A `MercatorCoordinate` object represents a projected three dimensional position.
+*
+* `MercatorCoordinate` uses the web mercator projection ([EPSG:3857](https://epsg.io/3857)) with slightly different units:
+*
+* - the size of 1 unit is the width of the projected world instead of the "mercator meter"
+* - the origin of the coordinate space is at the north-west corner instead of the middle
+*
+* For example, `MercatorCoordinate(0, 0, 0)` is the north-west corner of the mercator world and
+* `MercatorCoordinate(1, 1, 0)` is the south-east corner. If you are familiar with
+* [vector tiles](https://github.com/mapbox/vector-tile-spec) it may be helpful to think
+* of the coordinate space as the `0/0/0` tile with an extent of `1`.
+*
+* The `z` dimension of `MercatorCoordinate` is conformal. A cube in the mercator coordinate space would be rendered as a cube.
+*
+* @group Geography and Geometry
+*
+* @example
+* ```ts
+* let nullIsland = new MercatorCoordinate(0.5, 0.5, 0);
+* ```
+* @see [Add a custom style layer](https://maplibre.org/maplibre-gl-js/docs/examples/add-a-custom-style-layer/)
+* @see [Add 3D Tiles, 3D objects and models using Three.js](https://maplibre.org/maplibre-gl-js/docs/examples/add-3d-tiles-3d-objects-and-models-using-threejs/)
+* @see [Add a simple custom layer on a globe](https://maplibre.org/maplibre-gl-js/docs/examples/add-a-simple-custom-layer-on-a-globe/)
+*/
+var MercatorCoordinate = class MercatorCoordinate {
+	/**
+	* @param x - The x component of the position.
+	* @param y - The y component of the position.
+	* @param z - The z component of the position.
+	*/
+	constructor(x, y, z = 0) {
+		this.x = +x;
+		this.y = +y;
+		this.z = +z;
+	}
+	/**
+	* Project a `LngLat` to a `MercatorCoordinate`.
+	*
+	* @param lngLatLike - The location to project.
+	* @param altitude - The altitude in meters of the position.
+	* @returns The projected mercator coordinate.
+	* @example
+	* ```ts
+	* let coord = MercatorCoordinate.fromLngLat({ lng: 0, lat: 0}, 0);
+	* coord; // MercatorCoordinate(0.5, 0.5, 0)
+	* ```
+	*/
+	static fromLngLat(lngLatLike, altitude = 0) {
+		const lngLat = LngLat.convert(lngLatLike);
+		return new MercatorCoordinate(mercatorXfromLng(lngLat.lng), mercatorYfromLat(lngLat.lat), mercatorZfromAltitude(altitude, lngLat.lat));
+	}
+	/**
+	* Returns the `LngLat` for the coordinate.
+	*
+	* @returns The `LngLat` object.
+	* @example
+	* ```ts
+	* let coord = new MercatorCoordinate(0.5, 0.5, 0);
+	* let lngLat = coord.toLngLat(); // LngLat(0, 0)
+	* ```
+	*/
+	toLngLat() {
+		return new LngLat(lngFromMercatorX(this.x), latFromMercatorY(this.y));
+	}
+	/**
+	* Returns the altitude in meters of the coordinate.
+	*
+	* @returns The altitude in meters.
+	* @example
+	* ```ts
+	* let coord = new MercatorCoordinate(0, 0, 0.02);
+	* coord.toAltitude(); // 6914.281956295339
+	* ```
+	*/
+	toAltitude() {
+		return altitudeFromMercatorZ(this.z, this.y);
+	}
+	/**
+	* Returns the distance of 1 meter in `MercatorCoordinate` units at this latitude.
+	*
+	* For coordinates in real world units using meters, this naturally provides the scale
+	* to transform into `MercatorCoordinate`s.
+	*
+	* @returns Distance of 1 meter in `MercatorCoordinate` units.
+	*/
+	meterInMercatorCoordinateUnits() {
+		return 1 / earthCircumference * mercatorScale(latFromMercatorY(this.y));
+	}
+};
+/**
+* @internal
+* The Web Mercator world mapping used by the mercator, globe, and vertical-perspective projections.
+* `metersPerWorldUnit` is the inverse of `MercatorCoordinate.meterInMercatorCoordinateUnits`.
+* Lives next to the mercator functions it calls so they stay module-local on the camera paths.
+*/
+var MercatorWorldCoordinateHelper$1 = class {
+	constructor() {
+		this.name = "mercator";
+		this.wraps = true;
+		this.tileMatrixSet = mercatorTileMatrixSet;
+	}
+	worldFromLngLat(lng, lat, altitude) {
+		return new MercatorCoordinate(mercatorXfromLng(lng), mercatorYfromLat(lat), altitude === void 0 ? 0 : mercatorZfromAltitude(altitude, lat));
+	}
+	lngLatFromWorld(x, y) {
+		return new LngLat(lngFromMercatorX(x), latFromMercatorY(y));
+	}
+	hasLngLat(_x, _y) {
+		return true;
+	}
+	metersPerWorldUnit(_x, y) {
+		return 1 / (1 / earthCircumference * mercatorScale(latFromMercatorY(y)));
+	}
+	worldZFromAltitude(altitude, lngLat) {
+		return mercatorZfromAltitude(altitude, lngLat.lat);
+	}
+};
+/**
+* @internal
+* The one mercator world mapping: it holds no state, so every mercator-based camera shares this instance.
+*/
+const mercatorWorldCoordinateHelper$1 = new MercatorWorldCoordinateHelper$1();
+// src/util/world_bounds.ts
+/**
+* Returns true if a given tile zoom (Z), X, and Y are in the bounds of the world.
+* Zoom bounds are the minimum zoom (inclusive) through the maximum zoom (inclusive).
+* X and Y bounds are 0 (inclusive) to their respective zoom-dependent maxima (exclusive).
+*
+* @param zoom - the tile zoom (Z)
+* @param x - the tile X
+* @param y - the tile Y
+* @returns `true` if a given tile zoom, X, and Y are in the bounds of the world.
+*/
+function isInBoundsForTileZoomXY(zoom, x, y) {
+	return !(zoom < 0 || zoom > 25 || y < 0 || y >= Math.pow(2, zoom) || x < 0 || x >= Math.pow(2, zoom));
+}
+// src/tile/tile_id.ts
+/**
+* A canonical way to define a tile ID
+*/
+var CanonicalTileID = class {
+	constructor(z, x, y) {
+		if (!isInBoundsForTileZoomXY(z, x, y)) throw new Error(`x=${x}, y=${y}, z=${z} outside of bounds. 0<=x<${Math.pow(2, z)}, 0<=y<${Math.pow(2, z)} 0<=z<=25 `);
+		this.z = z;
+		this.x = x;
+		this.y = y;
+		this.key = calculateTileKey(0, z, z, x, y);
+	}
+	equals(id) {
+		return this.z === id.z && this.x === id.x && this.y === id.y;
+	}
+	/**
+	* given a list of urls, choose a url template and return a tile URL
+	* @param tileMatrixSet - the tile grid the `{bbox}` token is expressed in, the map projection's; optional only because
+	* the style spec's `ICanonicalTileID.url` has three parameters, and absent means the EPSG:3857 grid of `{bbox-epsg-3857}`
+	*/
+	url(urls, pixelRatio, scheme, tileMatrixSet = mercatorTileMatrixSet) {
+		const quadkey = getQuadkey(this.z, this.x, this.y);
+		return urls[(this.x + this.y) % urls.length].replace(/{prefix}/g, (this.x % 16).toString(16) + (this.y % 16).toString(16)).replace(/{z}/g, String(this.z)).replace(/{x}/g, String(this.x)).replace(/{y}/g, String(scheme === "tms" ? Math.pow(2, this.z) - this.y - 1 : this.y)).replace(/{ratio}/g, pixelRatio > 1 ? "@2x" : "").replace(/{quadkey}/g, quadkey).replace(/{bbox-epsg-3857}/g, () => getTileBBox(this.x, this.y, this.z, mercatorTileMatrixSet)).replace(/{bbox}/g, () => getTileBBox(this.x, this.y, this.z, tileMatrixSet));
+	}
+	isChildOf(parent) {
+		const dz = this.z - parent.z;
+		return dz > 0 && parent.x === this.x >> dz && parent.y === this.y >> dz;
+	}
+	getTilePoint(coord) {
+		const tilesAtZoom = Math.pow(2, this.z);
+		return new Point((coord.x * tilesAtZoom - this.x) * EXTENT$1, (coord.y * tilesAtZoom - this.y) * EXTENT$1);
+	}
+	toString() {
+		return `${this.z}/${this.x}/${this.y}`;
+	}
+};
+/**
+* @internal
+* An unwrapped tile identifier
+*/
+var UnwrappedTileID = class {
+	constructor(wrap, canonical) {
+		this.wrap = wrap;
+		this.canonical = canonical;
+		this.key = calculateTileKey(wrap, canonical.z, canonical.z, canonical.x, canonical.y);
+	}
+};
+/**
+* An overscaled tile identifier
+*/
+var OverscaledTileID = class OverscaledTileID {
+	constructor(overscaledZ, wrap, z, x, y) {
+		this.terrainRttPosMatrix32f = null;
+		if (overscaledZ < z) throw new Error(`overscaledZ should be >= z; overscaledZ = ${overscaledZ}; z = ${z}`);
+		this.overscaledZ = overscaledZ;
+		this.wrap = wrap;
+		this.canonical = new CanonicalTileID(z, +x, +y);
+		this.key = calculateTileKey(wrap, overscaledZ, z, x, y);
+	}
+	clone() {
+		return new OverscaledTileID(this.overscaledZ, this.wrap, this.canonical.z, this.canonical.x, this.canonical.y);
+	}
+	equals(id) {
+		return this.overscaledZ === id.overscaledZ && this.wrap === id.wrap && this.canonical.equals(id.canonical);
+	}
+	/**
+	* Returns a new `OverscaledTileID` representing the tile at the target zoom level.
+	* When targetZ is greater than the current canonical z, the canonical coordinates are unchanged.
+	* When targetZ is less than the current canonical z, the canonical coordinates are updated.
+	* @param targetZ - the zoom level to scale to. Must be less than or equal to this.overscaledZ
+	* @returns a new OverscaledTileID representing the tile at the target zoom level
+	* @throws if targetZ is greater than this.overscaledZ
+	*/
+	scaledTo(targetZ) {
+		if (targetZ > this.overscaledZ) throw new Error(`targetZ > this.overscaledZ; targetZ = ${targetZ}; overscaledZ = ${this.overscaledZ}`);
+		const zDifference = this.canonical.z - targetZ;
+		if (targetZ > this.canonical.z) return new OverscaledTileID(targetZ, this.wrap, this.canonical.z, this.canonical.x, this.canonical.y);
+		else return new OverscaledTileID(targetZ, this.wrap, targetZ, this.canonical.x >> zDifference, this.canonical.y >> zDifference);
+	}
+	isOverscaled() {
+		return this.overscaledZ > this.canonical.z;
+	}
+	calculateScaledKey(targetZ, withWrap) {
+		if (targetZ > this.overscaledZ) throw new Error(`targetZ > this.overscaledZ; targetZ = ${targetZ}; overscaledZ = ${this.overscaledZ}`);
+		const zDifference = this.canonical.z - targetZ;
+		if (targetZ > this.canonical.z) return calculateTileKey(this.wrap * +withWrap, targetZ, this.canonical.z, this.canonical.x, this.canonical.y);
+		else return calculateTileKey(this.wrap * +withWrap, targetZ, targetZ, this.canonical.x >> zDifference, this.canonical.y >> zDifference);
+	}
+	isChildOf(parent) {
+		if (parent.wrap !== this.wrap) return false;
+		if (this.overscaledZ - parent.overscaledZ <= 0) return false;
+		if (parent.overscaledZ === 0) return this.overscaledZ > 0;
+		const dz = this.canonical.z - parent.canonical.z;
+		if (dz < 0) return false;
+		return parent.canonical.x === this.canonical.x >> dz && parent.canonical.y === this.canonical.y >> dz;
+	}
+	children(sourceMaxZoom) {
+		if (this.overscaledZ >= sourceMaxZoom) return [new OverscaledTileID(this.overscaledZ + 1, this.wrap, this.canonical.z, this.canonical.x, this.canonical.y)];
+		const z = this.canonical.z + 1;
+		const x = this.canonical.x * 2;
+		const y = this.canonical.y * 2;
+		return [
+			new OverscaledTileID(z, this.wrap, z, x, y),
+			new OverscaledTileID(z, this.wrap, z, x + 1, y),
+			new OverscaledTileID(z, this.wrap, z, x, y + 1),
+			new OverscaledTileID(z, this.wrap, z, x + 1, y + 1)
+		];
+	}
+	isLessThan(rhs) {
+		if (this.wrap < rhs.wrap) return true;
+		if (this.wrap > rhs.wrap) return false;
+		if (this.overscaledZ < rhs.overscaledZ) return true;
+		if (this.overscaledZ > rhs.overscaledZ) return false;
+		if (this.canonical.x < rhs.canonical.x) return true;
+		if (this.canonical.x > rhs.canonical.x) return false;
+		return this.canonical.y < rhs.canonical.y;
+	}
+	wrapped() {
+		return new OverscaledTileID(this.overscaledZ, 0, this.canonical.z, this.canonical.x, this.canonical.y);
+	}
+	unwrapTo(wrap) {
+		return new OverscaledTileID(this.overscaledZ, wrap, this.canonical.z, this.canonical.x, this.canonical.y);
+	}
+	overscaleFactor() {
+		return Math.pow(2, this.overscaledZ - this.canonical.z);
+	}
+	toUnwrapped() {
+		return new UnwrappedTileID(this.wrap, this.canonical);
+	}
+	toString() {
+		return `${this.overscaledZ}/${this.canonical.x}/${this.canonical.y}`;
+	}
+	getTilePoint(coord) {
+		return this.canonical.getTilePoint(new MercatorCoordinate(coord.x - this.wrap, coord.y));
+	}
+	/**
+	* Maps tile-local coordinates that may fall outside the `[0, extent)` range
+	* to the correct neighbor tile and the corresponding in-tile position.
+	*
+	* Coordinates can exceed tile bounds when geometry (e.g. symbol labels along
+	* lines) extends across tile edges. This method resolves such coordinates to
+	* the appropriate adjacent tile, wrapping horizontally across world boundaries
+	* and returning `null` when the target falls beyond the polar tile-grid limits.
+	*
+	* When the coordinates are already in bounds, the original tile ID is returned.
+	*
+	* @param x - x coordinate relative to this tile, may be outside `[0, extent)`
+	* @param y - y coordinate relative to this tile, may be outside `[0, extent)`
+	* @param extent - tile coordinate extent, default {@link EXTENT}
+	* @returns the resolved tile ID and in-tile coordinates, or `null` if the
+	*          target is beyond the tile grid (e.g. past the poles)
+	*/
+	normalizeCoordinates(x, y, extent = EXTENT$1) {
+		if (x >= 0 && x < extent && y >= 0 && y < extent) return {
+			tileID: this,
+			x,
+			y
+		};
+		const tileOffsetX = Math.floor(x / extent);
+		const tileOffsetY = Math.floor(y / extent);
+		const newX = x - tileOffsetX * extent;
+		const newY = y - tileOffsetY * extent;
+		const z = this.canonical.z;
+		const dim = 1 << z;
+		const newCanonicalY = this.canonical.y + tileOffsetY;
+		if (newCanonicalY < 0 || newCanonicalY >= dim) return null;
+		let newCanonicalX = this.canonical.x + tileOffsetX;
+		let newWrap = this.wrap;
+		if (newCanonicalX < 0) {
+			newWrap -= Math.ceil(-newCanonicalX / dim);
+			newCanonicalX = (newCanonicalX % dim + dim) % dim;
+		} else if (newCanonicalX >= dim) {
+			newWrap += Math.floor(newCanonicalX / dim);
+			newCanonicalX = newCanonicalX % dim;
+		}
+		return {
+			tileID: new OverscaledTileID(this.overscaledZ, newWrap, z, newCanonicalX, newCanonicalY),
+			x: newX,
+			y: newY
+		};
+	}
+};
+function calculateTileKey(wrap, overscaledZ, z, x, y) {
+	wrap *= 2;
+	if (wrap < 0) wrap = wrap * -1 - 1;
+	const dim = 1 << z;
+	return (dim * dim * wrap + dim * y + x).toString(36) + z.toString(36) + overscaledZ.toString(36);
+}
+/**
+* Builds the `{bbox}` and `{bbox-epsg-3857}` tokens used in WMS tile URLs: the tile's bounding box in the tile matrix set's
+* CRS units as a `minX,minY,maxX,maxY` string, y up.
+*
+* The EPSG:3857 form of this formula was inlined from the archived \@mapbox/whoots-js (ISC, Copyright (c) 2017 Mapbox).
+*/
+function getTileBBox(x, y, z, tileMatrixSet) {
+	const tilesAtZoom = Math.pow(2, z);
+	const tileExtent = tileMatrixSet.extentAtZoom0 / tilesAtZoom;
+	const [gridMinX, gridMaxY] = tileMatrixSet.origin;
+	const gridMinY = gridMaxY - tileMatrixSet.extentAtZoom0;
+	const rowFromBottom = tilesAtZoom - y - 1;
+	return `${gridMinX + x * tileExtent},${gridMinY + rowFromBottom * tileExtent},${gridMinX + (x + 1) * tileExtent},${gridMinY + (rowFromBottom + 1) * tileExtent}`;
+}
+function getQuadkey(z, x, y) {
+	let quadkey = "";
+	for (let i = z; i > 0; i--) {
+		const mask = 1 << i - 1;
+		quadkey += (x & mask ? 1 : 0) + (y & mask ? 2 : 0);
+	}
+	return quadkey;
+}
+register("CanonicalTileID", CanonicalTileID);
+register("OverscaledTileID", OverscaledTileID, { omit: ["terrainRttPosMatrix32f"] });
+/**
+* Returns mercator coordinates in range 0..1 for given coordinates inside a specified tile.
+* @param inTileX - X coordinate in tile units - range [0..EXTENT].
+* @param inTileY - Y coordinate in tile units - range [0..EXTENT].
+* @param canonicalTileID - Tile canonical ID - mercator X, Y and zoom.
+* @returns Mercator coordinates of the specified point in range [0..1].
+*/
+function tileCoordinatesToMercatorCoordinates(inTileX, inTileY, canonicalTileID) {
+	const scale = 1 / (1 << canonicalTileID.z);
+	return new MercatorCoordinate(inTileX / EXTENT$1 * scale + canonicalTileID.x * scale, inTileY / EXTENT$1 * scale + canonicalTileID.y * scale);
+}
+/**
+* Returns LngLat for given in-tile coordinates and tile ID.
+* @param inTileX - X coordinate in tile units - range [0..EXTENT].
+* @param inTileY - Y coordinate in tile units - range [0..EXTENT].
+* @param canonicalTileID - Tile canonical ID - mercator X, Y and zoom.
+*/
+function tileCoordinatesToLocation(inTileX, inTileY, canonicalTileID) {
+	return tileCoordinatesToMercatorCoordinates(inTileX, inTileY, canonicalTileID).toLngLat();
+}
+function calculateTileMatrix(unwrappedTileID, worldSize) {
+	const canonical = unwrappedTileID.canonical;
+	const scale = worldSize / zoomScale(canonical.z);
+	const unwrappedX = canonical.x + Math.pow(2, canonical.z) * unwrappedTileID.wrap;
+	const worldMatrix = /* @__PURE__ */ new Float64Array(16);
+	identity$2(worldMatrix);
+	translate$2(worldMatrix, worldMatrix, [
+		unwrappedX * scale,
+		canonical.y * scale,
+		0
+	]);
+	scale$5(worldMatrix, worldMatrix, [
+		scale / EXTENT$1,
+		scale / EXTENT$1,
+		1
+	]);
+	return worldMatrix;
+}
+/**
+* Transforms the x and y of a point by a matrix, faster than `vec4.transformMat4` where neither the z output nor a w
+* input other than 1 is needed, as in line label layout. Writes x, y and w; leaves z as it was.
+*/
+function xyTransformMat4(out, a, m) {
+	const x = a[0], y = a[1];
+	out[0] = m[0] * x + m[4] * y + m[12];
+	out[1] = m[1] * x + m[5] * y + m[13];
+	out[3] = m[3] * x + m[7] * y + m[15];
+	return out;
+}
+// src/camera/mercator_camera_math.ts
+/**
+* The tile matrices computed for each projected camera, kept for as long as it is. Nothing writes into a projected
+* camera, and every change of the camera projects a new one, so they never go stale.
+*/
+const matrixCaches = /* @__PURE__ */ new WeakMap();
+/** @internal The tile matrices computed for a projected camera, see {@link matrixCaches}. */
+function getMatrixCache(projectedCamera) {
+	let cache = matrixCaches.get(projectedCamera);
+	if (!cache) {
+		cache = {
+			posMatrices: /* @__PURE__ */ new Map(),
+			alignedPosMatrices: /* @__PURE__ */ new Map(),
+			fogMatrices: /* @__PURE__ */ new Map()
+		};
+		matrixCaches.set(projectedCamera, cache);
+	}
+	return cache;
+}
+function calculatePosMatrix(projectedCamera, tileID, aligned = false, useFloat32 = false) {
+	const posMatrixKey = tileID.key ?? calculateTileKey(tileID.wrap, tileID.canonical.z, tileID.canonical.z, tileID.canonical.x, tileID.canonical.y);
+	const cache = aligned ? getMatrixCache(projectedCamera).alignedPosMatrices : getMatrixCache(projectedCamera).posMatrices;
+	if (cache.has(posMatrixKey)) {
+		const matrices = cache.get(posMatrixKey);
+		return useFloat32 ? matrices.f32 : matrices.f64;
+	}
+	const tileMatrix = calculateTileMatrix(tileID, projectedCamera.worldSize);
+	multiply$6(tileMatrix, aligned ? projectedCamera.alignedModelViewProjectionMatrix : projectedCamera.modelViewProjectionMatrix, tileMatrix);
+	const matrices = {
+		f64: tileMatrix,
+		f32: new Float32Array(tileMatrix)
+	};
+	cache.set(posMatrixKey, matrices);
+	return useFloat32 ? matrices.f32 : matrices.f64;
+}
+/** @internal Projects a tile point on the Mercator plane, using the 2D transform when elevation is omitted. */
+function projectMercatorTileCoordinates(projectedCamera, x, y, unwrappedTileID, elevation) {
+	const matrix = calculatePosMatrix(projectedCamera, unwrappedTileID);
+	const pos = [
+		x,
+		y,
+		elevation ?? 0,
+		1
+	];
+	if (elevation != null) transformMat4$1(pos, pos, matrix);
+	else xyTransformMat4(pos, pos, matrix);
+	const w = pos[3];
+	return {
+		point: new Point(pos[0] / w, pos[1] / w),
+		signedDistanceFromCamera: w,
+		isOccluded: false
+	};
+}
+/**
+* Projects a point within a tile to the surface of the unit sphere globe.
+* @param inTileX - X coordinate inside the tile in range [0 .. 8192].
+* @param inTileY - Y coordinate inside the tile in range [0 .. 8192].
+* @param tileIdX - Tile's X coordinate in range [0 .. 2^zoom - 1].
+* @param tileIdY - Tile's Y coordinate in range [0 .. 2^zoom - 1].
+* @param tileIdZ - Tile's zoom.
+* @returns A 3D vector - coordinates of the projected point on a unit sphere.
+*/
+function projectTileCoordinatesToSphere(inTileX, inTileY, tileIdX, tileIdY, tileIdZ) {
+	const scale = 1 / (1 << tileIdZ);
+	const mercatorX = inTileX / EXTENT$1 * scale + tileIdX * scale;
+	const mercatorY = inTileY / EXTENT$1 * scale + tileIdY * scale;
+	const sphericalX = mod(mercatorX * Math.PI * 2 + Math.PI, Math.PI * 2);
+	const sphericalY = 2 * Math.atan(Math.exp(Math.PI - mercatorY * Math.PI * 2)) - Math.PI * .5;
+	const len = Math.cos(sphericalY);
+	const vec = /* @__PURE__ */ new Float64Array(3);
+	vec[0] = Math.sin(sphericalX) * len;
+	vec[1] = Math.sin(sphericalY);
+	vec[2] = Math.cos(sphericalX) * len;
+	return vec;
+}
+/** Returns the distance from the center of the globe to a point `elevation` meters above sea level, in globe radii. */
+function radiusAtElevation(elevation) {
+	return 1 + elevation / earthRadius;
+}
+/**
+* The elevation of the sphere the horizon and the lines of sight are worked out on: sea level, or the center's
+* elevation where that is lower, since a camera looking at such a center may itself be below sea level.
+*/
+function globeSurfaceElevation(centerElevation) {
+	return Math.min(0, centerElevation);
+}
+/** The radius of the sphere at {@link globeSurfaceElevation}, in globe radii. */
+function globeSurfaceRadius(centerElevation) {
+	return radiusAtElevation(globeSurfaceElevation(centerElevation));
+}
+/**
+* True when the segment from the camera to the given point, both in unit-globe coordinates, passes through the planet.
+*/
+function isLineOfSightBlocked(projectedCamera, x, y, z) {
+	const cam = projectedCamera.cameraPosition;
+	const dx = x - cam[0];
+	const dy = y - cam[1];
+	const dz = z - cam[2];
+	const lengthSq = dx * dx + dy * dy + dz * dz;
+	if (lengthSq === 0) return false;
+	const t = clamp$2(-(cam[0] * dx + cam[1] * dy + cam[2] * dz) / lengthSq, 0, 1);
+	const cx = cam[0] + t * dx;
+	const cy = cam[1] + t * dy;
+	const cz = cam[2] + t * dz;
+	const radius = globeSurfaceRadius(projectedCamera.elevation);
+	return cx * cx + cy * cy + cz * cz < radius * radius;
+}
+createIdentityMat4f32();
+/** @internal Projects a tile point on the globe and checks whether the planet hides it from the camera. */
+function projectVerticalPerspectiveTileCoordinates(projectedCamera, x, y, unwrappedTileID, elevation) {
+	const canonical = unwrappedTileID.canonical;
+	const spherePos = projectTileCoordinatesToSphere(x, y, canonical.x, canonical.y, canonical.z);
+	const vectorMultiplier = radiusAtElevation(elevation ?? 0);
+	const elevatedX = spherePos[0] * vectorMultiplier;
+	const elevatedY = spherePos[1] * vectorMultiplier;
+	const elevatedZ = spherePos[2] * vectorMultiplier;
+	const pos = [
+		elevatedX,
+		elevatedY,
+		elevatedZ,
+		1
+	];
+	transformMat4$1(pos, pos, projectedCamera.modelViewProjectionMatrix);
+	let isOccluded;
+	if (vectorMultiplier <= 1) {
+		const plane = projectedCamera.clippingPlane;
+		isOccluded = plane[0] * spherePos[0] + plane[1] * spherePos[1] + plane[2] * spherePos[2] + plane[3] < 0;
+	} else isOccluded = isLineOfSightBlocked(projectedCamera, elevatedX, elevatedY, elevatedZ);
+	return {
+		point: new Point(pos[0] / pos[3], pos[1] / pos[3]),
+		signedDistanceFromCamera: pos[3],
+		isOccluded
+	};
+}
+// src/style/query_utils.ts
+function getMaximumPaintValue(property, layer, buffers) {
+	const value = layer.paint.get(property).value;
+	if (value.kind === "constant") return value.value;
+	else return buffers.programConfigurations.get(layer.id).getMaxValue(property);
+}
+function translateDistance(translate) {
+	return Math.sqrt(translate[0] * translate[0] + translate[1] * translate[1]);
+}
+/**
+* @internal
+* Translates a geometry by a certain pixels in tile coordinates
+* @param queryGeometry - The geometry to translate in tile coordinates
+* @param translate - The translation in pixels
+* @param translateAnchor - The anchor of the translation
+* @param bearing - The bearing of the map
+* @param pixelsToTileUnits - The scale factor from pixels to tile units
+* @returns the translated geometry in tile coordinates
+*/
+function translate(queryGeometry, translate, translateAnchor, bearing, pixelsToTileUnits) {
+	if (!translate[0] && !translate[1]) return queryGeometry;
+	const pt = Point.convert(translate)._mult(pixelsToTileUnits);
+	if (translateAnchor === "viewport") pt._rotate(-bearing);
+	const translated = [];
+	for (const point of queryGeometry) translated.push(point.sub(pt));
+	return translated;
+}
+/**
+* Filter out consecutive duplicate points from a line
+*/
+function _stripDuplicates(ring) {
+	const filteredRing = [];
+	for (let index = 0; index < ring.length; index++) {
+		const point = ring[index];
+		const prevPoint = filteredRing.at(-1);
+		if (index === 0 || prevPoint && !point.equals(prevPoint)) filteredRing.push(point);
+	}
+	return filteredRing;
+}
+function offsetLine(rings, offset) {
+	const newRings = [];
+	for (const rawRing of rings) {
+		const ring = _stripDuplicates(rawRing);
+		const newRing = [];
+		for (let index = 0; index < ring.length; index++) {
+			const point = ring[index];
+			const prevPoint = ring[index - 1];
+			const nextPoint = ring[index + 1];
+			const unitNormalAB = index === 0 ? new Point(0, 0) : point.sub(prevPoint)._unit()._perp();
+			const unitNormalBC = index === ring.length - 1 ? new Point(0, 0) : nextPoint.sub(point)._unit()._perp();
+			const bisectorDir = unitNormalAB._add(unitNormalBC)._unit();
+			const cosHalfAngle = bisectorDir.x * unitNormalBC.x + bisectorDir.y * unitNormalBC.y;
+			if (cosHalfAngle !== 0) bisectorDir._mult(1 / cosHalfAngle);
+			newRing.push(bisectorDir._mult(offset)._add(point));
+		}
+		newRings.push(newRing);
+	}
+	return newRings;
+}
+/** Projects a query point with the projection currently drawn, including the globe's switch to Mercator. */
+function projectTileCoordinates(projectedCamera, x, y, unwrappedTileID, elevation) {
+	const camera = renderedProjectedCamera(projectedCamera);
+	return camera.projection === "mercator" ? projectMercatorTileCoordinates(camera, x, y, unwrappedTileID, elevation) : projectVerticalPerspectiveTileCoordinates(camera, x, y, unwrappedTileID, elevation);
+}
+function intersectionTestMapMap({ queryGeometry, size }, point) {
+	return polygonIntersectsBufferedPoint(queryGeometry, point, size);
+}
+function intersectionTestMapViewport({ queryGeometry, size, projectedCamera, unwrappedTileID, getElevation }, point) {
+	return polygonIntersectsBufferedPoint(queryGeometry, point, size * (projectPoint$1(point, projectedCamera, unwrappedTileID, getElevation).signedDistanceFromCamera / projectedCamera.cameraToCenterDistance));
+}
+function intersectionTestViewportMap({ queryGeometry, size, projectedCamera, unwrappedTileID, getElevation }, point) {
+	const projection = projectPoint$1(point, projectedCamera, unwrappedTileID, getElevation);
+	const adjustedSize = size * (projectedCamera.cameraToCenterDistance / projection.signedDistanceFromCamera);
+	return polygonIntersectsBufferedPoint(queryGeometry, toScreenPoint(projection.point, projectedCamera), adjustedSize);
+}
+function intersectionTestViewportViewport({ queryGeometry, size, projectedCamera, unwrappedTileID, getElevation }, point) {
+	return polygonIntersectsBufferedPoint(queryGeometry, toScreenPoint(projectPoint$1(point, projectedCamera, unwrappedTileID, getElevation).point, projectedCamera), size);
+}
+function circleIntersection(params, geometry) {
+	const { pitchAlignment = "map", pitchScale = "map" } = params;
+	const intersectionTest = pitchAlignment === "map" ? pitchScale === "map" ? intersectionTestMapMap : intersectionTestMapViewport : pitchScale === "map" ? intersectionTestViewportMap : intersectionTestViewportViewport;
+	for (const ring of geometry) for (const point of ring) if (intersectionTest(params, point)) return true;
+	return false;
+}
+function projectPoint$1(point, projectedCamera, unwrappedTileID, getElevation) {
+	return projectTileCoordinates(projectedCamera, point.x, point.y, unwrappedTileID, getElevation?.(point.x, point.y));
+}
+function toScreenPoint(clipPoint, projectedCamera) {
+	return new Point((clipPoint.x * .5 + .5) * projectedCamera.width, (-clipPoint.y * .5 + .5) * projectedCamera.height);
+}
+function projectQueryGeometry(queryGeometry, projectedCamera, unwrappedTileID, getElevation) {
+	return queryGeometry.map((point) => {
+		return toScreenPoint(projectPoint$1(point, projectedCamera, unwrappedTileID, getElevation).point, projectedCamera);
+	});
+}
+// src/style/style_layer/circle_style_layer_properties.g.ts
+let layout$9;
+const getLayout$5 = () => layout$9 = layout$9 || new Properties({ "circle-sort-key": new DataDrivenProperty(latest["layout_circle"]["circle-sort-key"], "circle-sort-key") });
+let paint$5;
+const getPaint$5 = () => paint$5 = paint$5 || new Properties({
+	"circle-radius": new DataDrivenProperty(latest["paint_circle"]["circle-radius"], "circle-radius"),
+	"circle-color": new DataDrivenProperty(latest["paint_circle"]["circle-color"], "circle-color"),
+	"circle-blur": new DataDrivenProperty(latest["paint_circle"]["circle-blur"], "circle-blur"),
+	"circle-opacity": new DataDrivenProperty(latest["paint_circle"]["circle-opacity"], "circle-opacity"),
+	"circle-translate": new DataConstantProperty(latest["paint_circle"]["circle-translate"], "circle-translate"),
+	"circle-translate-anchor": new DataConstantProperty(latest["paint_circle"]["circle-translate-anchor"], "circle-translate-anchor"),
+	"circle-pitch-scale": new DataConstantProperty(latest["paint_circle"]["circle-pitch-scale"], "circle-pitch-scale"),
+	"circle-pitch-alignment": new DataConstantProperty(latest["paint_circle"]["circle-pitch-alignment"], "circle-pitch-alignment"),
+	"circle-stroke-width": new DataDrivenProperty(latest["paint_circle"]["circle-stroke-width"], "circle-stroke-width"),
+	"circle-stroke-color": new DataDrivenProperty(latest["paint_circle"]["circle-stroke-color"], "circle-stroke-color"),
+	"circle-stroke-opacity": new DataDrivenProperty(latest["paint_circle"]["circle-stroke-opacity"], "circle-stroke-opacity")
+});
+var circle_style_layer_properties_g_default = {
+	get paint() {
+		return getPaint$5();
+	},
+	get layout() {
+		return getLayout$5();
+	}
+};
+/**
+* A style layer that defines a circle
+*/
+var CircleStyleLayer = class extends StyleLayer {
+	constructor(layer, globalState) {
+		super(layer, circle_style_layer_properties_g_default, globalState);
+	}
+	queryRadius(bucket) {
+		const circleBucket = bucket;
+		return getMaximumPaintValue("circle-radius", this, circleBucket) + getMaximumPaintValue("circle-stroke-width", this, circleBucket) + translateDistance(this.paint.get("circle-translate"));
+	}
+	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
+		const translatedPolygon = translate(queryGeometry, this.paint.get("circle-translate"), this.paint.get("circle-translate-anchor"), -projectedCamera.bearingInRadians, pixelsToTileUnits);
+		const size = this.paint.get("circle-radius").evaluate(feature, featureState) + this.paint.get("circle-stroke-width").evaluate(feature, featureState);
+		const pitchScale = this.paint.get("circle-pitch-scale");
+		const pitchAlignment = this.paint.get("circle-pitch-alignment");
+		let transformedPolygon;
+		let transformedSize;
+		if (pitchAlignment === "map") {
+			transformedPolygon = translatedPolygon;
+			transformedSize = size * pixelsToTileUnits;
+		} else {
+			transformedPolygon = projectQueryGeometry(translatedPolygon, projectedCamera, unwrappedTileID, getElevation);
+			transformedSize = size;
+		}
+		return circleIntersection({
+			queryGeometry: transformedPolygon,
+			size: transformedSize,
+			projectedCamera,
+			unwrappedTileID,
+			getElevation,
+			pitchAlignment,
+			pitchScale
+		}, geometry);
+	}
+};
+// src/style/style_layer/fill_style_layer_properties.g.ts
+let layout$8;
+const getLayout$4 = () => layout$8 = layout$8 || new Properties({ "fill-sort-key": new DataDrivenProperty(latest["layout_fill"]["fill-sort-key"], "fill-sort-key") });
+let paint$4;
+const getPaint$4 = () => paint$4 = paint$4 || new Properties({
+	"fill-antialias": new DataConstantProperty(latest["paint_fill"]["fill-antialias"], "fill-antialias"),
+	"fill-opacity": new DataDrivenProperty(latest["paint_fill"]["fill-opacity"], "fill-opacity"),
+	"fill-layer-opacity": new DataConstantProperty(latest["paint_fill"]["fill-layer-opacity"], "fill-layer-opacity"),
+	"fill-layer-blend": new DataConstantProperty(latest["paint_fill"]["fill-layer-blend"], "fill-layer-blend"),
+	"fill-color": new DataDrivenProperty(latest["paint_fill"]["fill-color"], "fill-color"),
+	"fill-outline-color": new DataDrivenProperty(latest["paint_fill"]["fill-outline-color"], "fill-outline-color"),
+	"fill-translate": new DataConstantProperty(latest["paint_fill"]["fill-translate"], "fill-translate"),
+	"fill-translate-anchor": new DataConstantProperty(latest["paint_fill"]["fill-translate-anchor"], "fill-translate-anchor"),
+	"fill-pattern": new CrossFadedDataDrivenProperty(latest["paint_fill"]["fill-pattern"], "fill-pattern"),
+	"fill-rounded-corner-distance": new DataConstantProperty(latest["paint_fill"]["fill-rounded-corner-distance"], "fill-rounded-corner-distance")
+});
+var fill_style_layer_properties_g_default = {
+	get paint() {
+		return getPaint$4();
+	},
+	get layout() {
+		return getLayout$4();
+	}
+};
+var FillStyleLayer = class extends StyleLayer {
+	constructor(layer, globalState) {
+		super(layer, fill_style_layer_properties_g_default, globalState);
+	}
+	recalculate(parameters, availableImages) {
+		super.recalculate(parameters, availableImages);
+		const outlineColor = this.paint._values["fill-outline-color"];
+		if (outlineColor.value.kind === "constant" && outlineColor.value.value === void 0) this.paint._values["fill-outline-color"] = this.paint._values["fill-color"];
+	}
+	/** Rebuilds the tiles when `fill-rounded-corner-distance` changes, since the bucket rounds the geometry by it. */
+	_paintPropertyRequiresRelayout(name) {
+		return name === "fill-rounded-corner-distance";
+	}
+	queryRadius() {
+		return translateDistance(this.paint.get("fill-translate"));
+	}
+	queryIntersectsFeature({ queryGeometry, geometry, projectedCamera, pixelsToTileUnits }) {
+		return polygonIntersectsMultiPolygon(translate(queryGeometry, this.paint.get("fill-translate"), this.paint.get("fill-translate-anchor"), -projectedCamera.bearingInRadians, pixelsToTileUnits), geometry);
+	}
+	isTileClipped() {
+		return true;
 	}
 };
 // src/util/struct_array.ts
@@ -14433,15 +15331,24 @@ var CollisionBoxLayoutArray = class extends StructArrayLayout2i2i2i12 {};
 var CollisionVertexArray = class extends StructArrayLayout2ub2f2i16 {};
 var TriangleIndexArray = class extends StructArrayLayout3ui6 {};
 var LineIndexArray = class extends StructArrayLayout2ui4 {};
-// src/data/bucket/circle_attributes.ts
-const layout$9 = createLayout([{
+// src/data/bucket/fill_extrusion_attributes.ts
+const layout$7 = createLayout([{
 	name: "a_pos",
 	components: 2,
 	type: "Int16"
+}, {
+	name: "a_normal_ed",
+	components: 4,
+	type: "Int16"
 }], 4);
-const members$6 = layout$9.members;
-layout$9.size;
-layout$9.alignment;
+const centroidAttributes = createLayout([{
+	name: "a_centroid",
+	components: 2,
+	type: "Int16"
+}], 4);
+const members$6 = layout$7.members;
+layout$7.size;
+layout$7.alignment;
 // src/data/segment.ts
 /**
 * @internal
@@ -15215,24 +16122,23 @@ var ProgramConfiguration = class {
 	getPaintVertexBuffers() {
 		return this._buffers;
 	}
-	getUniforms(context, locations) {
+	/** The program returns null for paint uniforms its shader does not use. */
+	getUniforms(createBinding) {
 		const uniforms = [];
 		for (const property in this.binders) {
 			const binder = this.binders[property];
-			if (binder instanceof ConstantBinder || binder instanceof CrossFadedConstantBinder || binder instanceof CompositeExpressionBinder) {
-				for (const name of binder.uniformNames) if (locations[name]) {
-					const binding = binder.getBinding(context, locations[name], name);
-					uniforms.push({
-						name,
-						property,
-						binding
-					});
-				}
+			if (binder instanceof ConstantBinder || binder instanceof CrossFadedConstantBinder || binder instanceof CompositeExpressionBinder) for (const name of binder.uniformNames) {
+				const binding = createBinding(binder, name);
+				if (binding) uniforms.push({
+					name,
+					property,
+					binding
+				});
 			}
 		}
 		return uniforms;
 	}
-	setUniforms(context, binderUniforms, properties, globals) {
+	setUniforms(binderUniforms, properties, globals) {
 		for (const { name, property, binding } of binderUniforms) this.binders[property].setUniform(binding, globals, properties.get(property), name);
 	}
 	updatePaintBuffers(crossfade) {
@@ -15367,6 +16273,1715 @@ register("CrossFadedDasharrayBinder", CrossFadedDasharrayBinder);
 register("CompositeExpressionBinder", CompositeExpressionBinder);
 register("ProgramConfiguration", ProgramConfiguration, { omit: ["_buffers"] });
 register("ProgramConfigurationSet", ProgramConfigurationSet);
+var FillExtrusionBucket = class {
+	constructor(options) {
+		this.zoom = options.zoom;
+		this.overscaling = options.overscaling;
+		this.layers = options.layers;
+		this.layerIds = this.layers.map((layer) => layer.id);
+		this.index = options.index;
+		this.layoutVertexArray = new FillExtrusionLayoutArray();
+		this.centroidVertexArray = new PosArray();
+		this.indexArray = new TriangleIndexArray();
+		this.programConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
+		this.segments = new SegmentVector();
+		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
+	}
+	update(states, vtLayer, imagePositions) {
+		if (!this.stateDependentLayers.length) return;
+		this.programConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, { imagePositions });
+	}
+	isEmpty() {
+		return this.layoutVertexArray.length === 0 && this.centroidVertexArray.length === 0;
+	}
+	uploadPending() {
+		return !this.uploaded || this.programConfigurations.needsUpload;
+	}
+	upload(context) {
+		if (!this.uploaded) {
+			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, members$6);
+			this.centroidVertexBuffer = context.createVertexBuffer(this.centroidVertexArray, centroidAttributes.members, true);
+			this.indexBuffer = context.createIndexBuffer(this.indexArray);
+		}
+		this.programConfigurations.upload(context);
+		this.uploaded = true;
+	}
+	destroy() {
+		if (!this.layoutVertexBuffer) return;
+		this.layoutVertexBuffer.destroy();
+		this.indexBuffer.destroy();
+		this.programConfigurations.destroy();
+		this.segments.destroy();
+		this.centroidVertexBuffer.destroy();
+	}
+};
+/**
+* The point, in tile coordinates, at which the terrain elevation that raises an extruded polygon is sampled: the
+* centroid of the vertices of the un-subdivided polygon, rounded down to whole tile units.
+* The renderer raises the whole polygon by the elevation at this point, so querying must use the same point.
+*/
+function getFillExtrusionPolygonCentroid(polygon) {
+	const centroid = {
+		x: 0,
+		y: 0,
+		sampleCount: 0
+	};
+	for (const ring of polygon) {
+		if (ring.length === 0) continue;
+		accumulatePointsToCentroid(centroid, ring);
+	}
+	if (centroid.sampleCount === 0) return {
+		x: 0,
+		y: 0
+	};
+	return {
+		x: Math.floor(centroid.x / centroid.sampleCount),
+		y: Math.floor(centroid.y / centroid.sampleCount)
+	};
+}
+/**
+* Accumulates geometry to centroid. Geometry can be either a polygon ring, a line string or a closed line string.
+* In case of a polygon ring or line ring, the last vertex is ignored if it is the same as the first vertex.
+*/
+function accumulatePointsToCentroid(centroid, geometry) {
+	for (let i = 0; i < geometry.length; i++) {
+		const p = geometry[i];
+		if (i === geometry.length - 1 && geometry[0].x === p.x && geometry[0].y === p.y) continue;
+		centroid.x += p.x;
+		centroid.y += p.y;
+		centroid.sampleCount++;
+	}
+}
+// src/style/style_layer/fill_extrusion_style_layer_properties.g.ts
+let layout$6;
+const getLayout$3 = () => layout$6 = layout$6 || new Properties({
+	"fill-extrusion-rounded-corner-distance": new DataConstantProperty(latest["layout_fill-extrusion"]["fill-extrusion-rounded-corner-distance"], "fill-extrusion-rounded-corner-distance"),
+	"fill-extrusion-roof-shape": new DataDrivenProperty(latest["layout_fill-extrusion"]["fill-extrusion-roof-shape"], "fill-extrusion-roof-shape"),
+	"fill-extrusion-roof-direction": new DataDrivenProperty(latest["layout_fill-extrusion"]["fill-extrusion-roof-direction"], "fill-extrusion-roof-direction")
+});
+let paint$3;
+const getPaint$3 = () => paint$3 = paint$3 || new Properties({
+	"fill-extrusion-opacity": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-opacity"], "fill-extrusion-opacity"),
+	"fill-extrusion-color": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-color"], "fill-extrusion-color"),
+	"fill-extrusion-roof-color": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-roof-color"], "fill-extrusion-roof-color"),
+	"fill-extrusion-roof-height": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-roof-height"], "fill-extrusion-roof-height"),
+	"fill-extrusion-translate": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-translate"], "fill-extrusion-translate"),
+	"fill-extrusion-translate-anchor": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-translate-anchor"], "fill-extrusion-translate-anchor"),
+	"fill-extrusion-pattern": new CrossFadedDataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-pattern"], "fill-extrusion-pattern"),
+	"fill-extrusion-height": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-height"], "fill-extrusion-height"),
+	"fill-extrusion-base": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-base"], "fill-extrusion-base"),
+	"fill-extrusion-vertical-gradient": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-vertical-gradient"], "fill-extrusion-vertical-gradient"),
+	"fill-extrusion-ambient-occlusion-wall-intensity": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-ambient-occlusion-wall-intensity"], "fill-extrusion-ambient-occlusion-wall-intensity"),
+	"fill-extrusion-ambient-occlusion-wall-radius": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-ambient-occlusion-wall-radius"], "fill-extrusion-ambient-occlusion-wall-radius"),
+	"fill-extrusion-ambient-occlusion-ground-intensity": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-ambient-occlusion-ground-intensity"], "fill-extrusion-ambient-occlusion-ground-intensity"),
+	"fill-extrusion-ambient-occlusion-ground-radius": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-ambient-occlusion-ground-radius"], "fill-extrusion-ambient-occlusion-ground-radius")
+});
+var fill_extrusion_style_layer_properties_g_default = {
+	get paint() {
+		return getPaint$3();
+	},
+	get layout() {
+		return getLayout$3();
+	}
+};
+var FillExtrusionStyleLayer = class extends StyleLayer {
+	constructor(layer, globalState) {
+		super(layer, fill_extrusion_style_layer_properties_g_default, globalState);
+	}
+	queryRadius() {
+		return translateDistance(this.paint.get("fill-extrusion-translate"));
+	}
+	is3D() {
+		return true;
+	}
+	/**
+	* Tests whether the query geometry intersects an extruded feature in clip space.
+	*
+	* When terrain is active, the query geometry was mapped onto the terrain surface and is projected
+	* back from that elevation to recover its screen position. Each polygon's base and height are
+	* clamped to ground level and raised by the terrain elevation at its centroid (with a 10 m
+	* basement for ground-level bases), matching `fill_extrusion.vertex.glsl`.
+	*/
+	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
+		const translatedPolygon = translate(queryGeometry, this.paint.get("fill-extrusion-translate"), this.paint.get("fill-extrusion-translate-anchor"), -projectedCamera.bearingInRadians, pixelsToTileUnits);
+		const height = this.paint.get("fill-extrusion-height").evaluate(feature, featureState);
+		const base = this.paint.get("fill-extrusion-base").evaluate(feature, featureState);
+		const projectedQueryGeometry = translatedPolygon.map((p) => projectPoint(p, getElevation ? getElevation(p.x, p.y) : 0, projectedCamera, unwrappedTileID));
+		const terrainOffsets = getElevation ? getRingTerrainElevations(geometry, getElevation) : void 0;
+		const projectedBase = [];
+		const projectedTop = [];
+		for (const ring of geometry) {
+			const terrainElevation = terrainOffsets?.get(ring) ?? 0;
+			const baseElevation = Math.max(0, base) + terrainElevation - (getElevation && !(base > 0) ? 10 : 0);
+			const topElevation = Math.max(0, height) + terrainElevation;
+			projectedBase.push(ring.map((p) => projectPoint(p, baseElevation, projectedCamera, unwrappedTileID)));
+			projectedTop.push(ring.map((p) => projectPoint(p, topElevation, projectedCamera, unwrappedTileID)));
+		}
+		return checkIntersection(projectedBase, projectedTop, projectedQueryGeometry);
+	}
+};
+/**
+* The terrain elevation that the renderer raises each ring of a feature by: the elevation at the centroid of the
+* polygon the ring belongs to, see `FillExtrusionBucketBuilder.addFeature`.
+*/
+function getRingTerrainElevations(geometry, getElevation) {
+	const elevations = /* @__PURE__ */ new Map();
+	for (const polygon of classifyRings$2(geometry, 500)) {
+		const centroid = getFillExtrusionPolygonCentroid(polygon);
+		const elevation = getElevation(centroid.x, centroid.y);
+		for (const ring of polygon) elevations.set(ring, elevation);
+	}
+	return elevations;
+}
+/**
+* Projects a point in tile coordinates at `elevation` to clip space, with the distance from the camera as its `z`.
+*/
+function projectPoint(point, elevation, projectedCamera, tileID) {
+	const { point: projected, signedDistanceFromCamera } = projectTileCoordinates(projectedCamera, point.x, point.y, tileID, elevation);
+	const result = projected;
+	result.z = signedDistanceFromCamera;
+	return result;
+}
+function dot(a, b) {
+	return a.x * b.x + a.y * b.y;
+}
+function getIntersectionDistance(projectedQueryGeometry, projectedFace) {
+	if (projectedQueryGeometry.length === 1) {
+		let i = 0;
+		const a = projectedFace[i++];
+		let b;
+		while (!b || a.equals(b)) {
+			b = projectedFace[i++];
+			if (!b) return 1e400;
+		}
+		for (; i < projectedFace.length; i++) {
+			const c = projectedFace[i];
+			const p = projectedQueryGeometry[0];
+			const ab = b.sub(a);
+			const ac = c.sub(a);
+			const ap = p.sub(a);
+			const dotABAB = dot(ab, ab);
+			const dotABAC = dot(ab, ac);
+			const dotACAC = dot(ac, ac);
+			const dotAPAB = dot(ap, ab);
+			const dotAPAC = dot(ap, ac);
+			const denom = dotABAB * dotACAC - dotABAC * dotABAC;
+			const v = (dotACAC * dotAPAB - dotABAC * dotAPAC) / denom;
+			const w = (dotABAB * dotAPAC - dotABAC * dotAPAB) / denom;
+			const u = 1 - v - w;
+			const distance = a.z * u + b.z * v + c.z * w;
+			if (isFinite(distance)) return distance;
+		}
+		return 1e400;
+	} else {
+		let closestDistance = 1e400;
+		for (const p of projectedFace) closestDistance = Math.min(closestDistance, p.z);
+		return closestDistance;
+	}
+}
+function checkIntersection(projectedBase, projectedTop, projectedQueryGeometry) {
+	let closestDistance = 1e400;
+	if (polygonIntersectsMultiPolygon(projectedQueryGeometry, projectedTop)) closestDistance = getIntersectionDistance(projectedQueryGeometry, projectedTop[0]);
+	for (let r = 0; r < projectedTop.length; r++) {
+		const ringTop = projectedTop[r];
+		const ringBase = projectedBase[r];
+		for (let p = 0; p < ringTop.length - 1; p++) {
+			const topA = ringTop[p];
+			const topB = ringTop[p + 1];
+			const baseA = ringBase[p];
+			const face = [
+				topA,
+				topB,
+				ringBase[p + 1],
+				baseA,
+				topA
+			];
+			if (polygonIntersectsPolygon(projectedQueryGeometry, face)) closestDistance = Math.min(closestDistance, getIntersectionDistance(projectedQueryGeometry, face));
+		}
+	}
+	return closestDistance === 1e400 ? false : closestDistance;
+}
+// src/style/style_layer/heatmap_style_layer_properties.g.ts
+let layout$5;
+const getLayout$2 = () => layout$5 = layout$5 || new Properties({ "heatmap-geometry-mode": new DataConstantProperty(latest["layout_heatmap"]["heatmap-geometry-mode"], "heatmap-geometry-mode") });
+let paint$2;
+const getPaint$2 = () => paint$2 = paint$2 || new Properties({
+	"heatmap-radius": new DataDrivenProperty(latest["paint_heatmap"]["heatmap-radius"], "heatmap-radius"),
+	"heatmap-weight": new DataDrivenProperty(latest["paint_heatmap"]["heatmap-weight"], "heatmap-weight"),
+	"heatmap-intensity": new DataConstantProperty(latest["paint_heatmap"]["heatmap-intensity"], "heatmap-intensity"),
+	"heatmap-color": new ColorRampProperty(latest["paint_heatmap"]["heatmap-color"], "heatmap-color"),
+	"heatmap-opacity": new DataConstantProperty(latest["paint_heatmap"]["heatmap-opacity"], "heatmap-opacity")
+});
+var heatmap_style_layer_properties_g_default = {
+	get paint() {
+		return getPaint$2();
+	},
+	get layout() {
+		return getLayout$2();
+	}
+};
+// src/util/image.ts
+function createImage(image, { width, height }, channels, data) {
+	if (!data) data = new Uint8Array(width * height * channels);
+	else if (data instanceof Uint8ClampedArray) data = new Uint8Array(data.buffer);
+	else if (data.length !== width * height * channels) throw new RangeError(`mismatched image size. expected: ${data.length} but got: ${width * height * channels}`);
+	image.width = width;
+	image.height = height;
+	image.data = data;
+	return image;
+}
+function resizeImage(image, { width, height }, channels) {
+	if (width === image.width && height === image.height) return;
+	const newImage = createImage({}, {
+		width,
+		height
+	}, channels);
+	copyImage(image, newImage, {
+		x: 0,
+		y: 0
+	}, {
+		x: 0,
+		y: 0
+	}, {
+		width: Math.min(image.width, width),
+		height: Math.min(image.height, height)
+	}, channels);
+	image.width = width;
+	image.height = height;
+	image.data = newImage.data;
+}
+function copyImage(srcImg, dstImg, srcPt, dstPt, size, channels) {
+	if (size.width === 0 || size.height === 0) return dstImg;
+	if (size.width > srcImg.width || size.height > srcImg.height || srcPt.x > srcImg.width - size.width || srcPt.y > srcImg.height - size.height) throw new RangeError("out of range source coordinates for image copy");
+	if (size.width > dstImg.width || size.height > dstImg.height || dstPt.x > dstImg.width - size.width || dstPt.y > dstImg.height - size.height) throw new RangeError("out of range destination coordinates for image copy");
+	const srcData = srcImg.data;
+	const dstData = dstImg.data;
+	if (srcData === dstData) throw new Error("srcData equals dstData, so image is already copied");
+	for (let y = 0; y < size.height; y++) {
+		const srcOffset = ((srcPt.y + y) * srcImg.width + srcPt.x) * channels;
+		const dstOffset = ((dstPt.y + y) * dstImg.width + dstPt.x) * channels;
+		for (let i = 0; i < size.width * channels; i++) dstData[dstOffset + i] = srcData[srcOffset + i];
+	}
+	return dstImg;
+}
+/**
+* An image with alpha color value
+*/
+var AlphaImage = class AlphaImage {
+	constructor(size, data) {
+		createImage(this, size, 1, data);
+	}
+	resize(size) {
+		resizeImage(this, size, 1);
+	}
+	clone() {
+		return new AlphaImage({
+			width: this.width,
+			height: this.height
+		}, new Uint8Array(this.data));
+	}
+	static copy(srcImg, dstImg, srcPt, dstPt, size) {
+		copyImage(srcImg, dstImg, srcPt, dstPt, size, 1);
+	}
+};
+/**
+* An object to store image data not premultiplied, because ImageData is not premultiplied.
+* Premultiplication is applied in JS before uploading to a texture.
+*/
+var RGBAImage = class RGBAImage {
+	constructor(size, data) {
+		createImage(this, size, 4, data);
+	}
+	resize(size) {
+		resizeImage(this, size, 4);
+	}
+	replace(data, copy) {
+		if (copy) this.data.set(data);
+		else if (data instanceof Uint8ClampedArray) this.data = new Uint8Array(data.buffer);
+		else this.data = data;
+	}
+	clone() {
+		return new RGBAImage({
+			width: this.width,
+			height: this.height
+		}, new Uint8Array(this.data));
+	}
+	static copy(srcImg, dstImg, srcPt, dstPt, size) {
+		copyImage(srcImg, dstImg, srcPt, dstPt, size, 4);
+	}
+	setPixel(row, col, value) {
+		const rLocation = (row * this.width + col) * 4;
+		this.data[rLocation + 0] = Math.round(value.r * 255 / value.a);
+		this.data[rLocation + 1] = Math.round(value.g * 255 / value.a);
+		this.data[rLocation + 2] = Math.round(value.b * 255 / value.a);
+		this.data[rLocation + 3] = Math.round(value.a * 255);
+	}
+};
+register("AlphaImage", AlphaImage);
+register("RGBAImage", RGBAImage);
+// src/util/color_ramp.ts
+/**
+* Given an expression that should evaluate to a color ramp,
+* return a RGBA image representing that ramp expression.
+*/
+function renderColorRamp(params) {
+	const evaluationGlobals = {};
+	const width = params.resolution || 256;
+	const height = params.clips ? params.clips.length : 1;
+	const image = params.image || new RGBAImage({
+		width,
+		height
+	});
+	if (!isPowerOfTwo(width)) throw new Error(`width is not a power of 2 - ${width}`);
+	const renderPixel = (stride, index, progress) => {
+		evaluationGlobals[params.evaluationKey] = progress;
+		const pxColor = params.expression.evaluate(evaluationGlobals);
+		image.setPixel(stride / 4 / width, index / 4, pxColor);
+	};
+	if (!params.clips) for (let i = 0, j = 0; i < width; i++, j += 4) {
+		const progress = i / (width - 1);
+		renderPixel(0, j, progress);
+	}
+	else for (let clip = 0, stride = 0; clip < height; ++clip, stride += width * 4) for (let i = 0, j = 0; i < width; i++, j += 4) {
+		const progress = i / (width - 1);
+		const { start, end } = params.clips[clip];
+		const evaluationProgress = start * (1 - progress) + end * progress;
+		renderPixel(stride, j, evaluationProgress);
+	}
+	return image;
+}
+/**
+* A style layer that defines a heatmap
+*/
+var HeatmapStyleLayer = class extends StyleLayer {
+	constructor(layer, globalState) {
+		super(layer, heatmap_style_layer_properties_g_default, globalState);
+		this.heatmapFbos = /* @__PURE__ */ new Map();
+		this._updateColorRamp();
+	}
+	_handleSpecialPaintPropertyUpdate(name) {
+		if (name === "heatmap-color") this._updateColorRamp();
+	}
+	_updateColorRamp() {
+		const expression = this._transitionablePaint._values["heatmap-color"].value.expression;
+		this.colorRamp = renderColorRamp({
+			expression,
+			evaluationKey: "heatmapDensity",
+			image: this.colorRamp
+		});
+		this.colorRampTexture?.destroy();
+		this.colorRampTexture = null;
+	}
+	releaseGPUResources() {
+		for (const fbo of this.heatmapFbos.values()) fbo.destroy();
+		this.heatmapFbos.clear();
+		this.colorRampTexture?.destroy();
+		this.colorRampTexture = null;
+	}
+	/** Frees the layer's density textures, which are sized to the screen and remade at the new size. */
+	resize() {
+		for (const fbo of this.heatmapFbos.values()) fbo.destroy();
+		this.heatmapFbos.clear();
+	}
+	/**
+	* Whether lines are spread along their length rather than drawn at their vertices, with
+	* `heatmap-geometry-mode: line` or `polygon`. Polygons are then spread too: along their
+	* outlines with `line`, and over their area with `polygon`.
+	*/
+	isSpreadingLines() {
+		const mode = this.layout.get("heatmap-geometry-mode");
+		return mode === "line" || mode === "polygon";
+	}
+	/** Whether polygons are filled over their area rather than drawn as outlines, with `heatmap-geometry-mode: polygon`. */
+	isFillingPolygons() {
+		return this.layout.get("heatmap-geometry-mode") === "polygon";
+	}
+	queryRadius(bucket) {
+		const heatmapBucket = bucket;
+		return Math.max(...[
+			heatmapBucket,
+			heatmapBucket.lines,
+			heatmapBucket.fills
+		].map((buffers) => getMaximumPaintValue("heatmap-radius", this, buffers)));
+	}
+	/**
+	* With `heatmap-geometry-mode: line`, lines and polygon outlines are hit anywhere within their
+	* radius, and with `polygon` so is anywhere inside a polygon, since its heat spreads that far past
+	* its edge. Points, and every feature with `point`, are hit within the radius of a vertex.
+	*/
+	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
+		const radius = this.paint.get("heatmap-radius").evaluate(feature, featureState) * pixelsToTileUnits;
+		if (this.isFillingPolygons() && feature.type === 3 && polygonIntersectsMultiPolygon(queryGeometry, geometry)) return true;
+		if (this.isSpreadingLines() && feature.type !== 1) return polygonIntersectsBufferedMultiLine(queryGeometry, geometry, radius);
+		return circleIntersection({
+			queryGeometry,
+			size: radius,
+			projectedCamera,
+			unwrappedTileID,
+			getElevation
+		}, geometry);
+	}
+	hasOffscreenPass() {
+		return this.paint.get("heatmap-opacity") !== 0 && !this.isHidden();
+	}
+};
+// src/style/style_layer/line_style_layer_properties.g.ts
+let layout$4;
+const getLayout$1 = () => layout$4 = layout$4 || new Properties({
+	"line-cap": new DataDrivenProperty(latest["layout_line"]["line-cap"], "line-cap"),
+	"line-join": new DataDrivenProperty(latest["layout_line"]["line-join"], "line-join"),
+	"line-miter-limit": new DataDrivenProperty(latest["layout_line"]["line-miter-limit"], "line-miter-limit"),
+	"line-round-limit": new DataDrivenProperty(latest["layout_line"]["line-round-limit"], "line-round-limit"),
+	"line-sort-key": new DataDrivenProperty(latest["layout_line"]["line-sort-key"], "line-sort-key")
+});
+let paint$1;
+const getPaint$1 = () => paint$1 = paint$1 || new Properties({
+	"line-opacity": new DataDrivenProperty(latest["paint_line"]["line-opacity"], "line-opacity"),
+	"line-layer-opacity": new DataConstantProperty(latest["paint_line"]["line-layer-opacity"], "line-layer-opacity"),
+	"line-layer-blend": new DataConstantProperty(latest["paint_line"]["line-layer-blend"], "line-layer-blend"),
+	"line-color": new DataDrivenProperty(latest["paint_line"]["line-color"], "line-color"),
+	"line-translate": new DataConstantProperty(latest["paint_line"]["line-translate"], "line-translate"),
+	"line-translate-anchor": new DataConstantProperty(latest["paint_line"]["line-translate-anchor"], "line-translate-anchor"),
+	"line-width": new DataDrivenProperty(latest["paint_line"]["line-width"], "line-width"),
+	"line-gap-width": new DataDrivenProperty(latest["paint_line"]["line-gap-width"], "line-gap-width"),
+	"line-offset": new DataDrivenProperty(latest["paint_line"]["line-offset"], "line-offset"),
+	"line-blur": new DataDrivenProperty(latest["paint_line"]["line-blur"], "line-blur"),
+	"line-dasharray": new CrossFadedDataDrivenProperty(latest["paint_line"]["line-dasharray"], "line-dasharray"),
+	"line-pattern": new CrossFadedDataDrivenProperty(latest["paint_line"]["line-pattern"], "line-pattern"),
+	"line-gradient": new ColorRampProperty(latest["paint_line"]["line-gradient"], "line-gradient")
+});
+var line_style_layer_properties_g_default = {
+	get paint() {
+		return getPaint$1();
+	},
+	get layout() {
+		return getLayout$1();
+	}
+};
+// src/style/style_layer/line_style_layer.ts
+var LineFloorwidthProperty = class extends DataDrivenProperty {
+	possiblyEvaluate(value, parameters) {
+		parameters = new EvaluationParameters(Math.floor(parameters.zoom), {
+			now: parameters.now,
+			fadeDuration: parameters.fadeDuration,
+			zoomHistory: parameters.zoomHistory,
+			transition: parameters.transition
+		});
+		return super.possiblyEvaluate(value, parameters);
+	}
+	evaluate(value, globals, feature, featureState) {
+		globals = new EvaluationParameters(Math.floor(globals.zoom), globals);
+		return super.evaluate(value, globals, feature, featureState);
+	}
+};
+let lineFloorwidthProperty;
+var LineStyleLayer = class extends StyleLayer {
+	constructor(layer, globalState) {
+		super(layer, line_style_layer_properties_g_default, globalState);
+		this.gradientVersion = 0;
+		if (!lineFloorwidthProperty) {
+			lineFloorwidthProperty = new LineFloorwidthProperty(line_style_layer_properties_g_default.paint.properties["line-width"].specification, "line-floorwidth");
+			lineFloorwidthProperty.useIntegerZoom = true;
+		}
+	}
+	_handleSpecialPaintPropertyUpdate(name) {
+		if (name === "line-gradient") {
+			const expression = this.gradientExpression();
+			if (isZoomExpression(expression)) this.stepInterpolant = expression._styleExpression.expression instanceof Step;
+			else this.stepInterpolant = false;
+			this.gradientVersion = (this.gradientVersion + 1) % Number.MAX_SAFE_INTEGER;
+		}
+	}
+	gradientExpression() {
+		return this._transitionablePaint._values["line-gradient"].value.expression;
+	}
+	recalculate(parameters, availableImages) {
+		super.recalculate(parameters, availableImages);
+		this.paint._values["line-floorwidth"] = lineFloorwidthProperty.possiblyEvaluate(this._transitioningPaint._values["line-width"].value, parameters);
+	}
+	queryRadius(bucket) {
+		const lineBucket = bucket;
+		const width = getLineWidth(getMaximumPaintValue("line-width", this, lineBucket), getMaximumPaintValue("line-gap-width", this, lineBucket));
+		const offset = getMaximumPaintValue("line-offset", this, lineBucket);
+		return width / 2 + Math.abs(offset) + translateDistance(this.paint.get("line-translate"));
+	}
+	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits }) {
+		const translatedPolygon = translate(queryGeometry, this.paint.get("line-translate"), this.paint.get("line-translate-anchor"), -projectedCamera.bearingInRadians, pixelsToTileUnits);
+		const halfWidth = pixelsToTileUnits / 2 * getLineWidth(this.paint.get("line-width").evaluate(feature, featureState), this.paint.get("line-gap-width").evaluate(feature, featureState));
+		const lineOffset = this.paint.get("line-offset").evaluate(feature, featureState);
+		if (lineOffset) geometry = offsetLine(geometry, lineOffset * pixelsToTileUnits);
+		return polygonIntersectsBufferedMultiLine(translatedPolygon, geometry, halfWidth);
+	}
+	isTileClipped() {
+		return true;
+	}
+};
+function getLineWidth(lineWidth, lineGapWidth) {
+	if (lineGapWidth > 0) return lineGapWidth + 2 * lineWidth;
+	else return lineWidth;
+}
+// src/util/resolve_tokens.ts
+/**
+* Replace tokens in a string template with values in an object
+*
+* @param properties - a key/value relationship between tokens and replacements
+* @param text - the template string
+* @returns the template with tokens replaced
+*/
+function resolveTokens(properties, text) {
+	return text.replace(/{([^{}]+)}/g, (match, key) => {
+		return properties && key in properties ? String(properties[key]) : "";
+	});
+}
+// src/style/style_layer/symbol_style_layer_properties.g.ts
+let layout$3;
+const getLayout = () => layout$3 = layout$3 || new Properties({
+	"symbol-placement": new DataConstantProperty(latest["layout_symbol"]["symbol-placement"], "symbol-placement"),
+	"symbol-spacing": new DataConstantProperty(latest["layout_symbol"]["symbol-spacing"], "symbol-spacing"),
+	"symbol-avoid-edges": new DataConstantProperty(latest["layout_symbol"]["symbol-avoid-edges"], "symbol-avoid-edges"),
+	"symbol-sort-key": new DataDrivenProperty(latest["layout_symbol"]["symbol-sort-key"], "symbol-sort-key"),
+	"symbol-z-order": new DataConstantProperty(latest["layout_symbol"]["symbol-z-order"], "symbol-z-order"),
+	"icon-allow-overlap": new DataConstantProperty(latest["layout_symbol"]["icon-allow-overlap"], "icon-allow-overlap"),
+	"icon-overlap": new DataConstantProperty(latest["layout_symbol"]["icon-overlap"], "icon-overlap"),
+	"icon-ignore-placement": new DataConstantProperty(latest["layout_symbol"]["icon-ignore-placement"], "icon-ignore-placement"),
+	"icon-optional": new DataConstantProperty(latest["layout_symbol"]["icon-optional"], "icon-optional"),
+	"icon-rotation-alignment": new DataDrivenProperty(latest["layout_symbol"]["icon-rotation-alignment"], "icon-rotation-alignment"),
+	"icon-size": new DataDrivenProperty(latest["layout_symbol"]["icon-size"], "icon-size"),
+	"icon-text-fit": new DataConstantProperty(latest["layout_symbol"]["icon-text-fit"], "icon-text-fit"),
+	"icon-text-fit-padding": new DataConstantProperty(latest["layout_symbol"]["icon-text-fit-padding"], "icon-text-fit-padding"),
+	"icon-image": new DataDrivenProperty(latest["layout_symbol"]["icon-image"], "icon-image"),
+	"icon-rotate": new DataDrivenProperty(latest["layout_symbol"]["icon-rotate"], "icon-rotate"),
+	"icon-padding": new DataDrivenProperty(latest["layout_symbol"]["icon-padding"], "icon-padding"),
+	"icon-keep-upright": new DataConstantProperty(latest["layout_symbol"]["icon-keep-upright"], "icon-keep-upright"),
+	"icon-offset": new DataDrivenProperty(latest["layout_symbol"]["icon-offset"], "icon-offset"),
+	"icon-anchor": new DataDrivenProperty(latest["layout_symbol"]["icon-anchor"], "icon-anchor"),
+	"icon-pitch-alignment": new DataConstantProperty(latest["layout_symbol"]["icon-pitch-alignment"], "icon-pitch-alignment"),
+	"text-pitch-alignment": new DataConstantProperty(latest["layout_symbol"]["text-pitch-alignment"], "text-pitch-alignment"),
+	"text-rotation-alignment": new DataConstantProperty(latest["layout_symbol"]["text-rotation-alignment"], "text-rotation-alignment"),
+	"text-field": new DataDrivenProperty(latest["layout_symbol"]["text-field"], "text-field"),
+	"text-font": new DataDrivenProperty(latest["layout_symbol"]["text-font"], "text-font"),
+	"text-size": new DataDrivenProperty(latest["layout_symbol"]["text-size"], "text-size"),
+	"text-max-width": new DataDrivenProperty(latest["layout_symbol"]["text-max-width"], "text-max-width"),
+	"text-line-height": new DataConstantProperty(latest["layout_symbol"]["text-line-height"], "text-line-height"),
+	"text-letter-spacing": new DataDrivenProperty(latest["layout_symbol"]["text-letter-spacing"], "text-letter-spacing"),
+	"text-justify": new DataDrivenProperty(latest["layout_symbol"]["text-justify"], "text-justify"),
+	"text-radial-offset": new DataDrivenProperty(latest["layout_symbol"]["text-radial-offset"], "text-radial-offset"),
+	"text-variable-anchor": new DataConstantProperty(latest["layout_symbol"]["text-variable-anchor"], "text-variable-anchor"),
+	"text-variable-anchor-offset": new DataDrivenProperty(latest["layout_symbol"]["text-variable-anchor-offset"], "text-variable-anchor-offset"),
+	"text-anchor": new DataDrivenProperty(latest["layout_symbol"]["text-anchor"], "text-anchor"),
+	"text-max-angle": new DataConstantProperty(latest["layout_symbol"]["text-max-angle"], "text-max-angle"),
+	"text-writing-mode": new DataConstantProperty(latest["layout_symbol"]["text-writing-mode"], "text-writing-mode"),
+	"text-rotate": new DataDrivenProperty(latest["layout_symbol"]["text-rotate"], "text-rotate"),
+	"text-padding": new DataConstantProperty(latest["layout_symbol"]["text-padding"], "text-padding"),
+	"text-keep-upright": new DataConstantProperty(latest["layout_symbol"]["text-keep-upright"], "text-keep-upright"),
+	"text-transform": new DataDrivenProperty(latest["layout_symbol"]["text-transform"], "text-transform"),
+	"text-offset": new DataDrivenProperty(latest["layout_symbol"]["text-offset"], "text-offset"),
+	"text-allow-overlap": new DataConstantProperty(latest["layout_symbol"]["text-allow-overlap"], "text-allow-overlap"),
+	"text-overlap": new DataConstantProperty(latest["layout_symbol"]["text-overlap"], "text-overlap"),
+	"text-ignore-placement": new DataConstantProperty(latest["layout_symbol"]["text-ignore-placement"], "text-ignore-placement"),
+	"text-optional": new DataConstantProperty(latest["layout_symbol"]["text-optional"], "text-optional"),
+	"symbol-height-offset": new DataDrivenProperty(latest["layout_symbol"]["symbol-height-offset"], "symbol-height-offset"),
+	"symbol-height-anchor": new DataConstantProperty(latest["layout_symbol"]["symbol-height-anchor"], "symbol-height-anchor")
+});
+let paint;
+const getPaint = () => paint = paint || new Properties({
+	"icon-opacity": new DataDrivenProperty(latest["paint_symbol"]["icon-opacity"], "icon-opacity"),
+	"icon-color": new DataDrivenProperty(latest["paint_symbol"]["icon-color"], "icon-color"),
+	"icon-halo-color": new DataDrivenProperty(latest["paint_symbol"]["icon-halo-color"], "icon-halo-color"),
+	"icon-halo-width": new DataDrivenProperty(latest["paint_symbol"]["icon-halo-width"], "icon-halo-width"),
+	"icon-halo-blur": new DataDrivenProperty(latest["paint_symbol"]["icon-halo-blur"], "icon-halo-blur"),
+	"icon-translate": new DataConstantProperty(latest["paint_symbol"]["icon-translate"], "icon-translate"),
+	"icon-translate-anchor": new DataConstantProperty(latest["paint_symbol"]["icon-translate-anchor"], "icon-translate-anchor"),
+	"text-opacity": new DataDrivenProperty(latest["paint_symbol"]["text-opacity"], "text-opacity"),
+	"text-color": new DataDrivenProperty(latest["paint_symbol"]["text-color"], "text-color", {
+		runtimeType: ColorType,
+		getOverride: (o) => o.textColor,
+		hasOverride: (o) => !!o.textColor
+	}),
+	"text-halo-color": new DataDrivenProperty(latest["paint_symbol"]["text-halo-color"], "text-halo-color"),
+	"text-halo-width": new DataDrivenProperty(latest["paint_symbol"]["text-halo-width"], "text-halo-width"),
+	"text-halo-blur": new DataDrivenProperty(latest["paint_symbol"]["text-halo-blur"], "text-halo-blur"),
+	"text-translate": new DataConstantProperty(latest["paint_symbol"]["text-translate"], "text-translate"),
+	"text-translate-anchor": new DataConstantProperty(latest["paint_symbol"]["text-translate-anchor"], "text-translate-anchor")
+});
+var symbol_style_layer_properties_g_default = {
+	get paint() {
+		return getPaint();
+	},
+	get layout() {
+		return getLayout();
+	}
+};
+// src/style/format_section_override.ts
+var FormatSectionOverride = class {
+	constructor(defaultValue) {
+		if (defaultValue.property.overrides === void 0) throw new Error("overrides must be provided to instantiate FormatSectionOverride class");
+		this.type = defaultValue.property.overrides ? defaultValue.property.overrides.runtimeType : NullType;
+		this.defaultValue = defaultValue;
+	}
+	evaluate(ctx) {
+		if (ctx.formattedSection) {
+			const overrides = this.defaultValue.property.overrides;
+			if (overrides?.hasOverride(ctx.formattedSection)) return overrides.getOverride(ctx.formattedSection);
+		}
+		if (ctx.feature && ctx.featureState) return this.defaultValue.evaluate(ctx.feature, ctx.featureState);
+		return this.defaultValue.property.specification.default;
+	}
+	eachChild(fn) {
+		if (!this.defaultValue.isConstant()) fn(this.defaultValue.value._styleExpression.expression);
+	}
+	outputDefined() {
+		return false;
+	}
+	serialize() {
+		return null;
+	}
+};
+register("FormatSectionOverride", FormatSectionOverride, { omit: ["defaultValue"] });
+var SymbolStyleLayer = class SymbolStyleLayer extends StyleLayer {
+	constructor(layer, globalState) {
+		super(layer, symbol_style_layer_properties_g_default, globalState);
+	}
+	recalculate(parameters, availableImages) {
+		super.recalculate(parameters, availableImages);
+		const iconRotationAlignment = this.layout.get("icon-rotation-alignment");
+		if (iconRotationAlignment.value.kind !== "constant" || iconRotationAlignment.value.value === "auto") this.layout._values["icon-rotation-alignment"] = new PossiblyEvaluatedPropertyValue(iconRotationAlignment.property, {
+			kind: "constant",
+			value: this.layout.get("symbol-placement") !== "point" ? "map" : "viewport"
+		}, iconRotationAlignment.parameters);
+		if (this.layout.get("text-rotation-alignment") === "auto") {
+			if (this.layout.get("symbol-placement") !== "point") this.layout._values["text-rotation-alignment"] = "map";
+			else this.layout._values["text-rotation-alignment"] = "viewport";
+		}
+		if (this.layout.get("text-pitch-alignment") === "auto") this.layout._values["text-pitch-alignment"] = this.layout.get("text-rotation-alignment") === "map" ? "map" : "viewport";
+		if (this.layout.get("icon-pitch-alignment") === "auto") this.layout._values["icon-pitch-alignment"] = this.layout.get("icon-rotation-alignment").constantOr("viewport");
+		if (this.layout.get("symbol-placement") === "point") {
+			const writingModes = this.layout.get("text-writing-mode");
+			if (writingModes) {
+				const deduped = [];
+				for (const m of writingModes) if (!deduped.includes(m)) deduped.push(m);
+				this.layout._values["text-writing-mode"] = deduped;
+			} else this.layout._values["text-writing-mode"] = ["horizontal"];
+		}
+		this._setPaintOverrides();
+	}
+	getValueAndResolveTokens(name, feature, canonical, availableImages) {
+		const value = this.layout.get(name).evaluate(feature, {}, canonical, availableImages);
+		const unevaluated = this._unevaluatedLayout._values[name];
+		if (!unevaluated.isDataDriven() && !isExpression(unevaluated.value) && value) return resolveTokens(feature.properties, value);
+		return value;
+	}
+	queryRadius() {
+		return 0;
+	}
+	queryIntersectsFeature() {
+		throw new Error("Should take a different path in FeatureIndex");
+	}
+	_setPaintOverrides() {
+		for (const overridable of symbol_style_layer_properties_g_default.paint.overridableProperties) {
+			if (!SymbolStyleLayer.hasPaintOverride(this.layout, overridable)) continue;
+			const overridden = this.paint.get(overridable);
+			const styleExpression = new StyleExpression(new FormatSectionOverride(overridden), `layers[${this.id}].paint.${overridden.property.name}`, overridden.property.specification);
+			let expression = null;
+			if (overridden.value.kind === "constant" || overridden.value.kind === "source") expression = new ZoomConstantExpression("source", styleExpression);
+			else expression = new ZoomDependentExpression("composite", styleExpression, overridden.value.zoomStops);
+			this.paint._values[overridable] = new PossiblyEvaluatedPropertyValue(overridden.property, expression, overridden.parameters);
+		}
+	}
+	_paintPropertyRequiresRelayout(name, oldValue, newValue) {
+		if (!this.layout || oldValue.isDataDriven() || newValue.isDataDriven()) return false;
+		return SymbolStyleLayer.hasPaintOverride(this.layout, name);
+	}
+	static hasPaintOverride(layout, propertyName) {
+		const textField = layout.get("text-field");
+		const property = symbol_style_layer_properties_g_default.paint.properties[propertyName];
+		let hasOverrides = false;
+		const checkSections = (sections) => {
+			for (const section of sections) if (property.overrides?.hasOverride(section)) {
+				hasOverrides = true;
+				return;
+			}
+		};
+		if (textField.value.kind === "constant" && textField.value.value instanceof Formatted) checkSections(textField.value.value.sections);
+		else if (textField.value.kind === "source" || textField.value.kind === "composite") {
+			const checkExpression = (expression) => {
+				if (hasOverrides) return;
+				if (expression instanceof Literal && typeOf(expression.value) === FormattedType) {
+					const formatted = expression.value;
+					checkSections(formatted.sections);
+				} else if (expression instanceof FormatExpression) checkSections(expression.sections);
+				else expression.eachChild(checkExpression);
+			};
+			const expr = textField.value;
+			if (expr._styleExpression) checkExpression(expr._styleExpression.expression);
+		}
+		return hasOverrides;
+	}
+};
+function getIconPadding(layout, feature, canonical, pixelRatio = 1) {
+	const values = layout.get("icon-padding").evaluate(feature, {}, canonical)?.values;
+	return [
+		values[0] * pixelRatio,
+		values[1] * pixelRatio,
+		values[2] * pixelRatio,
+		values[3] * pixelRatio
+	];
+}
+// src/style/create_worker_style_layer.ts
+/**
+* Instantiates a style layer for a bucket-producing layer type, or returns `null` for layer types
+* that do not produce vector tile buckets.
+*/
+function createWorkerStyleLayer(layer, globalState) {
+	switch (layer.type) {
+		case "circle": return new CircleStyleLayer(layer, globalState);
+		case "fill": return new FillStyleLayer(layer, globalState);
+		case "fill-extrusion": return new FillExtrusionStyleLayer(layer, globalState);
+		case "heatmap": return new HeatmapStyleLayer(layer, globalState);
+		case "line": return new LineStyleLayer(layer, globalState);
+		case "symbol": return new SymbolStyleLayer(layer, globalState);
+		default: return null;
+	}
+}
+// node_modules/pbf/index.js
+const SHIFT_LEFT_32 = 4294967296;
+const SHIFT_RIGHT_32 = 1 / SHIFT_LEFT_32;
+const TEXT_DECODER_MIN_LENGTH$1 = 12;
+const TEXT_DECODER_MIN_LENGTH_NON_ASCII = 32;
+const utf8TextDecoder$1 = new TextDecoder();
+const PBF_VARINT = 0;
+const PBF_FIXED64 = 1;
+const PBF_BYTES = 2;
+const PBF_FIXED32 = 5;
+/**
+* The type of objects accepted by write functions in generated code: any subset of fields, recursively.
+* @template T
+* @typedef {T extends Uint8Array ? T : T extends (infer U)[] ? DeepPartial<U>[] :
+*     T extends object ? {[K in keyof T]?: DeepPartial<T[K]>} : T} DeepPartial
+*/
+var PbfReader = class {
+	/**
+	* @param {Uint8Array | ArrayBuffer} buf
+	*/
+	constructor(buf) {
+		this.buf = ArrayBuffer.isView(buf) ? buf : new Uint8Array(buf);
+		this.dataView = new DataView(this.buf.buffer, this.buf.byteOffset, this.buf.byteLength);
+		this.pos = 0;
+		this.type = 0;
+		this._valueStart = -1;
+		this.length = this.buf.length;
+	}
+	/**
+	* @template T
+	* @param {(tag: number, result: T, pbf: PbfReader) => void} readField
+	* @param {T} result
+	* @param {number} [end]
+	*/
+	readFields(readField, result, end = this.length) {
+		let field;
+		while (field = this.nextField(end)) readField(field, result, this);
+		return result;
+	}
+	/**
+	* @template T
+	* @param {(tag: number, result: T, pbf: PbfReader) => void} readField
+	* @param {T} result
+	*/
+	readMessage(readField, result) {
+		return this.readFields(readField, result, this.readVarint() + this.pos);
+	}
+	readFixed32() {
+		const val = this.dataView.getUint32(this.pos, true);
+		this.pos += 4;
+		return val;
+	}
+	readSFixed32() {
+		const val = this.dataView.getInt32(this.pos, true);
+		this.pos += 4;
+		return val;
+	}
+	readFixed64() {
+		const val = this.dataView.getUint32(this.pos, true) + this.dataView.getUint32(this.pos + 4, true) * SHIFT_LEFT_32;
+		this.pos += 8;
+		return val;
+	}
+	readSFixed64() {
+		const val = this.dataView.getUint32(this.pos, true) + this.dataView.getInt32(this.pos + 4, true) * SHIFT_LEFT_32;
+		this.pos += 8;
+		return val;
+	}
+	readFloat() {
+		const val = this.dataView.getFloat32(this.pos, true);
+		this.pos += 4;
+		return val;
+	}
+	readDouble() {
+		const val = this.dataView.getFloat64(this.pos, true);
+		this.pos += 8;
+		return val;
+	}
+	/**
+	* @param {boolean} [isSigned]
+	*/
+	readVarint(isSigned) {
+		const buf = this.buf;
+		const b0 = buf[this.pos++];
+		if (b0 < 128) return b0;
+		let val = b0 & 127, b;
+		b = buf[this.pos++];
+		val |= (b & 127) << 7;
+		if (b < 128) return val;
+		b = buf[this.pos++];
+		val |= (b & 127) << 14;
+		if (b < 128) return val;
+		b = buf[this.pos++];
+		val |= (b & 127) << 21;
+		if (b < 128) return val;
+		b = buf[this.pos];
+		val |= (b & 15) << 28;
+		return readVarintRemainder(val, isSigned, this);
+	}
+	readSVarint() {
+		const num = this.readVarint();
+		if (num < 4294967296) return num >>> 1 ^ -(num & 1);
+		return num % 2 === 1 ? (num + 1) / -2 : num / 2;
+	}
+	readBoolean() {
+		return Boolean(this.readVarint());
+	}
+	readString() {
+		const end = this.readVarint() + this.pos;
+		const pos = this.pos;
+		this.pos = end;
+		if (end - pos >= (this.buf[pos] < 128 ? TEXT_DECODER_MIN_LENGTH$1 : TEXT_DECODER_MIN_LENGTH_NON_ASCII)) return utf8TextDecoder$1.decode(this.buf.subarray(pos, end));
+		return readUtf8$1(this.buf, pos, end);
+	}
+	readBytes() {
+		const end = this.readVarint() + this.pos, buffer = this.buf.subarray(this.pos, end);
+		this.pos = end;
+		return buffer;
+	}
+	/**
+	* @param {number[]} [arr]
+	* @param {boolean} [isSigned]
+	*/
+	readPackedVarint(arr = [], isSigned) {
+		const end = this.readPackedEnd();
+		const buf = this.buf;
+		let pos = this.pos;
+		while (pos < end) {
+			const b0 = buf[pos];
+			if (b0 < 128) {
+				arr.push(b0);
+				pos++;
+				continue;
+			}
+			const b1 = buf[pos + 1];
+			if (b1 < 128) {
+				arr.push(b0 & 127 | b1 << 7);
+				pos += 2;
+				continue;
+			}
+			this.pos = pos;
+			arr.push(this.readVarint(isSigned));
+			pos = this.pos;
+		}
+		this.pos = pos;
+		return arr;
+	}
+	/** @param {number[]} [arr] */
+	readPackedSVarint(arr = []) {
+		const end = this.readPackedEnd();
+		while (this.pos < end) arr.push(this.readSVarint());
+		return arr;
+	}
+	/** @param {boolean[]} [arr] */
+	readPackedBoolean(arr = []) {
+		const end = this.readPackedEnd();
+		while (this.pos < end) arr.push(this.readBoolean());
+		return arr;
+	}
+	/** @param {number[]} [arr] */
+	readPackedFloat(arr = []) {
+		const end = this.readPackedEnd();
+		while (this.pos < end) arr.push(this.readFloat());
+		return arr;
+	}
+	/** @param {number[]} [arr] */
+	readPackedDouble(arr = []) {
+		const end = this.readPackedEnd();
+		while (this.pos < end) arr.push(this.readDouble());
+		return arr;
+	}
+	/** @param {number[]} [arr] */
+	readPackedFixed32(arr = []) {
+		const end = this.readPackedEnd();
+		while (this.pos < end) arr.push(this.readFixed32());
+		return arr;
+	}
+	/** @param {number[]} [arr] */
+	readPackedSFixed32(arr = []) {
+		const end = this.readPackedEnd();
+		while (this.pos < end) arr.push(this.readSFixed32());
+		return arr;
+	}
+	/** @param {number[]} [arr] */
+	readPackedFixed64(arr = []) {
+		const end = this.readPackedEnd();
+		while (this.pos < end) arr.push(this.readFixed64());
+		return arr;
+	}
+	/** @param {number[]} [arr] */
+	readPackedSFixed64(arr = []) {
+		const end = this.readPackedEnd();
+		while (this.pos < end) arr.push(this.readSFixed64());
+		return arr;
+	}
+	readPackedEnd() {
+		return this.type === PBF_BYTES ? this.readVarint() + this.pos : this.pos + 1;
+	}
+	/**
+	* Advance to the next field. Returns the field number, or 0 at end-of-message.
+	* @param {number} [end]
+	*/
+	nextField(end = this.length) {
+		if (this.pos === this._valueStart) this.skip(this.type);
+		if (this.pos >= end) return 0;
+		const tag = this.readVarint();
+		this.type = tag & 7;
+		this._valueStart = this.pos;
+		return tag >>> 3;
+	}
+	/** @param {number} val */
+	skip(val) {
+		const type = val & 7;
+		if (type === PBF_VARINT) while (this.buf[this.pos++] > 127);
+		else if (type === PBF_BYTES) this.pos = this.readVarint() + this.pos;
+		else if (type === PBF_FIXED32) this.pos += 4;
+		else if (type === PBF_FIXED64) this.pos += 8;
+		else throw new Error(`Unimplemented type: ${type}`);
+	}
+};
+var PbfWriter = class {
+	/**
+	* @param {Uint8Array | ArrayBuffer} [buf]
+	*/
+	constructor(buf = /* @__PURE__ */ new Uint8Array(16)) {
+		this.buf = ArrayBuffer.isView(buf) ? buf : new Uint8Array(buf);
+		this.dataView = new DataView(this.buf.buffer, this.buf.byteOffset, this.buf.byteLength);
+		this.pos = 0;
+		this.length = this.buf.length;
+	}
+	/**
+	* @param {number} tag
+	* @param {number} type
+	*/
+	writeTag(tag, type) {
+		this.writeVarint(tag << 3 | type);
+	}
+	/** @param {number} min */
+	realloc(min) {
+		let length = this.length || 16;
+		while (length < this.pos + min) length *= 2;
+		if (length !== this.length) {
+			const buf = new Uint8Array(length);
+			buf.set(this.buf);
+			this.buf = buf;
+			this.dataView = new DataView(buf.buffer);
+			this.length = length;
+		}
+	}
+	finish() {
+		this.length = this.pos;
+		this.pos = 0;
+		return this.buf.subarray(0, this.length);
+	}
+	/** @param {number} val */
+	writeFixed32(val) {
+		this.realloc(4);
+		this.dataView.setInt32(this.pos, val, true);
+		this.pos += 4;
+	}
+	/** @param {number} val */
+	writeSFixed32(val) {
+		this.realloc(4);
+		this.dataView.setInt32(this.pos, val, true);
+		this.pos += 4;
+	}
+	/** @param {number} val */
+	writeFixed64(val) {
+		this.realloc(8);
+		this.dataView.setInt32(this.pos, val & -1, true);
+		this.dataView.setInt32(this.pos + 4, Math.floor(val * SHIFT_RIGHT_32), true);
+		this.pos += 8;
+	}
+	/** @param {number} val */
+	writeSFixed64(val) {
+		this.realloc(8);
+		this.dataView.setInt32(this.pos, val & -1, true);
+		this.dataView.setInt32(this.pos + 4, Math.floor(val * SHIFT_RIGHT_32), true);
+		this.pos += 8;
+	}
+	/** @param {number} val */
+	writeVarint(val) {
+		val = +val || 0;
+		if (val >= 0 && val < 128) {
+			if (this.pos >= this.length) this.realloc(1);
+			this.buf[this.pos++] = val;
+			return;
+		}
+		if (val > 0xfffffff || val < 0) {
+			writeBigVarint(val, this);
+			return;
+		}
+		this.realloc(4);
+		while (val > 127) {
+			this.buf[this.pos++] = val & 127 | 128;
+			val >>>= 7;
+		}
+		this.buf[this.pos++] = val;
+	}
+	/** @param {number} val */
+	writeSVarint(val) {
+		this.writeVarint(val < 0 ? -val * 2 - 1 : val * 2);
+	}
+	/** @param {boolean} val */
+	writeBoolean(val) {
+		this.writeVarint(+val);
+	}
+	/** @param {string} str */
+	writeString(str) {
+		str = String(str);
+		this.realloc(str.length * 4);
+		this.pos++;
+		const startPos = this.pos;
+		this.pos = writeUtf8(this.buf, str, this.pos);
+		const len = this.pos - startPos;
+		if (len >= 128) makeRoomForExtraLength(startPos, len, this);
+		this.pos = startPos - 1;
+		this.writeVarint(len);
+		this.pos += len;
+	}
+	/** @param {number} val */
+	writeFloat(val) {
+		this.realloc(4);
+		this.dataView.setFloat32(this.pos, val, true);
+		this.pos += 4;
+	}
+	/** @param {number} val */
+	writeDouble(val) {
+		this.realloc(8);
+		this.dataView.setFloat64(this.pos, val, true);
+		this.pos += 8;
+	}
+	/** @param {Uint8Array} buffer */
+	writeBytes(buffer) {
+		const len = buffer.length;
+		this.writeVarint(len);
+		this.realloc(len);
+		this.buf.set(buffer, this.pos);
+		this.pos += len;
+	}
+	/**
+	* @template T
+	* @param {(obj: T, pbf: PbfWriter) => void} fn
+	* @param {T} obj
+	*/
+	writeRawMessage(fn, obj) {
+		this.pos++;
+		const startPos = this.pos;
+		fn(obj, this);
+		const len = this.pos - startPos;
+		if (len >= 128) makeRoomForExtraLength(startPos, len, this);
+		this.pos = startPos - 1;
+		this.writeVarint(len);
+		this.pos += len;
+	}
+	/**
+	* @template T
+	* @param {number} tag
+	* @param {(obj: T, pbf: PbfWriter) => void} fn
+	* @param {T} obj
+	*/
+	writeMessage(tag, fn, obj) {
+		this.writeTag(tag, PBF_BYTES);
+		this.writeRawMessage(fn, obj);
+	}
+	/**
+	* @param {number} tag
+	* @param {number[]} arr
+	*/
+	writePackedVarint(tag, arr) {
+		if (arr.length) this.writeMessage(tag, writePackedVarint, arr);
+	}
+	/**
+	* @param {number} tag
+	* @param {number[]} arr
+	*/
+	writePackedSVarint(tag, arr) {
+		if (arr.length) this.writeMessage(tag, writePackedSVarint, arr);
+	}
+	/**
+	* @param {number} tag
+	* @param {boolean[]} arr
+	*/
+	writePackedBoolean(tag, arr) {
+		if (arr.length) this.writeMessage(tag, writePackedBoolean, arr);
+	}
+	/**
+	* @param {number} tag
+	* @param {number[]} arr
+	*/
+	writePackedFloat(tag, arr) {
+		if (arr.length) this.writeMessage(tag, writePackedFloat, arr);
+	}
+	/**
+	* @param {number} tag
+	* @param {number[]} arr
+	*/
+	writePackedDouble(tag, arr) {
+		if (arr.length) this.writeMessage(tag, writePackedDouble, arr);
+	}
+	/**
+	* @param {number} tag
+	* @param {number[]} arr
+	*/
+	writePackedFixed32(tag, arr) {
+		if (arr.length) this.writeMessage(tag, writePackedFixed32, arr);
+	}
+	/**
+	* @param {number} tag
+	* @param {number[]} arr
+	*/
+	writePackedSFixed32(tag, arr) {
+		if (arr.length) this.writeMessage(tag, writePackedSFixed32, arr);
+	}
+	/**
+	* @param {number} tag
+	* @param {number[]} arr
+	*/
+	writePackedFixed64(tag, arr) {
+		if (arr.length) this.writeMessage(tag, writePackedFixed64, arr);
+	}
+	/**
+	* @param {number} tag
+	* @param {number[]} arr
+	*/
+	writePackedSFixed64(tag, arr) {
+		if (arr.length) this.writeMessage(tag, writePackedSFixed64, arr);
+	}
+	/**
+	* @param {number} tag
+	* @param {Uint8Array} buffer
+	*/
+	writeBytesField(tag, buffer) {
+		this.writeTag(tag, PBF_BYTES);
+		this.writeBytes(buffer);
+	}
+	/**
+	* @param {number} tag
+	* @param {number} val
+	*/
+	writeFixed32Field(tag, val) {
+		this.writeTag(tag, PBF_FIXED32);
+		this.writeFixed32(val);
+	}
+	/**
+	* @param {number} tag
+	* @param {number} val
+	*/
+	writeSFixed32Field(tag, val) {
+		this.writeTag(tag, PBF_FIXED32);
+		this.writeSFixed32(val);
+	}
+	/**
+	* @param {number} tag
+	* @param {number} val
+	*/
+	writeFixed64Field(tag, val) {
+		this.writeTag(tag, PBF_FIXED64);
+		this.writeFixed64(val);
+	}
+	/**
+	* @param {number} tag
+	* @param {number} val
+	*/
+	writeSFixed64Field(tag, val) {
+		this.writeTag(tag, PBF_FIXED64);
+		this.writeSFixed64(val);
+	}
+	/**
+	* @param {number} tag
+	* @param {number} val
+	*/
+	writeVarintField(tag, val) {
+		this.writeTag(tag, PBF_VARINT);
+		this.writeVarint(val);
+	}
+	/**
+	* @param {number} tag
+	* @param {number} val
+	*/
+	writeSVarintField(tag, val) {
+		this.writeTag(tag, PBF_VARINT);
+		this.writeSVarint(val);
+	}
+	/**
+	* @param {number} tag
+	* @param {string} str
+	*/
+	writeStringField(tag, str) {
+		this.writeTag(tag, PBF_BYTES);
+		this.writeString(str);
+	}
+	/**
+	* @param {number} tag
+	* @param {number} val
+	*/
+	writeFloatField(tag, val) {
+		this.writeTag(tag, PBF_FIXED32);
+		this.writeFloat(val);
+	}
+	/**
+	* @param {number} tag
+	* @param {number} val
+	*/
+	writeDoubleField(tag, val) {
+		this.writeTag(tag, PBF_FIXED64);
+		this.writeDouble(val);
+	}
+	/**
+	* @param {number} tag
+	* @param {boolean} val
+	*/
+	writeBooleanField(tag, val) {
+		this.writeVarintField(tag, +val);
+	}
+};
+/**
+* @param {number} l
+* @param {boolean | undefined} s
+* @param {PbfReader} p
+*/
+function readVarintRemainder(l, s, p) {
+	const buf = p.buf;
+	let h, b;
+	b = buf[p.pos++];
+	h = (b & 112) >> 4;
+	if (b < 128) return toNum(l, h, s);
+	b = buf[p.pos++];
+	h |= (b & 127) << 3;
+	if (b < 128) return toNum(l, h, s);
+	b = buf[p.pos++];
+	h |= (b & 127) << 10;
+	if (b < 128) return toNum(l, h, s);
+	b = buf[p.pos++];
+	h |= (b & 127) << 17;
+	if (b < 128) return toNum(l, h, s);
+	b = buf[p.pos++];
+	h |= (b & 127) << 24;
+	if (b < 128) return toNum(l, h, s);
+	b = buf[p.pos++];
+	h |= (b & 1) << 31;
+	if (b < 128) return toNum(l, h, s);
+	throw new Error("Expected varint not more than 10 bytes");
+}
+/**
+* @param {number} low
+* @param {number} high
+* @param {boolean} [isSigned]
+*/
+function toNum(low, high, isSigned) {
+	return isSigned ? high * 4294967296 + (low >>> 0) : (high >>> 0) * 4294967296 + (low >>> 0);
+}
+/**
+* @param {number} val
+* @param {PbfWriter} pbf
+*/
+function writeBigVarint(val, pbf) {
+	let low, high;
+	if (val >= 0) {
+		low = val % 4294967296 | 0;
+		high = val / 4294967296 | 0;
+	} else {
+		low = ~(-val % 4294967296);
+		high = ~(-val / 4294967296);
+		if (low ^ 0xffffffff) low = low + 1 | 0;
+		else {
+			low = 0;
+			high = high + 1 | 0;
+		}
+	}
+	if (val >= 0x10000000000000000 || val < -0x10000000000000000) throw new Error("Given varint doesn't fit into 10 bytes");
+	pbf.realloc(10);
+	writeBigVarintLow(low, high, pbf);
+	writeBigVarintHigh(high, pbf);
+}
+/**
+* @param {number} high
+* @param {number} low
+* @param {PbfWriter} pbf
+*/
+function writeBigVarintLow(low, high, pbf) {
+	pbf.buf[pbf.pos++] = low & 127 | 128;
+	low >>>= 7;
+	pbf.buf[pbf.pos++] = low & 127 | 128;
+	low >>>= 7;
+	pbf.buf[pbf.pos++] = low & 127 | 128;
+	low >>>= 7;
+	pbf.buf[pbf.pos++] = low & 127 | 128;
+	low >>>= 7;
+	pbf.buf[pbf.pos] = low & 127;
+}
+/**
+* @param {number} high
+* @param {PbfWriter} pbf
+*/
+function writeBigVarintHigh(high, pbf) {
+	const lsb = (high & 7) << 4;
+	pbf.buf[pbf.pos++] |= lsb | ((high >>>= 3) ? 128 : 0);
+	if (!high) return;
+	pbf.buf[pbf.pos++] = high & 127 | ((high >>>= 7) ? 128 : 0);
+	if (!high) return;
+	pbf.buf[pbf.pos++] = high & 127 | ((high >>>= 7) ? 128 : 0);
+	if (!high) return;
+	pbf.buf[pbf.pos++] = high & 127 | ((high >>>= 7) ? 128 : 0);
+	if (!high) return;
+	pbf.buf[pbf.pos++] = high & 127 | ((high >>>= 7) ? 128 : 0);
+	if (!high) return;
+	pbf.buf[pbf.pos++] = high & 127;
+}
+/**
+* @param {number} startPos
+* @param {number} len
+* @param {PbfWriter} pbf
+*/
+function makeRoomForExtraLength(startPos, len, pbf) {
+	const extraLen = len <= 16383 ? 1 : len <= 2097151 ? 2 : len <= 0xfffffff ? 3 : 4;
+	pbf.realloc(extraLen);
+	pbf.buf.copyWithin(startPos + extraLen, startPos, pbf.pos);
+}
+/**
+* Packed varints often dominate encode time, so write the bytes inline
+* through a local buffer pointer rather than calling writeVarint per element,
+* falling back to writeVarint only for negatives or near the buffer's end.
+* @param {number[]} arr
+* @param {PbfWriter} pbf
+*/
+function writePackedVarint(arr, pbf) {
+	const n = arr.length;
+	let buf = pbf.buf, pos = pbf.pos, limit = pbf.length;
+	for (let i = 0; i < n; i++) {
+		let val = arr[i];
+		if (val < 0 || pos + 10 > limit) {
+			pbf.pos = pos;
+			pbf.writeVarint(val);
+			buf = pbf.buf;
+			pos = pbf.pos;
+			limit = pbf.length;
+			continue;
+		}
+		while (val > 127) {
+			buf[pos++] = val % 128 | 128;
+			val = Math.floor(val / 128);
+		}
+		buf[pos++] = val;
+	}
+	pbf.pos = pos;
+}
+/**
+* @param {number[]} arr
+* @param {PbfWriter} pbf
+*/
+function writePackedSVarint(arr, pbf) {
+	for (let i = 0; i < arr.length; i++) pbf.writeSVarint(arr[i]);
+}
+/**
+* @param {number[]} arr
+* @param {PbfWriter} pbf
+*/
+function writePackedFloat(arr, pbf) {
+	for (let i = 0; i < arr.length; i++) pbf.writeFloat(arr[i]);
+}
+/**
+* @param {number[]} arr
+* @param {PbfWriter} pbf
+*/
+function writePackedDouble(arr, pbf) {
+	for (let i = 0; i < arr.length; i++) pbf.writeDouble(arr[i]);
+}
+/**
+* @param {boolean[]} arr
+* @param {PbfWriter} pbf
+*/
+function writePackedBoolean(arr, pbf) {
+	for (let i = 0; i < arr.length; i++) pbf.writeBoolean(arr[i]);
+}
+/**
+* @param {number[]} arr
+* @param {PbfWriter} pbf
+*/
+function writePackedFixed32(arr, pbf) {
+	for (let i = 0; i < arr.length; i++) pbf.writeFixed32(arr[i]);
+}
+/**
+* @param {number[]} arr
+* @param {PbfWriter} pbf
+*/
+function writePackedSFixed32(arr, pbf) {
+	for (let i = 0; i < arr.length; i++) pbf.writeSFixed32(arr[i]);
+}
+/**
+* @param {number[]} arr
+* @param {PbfWriter} pbf
+*/
+function writePackedFixed64(arr, pbf) {
+	for (let i = 0; i < arr.length; i++) pbf.writeFixed64(arr[i]);
+}
+/**
+* @param {number[]} arr
+* @param {PbfWriter} pbf
+*/
+function writePackedSFixed64(arr, pbf) {
+	for (let i = 0; i < arr.length; i++) pbf.writeSFixed64(arr[i]);
+}
+/**
+* Decodes valid 1–3 byte UTF-8 sequences, handing anything else (invalid bytes, 4-byte chars) to TextDecoder.
+* @param {Uint8Array} buf
+* @param {number} pos
+* @param {number} end
+*/
+function readUtf8$1(buf, pos, end) {
+	let str = "";
+	for (let i = pos; i < end; i++) {
+		let c = buf[i];
+		if (c > 127) {
+			const b1 = buf[i + 1] ^ 128;
+			const b2 = buf[i + 2] ^ 128;
+			if (c >= 194 && c < 224 && b1 < 64 && i + 1 < end) {
+				c = (c & 31) << 6 | b1;
+				i++;
+			} else if ((c & 240) === 224 && b1 < 64 && b2 < 64 && i + 2 < end && (c = (c & 15) << 12 | b1 << 6 | b2) >= 2048 && (c < 55296 || c > 57343)) i += 2;
+			else return utf8TextDecoder$1.decode(buf.subarray(pos, end));
+		}
+		str += String.fromCharCode(c);
+	}
+	return str;
+}
+/**
+* ASCII fast path, kept small so V8 inlines it into writeString; the general encoder takes over from
+* the first non-ASCII char.
+* @param {Uint8Array} buf
+* @param {string} str
+* @param {number} pos
+*/
+function writeUtf8(buf, str, pos) {
+	for (let i = 0; i < str.length; i++) {
+		const c = str.charCodeAt(i);
+		if (c >= 128) return writeUtf8From(buf, str, pos, i);
+		buf[pos++] = c;
+	}
+	return pos;
+}
+/**
+* @param {Uint8Array} buf
+* @param {string} str
+* @param {number} pos
+* @param {number} i
+*/
+function writeUtf8From(buf, str, pos, i) {
+	let lead;
+	for (let c; i < str.length; i++) {
+		c = str.charCodeAt(i);
+		if (c > 55295 && c < 57344) {
+			if (lead) {
+				if (c < 56320) {
+					buf[pos++] = 239;
+					buf[pos++] = 191;
+					buf[pos++] = 189;
+					lead = c;
+					continue;
+				} else {
+					c = (lead - 55296 << 10 | c - 56320) + 65536;
+					lead = null;
+				}
+			} else {
+				if (c > 56319) {
+					buf[pos++] = 239;
+					buf[pos++] = 191;
+					buf[pos++] = 189;
+				} else lead = c;
+				continue;
+			}
+		} else if (lead) {
+			buf[pos++] = 239;
+			buf[pos++] = 191;
+			buf[pos++] = 189;
+			lead = null;
+		}
+		if (c < 128) buf[pos++] = c;
+		else {
+			if (c < 2048) buf[pos++] = c >> 6 | 192;
+			else {
+				if (c < 65536) buf[pos++] = c >> 12 | 224;
+				else {
+					buf[pos++] = c >> 18 | 240;
+					buf[pos++] = c >> 12 & 63 | 128;
+				}
+				buf[pos++] = c >> 6 & 63 | 128;
+			}
+			buf[pos++] = c & 63 | 128;
+		}
+	}
+	if (lead) {
+		buf[pos++] = 239;
+		buf[pos++] = 191;
+		buf[pos++] = 189;
+	}
+	return pos;
+}
+// node_modules/@maplibre/vt-pbf/dist/index.es.js
+var FeatureWrapper = class {
+	constructor(feature, extent) {
+		this.feature = feature;
+		this.type = feature.type;
+		this.properties = feature.tags ? feature.tags : {};
+		this.extent = extent;
+		if ("id" in feature) {
+			if (typeof feature.id === "string") this.id = parseInt(feature.id, 10);
+			else if (typeof feature.id === "number" && !isNaN(feature.id)) this.id = feature.id;
+		}
+	}
+	loadGeometry() {
+		const geometry = [];
+		const rawGeo = this.feature.type === 1 ? [this.feature.geometry] : this.feature.geometry;
+		for (const ring of rawGeo) {
+			const newRing = [];
+			for (const point of ring) newRing.push(new Point(point[0], point[1]));
+			geometry.push(newRing);
+		}
+		return geometry;
+	}
+};
+const GEOJSON_TILE_LAYER_NAME = "_geojsonTileLayer";
+var GeoJSONWrapper = class {
+	constructor(features, options) {
+		this.layers = { [GEOJSON_TILE_LAYER_NAME]: this };
+		this.name = GEOJSON_TILE_LAYER_NAME;
+		this.version = options ? options.version : 1;
+		this.extent = options ? options.extent : 4096;
+		this.length = features.length;
+		this.features = features;
+	}
+	feature(i) {
+		return new FeatureWrapper(this.features[i], this.extent);
+	}
+};
+/**
+* Serialize a vector-tile-js-created tile to pbf
+*
+* @param tile - the tile to serialize
+* @param jsonPrefix - a string prefix to prepend to JSON-stringified non-primitive property values, used to distinguish them from regular string values when parsing the tile later. Default is "".
+* @return uncompressed, pbf-serialized tile data
+*/
+function fromVectorTileJs(tile, jsonPrefix = "") {
+	const out = new PbfWriter();
+	writeTile(tile, out, jsonPrefix);
+	return out.finish();
+}
+function writeTile(tile, pbf, jsonPrefix = "") {
+	for (const key in tile.layers) pbf.writeMessage(3, (layer, pbf) => writeLayer(layer, pbf, jsonPrefix), tile.layers[key]);
+}
+function writeLayer(layer, pbf, jsonPrefix = "") {
+	pbf.writeVarintField(15, layer.version || 1);
+	pbf.writeStringField(1, layer.name || "");
+	pbf.writeVarintField(5, layer.extent || 4096);
+	const context = {
+		jsonPrefix,
+		keys: [],
+		values: [],
+		keycache: {},
+		valuecache: {}
+	};
+	for (let i = 0; i < layer.length; i++) {
+		context.feature = layer.feature(i);
+		pbf.writeMessage(2, writeFeature, context);
+	}
+	const keys = context.keys;
+	for (const key of keys) pbf.writeStringField(3, key);
+	const values = context.values;
+	for (const value of values) pbf.writeMessage(4, writeValue, value);
+}
+function writeFeature(context, pbf) {
+	if (!context.feature) return;
+	const feature = context.feature;
+	if (feature.id !== void 0) pbf.writeVarintField(1, feature.id);
+	pbf.writeMessage(2, writeProperties, context);
+	pbf.writeVarintField(3, feature.type);
+	pbf.writeMessage(4, writeGeometry, feature);
+}
+function writeProperties(context, pbf) {
+	for (const key in context.feature?.properties) {
+		const property = context.feature.properties[key];
+		let value = property instanceof Date ? property.toJSON() : property;
+		let keyIndex = context.keycache[key];
+		if (value == null) continue;
+		if (typeof keyIndex === "undefined") {
+			context.keys.push(key);
+			keyIndex = context.keys.length - 1;
+			context.keycache[key] = keyIndex;
+		}
+		pbf.writeVarint(keyIndex);
+		if (typeof value !== "string" && typeof value !== "boolean" && typeof value !== "number") value = context.jsonPrefix + JSON.stringify(value);
+		const valueKey = typeof value + ":" + value;
+		let valueIndex = context.valuecache[valueKey];
+		if (typeof valueIndex === "undefined") {
+			context.values.push(value);
+			valueIndex = context.values.length - 1;
+			context.valuecache[valueKey] = valueIndex;
+		}
+		pbf.writeVarint(valueIndex);
+	}
+}
+function command(cmd, length) {
+	return (length << 3) + (cmd & 7);
+}
+function zigzag(num) {
+	return num << 1 ^ num >> 31;
+}
+function writeGeometry(feature, pbf) {
+	const geometry = feature.loadGeometry();
+	const type = feature.type;
+	let x = 0;
+	let y = 0;
+	for (const ring of geometry) {
+		let count = 1;
+		if (type === 1) count = ring.length;
+		pbf.writeVarint(command(1, count));
+		const last = ring[ring.length - 1];
+		const lineCount = type === 3 && ring.length > 1 && last.x === ring[0].x && last.y === ring[0].y ? ring.length - 1 : ring.length;
+		for (let i = 0; i < lineCount; i++) {
+			if (i === 1 && type !== 1) pbf.writeVarint(command(2, lineCount - 1));
+			const dx = ring[i].x - x;
+			const dy = ring[i].y - y;
+			pbf.writeVarint(zigzag(dx));
+			pbf.writeVarint(zigzag(dy));
+			x += dx;
+			y += dy;
+		}
+		if (feature.type === 3) pbf.writeVarint(command(7, 1));
+	}
+}
+function writeValue(value, pbf) {
+	const type = typeof value;
+	if (type === "string") pbf.writeStringField(1, value);
+	else if (type === "boolean") pbf.writeBooleanField(7, value);
+	else if (type === "number") {
+		if (value % 1 !== 0) pbf.writeDoubleField(3, value);
+		else if (value < 0) pbf.writeSVarintField(6, value);
+		else pbf.writeVarintField(5, value);
+	}
+}
 const MAX = Math.pow(2, 14) - 1;
 const MIN = -MAX - 1;
 /**
@@ -15401,101 +18016,6412 @@ function toEvaluationFeature(feature, needGeometry) {
 		geometry: needGeometry ? loadGeometry(feature) : []
 	};
 }
-// src/geo/bounds.ts
-/** A 2-d bounding box covering an X and Y range. */
-var Bounds = class Bounds {
-	constructor() {
-		this.minX = 1e400;
-		this.maxX = -1e400;
-		this.minY = 1e400;
-		this.maxY = -1e400;
-	}
-	/**
-	* Expands this bounding box to include point.
-	*
-	* @param point - The point to include in this bounding box
-	* @returns This mutated bounding box
-	*/
-	extend(point) {
-		this.minX = Math.min(this.minX, point.x);
-		this.minY = Math.min(this.minY, point.y);
-		this.maxX = Math.max(this.maxX, point.x);
-		this.maxY = Math.max(this.maxY, point.y);
-		return this;
-	}
-	/**
-	* Expands this bounding box by a fixed amount in each direction.
-	*
-	* @param amount - The amount to expand the box by, or contract if negative
-	* @returns This mutated bounding box
-	*/
-	expandBy(amount) {
-		this.minX -= amount;
-		this.minY -= amount;
-		this.maxX += amount;
-		this.maxY += amount;
-		if (this.minX > this.maxX || this.minY > this.maxY) {
-			this.minX = 1e400;
-			this.maxX = -1e400;
-			this.minY = 1e400;
-			this.maxY = -1e400;
+// src/util/dictionary_coder.ts
+var DictionaryCoder = class {
+	constructor(strings) {
+		this._stringToNumber = {};
+		this._numberToString = [];
+		for (let i = 0; i < strings.length; i++) {
+			const string = strings[i];
+			this._stringToNumber[string] = i;
+			this._numberToString[i] = string;
 		}
-		return this;
 	}
-	/**
-	* Shrinks this bounding box by a fixed amount in each direction.
-	*
-	* @param amount - The amount to shrink the box by
-	* @returns This mutated bounding box
-	*/
-	shrinkBy(amount) {
-		return this.expandBy(-amount);
+	encode(string) {
+		return this._stringToNumber[string];
 	}
-	/**
-	* Returns a new bounding box that contains all of the corners of this bounding
-	* box with a transform applied. Does not modify this bounding box.
-	*
-	* @param fn - The function to apply to each corner
-	* @returns A new bounding box containing all of the mapped points.
-	*/
-	map(fn) {
-		const result = new Bounds();
-		result.extend(fn(new Point(this.minX, this.minY)));
-		result.extend(fn(new Point(this.maxX, this.minY)));
-		result.extend(fn(new Point(this.minX, this.maxY)));
-		result.extend(fn(new Point(this.maxX, this.maxY)));
-		return result;
-	}
-	/**
-	* Creates a new bounding box that includes all points provided.
-	*
-	* @param points - The points to include inside the bounding box
-	* @returns The new bounding box
-	*/
-	static fromPoints(points) {
-		const result = new Bounds();
-		for (const p of points) result.extend(p);
-		return result;
-	}
-	contains(point) {
-		return point.x >= this.minX && point.x <= this.maxX && point.y >= this.minY && point.y <= this.maxY;
-	}
-	empty() {
-		return this.minX > this.maxX;
-	}
-	width() {
-		return this.maxX - this.minX;
-	}
-	height() {
-		return this.maxY - this.minY;
-	}
-	covers(other) {
-		return !this.empty() && !other.empty() && other.minX >= this.minX && other.maxX <= this.maxX && other.minY >= this.minY && other.maxY <= this.maxY;
-	}
-	intersects(other) {
-		return !this.empty() && !other.empty() && other.minX <= this.maxX && other.maxX >= this.minX && other.minY <= this.maxY && other.maxY >= this.minY;
+	decode(n) {
+		if (n >= this._numberToString.length) throw new Error(`Out of bounds. Index requested n=${n} can't be >= this._numberToString.length ${this._numberToString.length}`);
+		return this._numberToString[n];
 	}
 };
+// node_modules/@mapbox/vector-tile/index.js
+/** @import {PbfReader} from 'pbf' */
+/** @import {Feature} from 'geojson' */
+var VectorTileFeature = class {
+	/**
+	* @param {PbfReader} pbf
+	* @param {number} end
+	* @param {number} extent
+	* @param {string[]} keys
+	* @param {(number | string | boolean)[]} values
+	*/
+	constructor(pbf, end, extent, keys, values) {
+		/** @type {Record<string, number | string | boolean>} */
+		this.properties = Object.create(null);
+		this.extent = extent;
+		/** @type {0 | 1 | 2 | 3} */
+		this.type = 0;
+		/** @type {number | undefined} */
+		this.id = void 0;
+		/** @private */
+		this._pbf = pbf;
+		/** @private */
+		this._geometry = -1;
+		/** @private */
+		this._keys = keys;
+		/** @private */
+		this._values = values;
+		while (pbf.pos < end) {
+			const tag = pbf.readVarint();
+			if (tag === 8) this.id = pbf.readVarint();
+			else if (tag === 18) {
+				const tagsEnd = pbf.readVarint() + pbf.pos;
+				while (pbf.pos < tagsEnd) {
+					const key = keys[pbf.readVarint()];
+					const value = values[pbf.readVarint()];
+					this.properties[key] = value;
+				}
+			} else if (tag === 24) this.type = pbf.readVarint();
+			else if (tag === 34) {
+				this._geometry = pbf.pos;
+				pbf.skip(tag);
+			} else pbf.skip(tag);
+		}
+	}
+	loadGeometry() {
+		if (this._geometry < 0) throw new Error("feature has no geometry");
+		const pbf = this._pbf;
+		pbf.pos = this._geometry;
+		const end = pbf.readVarint() + pbf.pos;
+		/** @type Point[][] */
+		const lines = [];
+		/** @type Point[] | undefined */
+		let line;
+		let cmd = 1;
+		let length = 0;
+		let x = 0;
+		let y = 0;
+		while (pbf.pos < end) {
+			if (length <= 0) {
+				const cmdLen = pbf.readVarint();
+				cmd = cmdLen & 7;
+				length = cmdLen >> 3;
+				if (length === 0) continue;
+			}
+			length--;
+			if (cmd === 1) {
+				x += pbf.readSVarint();
+				y += pbf.readSVarint();
+				if (line) lines.push(line);
+				line = [new Point(x, y)];
+			} else if (cmd === 2) {
+				x += pbf.readSVarint();
+				y += pbf.readSVarint();
+				if (line) line.push(new Point(x, y));
+			} else if (cmd === 7) {
+				if (line) line.push(line[0].clone());
+			} else throw new Error(`unknown command ${cmd}`);
+		}
+		if (line) lines.push(line);
+		return lines;
+	}
+	bbox() {
+		if (this._geometry < 0) throw new Error("feature has no geometry");
+		const pbf = this._pbf;
+		pbf.pos = this._geometry;
+		const end = pbf.readVarint() + pbf.pos;
+		let cmd = 1, length = 0, x = 0, y = 0, x1 = 1e400, x2 = -1e400, y1 = 1e400, y2 = -1e400;
+		while (pbf.pos < end) {
+			if (length <= 0) {
+				const cmdLen = pbf.readVarint();
+				cmd = cmdLen & 7;
+				length = cmdLen >> 3;
+				if (length === 0) continue;
+			}
+			length--;
+			if (cmd === 1 || cmd === 2) {
+				x += pbf.readSVarint();
+				y += pbf.readSVarint();
+				if (x < x1) x1 = x;
+				if (x > x2) x2 = x;
+				if (y < y1) y1 = y;
+				if (y > y2) y2 = y;
+			} else if (cmd !== 7) throw new Error(`unknown command ${cmd}`);
+		}
+		return [
+			x1,
+			y1,
+			x2,
+			y2
+		];
+	}
+	/**
+	* @param {number} x
+	* @param {number} y
+	* @param {number} z
+	* @return {Feature}
+	*/
+	toGeoJSON(x, y, z) {
+		const size = this.extent * Math.pow(2, z), x0 = this.extent * x, y0 = this.extent * y, vtCoords = this.loadGeometry();
+		/** @param {Point} p */
+		function projectPoint(p) {
+			return [(p.x + x0) * 360 / size - 180, 360 / Math.PI * Math.atan(Math.exp((1 - (p.y + y0) * 2 / size) * Math.PI)) - 90];
+		}
+		/** @param {Point[]} line */
+		function projectLine(line) {
+			return line.map(projectPoint);
+		}
+		/** @type {Feature["geometry"]} */
+		let geometry;
+		if (this.type === 1) {
+			const points = [];
+			for (const line of vtCoords) points.push(line[0]);
+			const coordinates = projectLine(points);
+			geometry = points.length === 1 ? {
+				type: "Point",
+				coordinates: coordinates[0]
+			} : {
+				type: "MultiPoint",
+				coordinates
+			};
+		} else if (this.type === 2) {
+			const coordinates = vtCoords.map(projectLine);
+			geometry = coordinates.length === 1 ? {
+				type: "LineString",
+				coordinates: coordinates[0]
+			} : {
+				type: "MultiLineString",
+				coordinates
+			};
+		} else if (this.type === 3) {
+			const polygons = classifyRings$1(vtCoords);
+			const coordinates = [];
+			for (const polygon of polygons) coordinates.push(polygon.map(projectLine));
+			geometry = coordinates.length === 1 ? {
+				type: "Polygon",
+				coordinates: coordinates[0]
+			} : {
+				type: "MultiPolygon",
+				coordinates
+			};
+		} else throw new Error("unknown feature type");
+		/** @type {Feature} */
+		const result = {
+			type: "Feature",
+			geometry,
+			properties: this.properties
+		};
+		if (this.id != null) result.id = this.id;
+		return result;
+	}
+};
+/** @type {['Unknown', 'Point', 'LineString', 'Polygon']} */
+VectorTileFeature.types = [
+	"Unknown",
+	"Point",
+	"LineString",
+	"Polygon"
+];
+/** classifies an array of rings into polygons with outer rings and holes
+* @param {Point[][]} rings
+*/
+function classifyRings$1(rings) {
+	const len = rings.length;
+	if (len <= 1) return [rings];
+	const polygons = [];
+	let polygon, ccw;
+	for (let i = 0; i < len; i++) {
+		const area = signedArea$1(rings[i]);
+		if (area === 0) continue;
+		if (ccw === void 0) ccw = area < 0;
+		if (ccw === area < 0) {
+			if (polygon) polygons.push(polygon);
+			polygon = [rings[i]];
+		} else if (polygon) polygon.push(rings[i]);
+	}
+	if (polygon) polygons.push(polygon);
+	return polygons;
+}
+/** @param {Point[]} ring */
+function signedArea$1(ring) {
+	let sum = 0;
+	for (let i = 0, len = ring.length, j = len - 1, p1, p2; i < len; j = i++) {
+		p1 = ring[i];
+		p2 = ring[j];
+		sum += (p2.x - p1.x) * (p1.y + p2.y);
+	}
+	return sum;
+}
+var VectorTileLayer = class {
+	/**
+	* @param {PbfReader} pbf
+	* @param {number} [end]
+	*/
+	constructor(pbf, end) {
+		this.version = 1;
+		this.name = "";
+		this.extent = 4096;
+		this.length = 0;
+		/** @private */
+		this._pbf = pbf;
+		/** @private
+		* @type {string[]} */
+		this._keys = [];
+		/** @private
+		* @type {(number | string | boolean)[]} */
+		this._values = [];
+		/** @private
+		* @type {number[]} */
+		this._features = [];
+		if (end === void 0) end = pbf.length;
+		while (pbf.pos < end) {
+			const tag = pbf.readVarint();
+			if (tag === 10) this.name = pbf.readString();
+			else if (tag === 18) {
+				this._features.push(pbf.pos);
+				pbf.skip(tag);
+			} else if (tag === 26) this._keys.push(pbf.readString());
+			else if (tag === 34) this._values.push(readValueMessage(pbf));
+			else if (tag === 40) this.extent = pbf.readVarint();
+			else if (tag === 120) this.version = pbf.readVarint();
+			else pbf.skip(tag);
+		}
+		this.length = this._features.length;
+	}
+	/** return feature `i` from this layer as a `VectorTileFeature`
+	* @param {number} i
+	*/
+	feature(i) {
+		if (i < 0 || i >= this._features.length) throw new Error("feature index out of bounds");
+		this._pbf.pos = this._features[i];
+		const end = this._pbf.readVarint() + this._pbf.pos;
+		return new VectorTileFeature(this._pbf, end, this.extent, this._keys, this._values);
+	}
+};
+/**
+* @param {PbfReader} pbf
+*/
+function readValueMessage(pbf) {
+	let value = null;
+	const end = pbf.readVarint() + pbf.pos;
+	while (pbf.pos < end) {
+		const tag = pbf.readVarint();
+		value = tag === 10 ? pbf.readString() : tag === 21 ? pbf.readFloat() : tag === 25 ? pbf.readDouble() : tag === 32 ? pbf.readVarint(true) : tag === 40 ? pbf.readVarint() : tag === 48 ? pbf.readSVarint() : tag === 56 ? pbf.readBoolean() : (pbf.skip(tag), null);
+	}
+	if (value == null) throw new Error("unknown feature value");
+	return value;
+}
+var VectorTile = class {
+	/**
+	* @param {PbfReader} pbf
+	* @param {number} [end]
+	*/
+	constructor(pbf, end = pbf.length) {
+		/** @type {Record<string, VectorTileLayer>} */
+		const layers = Object.create(null);
+		while (pbf.pos < end) {
+			const tag = pbf.readVarint();
+			if (tag === 26) {
+				const layer = new VectorTileLayer(pbf, pbf.readVarint() + pbf.pos);
+				if (layer.length) layers[layer.name] = layer;
+			} else pbf.skip(tag);
+		}
+		this.layers = layers;
+	}
+};
+// src/util/vectortile_to_geojson.ts
+/**
+* A geojson feature
+*/
+var GeoJSONFeature = class GeoJSONFeature {
+	static {
+		this.worldCoordinateHelpers = /* @__PURE__ */ new WeakMap();
+	}
+	constructor(vectorTileFeature, z, x, y, id, worldCoordinateHelper) {
+		this.type = "Feature";
+		this._vectorTileFeature = vectorTileFeature;
+		this._x = x;
+		this._y = y;
+		this._z = z;
+		if (worldCoordinateHelper !== mercatorWorldCoordinateHelper$1) GeoJSONFeature.worldCoordinateHelpers.set(this, worldCoordinateHelper);
+		for (const key in vectorTileFeature.properties) {
+			if (typeof vectorTileFeature.properties[key] !== "string" || !vectorTileFeature.properties[key].startsWith("__$json__:")) continue;
+			vectorTileFeature.properties[key] = JSON.parse(vectorTileFeature.properties[key].slice(10));
+		}
+		this.properties = vectorTileFeature.properties;
+		this.id = id;
+	}
+	projectPoint(p, x0, y0, size, worldCoordinateHelper) {
+		if (worldCoordinateHelper) {
+			const lngLat = worldCoordinateHelper.lngLatFromWorld((p.x + x0) / size, (p.y + y0) / size);
+			return [lngLat.lng, lngLat.lat];
+		}
+		return [(p.x + x0) * 360 / size - 180, 360 / Math.PI * Math.atan(Math.exp((1 - (p.y + y0) * 2 / size) * Math.PI)) - 90];
+	}
+	projectLine(line, x0, y0, size, worldCoordinateHelper) {
+		return line.map((p) => this.projectPoint(p, x0, y0, size, worldCoordinateHelper));
+	}
+	get geometry() {
+		if (this._geometry) return this._geometry;
+		const feature = this._vectorTileFeature;
+		const worldCoordinateHelper = GeoJSONFeature.worldCoordinateHelpers.get(this);
+		const size = feature.extent * Math.pow(2, this._z);
+		const x0 = feature.extent * this._x;
+		const y0 = feature.extent * this._y;
+		const vtCoords = feature.loadGeometry();
+		switch (feature.type) {
+			case 1: {
+				const points = [];
+				for (const line of vtCoords) points.push(line[0]);
+				const coordinates = this.projectLine(points, x0, y0, size, worldCoordinateHelper);
+				this._geometry = points.length === 1 ? {
+					type: "Point",
+					coordinates: coordinates[0]
+				} : {
+					type: "MultiPoint",
+					coordinates
+				};
+				break;
+			}
+			case 2: {
+				const coordinates = vtCoords.map((coord) => this.projectLine(coord, x0, y0, size, worldCoordinateHelper));
+				this._geometry = coordinates.length === 1 ? {
+					type: "LineString",
+					coordinates: coordinates[0]
+				} : {
+					type: "MultiLineString",
+					coordinates
+				};
+				break;
+			}
+			case 3: {
+				const polygons = classifyRings$1(vtCoords);
+				const coordinates = [];
+				for (const polygon of polygons) coordinates.push(polygon.map((coord) => this.projectLine(coord, x0, y0, size, worldCoordinateHelper)));
+				this._geometry = coordinates.length === 1 ? {
+					type: "Polygon",
+					coordinates: coordinates[0]
+				} : {
+					type: "MultiPolygon",
+					coordinates
+				};
+				break;
+			}
+			default: throw new Error(`unknown feature type: ${feature.type}`);
+		}
+		return this._geometry;
+	}
+	set geometry(g) {
+		this._geometry = g;
+	}
+	toJSON() {
+		const json = { geometry: this.geometry };
+		for (const i in this) {
+			if (i === "_geometry" || i === "_vectorTileFeature" || i === "_x" || i === "_y" || i === "_z") continue;
+			json[i] = this[i];
+		}
+		return json;
+	}
+};
+// node_modules/@maplibre/mlt/dist/index.mjs
+var Vector = class {
+	constructor(_name, dataBuffer, sizeOrNullabilityBuffer) {
+		this._name = _name;
+		this.dataBuffer = dataBuffer;
+		if (typeof sizeOrNullabilityBuffer === "number") this._size = sizeOrNullabilityBuffer;
+		else {
+			this.nullabilityBuffer = sizeOrNullabilityBuffer;
+			this._size = sizeOrNullabilityBuffer.size();
+		}
+	}
+	getValue(index) {
+		return this.nullabilityBuffer && !this.nullabilityBuffer.get(index) ? null : this.getValueFromBuffer(index);
+	}
+	has(index) {
+		return this.nullabilityBuffer?.get(index) || !this.nullabilityBuffer;
+	}
+	get name() {
+		return this._name;
+	}
+	get size() {
+		return this._size;
+	}
+};
+var FixedSizeVector = class extends Vector {};
+var Int32FlatVector = class extends FixedSizeVector {
+	getValueFromBuffer(index) {
+		return this.dataBuffer[index];
+	}
+};
+var DoubleFlatVector = class extends FixedSizeVector {
+	getValueFromBuffer(index) {
+		return this.dataBuffer[index];
+	}
+};
+var SequenceVector = class extends Vector {
+	constructor(name, baseValueBuffer, delta, size) {
+		super(name, baseValueBuffer, size);
+		this.delta = delta;
+	}
+};
+var Int32SequenceVector = class extends SequenceVector {
+	constructor(name, baseValue, delta, size, isSigned) {
+		super(name, isSigned ? Int32Array.of(baseValue) : Uint32Array.of(baseValue), delta, size);
+	}
+	getValueFromBuffer(index) {
+		return this.dataBuffer[0] + index * this.delta;
+	}
+};
+var Int32ConstVector = class extends Vector {
+	constructor(name, value, sizeOrNullabilityBuffer, isSigned) {
+		super(name, isSigned ? Int32Array.of(value) : Uint32Array.of(value), sizeOrNullabilityBuffer);
+	}
+	getValueFromBuffer(_index) {
+		return this.dataBuffer[0];
+	}
+};
+/**
+* Returns a value with every bigint in it turned into a number, however deeply it is nested in maps and lists.
+* Values beyond the safe integer range lose precision.
+*/
+function toNumbers(value) {
+	if (typeof value === "bigint") return Number(value);
+	if (Array.isArray(value)) return value.map(toNumbers);
+	if (value !== null && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, toNumbers(entry)]));
+	return value;
+}
+var FeatureTable = class {
+	constructor(_name, _geometryVector, _idVector, _propertyVectors, _extent = 4096, _integersAsNumbers = false) {
+		this._name = _name;
+		this._geometryVector = _geometryVector;
+		this._idVector = _idVector;
+		this._propertyVectors = _propertyVectors;
+		this._extent = _extent;
+		this._integersAsNumbers = _integersAsNumbers;
+		if (_name.length === 0) throw new Error("Missing layer name");
+	}
+	get name() {
+		return this._name;
+	}
+	get idVector() {
+		return this._idVector;
+	}
+	get geometryVector() {
+		return this._geometryVector;
+	}
+	get propertyVectors() {
+		return this._propertyVectors ?? [];
+	}
+	getPropertyVector(name) {
+		if (!this.propertyVectorsMap) this.propertyVectorsMap = new Map(this.propertyVectors.map((vector) => [vector.name, vector]));
+		return this.propertyVectorsMap.get(name);
+	}
+	get numFeatures() {
+		return this.geometryVector.numGeometries;
+	}
+	get extent() {
+		return this._extent;
+	}
+	/**
+	* Returns all features as an array
+	*/
+	getFeatures() {
+		return Array.from({ length: this.numFeatures }, (_, index) => this.getFeature(index));
+	}
+	/**
+	* Returns the feature at `index`, building only its id and properties. The geometries of the layer are decoded
+	* together the first time any feature is asked for and kept, since they cost little next to the properties. Reading
+	* a few features of a large layer this way skips building an object for every other one.
+	*
+	* @throws RangeError when the layer has no feature at `index`
+	*/
+	getFeature(index) {
+		if (!Number.isInteger(index) || index < 0 || index >= this.numFeatures) throw new RangeError(`Feature index ${index} is out of range for ${this.numFeatures} features`);
+		this.geometries ?? (this.geometries = this.geometryVector.getGeometries());
+		return {
+			id: this.getId(index),
+			geometry: {
+				coordinates: this.geometries[index],
+				type: this.geometryVector.geometryType(index)
+			},
+			properties: this.getProperties(index)
+		};
+	}
+	getId(index) {
+		const idValue = this.idVector?.getValue(index);
+		if (idValue === null || idValue === void 0) return void 0;
+		return this.containsMaxSafeIntegerValues(this.idVector) ? Number(idValue) : idValue;
+	}
+	getProperties(index) {
+		const properties = {};
+		for (const propertyColumn of this.propertyVectors) {
+			if (!propertyColumn) continue;
+			const propertyValue = propertyColumn.getValue(index);
+			if (propertyValue !== null) properties[propertyColumn.name] = this._integersAsNumbers ? toNumbers(propertyValue) : propertyValue;
+		}
+		return properties;
+	}
+	containsMaxSafeIntegerValues(idVector) {
+		return idVector instanceof Int32FlatVector || idVector instanceof Int32ConstVector || idVector instanceof Int32SequenceVector || idVector instanceof DoubleFlatVector;
+	}
+};
+const ColumnScope = {
+	FEATURE: 0,
+	VERTEX: 1
+};
+const ScalarType = {
+	BOOLEAN: 0,
+	INT_8: 1,
+	UINT_8: 2,
+	INT_32: 3,
+	UINT_32: 4,
+	INT_64: 5,
+	UINT_64: 6,
+	FLOAT: 7,
+	DOUBLE: 8,
+	STRING: 9
+};
+const ComplexType = {
+	GEOMETRY: 0,
+	STRUCT: 1,
+	MAP: 2
+};
+const LogicalScalarType = { ID: 0 };
+var IntWrapper = class {
+	constructor(value) {
+		this.value = value;
+	}
+	get() {
+		return this.value;
+	}
+	set(v) {
+		this.value = v;
+	}
+	increment() {
+		return this.value++;
+	}
+	add(v) {
+		this.value += v;
+	}
+};
+function decodeZigZagInt32Value(encoded) {
+	return encoded >>> 1 ^ -(encoded & 1);
+}
+function decodeZigZagInt64Value(encoded) {
+	return encoded >> 1n ^ -(encoded & 1n);
+}
+function decodeZigZagFloat64Value(encoded) {
+	return encoded % 2 === 1 ? (encoded + 1) / -2 : encoded / 2;
+}
+function decodeZigZagInt32(encodedData) {
+	const decodedValues = new Int32Array(encodedData.length);
+	for (let i = 0; i < encodedData.length; i++) decodedValues[i] = decodeZigZagInt32Value(encodedData[i]);
+	return decodedValues;
+}
+function decodeZigZagInt64(encodedData) {
+	const decodedValues = new BigInt64Array(encodedData.length);
+	for (let i = 0; i < encodedData.length; i++) decodedValues[i] = decodeZigZagInt64Value(encodedData[i]);
+	return decodedValues;
+}
+function decodeZigZagFloat64(encodedData) {
+	for (let i = 0; i < encodedData.length; i++) encodedData[i] = decodeZigZagFloat64Value(encodedData[i]);
+}
+function decodeVarintInt32(buf, bufferOffset, numValues) {
+	const dst = new Uint32Array(numValues);
+	let dstOffset = 0;
+	let offset = bufferOffset.get();
+	for (let i = 0; i < dst.length; i++) {
+		let b = buf[offset++];
+		let val = b & 127;
+		if (b < 128) {
+			dst[dstOffset++] = val;
+			continue;
+		}
+		b = buf[offset++];
+		val |= (b & 127) << 7;
+		if (b < 128) {
+			dst[dstOffset++] = val;
+			continue;
+		}
+		b = buf[offset++];
+		val |= (b & 127) << 14;
+		if (b < 128) {
+			dst[dstOffset++] = val;
+			continue;
+		}
+		b = buf[offset++];
+		val |= (b & 127) << 21;
+		if (b < 128) {
+			dst[dstOffset++] = val;
+			continue;
+		}
+		b = buf[offset++];
+		val |= (b & 15) << 28;
+		dst[dstOffset++] = val;
+	}
+	bufferOffset.set(offset);
+	return dst;
+}
+function decodeVarintInt64(src, offset, numValues) {
+	const dst = new BigUint64Array(numValues);
+	for (let i = 0; i < dst.length; i++) dst[i] = decodeVarintInt64Value(src, offset);
+	return dst;
+}
+function decodeVarintInt64Value(bytes, pos) {
+	let value = 0n;
+	let shift = 0;
+	let index = pos.get();
+	while (index < bytes.length) {
+		const b = bytes[index++];
+		value |= BigInt(b & 127) << BigInt(shift);
+		if ((b & 128) === 0) break;
+		shift += 7;
+		if (shift >= 64) throw new Error("Varint too long");
+	}
+	pos.set(index);
+	return value;
+}
+/**
+* Decodes `numValues` unsigned varints of up to 64 bits into doubles, which hold them exactly up to 53 bits, and
+* moves `offset` past the last one. The low 32 bits and the bits above them are accumulated separately, since the
+* bitwise operators only keep 32 bits. Based on https://github.com/mapbox/pbf/blob/main/index.js
+* @throws If a varint is longer than 10 bytes, or if `src` ends before all values are decoded. A varint takes at
+* least one byte, so a `src` with fewer bytes left than `numValues` throws before anything is allocated or decoded.
+*/
+function decodeVarintFloat64(src, offset, numValues) {
+	let position = offset.get();
+	if (numValues > src.length - position) throw truncatedVarintsError(src, numValues);
+	const dst = new Float64Array(numValues);
+	for (let i = 0; i < numValues; i++) {
+		let b = src[position++];
+		let low = b & 127;
+		if (b < 128) {
+			dst[i] = low;
+			continue;
+		}
+		b = src[position++];
+		low |= (b & 127) << 7;
+		if (b < 128) {
+			dst[i] = low;
+			continue;
+		}
+		b = src[position++];
+		low |= (b & 127) << 14;
+		if (b < 128) {
+			dst[i] = low;
+			continue;
+		}
+		b = src[position++];
+		low |= (b & 127) << 21;
+		if (b < 128) {
+			dst[i] = low;
+			continue;
+		}
+		b = src[position++];
+		low |= (b & 15) << 28;
+		let high = (b & 112) >> 4;
+		for (let shift = 3; b >= 128; shift += 7) {
+			if (shift > 31) throw new Error("Expected varint not more than 10 bytes");
+			b = src[position++];
+			high |= (b & 127) << shift;
+		}
+		dst[i] = (high >>> 0) * 4294967296 + (low >>> 0);
+	}
+	if (position > src.length) throw truncatedVarintsError(src, numValues);
+	offset.set(position);
+	return dst;
+}
+function truncatedVarintsError(src, numValues) {
+	return /* @__PURE__ */ new Error(`Unexpected end of buffer while decoding varints (expected ${numValues} values, buffer length ${src.length})`);
+}
+BigInt(Number.MAX_SAFE_INTEGER);
+const PHYSICAL_STREAM_TYPE_BY_ID = [
+	"PRESENT",
+	"DATA",
+	"OFFSET",
+	"LENGTH"
+];
+const LOGICAL_LEVEL_TECHNIQUE_BY_ID = [
+	"NONE",
+	"DELTA",
+	"COMPONENTWISE_DELTA",
+	"RLE",
+	"MORTON"
+];
+const PHYSICAL_LEVEL_TECHNIQUE_BY_ID = [
+	"NONE",
+	"FAST_PFOR",
+	"VARINT"
+];
+const DICTIONARY_TYPE_BY_ID = [
+	"NONE",
+	"SINGLE",
+	"SHARED",
+	"VERTEX",
+	"MORTON",
+	"FSST"
+];
+const OFFSET_TYPE_BY_ID = [
+	"VERTEX",
+	"INDEX",
+	"STRING",
+	"KEY"
+];
+const LENGTH_TYPE_BY_ID = [
+	"VAR_BINARY",
+	"GEOMETRIES",
+	"PARTS",
+	"RINGS",
+	"TRIANGLES",
+	"SYMBOL",
+	"DICTIONARY"
+];
+function decodeStreamMetadata(tile, offset) {
+	const streamMetadata = decodeStreamMetadataInternal(tile, offset);
+	if (streamMetadata.logicalLevelTechnique1 === "MORTON") return decodePartialMortonEncodedStreamMetadata(streamMetadata, tile, offset);
+	if (("RLE" === streamMetadata.logicalLevelTechnique1 || "RLE" === streamMetadata.logicalLevelTechnique2) && "NONE" !== streamMetadata.physicalLevelTechnique) return decodePartialRleEncodedStreamMetadata(streamMetadata, tile, offset);
+	return streamMetadata;
+}
+function decodePartialMortonEncodedStreamMetadata(streamMetadata, tile, offset) {
+	const mortonInfo = decodeVarintInt32(tile, offset, 2);
+	return {
+		physicalStreamType: streamMetadata.physicalStreamType,
+		logicalStreamType: streamMetadata.logicalStreamType,
+		logicalLevelTechnique1: streamMetadata.logicalLevelTechnique1,
+		logicalLevelTechnique2: streamMetadata.logicalLevelTechnique2,
+		physicalLevelTechnique: streamMetadata.physicalLevelTechnique,
+		numValues: streamMetadata.numValues,
+		byteLength: streamMetadata.byteLength,
+		decompressedCount: streamMetadata.decompressedCount,
+		numBits: mortonInfo[0],
+		coordinateShift: mortonInfo[1]
+	};
+}
+function decodePartialRleEncodedStreamMetadata(streamMetadata, tile, offset) {
+	const rleInfo = decodeVarintInt32(tile, offset, 2);
+	return {
+		physicalStreamType: streamMetadata.physicalStreamType,
+		logicalStreamType: streamMetadata.logicalStreamType,
+		logicalLevelTechnique1: streamMetadata.logicalLevelTechnique1,
+		logicalLevelTechnique2: streamMetadata.logicalLevelTechnique2,
+		physicalLevelTechnique: streamMetadata.physicalLevelTechnique,
+		numValues: streamMetadata.numValues,
+		byteLength: streamMetadata.byteLength,
+		decompressedCount: rleInfo[1],
+		runs: rleInfo[0],
+		numRleValues: rleInfo[1]
+	};
+}
+function decodeStreamMetadataInternal(tile, offset) {
+	const stream_type = tile[offset.get()];
+	const physicalStreamType = PHYSICAL_STREAM_TYPE_BY_ID[stream_type >> 4];
+	let logicalStreamType = {};
+	switch (physicalStreamType) {
+		case "DATA":
+			logicalStreamType = { dictionaryType: DICTIONARY_TYPE_BY_ID[stream_type & 15] };
+			break;
+		case "OFFSET":
+			logicalStreamType = { offsetType: OFFSET_TYPE_BY_ID[stream_type & 15] };
+			break;
+		case "LENGTH": logicalStreamType = { lengthType: LENGTH_TYPE_BY_ID[stream_type & 15] };
+	}
+	offset.increment();
+	const encodings_header = tile[offset.get()];
+	const llt1 = LOGICAL_LEVEL_TECHNIQUE_BY_ID[encodings_header >> 5];
+	const llt2 = LOGICAL_LEVEL_TECHNIQUE_BY_ID[encodings_header >> 2 & 7];
+	const plt = PHYSICAL_LEVEL_TECHNIQUE_BY_ID[encodings_header & 3];
+	offset.increment();
+	const sizeInfo = decodeVarintInt32(tile, offset, 2);
+	const numValues = sizeInfo[0];
+	const byteLength = sizeInfo[1];
+	return {
+		physicalStreamType,
+		logicalStreamType,
+		logicalLevelTechnique1: llt1,
+		logicalLevelTechnique2: llt2,
+		physicalLevelTechnique: plt,
+		numValues,
+		byteLength,
+		decompressedCount: numValues
+	};
+}
+var BitVector = class {
+	/**
+	* @param values The byte buffer containing the bit values in least-significant bit (LSB)
+	*     numbering
+	*/
+	constructor(values, size) {
+		this.values = values;
+		this._size = size;
+	}
+	get(index) {
+		const byteIndex = Math.floor(index / 8);
+		const bitIndex = index % 8;
+		return (this.values[byteIndex] >> bitIndex & 1) === 1;
+	}
+	set(index, value) {
+		const byteIndex = Math.floor(index / 8);
+		const bitIndex = index % 8;
+		this.values[byteIndex] = this.values[byteIndex] | (value ? 1 : 0) << bitIndex;
+	}
+	getInt(index) {
+		const byteIndex = Math.floor(index / 8);
+		const bitIndex = index % 8;
+		return this.values[byteIndex] >> bitIndex & 1;
+	}
+	size() {
+		return this._size;
+	}
+	getBuffer() {
+		return this.values;
+	}
+};
+/**
+* Reconstructs the full array of a nullable column, placing each value of the compact data stream at the position of
+* its presence bit and the default value at the positions that have none.
+*
+* The presence bits are read a byte at a time, so that eight absent positions cost one comparison and a byte that
+* holds values only visits its set bits.
+*
+* @param dataStream The compact data stream containing only non-null values
+* @param presentBits BitVector indicating which positions have values (null if non-nullable)
+* @param defaultValue The default value to insert at null positions (0, 0n, etc.)
+* @returns Full array with default values at null positions
+*/
+function unpackNullable(dataStream, presentBits, defaultValue) {
+	if (!presentBits) return dataStream;
+	const size = presentBits.size();
+	const result = new dataStream.constructor(size);
+	if (defaultValue !== 0 && defaultValue !== 0n) result.fill(defaultValue);
+	const presence = presentBits.getBuffer();
+	const numBytes = size + 7 >> 3;
+	const lastByteMask = 255 >> (numBytes << 3) - size;
+	let counter = 0;
+	for (let byteIndex = 0; byteIndex < numBytes; byteIndex++) {
+		const position = byteIndex << 3;
+		let bits = presence[byteIndex] & (byteIndex === numBytes - 1 ? lastByteMask : 255);
+		while (bits !== 0) {
+			const bit = 31 - Math.clz32(bits & -bits);
+			result[position + bit] = dataStream[counter++];
+			bits &= bits - 1;
+		}
+	}
+	return result;
+}
+/**
+* Special case for boolean columns because BitVector is not directly compatible with TypedArray.
+*
+* @param dataStream The compact BitVector data containing only non-null boolean values
+* @param dataStreamSize The number of actual values in dataStream
+* @param presentBits BitVector indicating which positions have values (null if non-nullable)
+* @returns Uint8Array buffer for BitVector with false at null positions
+*/
+function unpackNullableBoolean(dataStream, dataStreamSize, presentBits) {
+	if (!presentBits) return dataStream;
+	const numFeatures = presentBits.size();
+	const bitVector = new BitVector(dataStream, dataStreamSize);
+	const result = new BitVector(new Uint8Array(Math.ceil(numFeatures / 8)), numFeatures);
+	let counter = 0;
+	for (let i = 0; i < numFeatures; i++) {
+		const value = presentBits.get(i) ? bitVector.get(counter++) : false;
+		result.set(i, value);
+	}
+	return result.getBuffer();
+}
+function decodeByteRle(buffer, numBytes, byteLength, pos) {
+	const values = new Uint8Array(numBytes);
+	let valueOffset = 0;
+	const streamEndPos = pos.get() + byteLength;
+	while (valueOffset < numBytes) {
+		if (pos.get() >= streamEndPos) break;
+		const header = buffer[pos.increment()];
+		if (header <= 127) {
+			const numRuns = header + 3;
+			const value = buffer[pos.increment()];
+			const endValueOffset = Math.min(valueOffset + numRuns, numBytes);
+			values.fill(value, valueOffset, endValueOffset);
+			valueOffset = endValueOffset;
+		} else {
+			const numLiterals = 256 - header;
+			for (let i = 0; i < numLiterals && valueOffset < numBytes; i++) values[valueOffset++] = buffer[pos.increment()];
+		}
+	}
+	pos.set(streamEndPos);
+	return values;
+}
+function skipColumn(numStreams, tile, offset) {
+	for (let i = 0; i < numStreams; i++) {
+		const streamMetadata = decodeStreamMetadata(tile, offset);
+		offset.add(streamMetadata.byteLength);
+	}
+}
+function decodeBooleanRle(buffer, numBooleans, byteLength, pos, nullabilityBuffer) {
+	const values = decodeByteRle(buffer, Math.ceil(numBooleans / 8), byteLength, pos);
+	if (nullabilityBuffer) return unpackNullableBoolean(values, numBooleans, nullabilityBuffer);
+	return values;
+}
+function decodeFloatsLE(encodedValues, pos, numValues, nullabilityBuffer) {
+	const currentPos = pos.get();
+	const newOffset = currentPos + numValues * Float32Array.BYTES_PER_ELEMENT;
+	const newBuf = new Uint8Array(encodedValues.subarray(currentPos, newOffset)).buffer;
+	const fb = new Float32Array(newBuf);
+	pos.set(newOffset);
+	if (nullabilityBuffer) return unpackNullable(fb, nullabilityBuffer, 0);
+	return fb;
+}
+function decodeDoublesLE(encodedValues, pos, numValues, nullabilityBuffer) {
+	const currentPos = pos.get();
+	const newOffset = currentPos + numValues * Float64Array.BYTES_PER_ELEMENT;
+	const newBuf = new Uint8Array(encodedValues.subarray(currentPos, newOffset)).buffer;
+	const fb = new Float64Array(newBuf);
+	pos.set(newOffset);
+	if (nullabilityBuffer) return unpackNullable(fb, nullabilityBuffer, 0);
+	return fb;
+}
+function decodeUint32sLE(encodedValues, pos, numValues) {
+	const currentPos = pos.get();
+	const byteLength = numValues * Uint32Array.BYTES_PER_ELEMENT;
+	const view = new DataView(encodedValues.buffer, encodedValues.byteOffset, encodedValues.byteLength);
+	const values = new Uint32Array(numValues);
+	for (let i = 0; i < numValues; i++) values[i] = view.getUint32(currentPos + i * Uint32Array.BYTES_PER_ELEMENT, true);
+	pos.add(byteLength);
+	return values;
+}
+function decodeUint64sLE(encodedValues, pos, numValues) {
+	const currentPos = pos.get();
+	const byteLength = numValues * BigUint64Array.BYTES_PER_ELEMENT;
+	const view = new DataView(encodedValues.buffer, encodedValues.byteOffset, encodedValues.byteLength);
+	const values = new BigUint64Array(numValues);
+	for (let i = 0; i < numValues; i++) values[i] = view.getBigUint64(currentPos + i * BigUint64Array.BYTES_PER_ELEMENT, true);
+	pos.add(byteLength);
+	return values;
+}
+const TEXT_DECODER_MIN_LENGTH = 12;
+const utf8TextDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
+function decodeString$2(buf, pos, end) {
+	if (end - pos >= TEXT_DECODER_MIN_LENGTH) return utf8TextDecoder.decode(buf.subarray(pos, end));
+	return readUtf8(buf, pos, end);
+}
+function readUtf8(buf, pos, end) {
+	let str = "";
+	let i = pos;
+	while (i < end) {
+		const b0 = buf[i];
+		let c = null;
+		let bytesPerSequence = b0 > 239 ? 4 : b0 > 223 ? 3 : b0 > 191 ? 2 : 1;
+		if (i + bytesPerSequence > end) break;
+		let b1;
+		let b2;
+		let b3;
+		if (bytesPerSequence === 1) {
+			if (b0 < 128) c = b0;
+		} else if (bytesPerSequence === 2) {
+			b1 = buf[i + 1];
+			if ((b1 & 192) === 128) {
+				c = (b0 & 31) << 6 | b1 & 63;
+				if (c <= 127) c = null;
+			}
+		} else if (bytesPerSequence === 3) {
+			b1 = buf[i + 1];
+			b2 = buf[i + 2];
+			if ((b1 & 192) === 128 && (b2 & 192) === 128) {
+				c = (b0 & 15) << 12 | (b1 & 63) << 6 | b2 & 63;
+				if (c <= 2047 || c >= 55296 && c <= 57343) c = null;
+			}
+		} else if (bytesPerSequence === 4) {
+			b1 = buf[i + 1];
+			b2 = buf[i + 2];
+			b3 = buf[i + 3];
+			if ((b1 & 192) === 128 && (b2 & 192) === 128 && (b3 & 192) === 128) {
+				c = (b0 & 15) << 18 | (b1 & 63) << 12 | (b2 & 63) << 6 | b3 & 63;
+				if (c <= 65535 || c >= 1114112) c = null;
+			}
+		}
+		if (c === null) {
+			c = 65533;
+			bytesPerSequence = 1;
+		} else if (c > 65535) {
+			c -= 65536;
+			str += String.fromCharCode(c >>> 10 & 1023 | 55296);
+			c = 56320 | c & 1023;
+		}
+		str += String.fromCharCode(c);
+		i += bytesPerSequence;
+	}
+	return str;
+}
+function decodeZigZagDeltaInt32(data) {
+	const decodedValues = new Int32Array(data.length);
+	decodedValues[0] = decodeZigZagInt32Value(data[0]);
+	const sz0 = data.length / 4 * 4;
+	let i = 1;
+	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
+		const data1 = data[i];
+		const data2 = data[i + 1];
+		const data3 = data[i + 2];
+		const data4 = data[i + 3];
+		decodedValues[i] = decodeZigZagInt32Value(data1) + decodedValues[i - 1];
+		decodedValues[i + 1] = decodeZigZagInt32Value(data2) + decodedValues[i];
+		decodedValues[i + 2] = decodeZigZagInt32Value(data3) + decodedValues[i + 1];
+		decodedValues[i + 3] = decodeZigZagInt32Value(data4) + decodedValues[i + 2];
+	}
+	for (; i !== data.length; ++i) decodedValues[i] = decodeZigZagInt32Value(data[i]) + decodedValues[i - 1];
+	return decodedValues;
+}
+function decodeZigZagDeltaInt64(data) {
+	const decodedValues = new BigInt64Array(data.length);
+	decodedValues[0] = decodeZigZagInt64Value(data[0]);
+	const sz0 = data.length / 4 * 4;
+	let i = 1;
+	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
+		const data1 = data[i];
+		const data2 = data[i + 1];
+		const data3 = data[i + 2];
+		const data4 = data[i + 3];
+		decodedValues[i] = decodeZigZagInt64Value(data1) + decodedValues[i - 1];
+		decodedValues[i + 1] = decodeZigZagInt64Value(data2) + decodedValues[i];
+		decodedValues[i + 2] = decodeZigZagInt64Value(data3) + decodedValues[i + 1];
+		decodedValues[i + 3] = decodeZigZagInt64Value(data4) + decodedValues[i + 2];
+	}
+	for (; i !== decodedValues.length; ++i) decodedValues[i] = decodeZigZagInt64Value(data[i]) + decodedValues[i - 1];
+	return decodedValues;
+}
+function decodeZigZagDeltaFloat64(data) {
+	data[0] = decodeZigZagFloat64Value(data[0]);
+	const sz0 = data.length / 4 * 4;
+	let i = 1;
+	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
+		const data1 = data[i];
+		const data2 = data[i + 1];
+		const data3 = data[i + 2];
+		const data4 = data[i + 3];
+		data[i] = decodeZigZagFloat64Value(data1) + data[i - 1];
+		data[i + 1] = decodeZigZagFloat64Value(data2) + data[i];
+		data[i + 2] = decodeZigZagFloat64Value(data3) + data[i + 1];
+		data[i + 3] = decodeZigZagFloat64Value(data4) + data[i + 2];
+	}
+	for (; i !== data.length; ++i) data[i] = decodeZigZagFloat64Value(data[i]) + data[i - 1];
+}
+function fastInverseDelta(data) {
+	const sz0 = data.length / 4 * 4;
+	let i = 1;
+	if (sz0 >= 4) for (let a = data[0]; i < sz0 - 4; i += 4) {
+		a = data[i] += a;
+		a = data[i + 1] += a;
+		a = data[i + 2] += a;
+		a = data[i + 3] += a;
+	}
+	while (i !== data.length) {
+		data[i] += data[i - 1];
+		++i;
+	}
+}
+function inverseDelta(data) {
+	let prevValue = 0;
+	for (let i = 0; i < data.length; i++) {
+		data[i] += prevValue;
+		prevValue = data[i];
+	}
+}
+function decodeZigZagDeltaOfDeltaInt32(data) {
+	const decodedData = new Int32Array(data.length + 1);
+	decodedData[0] = 0;
+	decodedData[1] = decodeZigZagInt32Value(data[0]);
+	let deltaSum = decodedData[1];
+	for (let i = 2; i !== decodedData.length; ++i) {
+		const delta = decodeZigZagInt32Value(data[i - 1]);
+		deltaSum += delta;
+		decodedData[i] = decodedData[i - 1] + deltaSum;
+	}
+	return new Uint32Array(decodedData);
+}
+function decodeZigZagRleDeltaInt32(data, numRuns, numTotalValues) {
+	const decodedValues = new Int32Array(numTotalValues + 1);
+	decodedValues[0] = 0;
+	let offset = 1;
+	let previousValue = decodedValues[0];
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = data[i];
+		let value = data[i + numRuns];
+		value = decodeZigZagInt32Value(value);
+		for (let j = offset; j < offset + runLength; j++) {
+			decodedValues[j] = value + previousValue;
+			previousValue = decodedValues[j];
+		}
+		offset += runLength;
+	}
+	return decodedValues;
+}
+function decodeRleDeltaInt32(data, numRuns, numTotalValues) {
+	const decodedValues = new Uint32Array(numTotalValues + 1);
+	decodedValues[0] = 0;
+	let offset = 1;
+	let previousValue = decodedValues[0];
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = data[i];
+		const value = data[i + numRuns];
+		for (let j = offset; j < offset + runLength; j++) {
+			decodedValues[j] = value + previousValue;
+			previousValue = decodedValues[j];
+		}
+		offset += runLength;
+	}
+	return decodedValues;
+}
+/**
+* Decode Delta-RLE with multiple runs by fully reconstructing values.
+*
+* @param data RLE encoded data: [run1, run2, ..., value1, value2, ...]
+* @param numRuns Number of runs in the RLE encoding
+* @param numValues Total number of values to reconstruct
+* @returns Reconstructed values with deltas applied
+*/
+function decodeDeltaRleInt32(data, numRuns, numValues) {
+	const result = new Int32Array(numValues);
+	let outPos = 0;
+	let previousValue = 0;
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = data[i];
+		const delta = decodeZigZagInt32Value(data[i + numRuns]);
+		for (let j = 0; j < runLength; j++) {
+			previousValue += delta;
+			result[outPos++] = previousValue;
+		}
+	}
+	return result;
+}
+/**
+* Decode Delta-RLE with multiple runs for 64-bit integers.
+*/
+function decodeDeltaRleInt64(data, numRuns, numValues) {
+	const result = new BigInt64Array(numValues);
+	let outPos = 0;
+	let previousValue = 0n;
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = Number(data[i]);
+		const delta = decodeZigZagInt64Value(data[i + numRuns]);
+		for (let j = 0; j < runLength; j++) {
+			previousValue += delta;
+			result[outPos++] = previousValue;
+		}
+	}
+	return result;
+}
+function decodeUnsignedZigZagDeltaInt32(data) {
+	const decodedValues = new Uint32Array(data.length);
+	decodedValues[0] = decodeZigZagInt32Value(data[0]) >>> 0;
+	for (let i = 1; i < data.length; i++) decodedValues[i] = decodedValues[i - 1] + decodeZigZagInt32Value(data[i]) >>> 0;
+	return decodedValues;
+}
+function decodeUnsignedZigZagDeltaInt64(data) {
+	const decodedValues = new BigUint64Array(data.length);
+	decodedValues[0] = BigInt.asUintN(64, decodeZigZagInt64Value(data[0]));
+	for (let i = 1; i < data.length; i++) decodedValues[i] = BigInt.asUintN(64, decodedValues[i - 1] + decodeZigZagInt64Value(data[i]));
+	return decodedValues;
+}
+function decodeComponentwiseDeltaVec2(data) {
+	if (data.length < 2) return new Int32Array(data);
+	const decodedData = new Int32Array(data.length);
+	decodedData[0] = decodeZigZagInt32Value(data[0]);
+	decodedData[1] = decodeZigZagInt32Value(data[1]);
+	const sz0 = data.length / 4 * 4;
+	let i = 2;
+	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
+		const x1 = data[i];
+		const y1 = data[i + 1];
+		const x2 = data[i + 2];
+		const y2 = data[i + 3];
+		decodedData[i] = decodeZigZagInt32Value(x1) + decodedData[i - 2];
+		decodedData[i + 1] = decodeZigZagInt32Value(y1) + decodedData[i - 1];
+		decodedData[i + 2] = decodeZigZagInt32Value(x2) + decodedData[i];
+		decodedData[i + 3] = decodeZigZagInt32Value(y2) + decodedData[i + 1];
+	}
+	for (; i !== data.length; i += 2) {
+		decodedData[i] = decodeZigZagInt32Value(data[i]) + decodedData[i - 2];
+		decodedData[i + 1] = decodeZigZagInt32Value(data[i + 1]) + decodedData[i - 1];
+	}
+	return decodedData;
+}
+function decodeComponentwiseDeltaVec2Scaled(data, scale, min, max) {
+	if (data.length < 2) return new Int32Array(data);
+	const decodedData = new Int32Array(data.length);
+	let previousVertexX = decodeZigZagInt32Value(data[0]);
+	let previousVertexY = decodeZigZagInt32Value(data[1]);
+	decodedData[0] = clamp(Math.round(previousVertexX * scale), min, max);
+	decodedData[1] = clamp(Math.round(previousVertexY * scale), min, max);
+	const sz0 = data.length / 16;
+	let i = 2;
+	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
+		const x1 = data[i];
+		const y1 = data[i + 1];
+		const currentVertexX = decodeZigZagInt32Value(x1) + previousVertexX;
+		const currentVertexY = decodeZigZagInt32Value(y1) + previousVertexY;
+		decodedData[i] = clamp(Math.round(currentVertexX * scale), min, max);
+		decodedData[i + 1] = clamp(Math.round(currentVertexY * scale), min, max);
+		const x2 = data[i + 2];
+		const y2 = data[i + 3];
+		previousVertexX = decodeZigZagInt32Value(x2) + currentVertexX;
+		previousVertexY = decodeZigZagInt32Value(y2) + currentVertexY;
+		decodedData[i + 2] = clamp(Math.round(previousVertexX * scale), min, max);
+		decodedData[i + 3] = clamp(Math.round(previousVertexY * scale), min, max);
+	}
+	for (; i !== data.length; i += 2) {
+		previousVertexX += decodeZigZagInt32Value(data[i]);
+		previousVertexY += decodeZigZagInt32Value(data[i + 1]);
+		decodedData[i] = clamp(Math.round(previousVertexX * scale), min, max);
+		decodedData[i + 1] = clamp(Math.round(previousVertexY * scale), min, max);
+	}
+	return decodedData;
+}
+function clamp(n, min, max) {
+	return Math.min(max, Math.max(min, n));
+}
+function decodeUnsignedComponentwiseDeltaVec2(data) {
+	if (data.length < 2) return new Uint32Array(data);
+	const decodedData = new Uint32Array(data.length);
+	decodedData[0] = decodeZigZagInt32Value(data[0]) >>> 0;
+	decodedData[1] = decodeZigZagInt32Value(data[1]) >>> 0;
+	for (let i = 2; i < data.length; i += 2) {
+		decodedData[i] = decodedData[i - 2] + decodeZigZagInt32Value(data[i]) >>> 0;
+		decodedData[i + 1] = decodedData[i - 1] + decodeZigZagInt32Value(data[i + 1]) >>> 0;
+	}
+	return decodedData;
+}
+function decodeUnsignedComponentwiseDeltaVec2Scaled(data, scale, min, max) {
+	const scaledValues = decodeComponentwiseDeltaVec2Scaled(data, scale, min, max);
+	return new Uint32Array(scaledValues);
+}
+function decodeUnsignedRleInt32(encodedData, numRuns, numTotalValues) {
+	if (numTotalValues === void 0) {
+		numTotalValues = 0;
+		for (let i = 0; i < numRuns; i++) numTotalValues += encodedData[i];
+	}
+	const decodedValues = new Uint32Array(numTotalValues);
+	let offset = 0;
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = encodedData[i];
+		const value = encodedData[i + numRuns];
+		decodedValues.fill(value, offset, offset + runLength);
+		offset += runLength;
+	}
+	return decodedValues;
+}
+function decodeUnsignedRleInt64(encodedData, numRuns, numTotalValues) {
+	if (numTotalValues === void 0) {
+		numTotalValues = 0;
+		for (let i = 0; i < numRuns; i++) numTotalValues += Number(encodedData[i]);
+	}
+	const decodedValues = new BigUint64Array(numTotalValues);
+	let offset = 0;
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = Number(encodedData[i]);
+		const value = encodedData[i + numRuns];
+		decodedValues.fill(value, offset, offset + runLength);
+		offset += runLength;
+	}
+	return decodedValues;
+}
+function decodeUnsignedRleFloat64(encodedData, numRuns, numTotalValues) {
+	const decodedValues = new Float64Array(numTotalValues);
+	let offset = 0;
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = encodedData[i];
+		const value = encodedData[i + numRuns];
+		decodedValues.fill(value, offset, offset + runLength);
+		offset += runLength;
+	}
+	return decodedValues;
+}
+function decodeZigZagRleInt32(data, numRuns, numTotalValues) {
+	if (numTotalValues === void 0) {
+		numTotalValues = 0;
+		for (let i = 0; i < numRuns; i++) numTotalValues += data[i];
+	}
+	const decodedValues = new Int32Array(numTotalValues);
+	let offset = 0;
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = data[i];
+		let value = data[i + numRuns];
+		value = decodeZigZagInt32Value(value);
+		decodedValues.fill(value, offset, offset + runLength);
+		offset += runLength;
+	}
+	return decodedValues;
+}
+function decodeZigZagRleInt64(data, numRuns, numTotalValues) {
+	if (numTotalValues === void 0) {
+		numTotalValues = 0;
+		for (let i = 0; i < numRuns; i++) numTotalValues += Number(data[i]);
+	}
+	const decodedValues = new BigInt64Array(numTotalValues);
+	let offset = 0;
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = Number(data[i]);
+		let value = data[i + numRuns];
+		value = decodeZigZagInt64Value(value);
+		decodedValues.fill(value, offset, offset + runLength);
+		offset += runLength;
+	}
+	return decodedValues;
+}
+function decodeZigZagRleFloat64(data, numRuns, numTotalValues) {
+	const decodedValues = new Float64Array(numTotalValues);
+	let offset = 0;
+	for (let i = 0; i < numRuns; i++) {
+		const runLength = data[i];
+		let value = data[i + numRuns];
+		value = decodeZigZagFloat64Value(value);
+		decodedValues.fill(value, offset, offset + runLength);
+		offset += runLength;
+	}
+	return decodedValues;
+}
+function decodeUnsignedConstRleInt32(data) {
+	return data[1];
+}
+function decodeZigZagConstRleInt32(data) {
+	return decodeZigZagInt32Value(data[1]);
+}
+function decodeZigZagSequenceRleInt32(data) {
+	if (data.length === 2) {
+		const value = decodeZigZagInt32Value(data[1]);
+		return [value, value];
+	}
+	return [decodeZigZagInt32Value(data[2]), decodeZigZagInt32Value(data[3])];
+}
+function decodeUnsignedConstRleInt64(data) {
+	return data[1];
+}
+function decodeZigZagConstRleInt64(data) {
+	return decodeZigZagInt64Value(data[1]);
+}
+function decodeZigZagSequenceRleInt64(data) {
+	if (data.length === 2) {
+		const value = decodeZigZagInt64Value(data[1]);
+		return [value, value];
+	}
+	return [decodeZigZagInt64Value(data[2]), decodeZigZagInt64Value(data[3])];
+}
+/**
+* Bit masks for each bitwidth 0-32.
+* DO NOT MUTATE - this is a shared constant.
+*/
+const masks = /* @__PURE__ */ new Uint32Array(33);
+masks[0] = 0;
+for (let bitWidth = 1; bitWidth <= 32; bitWidth++) masks[bitWidth] = bitWidth === 32 ? 0xffffffff : 0xffffffff >>> 32 - bitWidth;
+const MASKS = masks;
+const DEFAULT_PAGE_SIZE = 65536;
+function greatestMultiple(value, factor) {
+	return value - value % factor;
+}
+function roundUpToMultipleOf32(value) {
+	return greatestMultiple(value + 31, 32);
+}
+function normalizePageSize(pageSize) {
+	if (!Number.isFinite(pageSize) || pageSize <= 0) return DEFAULT_PAGE_SIZE;
+	const aligned = greatestMultiple(Math.floor(pageSize), 256);
+	return aligned === 0 ? 256 : aligned;
+}
+function bswap32(value) {
+	const x = value >>> 0;
+	return ((x & 255) << 24 | (x & 65280) << 8 | x >>> 8 & 65280 | x >>> 24 & 255) >>> 0;
+}
+function fastUnpack32_2(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	out[op++] = in0 >>> 0 & 3;
+	out[op++] = in0 >>> 2 & 3;
+	out[op++] = in0 >>> 4 & 3;
+	out[op++] = in0 >>> 6 & 3;
+	out[op++] = in0 >>> 8 & 3;
+	out[op++] = in0 >>> 10 & 3;
+	out[op++] = in0 >>> 12 & 3;
+	out[op++] = in0 >>> 14 & 3;
+	out[op++] = in0 >>> 16 & 3;
+	out[op++] = in0 >>> 18 & 3;
+	out[op++] = in0 >>> 20 & 3;
+	out[op++] = in0 >>> 22 & 3;
+	out[op++] = in0 >>> 24 & 3;
+	out[op++] = in0 >>> 26 & 3;
+	out[op++] = in0 >>> 28 & 3;
+	out[op++] = in0 >>> 30 & 3;
+	out[op++] = in1 >>> 0 & 3;
+	out[op++] = in1 >>> 2 & 3;
+	out[op++] = in1 >>> 4 & 3;
+	out[op++] = in1 >>> 6 & 3;
+	out[op++] = in1 >>> 8 & 3;
+	out[op++] = in1 >>> 10 & 3;
+	out[op++] = in1 >>> 12 & 3;
+	out[op++] = in1 >>> 14 & 3;
+	out[op++] = in1 >>> 16 & 3;
+	out[op++] = in1 >>> 18 & 3;
+	out[op++] = in1 >>> 20 & 3;
+	out[op++] = in1 >>> 22 & 3;
+	out[op++] = in1 >>> 24 & 3;
+	out[op++] = in1 >>> 26 & 3;
+	out[op++] = in1 >>> 28 & 3;
+	out[op] = in1 >>> 30 & 3;
+}
+function fastUnpack32_3(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	out[op++] = in0 >>> 0 & 7;
+	out[op++] = in0 >>> 3 & 7;
+	out[op++] = in0 >>> 6 & 7;
+	out[op++] = in0 >>> 9 & 7;
+	out[op++] = in0 >>> 12 & 7;
+	out[op++] = in0 >>> 15 & 7;
+	out[op++] = in0 >>> 18 & 7;
+	out[op++] = in0 >>> 21 & 7;
+	out[op++] = in0 >>> 24 & 7;
+	out[op++] = in0 >>> 27 & 7;
+	out[op++] = (in0 >>> 30 | (in1 & 1) << 2) & 7;
+	out[op++] = in1 >>> 1 & 7;
+	out[op++] = in1 >>> 4 & 7;
+	out[op++] = in1 >>> 7 & 7;
+	out[op++] = in1 >>> 10 & 7;
+	out[op++] = in1 >>> 13 & 7;
+	out[op++] = in1 >>> 16 & 7;
+	out[op++] = in1 >>> 19 & 7;
+	out[op++] = in1 >>> 22 & 7;
+	out[op++] = in1 >>> 25 & 7;
+	out[op++] = in1 >>> 28 & 7;
+	out[op++] = (in1 >>> 31 | (in2 & 3) << 1) & 7;
+	out[op++] = in2 >>> 2 & 7;
+	out[op++] = in2 >>> 5 & 7;
+	out[op++] = in2 >>> 8 & 7;
+	out[op++] = in2 >>> 11 & 7;
+	out[op++] = in2 >>> 14 & 7;
+	out[op++] = in2 >>> 17 & 7;
+	out[op++] = in2 >>> 20 & 7;
+	out[op++] = in2 >>> 23 & 7;
+	out[op++] = in2 >>> 26 & 7;
+	out[op] = in2 >>> 29 & 7;
+}
+function fastUnpack32_4(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	out[op++] = in0 >>> 0 & 15;
+	out[op++] = in0 >>> 4 & 15;
+	out[op++] = in0 >>> 8 & 15;
+	out[op++] = in0 >>> 12 & 15;
+	out[op++] = in0 >>> 16 & 15;
+	out[op++] = in0 >>> 20 & 15;
+	out[op++] = in0 >>> 24 & 15;
+	out[op++] = in0 >>> 28 & 15;
+	out[op++] = in1 >>> 0 & 15;
+	out[op++] = in1 >>> 4 & 15;
+	out[op++] = in1 >>> 8 & 15;
+	out[op++] = in1 >>> 12 & 15;
+	out[op++] = in1 >>> 16 & 15;
+	out[op++] = in1 >>> 20 & 15;
+	out[op++] = in1 >>> 24 & 15;
+	out[op++] = in1 >>> 28 & 15;
+	out[op++] = in2 >>> 0 & 15;
+	out[op++] = in2 >>> 4 & 15;
+	out[op++] = in2 >>> 8 & 15;
+	out[op++] = in2 >>> 12 & 15;
+	out[op++] = in2 >>> 16 & 15;
+	out[op++] = in2 >>> 20 & 15;
+	out[op++] = in2 >>> 24 & 15;
+	out[op++] = in2 >>> 28 & 15;
+	out[op++] = in3 >>> 0 & 15;
+	out[op++] = in3 >>> 4 & 15;
+	out[op++] = in3 >>> 8 & 15;
+	out[op++] = in3 >>> 12 & 15;
+	out[op++] = in3 >>> 16 & 15;
+	out[op++] = in3 >>> 20 & 15;
+	out[op++] = in3 >>> 24 & 15;
+	out[op] = in3 >>> 28 & 15;
+}
+function fastUnpack32_5(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	const in4 = inValues[inPos + 4] >>> 0;
+	out[op++] = in0 >>> 0 & 31;
+	out[op++] = in0 >>> 5 & 31;
+	out[op++] = in0 >>> 10 & 31;
+	out[op++] = in0 >>> 15 & 31;
+	out[op++] = in0 >>> 20 & 31;
+	out[op++] = in0 >>> 25 & 31;
+	out[op++] = (in0 >>> 30 | (in1 & 7) << 2) & 31;
+	out[op++] = in1 >>> 3 & 31;
+	out[op++] = in1 >>> 8 & 31;
+	out[op++] = in1 >>> 13 & 31;
+	out[op++] = in1 >>> 18 & 31;
+	out[op++] = in1 >>> 23 & 31;
+	out[op++] = (in1 >>> 28 | (in2 & 1) << 4) & 31;
+	out[op++] = in2 >>> 1 & 31;
+	out[op++] = in2 >>> 6 & 31;
+	out[op++] = in2 >>> 11 & 31;
+	out[op++] = in2 >>> 16 & 31;
+	out[op++] = in2 >>> 21 & 31;
+	out[op++] = in2 >>> 26 & 31;
+	out[op++] = (in2 >>> 31 | (in3 & 15) << 1) & 31;
+	out[op++] = in3 >>> 4 & 31;
+	out[op++] = in3 >>> 9 & 31;
+	out[op++] = in3 >>> 14 & 31;
+	out[op++] = in3 >>> 19 & 31;
+	out[op++] = in3 >>> 24 & 31;
+	out[op++] = (in3 >>> 29 | (in4 & 3) << 3) & 31;
+	out[op++] = in4 >>> 2 & 31;
+	out[op++] = in4 >>> 7 & 31;
+	out[op++] = in4 >>> 12 & 31;
+	out[op++] = in4 >>> 17 & 31;
+	out[op++] = in4 >>> 22 & 31;
+	out[op] = in4 >>> 27 & 31;
+}
+function fastUnpack32_6(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	const in4 = inValues[inPos + 4] >>> 0;
+	const in5 = inValues[inPos + 5] >>> 0;
+	out[op++] = in0 >>> 0 & 63;
+	out[op++] = in0 >>> 6 & 63;
+	out[op++] = in0 >>> 12 & 63;
+	out[op++] = in0 >>> 18 & 63;
+	out[op++] = in0 >>> 24 & 63;
+	out[op++] = (in0 >>> 30 | (in1 & 15) << 2) & 63;
+	out[op++] = in1 >>> 4 & 63;
+	out[op++] = in1 >>> 10 & 63;
+	out[op++] = in1 >>> 16 & 63;
+	out[op++] = in1 >>> 22 & 63;
+	out[op++] = (in1 >>> 28 | (in2 & 3) << 4) & 63;
+	out[op++] = in2 >>> 2 & 63;
+	out[op++] = in2 >>> 8 & 63;
+	out[op++] = in2 >>> 14 & 63;
+	out[op++] = in2 >>> 20 & 63;
+	out[op++] = in2 >>> 26 & 63;
+	out[op++] = in3 >>> 0 & 63;
+	out[op++] = in3 >>> 6 & 63;
+	out[op++] = in3 >>> 12 & 63;
+	out[op++] = in3 >>> 18 & 63;
+	out[op++] = in3 >>> 24 & 63;
+	out[op++] = (in3 >>> 30 | (in4 & 15) << 2) & 63;
+	out[op++] = in4 >>> 4 & 63;
+	out[op++] = in4 >>> 10 & 63;
+	out[op++] = in4 >>> 16 & 63;
+	out[op++] = in4 >>> 22 & 63;
+	out[op++] = (in4 >>> 28 | (in5 & 3) << 4) & 63;
+	out[op++] = in5 >>> 2 & 63;
+	out[op++] = in5 >>> 8 & 63;
+	out[op++] = in5 >>> 14 & 63;
+	out[op++] = in5 >>> 20 & 63;
+	out[op] = in5 >>> 26 & 63;
+}
+function fastUnpack32_7(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	const in4 = inValues[inPos + 4] >>> 0;
+	const in5 = inValues[inPos + 5] >>> 0;
+	const in6 = inValues[inPos + 6] >>> 0;
+	out[op++] = in0 >>> 0 & 127;
+	out[op++] = in0 >>> 7 & 127;
+	out[op++] = in0 >>> 14 & 127;
+	out[op++] = in0 >>> 21 & 127;
+	out[op++] = (in0 >>> 28 | (in1 & 7) << 4) & 127;
+	out[op++] = in1 >>> 3 & 127;
+	out[op++] = in1 >>> 10 & 127;
+	out[op++] = in1 >>> 17 & 127;
+	out[op++] = in1 >>> 24 & 127;
+	out[op++] = (in1 >>> 31 | (in2 & 63) << 1) & 127;
+	out[op++] = in2 >>> 6 & 127;
+	out[op++] = in2 >>> 13 & 127;
+	out[op++] = in2 >>> 20 & 127;
+	out[op++] = (in2 >>> 27 | (in3 & 3) << 5) & 127;
+	out[op++] = in3 >>> 2 & 127;
+	out[op++] = in3 >>> 9 & 127;
+	out[op++] = in3 >>> 16 & 127;
+	out[op++] = in3 >>> 23 & 127;
+	out[op++] = (in3 >>> 30 | (in4 & 31) << 2) & 127;
+	out[op++] = in4 >>> 5 & 127;
+	out[op++] = in4 >>> 12 & 127;
+	out[op++] = in4 >>> 19 & 127;
+	out[op++] = (in4 >>> 26 | (in5 & 1) << 6) & 127;
+	out[op++] = in5 >>> 1 & 127;
+	out[op++] = in5 >>> 8 & 127;
+	out[op++] = in5 >>> 15 & 127;
+	out[op++] = in5 >>> 22 & 127;
+	out[op++] = (in5 >>> 29 | (in6 & 15) << 3) & 127;
+	out[op++] = in6 >>> 4 & 127;
+	out[op++] = in6 >>> 11 & 127;
+	out[op++] = in6 >>> 18 & 127;
+	out[op] = in6 >>> 25 & 127;
+}
+function fastUnpack32_8(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	const in4 = inValues[inPos + 4] >>> 0;
+	const in5 = inValues[inPos + 5] >>> 0;
+	const in6 = inValues[inPos + 6] >>> 0;
+	const in7 = inValues[inPos + 7] >>> 0;
+	out[op++] = in0 >>> 0 & 255;
+	out[op++] = in0 >>> 8 & 255;
+	out[op++] = in0 >>> 16 & 255;
+	out[op++] = in0 >>> 24 & 255;
+	out[op++] = in1 >>> 0 & 255;
+	out[op++] = in1 >>> 8 & 255;
+	out[op++] = in1 >>> 16 & 255;
+	out[op++] = in1 >>> 24 & 255;
+	out[op++] = in2 >>> 0 & 255;
+	out[op++] = in2 >>> 8 & 255;
+	out[op++] = in2 >>> 16 & 255;
+	out[op++] = in2 >>> 24 & 255;
+	out[op++] = in3 >>> 0 & 255;
+	out[op++] = in3 >>> 8 & 255;
+	out[op++] = in3 >>> 16 & 255;
+	out[op++] = in3 >>> 24 & 255;
+	out[op++] = in4 >>> 0 & 255;
+	out[op++] = in4 >>> 8 & 255;
+	out[op++] = in4 >>> 16 & 255;
+	out[op++] = in4 >>> 24 & 255;
+	out[op++] = in5 >>> 0 & 255;
+	out[op++] = in5 >>> 8 & 255;
+	out[op++] = in5 >>> 16 & 255;
+	out[op++] = in5 >>> 24 & 255;
+	out[op++] = in6 >>> 0 & 255;
+	out[op++] = in6 >>> 8 & 255;
+	out[op++] = in6 >>> 16 & 255;
+	out[op++] = in6 >>> 24 & 255;
+	out[op++] = in7 >>> 0 & 255;
+	out[op++] = in7 >>> 8 & 255;
+	out[op++] = in7 >>> 16 & 255;
+	out[op] = in7 >>> 24 & 255;
+}
+function fastUnpack32_9(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	const in4 = inValues[inPos + 4] >>> 0;
+	const in5 = inValues[inPos + 5] >>> 0;
+	const in6 = inValues[inPos + 6] >>> 0;
+	const in7 = inValues[inPos + 7] >>> 0;
+	const in8 = inValues[inPos + 8] >>> 0;
+	out[op++] = in0 >>> 0 & 511;
+	out[op++] = in0 >>> 9 & 511;
+	out[op++] = in0 >>> 18 & 511;
+	out[op++] = (in0 >>> 27 | (in1 & 15) << 5) & 511;
+	out[op++] = in1 >>> 4 & 511;
+	out[op++] = in1 >>> 13 & 511;
+	out[op++] = in1 >>> 22 & 511;
+	out[op++] = (in1 >>> 31 | (in2 & 255) << 1) & 511;
+	out[op++] = in2 >>> 8 & 511;
+	out[op++] = in2 >>> 17 & 511;
+	out[op++] = (in2 >>> 26 | (in3 & 7) << 6) & 511;
+	out[op++] = in3 >>> 3 & 511;
+	out[op++] = in3 >>> 12 & 511;
+	out[op++] = in3 >>> 21 & 511;
+	out[op++] = (in3 >>> 30 | (in4 & 127) << 2) & 511;
+	out[op++] = in4 >>> 7 & 511;
+	out[op++] = in4 >>> 16 & 511;
+	out[op++] = (in4 >>> 25 | (in5 & 3) << 7) & 511;
+	out[op++] = in5 >>> 2 & 511;
+	out[op++] = in5 >>> 11 & 511;
+	out[op++] = in5 >>> 20 & 511;
+	out[op++] = (in5 >>> 29 | (in6 & 63) << 3) & 511;
+	out[op++] = in6 >>> 6 & 511;
+	out[op++] = in6 >>> 15 & 511;
+	out[op++] = (in6 >>> 24 | (in7 & 1) << 8) & 511;
+	out[op++] = in7 >>> 1 & 511;
+	out[op++] = in7 >>> 10 & 511;
+	out[op++] = in7 >>> 19 & 511;
+	out[op++] = (in7 >>> 28 | (in8 & 31) << 4) & 511;
+	out[op++] = in8 >>> 5 & 511;
+	out[op++] = in8 >>> 14 & 511;
+	out[op] = in8 >>> 23 & 511;
+}
+function fastUnpack32_10(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	const in4 = inValues[inPos + 4] >>> 0;
+	const in5 = inValues[inPos + 5] >>> 0;
+	const in6 = inValues[inPos + 6] >>> 0;
+	const in7 = inValues[inPos + 7] >>> 0;
+	const in8 = inValues[inPos + 8] >>> 0;
+	const in9 = inValues[inPos + 9] >>> 0;
+	out[op++] = in0 >>> 0 & 1023;
+	out[op++] = in0 >>> 10 & 1023;
+	out[op++] = in0 >>> 20 & 1023;
+	out[op++] = (in0 >>> 30 | (in1 & 255) << 2) & 1023;
+	out[op++] = in1 >>> 8 & 1023;
+	out[op++] = in1 >>> 18 & 1023;
+	out[op++] = (in1 >>> 28 | (in2 & 63) << 4) & 1023;
+	out[op++] = in2 >>> 6 & 1023;
+	out[op++] = in2 >>> 16 & 1023;
+	out[op++] = (in2 >>> 26 | (in3 & 15) << 6) & 1023;
+	out[op++] = in3 >>> 4 & 1023;
+	out[op++] = in3 >>> 14 & 1023;
+	out[op++] = (in3 >>> 24 | (in4 & 3) << 8) & 1023;
+	out[op++] = in4 >>> 2 & 1023;
+	out[op++] = in4 >>> 12 & 1023;
+	out[op++] = in4 >>> 22 & 1023;
+	out[op++] = in5 >>> 0 & 1023;
+	out[op++] = in5 >>> 10 & 1023;
+	out[op++] = in5 >>> 20 & 1023;
+	out[op++] = (in5 >>> 30 | (in6 & 255) << 2) & 1023;
+	out[op++] = in6 >>> 8 & 1023;
+	out[op++] = in6 >>> 18 & 1023;
+	out[op++] = (in6 >>> 28 | (in7 & 63) << 4) & 1023;
+	out[op++] = in7 >>> 6 & 1023;
+	out[op++] = in7 >>> 16 & 1023;
+	out[op++] = (in7 >>> 26 | (in8 & 15) << 6) & 1023;
+	out[op++] = in8 >>> 4 & 1023;
+	out[op++] = in8 >>> 14 & 1023;
+	out[op++] = (in8 >>> 24 | (in9 & 3) << 8) & 1023;
+	out[op++] = in9 >>> 2 & 1023;
+	out[op++] = in9 >>> 12 & 1023;
+	out[op] = in9 >>> 22 & 1023;
+}
+function fastUnpack32_11(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	const in4 = inValues[inPos + 4] >>> 0;
+	const in5 = inValues[inPos + 5] >>> 0;
+	const in6 = inValues[inPos + 6] >>> 0;
+	const in7 = inValues[inPos + 7] >>> 0;
+	const in8 = inValues[inPos + 8] >>> 0;
+	const in9 = inValues[inPos + 9] >>> 0;
+	const in10 = inValues[inPos + 10] >>> 0;
+	out[op++] = in0 >>> 0 & 2047;
+	out[op++] = in0 >>> 11 & 2047;
+	out[op++] = (in0 >>> 22 | (in1 & 1) << 10) & 2047;
+	out[op++] = in1 >>> 1 & 2047;
+	out[op++] = in1 >>> 12 & 2047;
+	out[op++] = (in1 >>> 23 | (in2 & 3) << 9) & 2047;
+	out[op++] = in2 >>> 2 & 2047;
+	out[op++] = in2 >>> 13 & 2047;
+	out[op++] = (in2 >>> 24 | (in3 & 7) << 8) & 2047;
+	out[op++] = in3 >>> 3 & 2047;
+	out[op++] = in3 >>> 14 & 2047;
+	out[op++] = (in3 >>> 25 | (in4 & 15) << 7) & 2047;
+	out[op++] = in4 >>> 4 & 2047;
+	out[op++] = in4 >>> 15 & 2047;
+	out[op++] = (in4 >>> 26 | (in5 & 31) << 6) & 2047;
+	out[op++] = in5 >>> 5 & 2047;
+	out[op++] = in5 >>> 16 & 2047;
+	out[op++] = (in5 >>> 27 | (in6 & 63) << 5) & 2047;
+	out[op++] = in6 >>> 6 & 2047;
+	out[op++] = in6 >>> 17 & 2047;
+	out[op++] = (in6 >>> 28 | (in7 & 127) << 4) & 2047;
+	out[op++] = in7 >>> 7 & 2047;
+	out[op++] = in7 >>> 18 & 2047;
+	out[op++] = (in7 >>> 29 | (in8 & 255) << 3) & 2047;
+	out[op++] = in8 >>> 8 & 2047;
+	out[op++] = in8 >>> 19 & 2047;
+	out[op++] = (in8 >>> 30 | (in9 & 511) << 2) & 2047;
+	out[op++] = in9 >>> 9 & 2047;
+	out[op++] = in9 >>> 20 & 2047;
+	out[op++] = (in9 >>> 31 | (in10 & 1023) << 1) & 2047;
+	out[op++] = in10 >>> 10 & 2047;
+	out[op] = in10 >>> 21 & 2047;
+}
+function fastUnpack32_12(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	const in4 = inValues[inPos + 4] >>> 0;
+	const in5 = inValues[inPos + 5] >>> 0;
+	const in6 = inValues[inPos + 6] >>> 0;
+	const in7 = inValues[inPos + 7] >>> 0;
+	const in8 = inValues[inPos + 8] >>> 0;
+	const in9 = inValues[inPos + 9] >>> 0;
+	const in10 = inValues[inPos + 10] >>> 0;
+	const in11 = inValues[inPos + 11] >>> 0;
+	out[op++] = in0 >>> 0 & 4095;
+	out[op++] = in0 >>> 12 & 4095;
+	out[op++] = (in0 >>> 24 | (in1 & 15) << 8) & 4095;
+	out[op++] = in1 >>> 4 & 4095;
+	out[op++] = in1 >>> 16 & 4095;
+	out[op++] = (in1 >>> 28 | (in2 & 255) << 4) & 4095;
+	out[op++] = in2 >>> 8 & 4095;
+	out[op++] = in2 >>> 20 & 4095;
+	out[op++] = in3 >>> 0 & 4095;
+	out[op++] = in3 >>> 12 & 4095;
+	out[op++] = (in3 >>> 24 | (in4 & 15) << 8) & 4095;
+	out[op++] = in4 >>> 4 & 4095;
+	out[op++] = in4 >>> 16 & 4095;
+	out[op++] = (in4 >>> 28 | (in5 & 255) << 4) & 4095;
+	out[op++] = in5 >>> 8 & 4095;
+	out[op++] = in5 >>> 20 & 4095;
+	out[op++] = in6 >>> 0 & 4095;
+	out[op++] = in6 >>> 12 & 4095;
+	out[op++] = (in6 >>> 24 | (in7 & 15) << 8) & 4095;
+	out[op++] = in7 >>> 4 & 4095;
+	out[op++] = in7 >>> 16 & 4095;
+	out[op++] = (in7 >>> 28 | (in8 & 255) << 4) & 4095;
+	out[op++] = in8 >>> 8 & 4095;
+	out[op++] = in8 >>> 20 & 4095;
+	out[op++] = in9 >>> 0 & 4095;
+	out[op++] = in9 >>> 12 & 4095;
+	out[op++] = (in9 >>> 24 | (in10 & 15) << 8) & 4095;
+	out[op++] = in10 >>> 4 & 4095;
+	out[op++] = in10 >>> 16 & 4095;
+	out[op++] = (in10 >>> 28 | (in11 & 255) << 4) & 4095;
+	out[op++] = in11 >>> 8 & 4095;
+	out[op] = in11 >>> 20 & 4095;
+}
+function fastUnpack32_16(inValues, inPos, out, outPos) {
+	let op = outPos;
+	const in0 = inValues[inPos] >>> 0;
+	const in1 = inValues[inPos + 1] >>> 0;
+	const in2 = inValues[inPos + 2] >>> 0;
+	const in3 = inValues[inPos + 3] >>> 0;
+	const in4 = inValues[inPos + 4] >>> 0;
+	const in5 = inValues[inPos + 5] >>> 0;
+	const in6 = inValues[inPos + 6] >>> 0;
+	const in7 = inValues[inPos + 7] >>> 0;
+	const in8 = inValues[inPos + 8] >>> 0;
+	const in9 = inValues[inPos + 9] >>> 0;
+	const in10 = inValues[inPos + 10] >>> 0;
+	const in11 = inValues[inPos + 11] >>> 0;
+	const in12 = inValues[inPos + 12] >>> 0;
+	const in13 = inValues[inPos + 13] >>> 0;
+	const in14 = inValues[inPos + 14] >>> 0;
+	const in15 = inValues[inPos + 15] >>> 0;
+	out[op++] = in0 >>> 0 & 65535;
+	out[op++] = in0 >>> 16 & 65535;
+	out[op++] = in1 >>> 0 & 65535;
+	out[op++] = in1 >>> 16 & 65535;
+	out[op++] = in2 >>> 0 & 65535;
+	out[op++] = in2 >>> 16 & 65535;
+	out[op++] = in3 >>> 0 & 65535;
+	out[op++] = in3 >>> 16 & 65535;
+	out[op++] = in4 >>> 0 & 65535;
+	out[op++] = in4 >>> 16 & 65535;
+	out[op++] = in5 >>> 0 & 65535;
+	out[op++] = in5 >>> 16 & 65535;
+	out[op++] = in6 >>> 0 & 65535;
+	out[op++] = in6 >>> 16 & 65535;
+	out[op++] = in7 >>> 0 & 65535;
+	out[op++] = in7 >>> 16 & 65535;
+	out[op++] = in8 >>> 0 & 65535;
+	out[op++] = in8 >>> 16 & 65535;
+	out[op++] = in9 >>> 0 & 65535;
+	out[op++] = in9 >>> 16 & 65535;
+	out[op++] = in10 >>> 0 & 65535;
+	out[op++] = in10 >>> 16 & 65535;
+	out[op++] = in11 >>> 0 & 65535;
+	out[op++] = in11 >>> 16 & 65535;
+	out[op++] = in12 >>> 0 & 65535;
+	out[op++] = in12 >>> 16 & 65535;
+	out[op++] = in13 >>> 0 & 65535;
+	out[op++] = in13 >>> 16 & 65535;
+	out[op++] = in14 >>> 0 & 65535;
+	out[op++] = in14 >>> 16 & 65535;
+	out[op++] = in15 >>> 0 & 65535;
+	out[op] = in15 >>> 16 & 65535;
+}
+function fastUnpack256_1(inValues, inPos, out, outPos) {
+	let op = outPos;
+	let ip = inPos;
+	for (let c = 0; c < 8; c++) {
+		const in0 = inValues[ip++] >>> 0;
+		out[op++] = in0 >>> 0 & 1;
+		out[op++] = in0 >>> 1 & 1;
+		out[op++] = in0 >>> 2 & 1;
+		out[op++] = in0 >>> 3 & 1;
+		out[op++] = in0 >>> 4 & 1;
+		out[op++] = in0 >>> 5 & 1;
+		out[op++] = in0 >>> 6 & 1;
+		out[op++] = in0 >>> 7 & 1;
+		out[op++] = in0 >>> 8 & 1;
+		out[op++] = in0 >>> 9 & 1;
+		out[op++] = in0 >>> 10 & 1;
+		out[op++] = in0 >>> 11 & 1;
+		out[op++] = in0 >>> 12 & 1;
+		out[op++] = in0 >>> 13 & 1;
+		out[op++] = in0 >>> 14 & 1;
+		out[op++] = in0 >>> 15 & 1;
+		out[op++] = in0 >>> 16 & 1;
+		out[op++] = in0 >>> 17 & 1;
+		out[op++] = in0 >>> 18 & 1;
+		out[op++] = in0 >>> 19 & 1;
+		out[op++] = in0 >>> 20 & 1;
+		out[op++] = in0 >>> 21 & 1;
+		out[op++] = in0 >>> 22 & 1;
+		out[op++] = in0 >>> 23 & 1;
+		out[op++] = in0 >>> 24 & 1;
+		out[op++] = in0 >>> 25 & 1;
+		out[op++] = in0 >>> 26 & 1;
+		out[op++] = in0 >>> 27 & 1;
+		out[op++] = in0 >>> 28 & 1;
+		out[op++] = in0 >>> 29 & 1;
+		out[op++] = in0 >>> 30 & 1;
+		out[op++] = in0 >>> 31 & 1;
+	}
+}
+function fastUnpack256_2(inValues, inPos, out, outPos) {
+	let op = outPos;
+	let ip = inPos;
+	for (let c = 0; c < 8; c++) {
+		const in0 = inValues[ip++] >>> 0;
+		const in1 = inValues[ip++] >>> 0;
+		out[op++] = in0 >>> 0 & 3;
+		out[op++] = in0 >>> 2 & 3;
+		out[op++] = in0 >>> 4 & 3;
+		out[op++] = in0 >>> 6 & 3;
+		out[op++] = in0 >>> 8 & 3;
+		out[op++] = in0 >>> 10 & 3;
+		out[op++] = in0 >>> 12 & 3;
+		out[op++] = in0 >>> 14 & 3;
+		out[op++] = in0 >>> 16 & 3;
+		out[op++] = in0 >>> 18 & 3;
+		out[op++] = in0 >>> 20 & 3;
+		out[op++] = in0 >>> 22 & 3;
+		out[op++] = in0 >>> 24 & 3;
+		out[op++] = in0 >>> 26 & 3;
+		out[op++] = in0 >>> 28 & 3;
+		out[op++] = in0 >>> 30 & 3;
+		out[op++] = in1 >>> 0 & 3;
+		out[op++] = in1 >>> 2 & 3;
+		out[op++] = in1 >>> 4 & 3;
+		out[op++] = in1 >>> 6 & 3;
+		out[op++] = in1 >>> 8 & 3;
+		out[op++] = in1 >>> 10 & 3;
+		out[op++] = in1 >>> 12 & 3;
+		out[op++] = in1 >>> 14 & 3;
+		out[op++] = in1 >>> 16 & 3;
+		out[op++] = in1 >>> 18 & 3;
+		out[op++] = in1 >>> 20 & 3;
+		out[op++] = in1 >>> 22 & 3;
+		out[op++] = in1 >>> 24 & 3;
+		out[op++] = in1 >>> 26 & 3;
+		out[op++] = in1 >>> 28 & 3;
+		out[op++] = in1 >>> 30 & 3;
+	}
+}
+function fastUnpack256_3(inValues, inPos, out, outPos) {
+	let op = outPos;
+	let ip = inPos;
+	for (let c = 0; c < 8; c++) {
+		const in0 = inValues[ip++] >>> 0;
+		const in1 = inValues[ip++] >>> 0;
+		const in2 = inValues[ip++] >>> 0;
+		out[op++] = in0 >>> 0 & 7;
+		out[op++] = in0 >>> 3 & 7;
+		out[op++] = in0 >>> 6 & 7;
+		out[op++] = in0 >>> 9 & 7;
+		out[op++] = in0 >>> 12 & 7;
+		out[op++] = in0 >>> 15 & 7;
+		out[op++] = in0 >>> 18 & 7;
+		out[op++] = in0 >>> 21 & 7;
+		out[op++] = in0 >>> 24 & 7;
+		out[op++] = in0 >>> 27 & 7;
+		out[op++] = (in0 >>> 30 | (in1 & 1) << 2) & 7;
+		out[op++] = in1 >>> 1 & 7;
+		out[op++] = in1 >>> 4 & 7;
+		out[op++] = in1 >>> 7 & 7;
+		out[op++] = in1 >>> 10 & 7;
+		out[op++] = in1 >>> 13 & 7;
+		out[op++] = in1 >>> 16 & 7;
+		out[op++] = in1 >>> 19 & 7;
+		out[op++] = in1 >>> 22 & 7;
+		out[op++] = in1 >>> 25 & 7;
+		out[op++] = in1 >>> 28 & 7;
+		out[op++] = (in1 >>> 31 | (in2 & 3) << 1) & 7;
+		out[op++] = in2 >>> 2 & 7;
+		out[op++] = in2 >>> 5 & 7;
+		out[op++] = in2 >>> 8 & 7;
+		out[op++] = in2 >>> 11 & 7;
+		out[op++] = in2 >>> 14 & 7;
+		out[op++] = in2 >>> 17 & 7;
+		out[op++] = in2 >>> 20 & 7;
+		out[op++] = in2 >>> 23 & 7;
+		out[op++] = in2 >>> 26 & 7;
+		out[op++] = in2 >>> 29 & 7;
+	}
+}
+function fastUnpack256_4(inValues, inPos, out, outPos) {
+	let op = outPos;
+	let ip = inPos;
+	for (let c = 0; c < 8; c++) {
+		const in0 = inValues[ip++] >>> 0;
+		const in1 = inValues[ip++] >>> 0;
+		const in2 = inValues[ip++] >>> 0;
+		const in3 = inValues[ip++] >>> 0;
+		out[op++] = in0 >>> 0 & 15;
+		out[op++] = in0 >>> 4 & 15;
+		out[op++] = in0 >>> 8 & 15;
+		out[op++] = in0 >>> 12 & 15;
+		out[op++] = in0 >>> 16 & 15;
+		out[op++] = in0 >>> 20 & 15;
+		out[op++] = in0 >>> 24 & 15;
+		out[op++] = in0 >>> 28 & 15;
+		out[op++] = in1 >>> 0 & 15;
+		out[op++] = in1 >>> 4 & 15;
+		out[op++] = in1 >>> 8 & 15;
+		out[op++] = in1 >>> 12 & 15;
+		out[op++] = in1 >>> 16 & 15;
+		out[op++] = in1 >>> 20 & 15;
+		out[op++] = in1 >>> 24 & 15;
+		out[op++] = in1 >>> 28 & 15;
+		out[op++] = in2 >>> 0 & 15;
+		out[op++] = in2 >>> 4 & 15;
+		out[op++] = in2 >>> 8 & 15;
+		out[op++] = in2 >>> 12 & 15;
+		out[op++] = in2 >>> 16 & 15;
+		out[op++] = in2 >>> 20 & 15;
+		out[op++] = in2 >>> 24 & 15;
+		out[op++] = in2 >>> 28 & 15;
+		out[op++] = in3 >>> 0 & 15;
+		out[op++] = in3 >>> 4 & 15;
+		out[op++] = in3 >>> 8 & 15;
+		out[op++] = in3 >>> 12 & 15;
+		out[op++] = in3 >>> 16 & 15;
+		out[op++] = in3 >>> 20 & 15;
+		out[op++] = in3 >>> 24 & 15;
+		out[op++] = in3 >>> 28 & 15;
+	}
+}
+function fastUnpack256_5(inValues, inPos, out, outPos) {
+	let op = outPos;
+	let ip = inPos;
+	for (let c = 0; c < 8; c++) {
+		const in0 = inValues[ip++] >>> 0;
+		const in1 = inValues[ip++] >>> 0;
+		const in2 = inValues[ip++] >>> 0;
+		const in3 = inValues[ip++] >>> 0;
+		const in4 = inValues[ip++] >>> 0;
+		out[op++] = in0 >>> 0 & 31;
+		out[op++] = in0 >>> 5 & 31;
+		out[op++] = in0 >>> 10 & 31;
+		out[op++] = in0 >>> 15 & 31;
+		out[op++] = in0 >>> 20 & 31;
+		out[op++] = in0 >>> 25 & 31;
+		out[op++] = (in0 >>> 30 | (in1 & 7) << 2) & 31;
+		out[op++] = in1 >>> 3 & 31;
+		out[op++] = in1 >>> 8 & 31;
+		out[op++] = in1 >>> 13 & 31;
+		out[op++] = in1 >>> 18 & 31;
+		out[op++] = in1 >>> 23 & 31;
+		out[op++] = (in1 >>> 28 | (in2 & 1) << 4) & 31;
+		out[op++] = in2 >>> 1 & 31;
+		out[op++] = in2 >>> 6 & 31;
+		out[op++] = in2 >>> 11 & 31;
+		out[op++] = in2 >>> 16 & 31;
+		out[op++] = in2 >>> 21 & 31;
+		out[op++] = in2 >>> 26 & 31;
+		out[op++] = (in2 >>> 31 | (in3 & 15) << 1) & 31;
+		out[op++] = in3 >>> 4 & 31;
+		out[op++] = in3 >>> 9 & 31;
+		out[op++] = in3 >>> 14 & 31;
+		out[op++] = in3 >>> 19 & 31;
+		out[op++] = in3 >>> 24 & 31;
+		out[op++] = (in3 >>> 29 | (in4 & 3) << 3) & 31;
+		out[op++] = in4 >>> 2 & 31;
+		out[op++] = in4 >>> 7 & 31;
+		out[op++] = in4 >>> 12 & 31;
+		out[op++] = in4 >>> 17 & 31;
+		out[op++] = in4 >>> 22 & 31;
+		out[op++] = in4 >>> 27 & 31;
+	}
+}
+function fastUnpack256_6(inValues, inPos, out, outPos) {
+	let op = outPos;
+	let ip = inPos;
+	for (let c = 0; c < 8; c++) {
+		const in0 = inValues[ip++] >>> 0;
+		const in1 = inValues[ip++] >>> 0;
+		const in2 = inValues[ip++] >>> 0;
+		const in3 = inValues[ip++] >>> 0;
+		const in4 = inValues[ip++] >>> 0;
+		const in5 = inValues[ip++] >>> 0;
+		out[op++] = in0 >>> 0 & 63;
+		out[op++] = in0 >>> 6 & 63;
+		out[op++] = in0 >>> 12 & 63;
+		out[op++] = in0 >>> 18 & 63;
+		out[op++] = in0 >>> 24 & 63;
+		out[op++] = (in0 >>> 30 | (in1 & 15) << 2) & 63;
+		out[op++] = in1 >>> 4 & 63;
+		out[op++] = in1 >>> 10 & 63;
+		out[op++] = in1 >>> 16 & 63;
+		out[op++] = in1 >>> 22 & 63;
+		out[op++] = (in1 >>> 28 | (in2 & 3) << 4) & 63;
+		out[op++] = in2 >>> 2 & 63;
+		out[op++] = in2 >>> 8 & 63;
+		out[op++] = in2 >>> 14 & 63;
+		out[op++] = in2 >>> 20 & 63;
+		out[op++] = in2 >>> 26 & 63;
+		out[op++] = in3 >>> 0 & 63;
+		out[op++] = in3 >>> 6 & 63;
+		out[op++] = in3 >>> 12 & 63;
+		out[op++] = in3 >>> 18 & 63;
+		out[op++] = in3 >>> 24 & 63;
+		out[op++] = (in3 >>> 30 | (in4 & 15) << 2) & 63;
+		out[op++] = in4 >>> 4 & 63;
+		out[op++] = in4 >>> 10 & 63;
+		out[op++] = in4 >>> 16 & 63;
+		out[op++] = in4 >>> 22 & 63;
+		out[op++] = (in4 >>> 28 | (in5 & 3) << 4) & 63;
+		out[op++] = in5 >>> 2 & 63;
+		out[op++] = in5 >>> 8 & 63;
+		out[op++] = in5 >>> 14 & 63;
+		out[op++] = in5 >>> 20 & 63;
+		out[op++] = in5 >>> 26 & 63;
+	}
+}
+function fastUnpack256_7(inValues, inPos, out, outPos) {
+	let op = outPos;
+	let ip = inPos;
+	for (let c = 0; c < 8; c++) {
+		const in0 = inValues[ip++] >>> 0;
+		const in1 = inValues[ip++] >>> 0;
+		const in2 = inValues[ip++] >>> 0;
+		const in3 = inValues[ip++] >>> 0;
+		const in4 = inValues[ip++] >>> 0;
+		const in5 = inValues[ip++] >>> 0;
+		const in6 = inValues[ip++] >>> 0;
+		out[op++] = in0 >>> 0 & 127;
+		out[op++] = in0 >>> 7 & 127;
+		out[op++] = in0 >>> 14 & 127;
+		out[op++] = in0 >>> 21 & 127;
+		out[op++] = (in0 >>> 28 | (in1 & 7) << 4) & 127;
+		out[op++] = in1 >>> 3 & 127;
+		out[op++] = in1 >>> 10 & 127;
+		out[op++] = in1 >>> 17 & 127;
+		out[op++] = in1 >>> 24 & 127;
+		out[op++] = (in1 >>> 31 | (in2 & 63) << 1) & 127;
+		out[op++] = in2 >>> 6 & 127;
+		out[op++] = in2 >>> 13 & 127;
+		out[op++] = in2 >>> 20 & 127;
+		out[op++] = (in2 >>> 27 | (in3 & 3) << 5) & 127;
+		out[op++] = in3 >>> 2 & 127;
+		out[op++] = in3 >>> 9 & 127;
+		out[op++] = in3 >>> 16 & 127;
+		out[op++] = in3 >>> 23 & 127;
+		out[op++] = (in3 >>> 30 | (in4 & 31) << 2) & 127;
+		out[op++] = in4 >>> 5 & 127;
+		out[op++] = in4 >>> 12 & 127;
+		out[op++] = in4 >>> 19 & 127;
+		out[op++] = (in4 >>> 26 | (in5 & 1) << 6) & 127;
+		out[op++] = in5 >>> 1 & 127;
+		out[op++] = in5 >>> 8 & 127;
+		out[op++] = in5 >>> 15 & 127;
+		out[op++] = in5 >>> 22 & 127;
+		out[op++] = (in5 >>> 29 | (in6 & 15) << 3) & 127;
+		out[op++] = in6 >>> 4 & 127;
+		out[op++] = in6 >>> 11 & 127;
+		out[op++] = in6 >>> 18 & 127;
+		out[op++] = in6 >>> 25 & 127;
+	}
+}
+function fastUnpack256_8(inValues, inPos, out, outPos) {
+	let op = outPos;
+	let ip = inPos;
+	for (let c = 0; c < 8; c++) {
+		const in0 = inValues[ip++] >>> 0;
+		const in1 = inValues[ip++] >>> 0;
+		const in2 = inValues[ip++] >>> 0;
+		const in3 = inValues[ip++] >>> 0;
+		const in4 = inValues[ip++] >>> 0;
+		const in5 = inValues[ip++] >>> 0;
+		const in6 = inValues[ip++] >>> 0;
+		const in7 = inValues[ip++] >>> 0;
+		out[op++] = in0 >>> 0 & 255;
+		out[op++] = in0 >>> 8 & 255;
+		out[op++] = in0 >>> 16 & 255;
+		out[op++] = in0 >>> 24 & 255;
+		out[op++] = in1 >>> 0 & 255;
+		out[op++] = in1 >>> 8 & 255;
+		out[op++] = in1 >>> 16 & 255;
+		out[op++] = in1 >>> 24 & 255;
+		out[op++] = in2 >>> 0 & 255;
+		out[op++] = in2 >>> 8 & 255;
+		out[op++] = in2 >>> 16 & 255;
+		out[op++] = in2 >>> 24 & 255;
+		out[op++] = in3 >>> 0 & 255;
+		out[op++] = in3 >>> 8 & 255;
+		out[op++] = in3 >>> 16 & 255;
+		out[op++] = in3 >>> 24 & 255;
+		out[op++] = in4 >>> 0 & 255;
+		out[op++] = in4 >>> 8 & 255;
+		out[op++] = in4 >>> 16 & 255;
+		out[op++] = in4 >>> 24 & 255;
+		out[op++] = in5 >>> 0 & 255;
+		out[op++] = in5 >>> 8 & 255;
+		out[op++] = in5 >>> 16 & 255;
+		out[op++] = in5 >>> 24 & 255;
+		out[op++] = in6 >>> 0 & 255;
+		out[op++] = in6 >>> 8 & 255;
+		out[op++] = in6 >>> 16 & 255;
+		out[op++] = in6 >>> 24 & 255;
+		out[op++] = in7 >>> 0 & 255;
+		out[op++] = in7 >>> 8 & 255;
+		out[op++] = in7 >>> 16 & 255;
+		out[op++] = in7 >>> 24 & 255;
+	}
+}
+function fastUnpack256_16(inValues, inPos, out, outPos) {
+	let op = outPos;
+	let ip = inPos;
+	for (let i = 0; i < 128; i++) {
+		const in0 = inValues[ip++] >>> 0;
+		out[op++] = in0 & 65535;
+		out[op++] = in0 >>> 16 & 65535;
+	}
+}
+function fastUnpack256_Generic(inValues, inPos, out, outPos, bitWidth) {
+	const mask = MASKS[bitWidth] >>> 0;
+	let inputWordIndex = inPos;
+	let bitOffset = 0;
+	let currentWord = inValues[inputWordIndex] >>> 0;
+	let op = outPos;
+	for (let c = 0; c < 8; c++) {
+		for (let i = 0; i < 32; i++) if (bitOffset + bitWidth <= 32) {
+			const value = currentWord >>> bitOffset & mask;
+			out[op + i] = value | 0;
+			bitOffset += bitWidth;
+			if (bitOffset === 32) {
+				bitOffset = 0;
+				inputWordIndex++;
+				if (i !== 31) currentWord = inValues[inputWordIndex] >>> 0;
+			}
+		} else {
+			const lowBits = 32 - bitOffset;
+			const low = currentWord >>> bitOffset;
+			inputWordIndex++;
+			currentWord = inValues[inputWordIndex] >>> 0;
+			const highBits = bitWidth - lowBits;
+			const highMask = -1 >>> 32 - highBits >>> 0;
+			const value = (low | (currentWord & highMask) << lowBits) & mask;
+			out[op + i] = value | 0;
+			bitOffset = highBits;
+		}
+		op += 32;
+		bitOffset = 0;
+		if (c < 7) currentWord = inValues[inputWordIndex] >>> 0;
+	}
+}
+const MAX_BIT_WIDTH = 32;
+const BIT_WIDTH_SLOTS = 33;
+const PAGE_SIZE = normalizePageSize(DEFAULT_PAGE_SIZE);
+const BYTE_CONTAINER_SIZE = 3 * PAGE_SIZE / 256 + PAGE_SIZE | 0;
+/**
+* An upper bound on the values one payload word can encode. Each block of 256 values costs at least its
+* 2-byte header, so a word of metadata covers at most 512 values, and a tail word holds at most 4.
+*/
+const MAX_VALUES_PER_WORD = 1024;
+/**
+* Creates an isolated workspace for decoding.
+* Reusing a workspace across calls avoids repeated allocations.
+*/
+function createDecoderWorkspace() {
+	const byteContainer = new Uint8Array(BYTE_CONTAINER_SIZE);
+	return {
+		dataToBePacked: new Array(BIT_WIDTH_SLOTS),
+		dataPointers: new Int32Array(BIT_WIDTH_SLOTS),
+		byteContainer,
+		byteContainerI32: new Int32Array(byteContainer.buffer, byteContainer.byteOffset, byteContainer.byteLength >>> 2),
+		exceptionSizes: new Int32Array(BIT_WIDTH_SLOTS)
+	};
+}
+function createFastPforWireDecodeWorkspace(initialEncodedWordCapacity = 16) {
+	if (initialEncodedWordCapacity < 0) throw new RangeError(`initialEncodedWordCapacity must be >= 0, got ${initialEncodedWordCapacity}`);
+	const capacity = Math.max(16, initialEncodedWordCapacity | 0);
+	return {
+		encodedWords: new Uint32Array(capacity),
+		decoderWorkspace: createDecoderWorkspace()
+	};
+}
+function ensureFastPforWireEncodedWordsCapacity(workspace, requiredWordCount) {
+	if (requiredWordCount <= workspace.encodedWords.length) return workspace.encodedWords;
+	const next = new Uint32Array(Math.max(16, requiredWordCount * 2));
+	workspace.encodedWords = next;
+	return next;
+}
+function materializeByteContainer(inValues, byteContainerStart, byteSize, workspace) {
+	if (workspace.byteContainer.length < byteSize) {
+		workspace.byteContainer = new Uint8Array(byteSize * 2);
+		workspace.byteContainerI32 = void 0;
+	}
+	const byteContainer = workspace.byteContainer;
+	const numFullInts = byteSize >>> 2;
+	if ((byteContainer.byteOffset & 3) === 0) {
+		let intView = workspace.byteContainerI32;
+		if (!intView || intView.buffer !== byteContainer.buffer || intView.byteOffset !== byteContainer.byteOffset || intView.length < numFullInts) intView = workspace.byteContainerI32 = new Int32Array(byteContainer.buffer, byteContainer.byteOffset, byteContainer.byteLength >>> 2);
+		intView.set(inValues.subarray(byteContainerStart, byteContainerStart + numFullInts));
+	} else for (let i = 0; i < numFullInts; i = i + 1 | 0) {
+		const val = inValues[byteContainerStart + i | 0] | 0;
+		const base = i << 2;
+		byteContainer[base] = val & 255;
+		byteContainer[base + 1 | 0] = val >>> 8 & 255;
+		byteContainer[base + 2 | 0] = val >>> 16 & 255;
+		byteContainer[base + 3 | 0] = val >>> 24 & 255;
+	}
+	const remainder = byteSize & 3;
+	if (remainder > 0) {
+		const lastVal = inValues[byteContainerStart + numFullInts | 0] | 0;
+		const base = numFullInts << 2;
+		for (let r = 0; r < remainder; r = r + 1 | 0) byteContainer[base + r | 0] = lastVal >>> (r << 3) & 255;
+	}
+	return byteContainer;
+}
+/**
+* Unpacks the per-bitWidth "exception streams" described by the page's bitmap.
+*
+* @remarks
+* For each bit-width present in the bitmap, a stream header gives the count of outlier values for that
+* bit-width, followed by packed bits representing those values.
+*
+* @param inValues - Packed input (32-bit words).
+* @param inExcept - Offset (32-bit word index) where the exception bitmap starts.
+* @param workspace - Decoder workspace used to store the unpacked exception streams.
+* @returns The new input offset (32-bit word index) after consuming all exception streams.
+*/
+function unpackExceptionStreams(inValues, inExcept, workspace) {
+	const bitmap = inValues[inExcept++] | 0;
+	const dataToBePacked = workspace.dataToBePacked;
+	workspace.exceptionSizes.fill(0);
+	for (let bitWidth = 2; bitWidth <= MAX_BIT_WIDTH; bitWidth = bitWidth + 1 | 0) {
+		if ((bitmap >>> bitWidth - 1 & 1) === 0) continue;
+		if (inExcept >= inValues.length) throw new Error(`FastPFOR decode: truncated exception stream header (bitWidth=${bitWidth}, streamWordIndex=${inExcept}, needWords=1, availableWords=${inValues.length - inExcept}, encodedWords=${inValues.length})`);
+		const size = inValues[inExcept++] >>> 0;
+		const roundedUp = roundUpToMultipleOf32(size);
+		const wordsNeeded = Math.ceil(size * bitWidth / 32);
+		if (inExcept + wordsNeeded > inValues.length) throw new Error(`FastPFOR decode: truncated exception stream (bitWidth=${bitWidth}, size=${size}, streamWordIndex=${inExcept}, needWords=${wordsNeeded}, availableWords=${inValues.length - inExcept}, encodedWords=${inValues.length})`);
+		if (size > PAGE_SIZE) throw new Error(`FastPFOR decode: exception stream of ${size} values for bitWidth=${bitWidth} exceeds the page size ${PAGE_SIZE}`);
+		let exceptionStream = dataToBePacked[bitWidth];
+		if (!exceptionStream || exceptionStream.length < roundedUp) exceptionStream = dataToBePacked[bitWidth] = new Uint32Array(roundedUp);
+		let j = 0;
+		for (; j < size; j = j + 32 | 0) {
+			fastUnpack32(inValues, inExcept, exceptionStream, j, bitWidth);
+			inExcept = inExcept + bitWidth | 0;
+		}
+		const overflow = j - size | 0;
+		inExcept = inExcept - (overflow * bitWidth >>> 5) | 0;
+		workspace.exceptionSizes[bitWidth] = size;
+	}
+	return inExcept;
+}
+/**
+* Unpacks one 256-value block from the packed bitstream using a specialized implementation for common widths.
+*
+* @param inValues - Packed input (32-bit words).
+* @param inPos - Input offset (32-bit word index) where the packed block starts.
+* @param out - Output buffer.
+* @param outPos - Output offset where the 256 values will be written.
+* @param bitWidth - Base bit-width used for this block.
+* @returns The new input offset (32-bit word index) right after the packed block data.
+*/
+function unpackBlock256(inValues, inPos, out, outPos, bitWidth) {
+	switch (bitWidth) {
+		case 1:
+			fastUnpack256_1(inValues, inPos, out, outPos);
+			break;
+		case 2:
+			fastUnpack256_2(inValues, inPos, out, outPos);
+			break;
+		case 3:
+			fastUnpack256_3(inValues, inPos, out, outPos);
+			break;
+		case 4:
+			fastUnpack256_4(inValues, inPos, out, outPos);
+			break;
+		case 5:
+			fastUnpack256_5(inValues, inPos, out, outPos);
+			break;
+		case 6:
+			fastUnpack256_6(inValues, inPos, out, outPos);
+			break;
+		case 7:
+			fastUnpack256_7(inValues, inPos, out, outPos);
+			break;
+		case 8:
+			fastUnpack256_8(inValues, inPos, out, outPos);
+			break;
+		case 16:
+			fastUnpack256_16(inValues, inPos, out, outPos);
+			break;
+		default: fastUnpack256_Generic(inValues, inPos, out, outPos, bitWidth);
+	}
+	return inPos + (bitWidth << 3) | 0;
+}
+/**
+* Reads and validates the 2-byte block header from the byteContainer.
+*
+* @remarks
+* The header is `[bitWidth, exceptionCount]`, both stored as single bytes.
+*
+* @param byteContainer - Byte metadata buffer for the page.
+* @param byteContainerLen - The valid byte length in `byteContainer` for this page.
+* @param bytePosIn - Current offset in `byteContainer`.
+* @param block - Block index within the page (for error messages).
+* @returns The parsed header and the updated `bytePosIn`.
+*/
+function readBlockHeader(byteContainer, byteContainerLen, bytePosIn, block) {
+	if (bytePosIn + 2 > byteContainerLen) throw new Error(`FastPFOR decode: byteContainer underflow at block=${block} (need 2 bytes for [bitWidth, exceptionCount], bytePos=${bytePosIn}, byteSize=${byteContainerLen})`);
+	const bitWidth = byteContainer[bytePosIn++];
+	const exceptionCount = byteContainer[bytePosIn++];
+	if (bitWidth > MAX_BIT_WIDTH) throw new Error(`FastPFOR decode: invalid bitWidth=${bitWidth} at block=${block} (expected 0..${MAX_BIT_WIDTH}). This likely indicates corrupted or truncated input.`);
+	return {
+		bitWidth,
+		exceptionCount,
+		bytePosIn
+	};
+}
+/**
+* Reads and validates the exception header for a block.
+*
+* @remarks
+* The header contains `maxBits` (1 byte), which defines the width of the outlier values as
+* `exceptionBitWidth = maxBits - bitWidth`.
+*
+* @param byteContainer - Byte metadata buffer for the page.
+* @param byteContainerLen - The valid byte length in `byteContainer` for this page.
+* @param bytePosIn - Current offset in `byteContainer`.
+* @param bitWidth - Base bit-width for the block.
+* @param exceptionCount - Number of exceptions/outliers in this block.
+* @param block - Block index within the page (for error messages).
+* @returns Parsed `maxBits`, `exceptionBitWidth`, and the updated `bytePosIn`.
+*/
+function readBlockExceptionHeader(byteContainer, byteContainerLen, bytePosIn, bitWidth, exceptionCount, block) {
+	if (bytePosIn + 1 > byteContainerLen) throw new Error(`FastPFOR decode: exception header underflow at block=${block} (need 1 byte for maxBits, bytePos=${bytePosIn}, byteSize=${byteContainerLen})`);
+	const maxBits = byteContainer[bytePosIn++];
+	if (maxBits < bitWidth || maxBits > MAX_BIT_WIDTH) throw new Error(`FastPFOR decode: invalid maxBits=${maxBits} at block=${block} (bitWidth=${bitWidth}, expected ${bitWidth}..${MAX_BIT_WIDTH})`);
+	const exceptionBitWidth = maxBits - bitWidth | 0;
+	if (exceptionBitWidth < 1 || exceptionBitWidth > MAX_BIT_WIDTH) throw new Error(`FastPFOR decode: invalid exceptionBitWidth=${exceptionBitWidth} at block=${block} (bitWidth=${bitWidth}, maxBits=${maxBits})`);
+	if (bytePosIn + exceptionCount > byteContainerLen) throw new Error(`FastPFOR decode: exception positions underflow at block=${block} (need=${exceptionCount}, have=${byteContainerLen - bytePosIn})`);
+	return {
+		maxBits,
+		exceptionBitWidth,
+		bytePosIn
+	};
+}
+/**
+* Applies (block-local) FastPFOR "exceptions" (outliers) to an already-unpacked base 256-value block.
+*
+* @param out - Output buffer containing the base unpacked values for the block.
+* @param blockOutPos - Offset in `out` where the 256-value block starts.
+* @param bitWidth - Base bit-width for the block.
+* @param exceptionCount - Number of exceptions/outliers in this block.
+* @param byteContainer - Byte metadata buffer for the page.
+* @param byteContainerLen - The valid byte length in `byteContainer` for this page.
+* @param bytePosIn - Current offset in `byteContainer` (right after `[bitWidth, exceptionCount]`).
+* @param workspace - Decoder workspace holding the unpacked exception streams.
+* @param block - Block index within the page (for error messages).
+* @returns The updated `bytePosIn` after consuming the exception metadata bytes.
+*
+* The exception metadata is stored in `byteContainer`:
+* - `maxBits` (1 byte): the maximum bit-width of any value in the block
+* - `exceptionCount` exception positions (1 byte each, 0..255)
+*
+* The exception values themselves are read from the pre-unpacked exception streams stored in `workspace`.
+* Returns the new position in the byteContainer after consuming the exception metadata bytes.
+*/
+function applyBlockExceptions(out, blockOutPos, bitWidth, exceptionCount, byteContainer, byteContainerLen, bytePosIn, workspace, block) {
+	const { maxBits, exceptionBitWidth, bytePosIn: afterHeaderPos } = readBlockExceptionHeader(byteContainer, byteContainerLen, bytePosIn, bitWidth, exceptionCount, block);
+	bytePosIn = afterHeaderPos;
+	if (exceptionBitWidth === 1) {
+		const shift = 1 << bitWidth;
+		for (let k = 0; k < exceptionCount; k = k + 1 | 0) {
+			const pos = byteContainer[bytePosIn++];
+			out[pos + blockOutPos | 0] |= shift;
+		}
+		return bytePosIn;
+	}
+	const exceptionValues = workspace.dataToBePacked[exceptionBitWidth];
+	if (!exceptionValues) throw new Error(`FastPFOR decode: missing exception stream for exceptionBitWidth=${exceptionBitWidth} (bitWidth=${bitWidth}, maxBits=${maxBits}) at block ${block}`);
+	const exceptionPointers = workspace.dataPointers;
+	let exPtr = exceptionPointers[exceptionBitWidth] | 0;
+	const exSize = workspace.exceptionSizes[exceptionBitWidth] | 0;
+	if (exPtr + exceptionCount > exSize) throw new Error(`FastPFOR decode: exception stream overflow for exceptionBitWidth=${exceptionBitWidth} (ptr=${exPtr}, need ${exceptionCount}, size=${exSize}) at block ${block}`);
+	for (let k = 0; k < exceptionCount; k = k + 1 | 0) {
+		const pos = byteContainer[bytePosIn++];
+		const val = exceptionValues[exPtr++] | 0;
+		out[pos + blockOutPos | 0] |= val << bitWidth;
+	}
+	exceptionPointers[exceptionBitWidth] = exPtr;
+	return bytePosIn;
+}
+function decodePageBlocks(inValues, pageStart, inPos, packedEnd, out, outPos, blocks, byteContainer, byteContainerLen, workspace) {
+	let tmpInPos = inPos | 0;
+	let bytePosIn = 0;
+	for (let run = 0; run < blocks; run = run + 1 | 0) {
+		const header = readBlockHeader(byteContainer, byteContainerLen, bytePosIn, run);
+		bytePosIn = header.bytePosIn;
+		const bitWidth = header.bitWidth;
+		const exceptionCount = header.exceptionCount;
+		const blockOutPos = outPos + run * 256 | 0;
+		switch (bitWidth) {
+			case 0:
+				out.fill(0, blockOutPos, blockOutPos + 256);
+				break;
+			case 32:
+				for (let i = 0; i < 256; i = i + 1 | 0) out[blockOutPos + i | 0] = inValues[tmpInPos + i | 0] | 0;
+				tmpInPos = tmpInPos + 256 | 0;
+				break;
+			default: tmpInPos = unpackBlock256(inValues, tmpInPos, out, blockOutPos, bitWidth);
+		}
+		if (exceptionCount > 0) bytePosIn = applyBlockExceptions(out, blockOutPos, bitWidth, exceptionCount, byteContainer, byteContainerLen, bytePosIn, workspace, run);
+	}
+	if (tmpInPos !== packedEnd) throw new Error(`FastPFOR decode: packed region mismatch (pageStart=${pageStart}, packedStart=${inPos}, consumedPackedEnd=${tmpInPos}, expectedPackedEnd=${packedEnd}, packedWords=${packedEnd - inPos}, encoded.length=${inValues.length})`);
+}
+/**
+* Decodes one FastPFOR page (aligned to 256-value blocks).
+*/
+function decodePage(inValues, out, inPos, outPos, thisSize, workspace) {
+	const pageStart = inPos | 0;
+	const whereMeta = inValues[pageStart] | 0;
+	if (whereMeta <= 0 || pageStart + whereMeta > inValues.length - 1) throw new Error(`FastPFOR decode: invalid whereMeta=${whereMeta} at pageStart=${pageStart} (expected > 0 and pageStart+whereMeta < encoded.length=${inValues.length})`);
+	const packedStart = pageStart + 1 | 0;
+	const packedEnd = pageStart + whereMeta | 0;
+	const byteSize = inValues[packedEnd] >>> 0;
+	const metaInts = Math.ceil(byteSize / 4);
+	const byteContainerStart = packedEnd + 1;
+	const bitmapPos = byteContainerStart + metaInts;
+	if (bitmapPos >= inValues.length) throw new Error(`FastPFOR decode: invalid byteSize=${byteSize} (metaInts=${metaInts}, pageStart=${pageStart}, packedEnd=${packedEnd}, byteContainerStart=${byteContainerStart}) causes bitmapPos=${bitmapPos} out of bounds (encoded.length=${inValues.length})`);
+	const byteContainer = materializeByteContainer(inValues, byteContainerStart, byteSize, workspace);
+	const byteContainerLen = byteSize;
+	const inExcept = unpackExceptionStreams(inValues, bitmapPos, workspace);
+	workspace.dataPointers.fill(0);
+	decodePageBlocks(inValues, pageStart, packedStart, packedEnd, out, outPos | 0, thisSize / 256 | 0, byteContainer, byteContainerLen, workspace);
+	return inExcept;
+}
+function decodeAlignedPages(inValues, out, inPos, outPos, outLength, workspace) {
+	const finalOut = outPos + greatestMultiple(outLength, 256);
+	let tmpOutPos = outPos;
+	let tmpInPos = inPos;
+	while (tmpOutPos !== finalOut) {
+		const thisSize = Math.min(PAGE_SIZE, finalOut - tmpOutPos);
+		tmpInPos = decodePage(inValues, out, tmpInPos, tmpOutPos, thisSize, workspace);
+		tmpOutPos = tmpOutPos + thisSize | 0;
+	}
+	return tmpInPos;
+}
+/**
+* Decodes the VariableByte tail, which fills every word after the pages. A byte with bit 7 set ends a value,
+* the opposite of a Protobuf varint. A u32 takes at most five bytes, so a fifth byte must end its value, and its
+* bits past 32 are dropped.
+*
+* @remarks
+* Trailing bytes that end no value, such as the zero padding of the last word, are ignored.
+* The tail must hold exactly `expectedCount` values.
+*/
+function decodeVByte(inValues, inPos, inLength, out, outPos, expectedCount) {
+	const finalWordIndex = inPos + inLength;
+	let count = 0;
+	let accumulator = 0;
+	let accumulatorShift = 0;
+	for (let wordIndex = inPos; wordIndex < finalWordIndex; wordIndex++) {
+		const word = inValues[wordIndex];
+		for (let bitOffset = 0; bitOffset < 32; bitOffset += 8) {
+			const byte = word >>> bitOffset & 255;
+			accumulator |= (byte & 127) << accumulatorShift;
+			if ((byte & 128) !== 0) {
+				if (count < expectedCount) out[outPos + count] = accumulator;
+				count++;
+				accumulator = 0;
+				accumulatorShift = 0;
+			} else {
+				accumulatorShift += 7;
+				if (accumulatorShift > 28) throw new Error(`FastPFOR VByte: unterminated value (expected MSB=1 terminator within 5 bytes; shift=${accumulatorShift}, partial=${accumulator}, decoded=${count}/${expectedCount}, inPos=${wordIndex}, inEnd=${finalWordIndex})`);
+			}
+		}
+	}
+	if (count !== expectedCount) throw new Error(`FastPFOR VByte: the tail holds ${count} values, expected ${expectedCount} (vbyteStart=${inPos}, vbyteEnd=${finalWordIndex})`);
+}
+/**
+* Decodes a sequence of FastPFOR-encoded integers.
+*
+* @param encoded The input buffer containing FastPFOR encoded data.
+* @param numValues The number of integers expected to be decoded.
+* @param workspace Optional workspace for reuse across calls. If omitted, a new workspace is created per call.
+*/
+function decodeFastPforInt32(encoded, numValues, workspace) {
+	if (numValues > encoded.length * MAX_VALUES_PER_WORD) throw new Error(`FastPFOR decode: ${encoded.length} words cannot hold ${numValues} values (at most ${MAX_VALUES_PER_WORD} per word)`);
+	const decoded = new Uint32Array(numValues);
+	if (encoded.length === 0) return decoded;
+	const decoderWorkspace = workspace ?? createDecoderWorkspace();
+	const alignedLength = encoded[0] >>> 0;
+	const expectedAlignedLength = greatestMultiple(numValues, 256);
+	if (alignedLength !== expectedAlignedLength) throw new Error(`FastPFOR decode: invalid alignedLength=${alignedLength} (expected ${expectedAlignedLength} for ${numValues} values in blocks of 256)`);
+	let inPos = 1;
+	if (alignedLength > 0) inPos = decodeAlignedPages(encoded, decoded, inPos, 0, alignedLength, decoderWorkspace);
+	decodeVByte(encoded, inPos, encoded.length - inPos, decoded, alignedLength, numValues - alignedLength);
+	return decoded;
+}
+function fastUnpack32(inValues, inPos, out, outPos, bitWidth) {
+	switch (bitWidth) {
+		case 2:
+			fastUnpack32_2(inValues, inPos, out, outPos);
+			return;
+		case 3:
+			fastUnpack32_3(inValues, inPos, out, outPos);
+			return;
+		case 4:
+			fastUnpack32_4(inValues, inPos, out, outPos);
+			return;
+		case 5:
+			fastUnpack32_5(inValues, inPos, out, outPos);
+			return;
+		case 6:
+			fastUnpack32_6(inValues, inPos, out, outPos);
+			return;
+		case 7:
+			fastUnpack32_7(inValues, inPos, out, outPos);
+			return;
+		case 8:
+			fastUnpack32_8(inValues, inPos, out, outPos);
+			return;
+		case 9:
+			fastUnpack32_9(inValues, inPos, out, outPos);
+			return;
+		case 10:
+			fastUnpack32_10(inValues, inPos, out, outPos);
+			return;
+		case 11:
+			fastUnpack32_11(inValues, inPos, out, outPos);
+			return;
+		case 12:
+			fastUnpack32_12(inValues, inPos, out, outPos);
+			return;
+		case 16:
+			fastUnpack32_16(inValues, inPos, out, outPos);
+			return;
+		case 32:
+			for (let i = 0; i < 32; i = i + 1 | 0) out[outPos + i | 0] = inValues[inPos + i | 0] | 0;
+			return;
+	}
+	const valueMask = MASKS[bitWidth] >>> 0;
+	let inputWordIndex = inPos;
+	let bitOffset = 0;
+	let currentWord = inValues[inputWordIndex] >>> 0;
+	for (let i = 0; i < 32; i++) if (bitOffset + bitWidth <= 32) {
+		const value = currentWord >>> bitOffset & valueMask;
+		out[outPos + i] = value | 0;
+		bitOffset += bitWidth;
+		if (bitOffset === 32) {
+			bitOffset = 0;
+			inputWordIndex++;
+			if (i !== 31) currentWord = inValues[inputWordIndex] >>> 0;
+		}
+	} else {
+		const lowBits = 32 - bitOffset;
+		const low = currentWord >>> bitOffset;
+		inputWordIndex++;
+		currentWord = inValues[inputWordIndex] >>> 0;
+		const highMask = MASKS[bitWidth - lowBits] >>> 0;
+		const value = (low | (currentWord & highMask) << lowBits) & valueMask;
+		out[outPos + i] = value | 0;
+		bitOffset = bitWidth - lowBits;
+	}
+}
+/**
+* Decodes big-endian bytes into `out` without allocating the output buffer.
+*
+* This function does not copy `bytes`; it writes decoded words into the provided `out` array.
+* For aligned inputs it may create a temporary typed-array view (`Uint32Array`) over `bytes.buffer`
+* to speed up decoding.
+*
+* If `byteLength` is not a multiple of 4, the final word is padded with zeros.
+*
+* @returns Number of int32 words written.
+* @throws RangeError If `(offset, byteLength)` is out of bounds, or if `out` is too small.
+*/
+function decodeBigEndianInt32sInto(bytes, offset, byteLength, out) {
+	if (offset < 0 || byteLength < 0 || offset + byteLength > bytes.length) throw new RangeError(`decodeBigEndianInt32sInto: out of bounds (offset=${offset}, byteLength=${byteLength}, bytes.length=${bytes.length})`);
+	const numCompleteInts = Math.floor(byteLength / 4);
+	const hasTrailingBytes = byteLength % 4 !== 0;
+	const numInts = hasTrailingBytes ? numCompleteInts + 1 : numCompleteInts;
+	if (out.length < numInts) throw new RangeError(`decodeBigEndianInt32sInto: out.length=${out.length} < ${numInts}`);
+	if (numCompleteInts > 0) {
+		const absoluteOffset = bytes.byteOffset + offset;
+		if ((absoluteOffset & 3) === 0) {
+			const u32 = new Uint32Array(bytes.buffer, absoluteOffset, numCompleteInts);
+			for (let i = 0; i < numCompleteInts; i++) out[i] = bswap32(u32[i]) | 0;
+		} else for (let i = 0; i < numCompleteInts; i++) {
+			const base = offset + i * 4;
+			out[i] = bytes[base] << 24 | bytes[base + 1] << 16 | bytes[base + 2] << 8 | bytes[base + 3] | 0;
+		}
+	}
+	if (hasTrailingBytes) {
+		const base = offset + numCompleteInts * 4;
+		const remaining = byteLength - numCompleteInts * 4;
+		let v = 0;
+		for (let i = 0; i < remaining; i++) v |= bytes[base + i] << 24 - i * 8;
+		out[numCompleteInts] = v | 0;
+	}
+	return numInts;
+}
+function decodeFastPfor(encodedBytes, expectedValueCount, encodedByteLength, offset) {
+	checkEncodedByteLength(encodedBytes, encodedByteLength, offset.get());
+	return decodeFastPforWithWorkspace(encodedBytes, expectedValueCount, encodedByteLength, offset, createFastPforWireDecodeWorkspace(encodedByteLength >>> 2));
+}
+function decodeFastPforWithWorkspace(encodedBytes, expectedValueCount, encodedByteLength, offset, workspace) {
+	const inputByteOffset = offset.get();
+	checkEncodedByteLength(encodedBytes, encodedByteLength, inputByteOffset);
+	if (expectedValueCount === 0 && encodedByteLength !== 0) throw new Error(`FastPFOR: expected no values, but encodedByteLength=${encodedByteLength} at offset=${inputByteOffset}`);
+	const encodedWordCount = encodedByteLength >>> 2;
+	const encodedWordBuffer = ensureFastPforWireEncodedWordsCapacity(workspace, encodedWordCount);
+	decodeBigEndianInt32sInto(encodedBytes, inputByteOffset, encodedByteLength, encodedWordBuffer);
+	const decodedValues = decodeFastPforInt32(encodedWordBuffer.subarray(0, encodedWordCount), expectedValueCount, workspace.decoderWorkspace);
+	offset.add(encodedByteLength);
+	return decodedValues;
+}
+function checkEncodedByteLength(encodedBytes, encodedByteLength, inputByteOffset) {
+	if ((encodedByteLength & 3) !== 0) throw new Error(`FastPFOR: invalid encodedByteLength=${encodedByteLength} at offset=${inputByteOffset} (encodedBytes.length=${encodedBytes.length}; expected a multiple of 4 bytes for an int32 big-endian word stream)`);
+	if (encodedByteLength > encodedBytes.length - inputByteOffset) throw new Error(`FastPFOR: encodedByteLength=${encodedByteLength} at offset=${inputByteOffset} runs past the end of encodedBytes (length=${encodedBytes.length})`);
+}
+function decodeSignedInt32Stream(data, offset, streamMetadata, scalingData, nullabilityBuffer) {
+	return decodeSignedInt32(decodePhysicalLevelTechnique(data, offset, streamMetadata), streamMetadata, scalingData, nullabilityBuffer);
+}
+function decodeUnsignedInt32Stream(data, offset, streamMetadata, scalingData, nullabilityBuffer) {
+	return decodeUnsignedInt32(decodePhysicalLevelTechnique(data, offset, streamMetadata), streamMetadata, scalingData, nullabilityBuffer);
+}
+function decodeLengthStreamToOffsetBuffer(data, offset, streamMetadata) {
+	return decodeLengthToOffsetBuffer(decodePhysicalLevelTechnique(data, offset, streamMetadata), streamMetadata);
+}
+function decodePhysicalLevelTechnique(data, offset, streamMetadata) {
+	const physicalLevelTechnique = streamMetadata.physicalLevelTechnique;
+	switch (physicalLevelTechnique) {
+		case "FAST_PFOR": return decodeFastPfor(data, streamMetadata.numValues, streamMetadata.byteLength, offset);
+		case "VARINT": return decodeVarintInt32(data, offset, streamMetadata.numValues);
+		case "NONE": return decodeUint32sLE(data, offset, streamMetadata.numValues);
+		default: throw new Error(`Specified physicalLevelTechnique ${physicalLevelTechnique} is not supported (yet).`);
+	}
+}
+function decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata) {
+	const physicalLevelTechnique = streamMetadata.physicalLevelTechnique;
+	switch (physicalLevelTechnique) {
+		case "VARINT": return decodeVarintInt64(data, offset, streamMetadata.numValues);
+		case "NONE": return decodeUint64sLE(data, offset, streamMetadata.numValues);
+		default: throw new Error(`Specified physicalLevelTechnique ${physicalLevelTechnique} is not supported (yet).`);
+	}
+}
+function decodeSignedConstInt32Stream(data, offset, streamMetadata) {
+	const values = decodePhysicalLevelTechnique(data, offset, streamMetadata);
+	if (values.length === 1) return decodeZigZagInt32Value(values[0]);
+	return decodeZigZagConstRleInt32(values);
+}
+function decodeUnsignedConstInt32Stream(data, offset, streamMetadata) {
+	const values = decodePhysicalLevelTechnique(data, offset, streamMetadata);
+	if (values.length === 1) {
+		if (streamMetadata.logicalLevelTechnique1 === "DELTA") return decodeZigZagInt32Value(values[0]);
+		return values[0];
+	}
+	return decodeUnsignedConstRleInt32(values);
+}
+function decodeSequenceInt32Stream(data, offset, streamMetadata) {
+	return decodeZigZagSequenceRleInt32(decodePhysicalLevelTechnique(data, offset, streamMetadata));
+}
+function decodeSequenceInt64Stream(data, offset, streamMetadata) {
+	return decodeZigZagSequenceRleInt64(decodeVarintInt64(data, offset, streamMetadata.numValues));
+}
+function decodeSignedInt64Stream(data, offset, streamMetadata, nullabilityBuffer) {
+	return decodeSignedInt64(decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata), streamMetadata, nullabilityBuffer);
+}
+function decodeUnsignedInt64Stream(data, offset, streamMetadata, nullabilityBuffer) {
+	return decodeUnsignedInt64(decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata), streamMetadata, nullabilityBuffer);
+}
+function decodeUnsignedInt64AsFloat64Stream(data, offset, streamMetadata, nullabilityBuffer) {
+	const values = decodeInt64AsFloat64(data, offset, streamMetadata, false);
+	return nullabilityBuffer ? unpackNullable(values, nullabilityBuffer, 0) : values;
+}
+function decodeInt64AsFloat64(data, offset, streamMetadata, isSigned) {
+	if (streamMetadata.physicalLevelTechnique === "VARINT") return decodeFloat64Values(decodeVarintFloat64(data, offset, streamMetadata.numValues), streamMetadata, isSigned);
+	const values = decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata);
+	const decodedValues = isSigned ? decodeSignedInt64(values, streamMetadata) : decodeUnsignedInt64(values, streamMetadata);
+	return Float64Array.from(decodedValues, Number);
+}
+function decodeSignedConstInt64Stream(data, offset, streamMetadata) {
+	const values = decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata);
+	if (values.length === 1) return decodeZigZagInt64Value(values[0]);
+	return decodeZigZagConstRleInt64(values);
+}
+function decodeUnsignedConstInt64Stream(data, offset, streamMetadata) {
+	const values = decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata);
+	if (values.length === 1) {
+		if (streamMetadata.logicalLevelTechnique1 === "DELTA") return decodeZigZagInt64Value(values[0]);
+		return values[0];
+	}
+	return decodeUnsignedConstRleInt64(values);
+}
+/**
+* This method decodes integer streams.
+* Currently the encoder uses only fixed combinations of encodings.
+* For performance reasons it is also uses a fixed combination of the encodings on the decoding side.
+* The following encodings and combinations are used:
+*   - Morton Delta -> always sorted so not ZigZag encoding needed
+*   - Delta -> currently always in combination with ZigZag encoding
+*   - Rle -> in combination with ZigZag encoding if data type is signed
+*   - Delta Rle
+*   - Componentwise Delta -> always ZigZag encoding is used
+*/
+function decodeSignedInt32(values, streamMetadata, scalingData, nullabilityBuffer) {
+	let decodedValues;
+	switch (streamMetadata.logicalLevelTechnique1) {
+		case "DELTA":
+			if (streamMetadata.logicalLevelTechnique2 === "RLE") {
+				const rleMetadata = streamMetadata;
+				if (!nullabilityBuffer) return decodeDeltaRleInt32(values, rleMetadata.runs, rleMetadata.numRleValues);
+				values = decodeUnsignedRleInt32(values, rleMetadata.runs, rleMetadata.numRleValues);
+				decodedValues = decodeZigZagDeltaInt32(values);
+			} else decodedValues = decodeZigZagDeltaInt32(values);
+			break;
+		case "RLE":
+			decodedValues = decodeZigZagRleInt32(values, streamMetadata.runs, streamMetadata.numRleValues);
+			break;
+		case "MORTON":
+			fastInverseDelta(values);
+			decodedValues = new Int32Array(values);
+			break;
+		case "COMPONENTWISE_DELTA":
+			if (scalingData && !nullabilityBuffer) return decodeComponentwiseDeltaVec2Scaled(values, scalingData.scale, scalingData.min, scalingData.max);
+			decodedValues = decodeComponentwiseDeltaVec2(values);
+			break;
+		case "NONE":
+			decodedValues = decodeZigZagInt32(values);
+			break;
+		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
+	}
+	if (nullabilityBuffer) return unpackNullable(decodedValues, nullabilityBuffer, 0);
+	return decodedValues;
+}
+function decodeUnsignedInt32(values, streamMetadata, scalingData, nullabilityBuffer) {
+	let decodedValues;
+	switch (streamMetadata.logicalLevelTechnique1) {
+		case "DELTA":
+			if (streamMetadata.logicalLevelTechnique2 === "RLE") {
+				const rleMetadata = streamMetadata;
+				decodedValues = decodeUnsignedZigZagDeltaInt32(decodeUnsignedRleInt32(values, rleMetadata.runs, rleMetadata.numRleValues));
+			} else decodedValues = decodeUnsignedZigZagDeltaInt32(values);
+			break;
+		case "RLE":
+			decodedValues = decodeUnsignedRleInt32(values, streamMetadata.runs, streamMetadata.numRleValues);
+			break;
+		case "MORTON":
+			fastInverseDelta(values);
+			decodedValues = values;
+			break;
+		case "COMPONENTWISE_DELTA":
+			if (scalingData && !nullabilityBuffer) decodedValues = decodeUnsignedComponentwiseDeltaVec2Scaled(values, scalingData.scale, scalingData.min, scalingData.max);
+			else decodedValues = decodeUnsignedComponentwiseDeltaVec2(values);
+			break;
+		case "NONE":
+			decodedValues = values;
+			break;
+		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
+	}
+	if (nullabilityBuffer) return unpackNullable(decodedValues, nullabilityBuffer, 0);
+	return decodedValues;
+}
+function decodeSignedInt64(values, streamMetadata, nullabilityBuffer) {
+	let decodedValues;
+	switch (streamMetadata.logicalLevelTechnique1) {
+		case "DELTA":
+			if (streamMetadata.logicalLevelTechnique2 === "RLE") {
+				const rleMetadata = streamMetadata;
+				if (!nullabilityBuffer) return decodeDeltaRleInt64(values, rleMetadata.runs, rleMetadata.numRleValues);
+				values = decodeUnsignedRleInt64(values, rleMetadata.runs, rleMetadata.numRleValues);
+				decodedValues = decodeZigZagDeltaInt64(values);
+			} else decodedValues = decodeZigZagDeltaInt64(values);
+			break;
+		case "RLE":
+			decodedValues = decodeZigZagRleInt64(values, streamMetadata.runs, streamMetadata.numRleValues);
+			break;
+		case "NONE":
+			decodedValues = decodeZigZagInt64(values);
+			break;
+		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
+	}
+	if (nullabilityBuffer) return unpackNullable(decodedValues, nullabilityBuffer, 0n);
+	return decodedValues;
+}
+function decodeUnsignedInt64(values, streamMetadata, nullabilityBuffer) {
+	let decodedValues;
+	switch (streamMetadata.logicalLevelTechnique1) {
+		case "DELTA":
+			if (streamMetadata.logicalLevelTechnique2 === "RLE") {
+				const rleMetadata = streamMetadata;
+				decodedValues = decodeUnsignedZigZagDeltaInt64(decodeUnsignedRleInt64(values, rleMetadata.runs, rleMetadata.numRleValues));
+			} else decodedValues = decodeUnsignedZigZagDeltaInt64(values);
+			break;
+		case "RLE":
+			decodedValues = decodeUnsignedRleInt64(values, streamMetadata.runs, streamMetadata.numRleValues);
+			break;
+		case "NONE":
+			decodedValues = values;
+			break;
+		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
+	}
+	if (nullabilityBuffer) return unpackNullable(decodedValues, nullabilityBuffer, 0n);
+	return decodedValues;
+}
+function decodeFloat64Values(values, streamMetadata, isSigned) {
+	switch (streamMetadata.logicalLevelTechnique1) {
+		case "DELTA":
+			if (streamMetadata.logicalLevelTechnique2 === "RLE") {
+				const rleMetadata = streamMetadata;
+				values = decodeUnsignedRleFloat64(values, rleMetadata.runs, rleMetadata.numRleValues);
+			}
+			decodeZigZagDeltaFloat64(values);
+			return values;
+		case "RLE": return decodeRleFloat64(values, streamMetadata, isSigned);
+		case "NONE":
+			if (isSigned) decodeZigZagFloat64(values);
+			return values;
+		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
+	}
+}
+function decodeLengthToOffsetBuffer(values, streamMetadata) {
+	if (streamMetadata.logicalLevelTechnique1 === "DELTA" && streamMetadata.logicalLevelTechnique2 === "NONE") return decodeZigZagDeltaOfDeltaInt32(values);
+	if (streamMetadata.logicalLevelTechnique1 === "RLE" && streamMetadata.logicalLevelTechnique2 === "NONE") {
+		const rleMetadata = streamMetadata;
+		return decodeRleDeltaInt32(values, rleMetadata.runs, rleMetadata.numRleValues);
+	}
+	if (streamMetadata.logicalLevelTechnique1 === "NONE" && streamMetadata.logicalLevelTechnique2 === "NONE") {
+		inverseDelta(values);
+		const offsets = new Uint32Array(streamMetadata.numValues + 1);
+		offsets[0] = 0;
+		offsets.set(values, 1);
+		return offsets;
+	}
+	if (streamMetadata.logicalLevelTechnique1 === "DELTA" && streamMetadata.logicalLevelTechnique2 === "RLE") {
+		const rleMetadata = streamMetadata;
+		const decodedValues = decodeZigZagRleDeltaInt32(values, rleMetadata.runs, rleMetadata.numRleValues);
+		fastInverseDelta(decodedValues);
+		return new Uint32Array(decodedValues);
+	}
+	throw new Error("Only delta encoding is supported for transforming length to offset streams yet.");
+}
+function getVectorType(streamMetadata, sizeOrNullabilityBuffer, data, offset, varintWidth = "int32") {
+	const logicalLevelTechnique1 = streamMetadata.logicalLevelTechnique1;
+	if (logicalLevelTechnique1 === "RLE") return streamMetadata.runs === 1 ? 1 : 0;
+	if (logicalLevelTechnique1 !== "DELTA" || streamMetadata.logicalLevelTechnique2 !== "RLE") return streamMetadata.numValues === 1 ? 1 : 0;
+	const numFeatures = sizeOrNullabilityBuffer instanceof BitVector ? sizeOrNullabilityBuffer.size() : sizeOrNullabilityBuffer;
+	const rleMetadata = streamMetadata;
+	if (rleMetadata.numRleValues !== numFeatures) return 0;
+	if (rleMetadata.runs === 1) return 2;
+	if (rleMetadata.runs !== 2) return streamMetadata.numValues === 1 ? 1 : 0;
+	const savedOffset = offset.get();
+	if (streamMetadata.physicalLevelTechnique === "VARINT") {
+		if (isDeltaRleSequenceVarintWidth(data, offset, varintWidth)) return 2;
+		return streamMetadata.numValues === 1 ? 1 : 0;
+	}
+	const values = decodePhysicalLevelTechnique(data, offset, streamMetadata);
+	offset.set(savedOffset);
+	const zigZagOne = 2;
+	if (values[2] === zigZagOne && values[3] === zigZagOne) return 2;
+	return streamMetadata.numValues === 1 ? 1 : 0;
+}
+function isDeltaRleSequenceVarintWidth(data, offset, varintWidth) {
+	const peekOffset = new IntWrapper(offset.get());
+	if (varintWidth === "int64") {
+		const values = decodeVarintInt64(data, peekOffset, 4);
+		return values[2] === 2n && values[3] === 2n;
+	}
+	const values = decodeVarintInt32(data, peekOffset, 4);
+	return values[2] === 2 && values[3] === 2;
+}
+function decodeRleFloat64(data, streamMetadata, isSigned) {
+	return isSigned ? decodeZigZagRleFloat64(data, streamMetadata.runs, streamMetadata.numRleValues) : decodeUnsignedRleFloat64(data, streamMetadata.runs, streamMetadata.numRleValues);
+}
+var Int64FlatVector = class extends FixedSizeVector {
+	getValueFromBuffer(index) {
+		return this.dataBuffer[index];
+	}
+};
+var Int64SequenceVector = class extends SequenceVector {
+	constructor(name, baseValue, delta, size, isSigned) {
+		super(name, isSigned ? BigInt64Array.of(baseValue) : BigUint64Array.of(baseValue), delta, size);
+	}
+	getValueFromBuffer(index) {
+		return this.dataBuffer[0] + BigInt(index) * this.delta;
+	}
+};
+function decodeZOrderCurve(mortonCode, numBits, coordinateShift) {
+	return {
+		x: decodeMorton(mortonCode, numBits) - coordinateShift,
+		y: decodeMorton(mortonCode >> 1, numBits) - coordinateShift
+	};
+}
+function decodeMorton(code, numBits) {
+	let coordinate = 0;
+	for (let i = 0; i < numBits; i++) coordinate |= (code & 1 << 2 * i) >> i;
+	return coordinate;
+}
+let GEOMETRY_TYPE = /* @__PURE__ */ function(GEOMETRY_TYPE) {
+	GEOMETRY_TYPE[GEOMETRY_TYPE["POINT"] = 0] = "POINT";
+	GEOMETRY_TYPE[GEOMETRY_TYPE["LINESTRING"] = 1] = "LINESTRING";
+	GEOMETRY_TYPE[GEOMETRY_TYPE["POLYGON"] = 2] = "POLYGON";
+	GEOMETRY_TYPE[GEOMETRY_TYPE["MULTIPOINT"] = 3] = "MULTIPOINT";
+	GEOMETRY_TYPE[GEOMETRY_TYPE["MULTILINESTRING"] = 4] = "MULTILINESTRING";
+	GEOMETRY_TYPE[GEOMETRY_TYPE["MULTIPOLYGON"] = 5] = "MULTIPOLYGON";
+	return GEOMETRY_TYPE;
+}({});
+const NO_VERTICES = /* @__PURE__ */ new Int32Array(0);
+/** The number of elements between `offsets[index - 1]` and `offsets[index]`. */
+function offsetSpan(offsets, index, name) {
+	if (offsets === void 0 || index >= offsets.length) throw new Error(`Invalid geometry: the ${name} offsets have no entry ${index}`);
+	const span = offsets[index] - offsets[index - 1];
+	if (span < 0) throw new Error(`Invalid geometry: the ${name} offsets decrease at entry ${index}`);
+	return span;
+}
+/** Throws unless `count` elements starting at `start` lie within a buffer of `available` elements. */
+function checkRange(start, count, available, name) {
+	if (start + count > available) throw new Error(`Invalid geometry: ${count} ${name} needed from index ${start}, but there are only ${available}`);
+}
+function convertGeometryVector(geometryVector) {
+	const geometries = new Array(geometryVector.numGeometries);
+	let partOffsetCounter = 1;
+	let ringOffsetsCounter = 1;
+	let geometryOffsetsCounter = 1;
+	let geometryCounter = 0;
+	let vertexBufferOffset = 0;
+	let vertexOffsetsOffset = 0;
+	const mortonSettings = geometryVector.mortonSettings;
+	const topologyVector = geometryVector.topologyVector;
+	const geometryOffsets = topologyVector.geometryOffsets;
+	const partOffsets = topologyVector.partOffsets;
+	const ringOffsets = topologyVector.ringOffsets;
+	const vertexOffsets = geometryVector.vertexOffsets;
+	const nonOffset = !vertexOffsets || vertexOffsets.length === 0;
+	const containsPolygon = geometryVector.containsPolygonGeometry();
+	const vertexBuffer = geometryVector.vertexBuffer ?? NO_VERTICES;
+	for (let i = 0; i < geometryVector.numGeometries; i++) {
+		const geometryType = geometryVector.geometryType(i);
+		switch (geometryType) {
+			case 0:
+				{
+					let x;
+					let y;
+					if (nonOffset) {
+						checkRange(vertexBufferOffset, 2, vertexBuffer.length, "vertex coordinates");
+						x = vertexBuffer[vertexBufferOffset++];
+						y = vertexBuffer[vertexBufferOffset++];
+					} else if (geometryVector.vertexBufferType === 0) {
+						checkRange(vertexOffsetsOffset, 1, vertexOffsets.length, "vertex offsets");
+						const offset = vertexOffsets[vertexOffsetsOffset++];
+						checkRange(offset, 1, vertexBuffer.length, "Morton vertices");
+						const vertex = decodeZOrderCurve(vertexBuffer[offset], mortonSettings.numBits, mortonSettings.coordinateShift);
+						x = vertex.x;
+						y = vertex.y;
+					} else {
+						checkRange(vertexOffsetsOffset, 1, vertexOffsets.length, "vertex offsets");
+						const offset = vertexOffsets[vertexOffsetsOffset++] * 2;
+						checkRange(offset, 2, vertexBuffer.length, "vertex coordinates");
+						x = vertexBuffer[offset];
+						y = vertexBuffer[offset + 1];
+					}
+					geometries[geometryCounter++] = [[new Point(x, y)]];
+					if (geometryOffsets) geometryOffsetsCounter++;
+					if (partOffsets) partOffsetCounter++;
+					if (ringOffsets) ringOffsetsCounter++;
+				}
+				break;
+			case 3:
+				{
+					const numPoints = offsetSpan(geometryOffsets, geometryOffsetsCounter, "geometry");
+					geometryOffsetsCounter++;
+					let points;
+					if (nonOffset) {
+						checkRange(vertexBufferOffset, numPoints * 2, vertexBuffer.length, "vertex coordinates");
+						points = new Array(numPoints);
+						for (let j = 0; j < numPoints; j++) {
+							const x = vertexBuffer[vertexBufferOffset++];
+							const y = vertexBuffer[vertexBufferOffset++];
+							points[j] = new Point(x, y);
+						}
+					} else {
+						points = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numPoints, false, mortonSettings);
+						vertexOffsetsOffset += numPoints;
+					}
+					geometries[geometryCounter++] = points.map((point) => [point]);
+					partOffsetCounter += numPoints;
+					ringOffsetsCounter += numPoints;
+				}
+				break;
+			case 1:
+				{
+					let numVertices;
+					if (containsPolygon) {
+						numVertices = offsetSpan(ringOffsets, ringOffsetsCounter, "ring");
+						ringOffsetsCounter++;
+					} else numVertices = offsetSpan(partOffsets, partOffsetCounter, "part");
+					partOffsetCounter++;
+					let vertices;
+					if (nonOffset) {
+						vertices = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, false);
+						vertexBufferOffset += numVertices * 2;
+					} else {
+						vertices = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, false, mortonSettings);
+						vertexOffsetsOffset += numVertices;
+					}
+					geometries[geometryCounter++] = [vertices];
+					if (geometryOffsets) geometryOffsetsCounter++;
+				}
+				break;
+			case 2:
+				{
+					const numRings = offsetSpan(partOffsets, partOffsetCounter, "part");
+					if (numRings === 0) throw new Error("Invalid geometry: a polygon has no rings");
+					partOffsetCounter++;
+					const rings = [];
+					let shell;
+					let numVertices = offsetSpan(ringOffsets, ringOffsetsCounter, "ring");
+					ringOffsetsCounter++;
+					if (nonOffset) {
+						shell = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, true);
+						vertexBufferOffset += numVertices * 2;
+						for (let j = 0; j < numRings - 1; j++) {
+							numVertices = offsetSpan(ringOffsets, ringOffsetsCounter, "ring");
+							ringOffsetsCounter++;
+							rings[j] = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, true);
+							vertexBufferOffset += numVertices * 2;
+						}
+					} else {
+						shell = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, true, mortonSettings);
+						vertexOffsetsOffset += numVertices;
+						for (let j = 0; j < numRings - 1; j++) {
+							numVertices = offsetSpan(ringOffsets, ringOffsetsCounter, "ring");
+							ringOffsetsCounter++;
+							rings[j] = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, true, mortonSettings);
+							vertexOffsetsOffset += numVertices;
+						}
+					}
+					geometries[geometryCounter++] = [shell].concat(rings);
+					if (geometryOffsets) geometryOffsetsCounter++;
+				}
+				break;
+			case 4:
+				{
+					const numLineStrings = offsetSpan(geometryOffsets, geometryOffsetsCounter, "geometry");
+					geometryOffsetsCounter++;
+					const lineStrings = [];
+					for (let j = 0; j < numLineStrings; j++) {
+						let numVertices;
+						if (containsPolygon) {
+							numVertices = offsetSpan(ringOffsets, ringOffsetsCounter, "ring");
+							ringOffsetsCounter++;
+						} else numVertices = offsetSpan(partOffsets, partOffsetCounter, "part");
+						partOffsetCounter++;
+						if (nonOffset) {
+							lineStrings[j] = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, false);
+							vertexBufferOffset += numVertices * 2;
+						} else {
+							const vertices = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, false, mortonSettings);
+							lineStrings[j] = vertices;
+							vertexOffsetsOffset += numVertices;
+						}
+					}
+					geometries[geometryCounter++] = lineStrings;
+				}
+				break;
+			case 5:
+				{
+					const numPolygons = offsetSpan(geometryOffsets, geometryOffsetsCounter, "geometry");
+					geometryOffsetsCounter++;
+					const polygons = [];
+					for (let j = 0; j < numPolygons; j++) {
+						const numRings = offsetSpan(partOffsets, partOffsetCounter, "part");
+						if (numRings === 0) throw new Error("Invalid geometry: a polygon has no rings");
+						partOffsetCounter++;
+						let shell;
+						const rings = [];
+						const numVertices = offsetSpan(ringOffsets, ringOffsetsCounter, "ring");
+						ringOffsetsCounter++;
+						if (nonOffset) {
+							shell = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, true);
+							vertexBufferOffset += numVertices * 2;
+						} else {
+							shell = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, true, mortonSettings);
+							vertexOffsetsOffset += numVertices;
+						}
+						for (let k = 0; k < numRings - 1; k++) {
+							const numRingVertices = offsetSpan(ringOffsets, ringOffsetsCounter, "ring");
+							ringOffsetsCounter++;
+							if (nonOffset) {
+								rings[k] = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numRingVertices, true);
+								vertexBufferOffset += numRingVertices * 2;
+							} else {
+								rings[k] = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numRingVertices, true, mortonSettings);
+								vertexOffsetsOffset += numRingVertices;
+							}
+						}
+						polygons[j] = [shell].concat(rings);
+					}
+					geometries[geometryCounter++] = polygons.flat();
+				}
+				break;
+			default: throw new Error(`The specified geometry type (${geometryType}) is currently not supported.`);
+		}
+	}
+	return geometries;
+}
+function decodeDictionaryEncodedVertices(vertexBufferType, vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing, mortonSettings) {
+	checkRange(vertexOffset, numVertices, vertexOffsets.length, "vertex offsets");
+	if (vertexBufferType === 0) return decodeMortonDictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing, mortonSettings);
+	else return decodeVec2DictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing);
+}
+function getLineStringOrRing(vertexBuffer, startIndex, numVertices, isRing) {
+	checkRange(startIndex, numVertices * 2, vertexBuffer.length, "vertex coordinates");
+	const closed = isRing && numVertices > 0;
+	const vertices = new Array(closed ? numVertices + 1 : numVertices);
+	for (let i = 0; i < numVertices * 2; i += 2) {
+		const x = vertexBuffer[startIndex + i];
+		const y = vertexBuffer[startIndex + i + 1];
+		vertices[i / 2] = new Point(x, y);
+	}
+	if (closed) vertices[vertices.length - 1] = vertices[0];
+	return vertices;
+}
+function decodeVec2DictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing) {
+	const closed = isRing && numVertices > 0;
+	const vertices = new Array(closed ? numVertices + 1 : numVertices);
+	for (let i = 0; i < numVertices * 2; i += 2) {
+		const offset = vertexOffsets[vertexOffset + i / 2] * 2;
+		checkRange(offset, 2, vertexBuffer.length, "vertex coordinates");
+		const x = vertexBuffer[offset];
+		const y = vertexBuffer[offset + 1];
+		vertices[i / 2] = new Point(x, y);
+	}
+	if (closed) vertices[vertices.length - 1] = vertices[0];
+	return vertices;
+}
+function decodeMortonDictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing, mortonSettings) {
+	const closed = isRing && numVertices > 0;
+	const vertices = new Array(closed ? numVertices + 1 : numVertices);
+	for (let i = 0; i < numVertices; i++) {
+		const offset = vertexOffsets[vertexOffset + i];
+		checkRange(offset, 1, vertexBuffer.length, "Morton vertices");
+		const vertex = decodeZOrderCurve(vertexBuffer[offset], mortonSettings.numBits, mortonSettings.coordinateShift);
+		vertices[i] = new Point(vertex.x, vertex.y);
+	}
+	if (closed) vertices[vertices.length - 1] = vertices[0];
+	return vertices;
+}
+var GeometryVector = class {
+	constructor(_vertexBufferType, _topologyVector, _vertexOffsets, _vertexBuffer, _mortonSettings) {
+		this._vertexBufferType = _vertexBufferType;
+		this._topologyVector = _topologyVector;
+		this._vertexOffsets = _vertexOffsets;
+		this._vertexBuffer = _vertexBuffer;
+		this._mortonSettings = _mortonSettings;
+	}
+	get vertexBufferType() {
+		return this._vertexBufferType;
+	}
+	get topologyVector() {
+		return this._topologyVector;
+	}
+	get vertexOffsets() {
+		return this._vertexOffsets;
+	}
+	get vertexBuffer() {
+		return this._vertexBuffer;
+	}
+	getSimpleEncodedVertex(index) {
+		const offset = this.vertexOffsets ? this.vertexOffsets[index] * 2 : index * 2;
+		return [this.vertexBuffer[offset], this.vertexBuffer[offset + 1]];
+	}
+	getVertex(index) {
+		if (this.vertexOffsets && this.mortonSettings) {
+			const vertexOffset = this.vertexOffsets[index];
+			const vertex = decodeZOrderCurve(this.vertexBuffer[vertexOffset], this.mortonSettings.numBits, this.mortonSettings.coordinateShift);
+			return [vertex.x, vertex.y];
+		}
+		const offset = this.vertexOffsets ? this.vertexOffsets[index] * 2 : index * 2;
+		return [this.vertexBuffer[offset], this.vertexBuffer[offset + 1]];
+	}
+	getGeometries() {
+		return convertGeometryVector(this);
+	}
+	get mortonSettings() {
+		return this._mortonSettings;
+	}
+};
+function createConstGeometryVector(numGeometries, geometryType, topologyVector, vertexOffsets, vertexBuffer) {
+	return new ConstGeometryVector(numGeometries, geometryType, 1, topologyVector, vertexOffsets, vertexBuffer);
+}
+function createMortonEncodedConstGeometryVector(numGeometries, geometryType, topologyVector, vertexOffsets, vertexBuffer, mortonInfo) {
+	return new ConstGeometryVector(numGeometries, geometryType, 0, topologyVector, vertexOffsets, vertexBuffer, mortonInfo);
+}
+var ConstGeometryVector = class extends GeometryVector {
+	constructor(_numGeometries, _geometryType, vertexBufferType, topologyVector, vertexOffsets, vertexBuffer, mortonSettings) {
+		super(vertexBufferType, topologyVector, vertexOffsets, vertexBuffer, mortonSettings);
+		this._numGeometries = _numGeometries;
+		this._geometryType = _geometryType;
+	}
+	geometryType(_index) {
+		return this._geometryType;
+	}
+	get numGeometries() {
+		return this._numGeometries;
+	}
+	containsPolygonGeometry() {
+		return this._geometryType === 2 || this._geometryType === 5;
+	}
+	containsSingleGeometryType() {
+		return true;
+	}
+};
+function createFlatGeometryVector(geometryTypes, topologyVector, vertexOffsets, vertexBuffer) {
+	return new FlatGeometryVector(1, geometryTypes, topologyVector, vertexOffsets, vertexBuffer);
+}
+function createFlatGeometryVectorMortonEncoded(geometryTypes, topologyVector, vertexOffsets, vertexBuffer, mortonInfo) {
+	return new FlatGeometryVector(0, geometryTypes, topologyVector, vertexOffsets, vertexBuffer, mortonInfo);
+}
+var FlatGeometryVector = class extends GeometryVector {
+	constructor(vertexBufferType, _geometryTypes, topologyVector, vertexOffsets, vertexBuffer, mortonSettings) {
+		super(vertexBufferType, topologyVector, vertexOffsets, vertexBuffer, mortonSettings);
+		this._geometryTypes = _geometryTypes;
+	}
+	geometryType(index) {
+		return this._geometryTypes[index];
+	}
+	get numGeometries() {
+		return this._geometryTypes.length;
+	}
+	containsPolygonGeometry() {
+		for (let i = 0; i < this.numGeometries; i++) if (this.geometryType(i) === 2 || this.geometryType(i) === 5) return true;
+		return false;
+	}
+	containsSingleGeometryType() {
+		return false;
+	}
+};
+var GpuVector = class {
+	constructor(_triangleOffsets, _indexBuffer, _vertexBuffer, _topologyVector) {
+		this._triangleOffsets = _triangleOffsets;
+		this._indexBuffer = _indexBuffer;
+		this._vertexBuffer = _vertexBuffer;
+		this._topologyVector = _topologyVector;
+	}
+	get triangleOffsets() {
+		return this._triangleOffsets;
+	}
+	get indexBuffer() {
+		return this._indexBuffer;
+	}
+	get vertexBuffer() {
+		return this._vertexBuffer;
+	}
+	get topologyVector() {
+		return this._topologyVector;
+	}
+	getGeometries() {
+		if (!this._topologyVector) throw new Error("Cannot convert GpuVector to coordinates without topology information");
+		const types = new Uint32Array(this.numGeometries);
+		for (let i = 0; i < this.numGeometries; i++) types[i] = this.geometryType(i);
+		return createFlatGeometryVector(types, this._topologyVector, void 0, this._vertexBuffer).getGeometries();
+	}
+	[Symbol.iterator]() {
+		return null;
+	}
+};
+function createConstGpuVector(numGeometries, geometryType, triangleOffsets, indexBuffer, vertexBuffer, topologyVector) {
+	return new ConstGpuVector(numGeometries, geometryType, triangleOffsets, indexBuffer, vertexBuffer, topologyVector);
+}
+var ConstGpuVector = class extends GpuVector {
+	constructor(_numGeometries, _geometryType, triangleOffsets, indexBuffer, vertexBuffer, topologyVector) {
+		super(triangleOffsets, indexBuffer, vertexBuffer, topologyVector);
+		this._numGeometries = _numGeometries;
+		this._geometryType = _geometryType;
+	}
+	geometryType(_index) {
+		return this._geometryType;
+	}
+	get numGeometries() {
+		return this._numGeometries;
+	}
+	containsSingleGeometryType() {
+		return true;
+	}
+};
+function createFlatGpuVector(geometryTypes, triangleOffsets, indexBuffer, vertexBuffer, topologyVector) {
+	return new FlatGpuVector(geometryTypes, triangleOffsets, indexBuffer, vertexBuffer, topologyVector);
+}
+var FlatGpuVector = class extends GpuVector {
+	constructor(_geometryTypes, triangleOffsets, indexBuffer, vertexBuffer, topologyVector) {
+		super(triangleOffsets, indexBuffer, vertexBuffer, topologyVector);
+		this._geometryTypes = _geometryTypes;
+	}
+	geometryType(index) {
+		return this._geometryTypes[index];
+	}
+	get numGeometries() {
+		return this._geometryTypes.length;
+	}
+	containsSingleGeometryType() {
+		return false;
+	}
+};
+function decodeGeometryColumn(tile, numStreams, offset, numFeatures, scalingData) {
+	const geometryTypeMetadata = decodeStreamMetadata(tile, offset);
+	const geometryTypesVectorType = getVectorType(geometryTypeMetadata, numFeatures, tile, offset);
+	let vertexOffsets;
+	let vertexBuffer;
+	let mortonSettings;
+	let indexBuffer;
+	if (geometryTypesVectorType === 1) {
+		const geometryType = decodeUnsignedConstInt32Stream(tile, offset, geometryTypeMetadata);
+		let geometryOffsets;
+		let partOffsets;
+		let ringOffsets;
+		let triangleOffsets;
+		for (let i = 0; i < numStreams - 1; i++) {
+			const geometryStreamMetadata = decodeStreamMetadata(tile, offset);
+			switch (geometryStreamMetadata.physicalStreamType) {
+				case "LENGTH":
+					switch (geometryStreamMetadata.logicalStreamType.lengthType) {
+						case "GEOMETRIES":
+							geometryOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
+							break;
+						case "PARTS":
+							partOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
+							break;
+						case "RINGS":
+							ringOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
+							break;
+						case "TRIANGLES": triangleOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
+					}
+					break;
+				case "OFFSET":
+					switch (geometryStreamMetadata.logicalStreamType.offsetType) {
+						case "VERTEX":
+							vertexOffsets = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
+							break;
+						case "INDEX": indexBuffer = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
+					}
+					break;
+				case "DATA": if ("VERTEX" === geometryStreamMetadata.logicalStreamType.dictionaryType) vertexBuffer = decodeSignedInt32Stream(tile, offset, geometryStreamMetadata, scalingData);
+				else {
+					const mortonMetadata = geometryStreamMetadata;
+					mortonSettings = {
+						numBits: mortonMetadata.numBits,
+						coordinateShift: mortonMetadata.coordinateShift
+					};
+					vertexBuffer = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata, scalingData);
+				}
+			}
+		}
+		if (indexBuffer) {
+			if (geometryOffsets !== void 0 || partOffsets !== void 0) return createConstGpuVector(numFeatures, geometryType, triangleOffsets, indexBuffer, vertexBuffer, {
+				geometryOffsets,
+				partOffsets,
+				ringOffsets
+			});
+			return createConstGpuVector(numFeatures, geometryType, triangleOffsets, indexBuffer, vertexBuffer);
+		}
+		return mortonSettings === void 0 ? createConstGeometryVector(numFeatures, geometryType, {
+			geometryOffsets,
+			partOffsets,
+			ringOffsets
+		}, vertexOffsets, vertexBuffer) : createMortonEncodedConstGeometryVector(numFeatures, geometryType, {
+			geometryOffsets,
+			partOffsets,
+			ringOffsets
+		}, vertexOffsets, vertexBuffer, mortonSettings);
+	}
+	const geometryTypeVector = decodeUnsignedInt32Stream(tile, offset, geometryTypeMetadata);
+	let geometryLengths;
+	let partLengths;
+	let ringLengths;
+	let triangleOffsets;
+	for (let i = 0; i < numStreams - 1; i++) {
+		const geometryStreamMetadata = decodeStreamMetadata(tile, offset);
+		switch (geometryStreamMetadata.physicalStreamType) {
+			case "LENGTH":
+				switch (geometryStreamMetadata.logicalStreamType.lengthType) {
+					case "GEOMETRIES":
+						geometryLengths = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
+						break;
+					case "PARTS":
+						partLengths = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
+						break;
+					case "RINGS":
+						ringLengths = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
+						break;
+					case "TRIANGLES": triangleOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
+				}
+				break;
+			case "OFFSET":
+				switch (geometryStreamMetadata.logicalStreamType.offsetType) {
+					case "VERTEX":
+						vertexOffsets = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
+						break;
+					case "INDEX": indexBuffer = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
+				}
+				break;
+			case "DATA": if ("VERTEX" === geometryStreamMetadata.logicalStreamType.dictionaryType) vertexBuffer = decodeSignedInt32Stream(tile, offset, geometryStreamMetadata, scalingData);
+			else {
+				const mortonMetadata = geometryStreamMetadata;
+				mortonSettings = {
+					numBits: mortonMetadata.numBits,
+					coordinateShift: mortonMetadata.coordinateShift
+				};
+				vertexBuffer = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata, scalingData);
+			}
+		}
+	}
+	let geometryOffsets;
+	let partOffsets;
+	let ringOffsets;
+	if (geometryLengths) {
+		geometryOffsets = decodeRootLengthStream(geometryTypeVector, geometryLengths, 2);
+		if (partLengths && ringLengths) {
+			partOffsets = decodeLevel1LengthStream(geometryTypeVector, geometryOffsets, partLengths, false);
+			ringOffsets = decodeLevel2LengthStream(geometryTypeVector, geometryOffsets, partOffsets, ringLengths);
+		} else if (partLengths) partOffsets = decodeLevel1WithoutRingBufferLengthStream(geometryTypeVector, geometryOffsets, partLengths);
+	} else if (partLengths && ringLengths) {
+		partOffsets = decodeRootLengthStream(geometryTypeVector, partLengths, 1);
+		ringOffsets = decodeLevel1LengthStream(geometryTypeVector, partOffsets, ringLengths, true);
+	} else if (partLengths) partOffsets = decodeRootLengthStream(geometryTypeVector, partLengths, 0);
+	if (indexBuffer && !partOffsets) return createFlatGpuVector(geometryTypeVector, triangleOffsets, indexBuffer, vertexBuffer);
+	if (indexBuffer) return createFlatGpuVector(geometryTypeVector, triangleOffsets, indexBuffer, vertexBuffer, {
+		geometryOffsets,
+		partOffsets,
+		ringOffsets
+	});
+	return mortonSettings === void 0 ? createFlatGeometryVector(geometryTypeVector, {
+		geometryOffsets,
+		partOffsets,
+		ringOffsets
+	}, vertexOffsets, vertexBuffer) : createFlatGeometryVectorMortonEncoded(geometryTypeVector, {
+		geometryOffsets,
+		partOffsets,
+		ringOffsets
+	}, vertexOffsets, vertexBuffer, mortonSettings);
+}
+function decodeRootLengthStream(geometryTypes, rootLengthStream, bufferId) {
+	const rootBufferOffsets = new Uint32Array(geometryTypes.length + 1);
+	let previousOffset = 0;
+	rootBufferOffsets[0] = previousOffset;
+	let rootLengthCounter = 0;
+	for (let i = 0; i < geometryTypes.length; i++) previousOffset = rootBufferOffsets[i + 1] = previousOffset + (geometryTypes[i] > bufferId ? rootLengthStream[rootLengthCounter++] : 1);
+	return rootBufferOffsets;
+}
+function decodeLevel1LengthStream(geometryTypes, rootOffsetBuffer, level1LengthBuffer, isLineStringPresent) {
+	const level1BufferOffsets = new Uint32Array(rootOffsetBuffer[rootOffsetBuffer.length - 1] + 1);
+	let previousOffset = 0;
+	level1BufferOffsets[0] = previousOffset;
+	let level1BufferCounter = 1;
+	let level1LengthBufferCounter = 0;
+	for (let i = 0; i < geometryTypes.length; i++) {
+		const geometryType = geometryTypes[i];
+		const numGeometries = rootOffsetBuffer[i + 1] - rootOffsetBuffer[i];
+		if (geometryType === 5 || geometryType === 2 || isLineStringPresent && (geometryType === 4 || geometryType === 1)) for (let j = 0; j < numGeometries; j++) previousOffset = level1BufferOffsets[level1BufferCounter++] = previousOffset + level1LengthBuffer[level1LengthBufferCounter++];
+		else for (let j = 0; j < numGeometries; j++) level1BufferOffsets[level1BufferCounter++] = ++previousOffset;
+	}
+	return level1BufferOffsets;
+}
+function decodeLevel1WithoutRingBufferLengthStream(geometryTypes, rootOffsetBuffer, level1LengthBuffer) {
+	const level1BufferOffsets = new Uint32Array(rootOffsetBuffer[rootOffsetBuffer.length - 1] + 1);
+	let previousOffset = 0;
+	level1BufferOffsets[0] = previousOffset;
+	let level1OffsetBufferCounter = 1;
+	let level1LengthCounter = 0;
+	for (let i = 0; i < geometryTypes.length; i++) {
+		const geometryType = geometryTypes[i];
+		const numGeometries = rootOffsetBuffer[i + 1] - rootOffsetBuffer[i];
+		if (geometryType === 4 || geometryType === 1) for (let j = 0; j < numGeometries; j++) previousOffset = level1BufferOffsets[level1OffsetBufferCounter++] = previousOffset + level1LengthBuffer[level1LengthCounter++];
+		else for (let j = 0; j < numGeometries; j++) level1BufferOffsets[level1OffsetBufferCounter++] = ++previousOffset;
+	}
+	return level1BufferOffsets;
+}
+function decodeLevel2LengthStream(geometryTypes, rootOffsetBuffer, level1OffsetBuffer, level2LengthBuffer) {
+	const level2BufferOffsets = new Uint32Array(level1OffsetBuffer[level1OffsetBuffer.length - 1] + 1);
+	let previousOffset = 0;
+	level2BufferOffsets[0] = previousOffset;
+	let level1OffsetBufferCounter = 1;
+	let level2OffsetBufferCounter = 1;
+	let level2LengthBufferCounter = 0;
+	for (let i = 0; i < geometryTypes.length; i++) {
+		const geometryType = geometryTypes[i];
+		const numGeometries = rootOffsetBuffer[i + 1] - rootOffsetBuffer[i];
+		if (geometryType !== 0 && geometryType !== 3) for (let j = 0; j < numGeometries; j++) {
+			const numParts = level1OffsetBuffer[level1OffsetBufferCounter] - level1OffsetBuffer[level1OffsetBufferCounter - 1];
+			level1OffsetBufferCounter++;
+			for (let k = 0; k < numParts; k++) previousOffset = level2BufferOffsets[level2OffsetBufferCounter++] = previousOffset + level2LengthBuffer[level2LengthBufferCounter++];
+		}
+		else for (let j = 0; j < numGeometries; j++) {
+			level2BufferOffsets[level2OffsetBufferCounter++] = ++previousOffset;
+			level1OffsetBufferCounter++;
+		}
+	}
+	return level2BufferOffsets;
+}
+var BooleanFlatVector = class extends Vector {
+	constructor(name, dataVector, sizeOrNullabilityBuffer) {
+		super(name, dataVector.getBuffer(), sizeOrNullabilityBuffer);
+		this.dataVector = dataVector;
+	}
+	getValueFromBuffer(index) {
+		return this.dataVector.get(index);
+	}
+};
+var FloatFlatVector = class extends FixedSizeVector {
+	getValueFromBuffer(index) {
+		return this.dataBuffer[index];
+	}
+};
+var Int64ConstVector = class extends Vector {
+	constructor(name, value, sizeOrNullabilityBuffer, isSigned) {
+		super(name, isSigned ? BigInt64Array.of(value) : BigUint64Array.of(value), sizeOrNullabilityBuffer);
+	}
+	getValueFromBuffer(_index) {
+		return this.dataBuffer[0];
+	}
+};
+var VariableSizeVector = class extends Vector {
+	constructor(name, offsetBuffer, dataBuffer, sizeOrNullabilityBuffer) {
+		super(name, dataBuffer, sizeOrNullabilityBuffer);
+		this.offsetBuffer = offsetBuffer;
+	}
+};
+var StringFlatVector = class extends VariableSizeVector {
+	constructor(name, offsetBuffer, dataBuffer, nullabilityBuffer) {
+		super(name, offsetBuffer, dataBuffer, nullabilityBuffer ?? offsetBuffer.length - 1);
+	}
+	getValueFromBuffer(index) {
+		const start = this.offsetBuffer[index];
+		const end = this.offsetBuffer[index + 1];
+		return decodeString$2(this.dataBuffer, start, end);
+	}
+};
+var StringDictionaryVector = class extends VariableSizeVector {
+	constructor(name, indexBuffer, offsetBuffer, dictionaryBuffer, nullabilityBuffer) {
+		super(name, offsetBuffer, dictionaryBuffer, nullabilityBuffer ?? indexBuffer.length);
+		this.indexBuffer = indexBuffer;
+		this.indexBuffer = indexBuffer;
+	}
+	getValueFromBuffer(index) {
+		const offset = this.indexBuffer[index];
+		const start = this.offsetBuffer[offset];
+		const end = this.offsetBuffer[offset + 1];
+		return decodeString$2(this.dataBuffer, start, end);
+	}
+};
+/**
+* Calculates the exact output size before decoding. This allows one final
+* `Uint8Array` allocation and avoids growing a JavaScript number array and
+* copying it into a typed array afterward. Traversing the compressed data
+* twice is always worthwhile here because it avoids those larger temporary
+* allocations.
+*/
+function getDecodedLength(symbolLengths, compressedData) {
+	let decodedLength = 0;
+	for (let i = 0; i < compressedData.length; i++) {
+		const symbolIndex = compressedData[i];
+		if (symbolIndex === 255) {
+			decodedLength++;
+			i++;
+		} else decodedLength += symbolLengths[symbolIndex];
+	}
+	return decodedLength;
+}
+/**
+* Decode FSST compressed data
+*
+* @param symbols           Array of symbols, where each symbol can be between 1 and 8 bytes
+* @param symbolLengths     Array of symbol lengths, length of each symbol in symbols array
+* @param compressedData    FSST Compressed data, where each entry is an index to the symbols array
+* @returns                 Decoded data as Uint8Array
+*/
+function decodeFsst(symbols, symbolLengths, compressedData) {
+	const symbolOffsets = new Uint32Array(symbolLengths.length);
+	for (let i = 1; i < symbolLengths.length; i++) symbolOffsets[i] = symbolOffsets[i - 1] + symbolLengths[i - 1];
+	const decodedData = new Uint8Array(getDecodedLength(symbolLengths, compressedData));
+	let decodedOffset = 0;
+	for (let i = 0; i < compressedData.length; i++) {
+		const symbolIndex = compressedData[i];
+		if (symbolIndex === 255) {
+			i++;
+			decodedData[decodedOffset++] = compressedData[i];
+		} else {
+			let symbolLength = symbolLengths[symbolIndex];
+			let symbolOffset = symbolOffsets[symbolIndex];
+			while (symbolLength-- > 0) decodedData[decodedOffset++] = symbols[symbolOffset++];
+		}
+	}
+	return decodedData;
+}
+var StringFsstDictionaryVector = class extends VariableSizeVector {
+	constructor(name, indexBuffer, offsetBuffer, dictionaryBuffer, symbolOffsetBuffer, symbolTableBuffer, nullabilityBuffer, sharedDictionaryCache) {
+		super(name, offsetBuffer, dictionaryBuffer, nullabilityBuffer ?? indexBuffer.length);
+		this.indexBuffer = indexBuffer;
+		this.symbolOffsetBuffer = symbolOffsetBuffer;
+		this.symbolTableBuffer = symbolTableBuffer;
+		this.sharedDictionaryCache = sharedDictionaryCache;
+	}
+	getValueFromBuffer(index) {
+		if (this.decodedDictionary == null) {
+			this.decodedDictionary = this.sharedDictionaryCache?.decodedDictionary;
+			if (this.decodedDictionary == null) {
+				this.decodedDictionary = this.decodeDictionary();
+				if (this.sharedDictionaryCache) this.sharedDictionaryCache.decodedDictionary = this.decodedDictionary;
+			}
+		}
+		const offset = this.indexBuffer[index];
+		const start = this.offsetBuffer[offset];
+		const end = this.offsetBuffer[offset + 1];
+		return decodeString$2(this.decodedDictionary, start, end);
+	}
+	decodeDictionary() {
+		if (this.symbolLengthBuffer == null) this.symbolLengthBuffer = this.offsetToLengthBuffer(this.symbolOffsetBuffer);
+		return decodeFsst(this.symbolTableBuffer, this.symbolLengthBuffer, this.dataBuffer);
+	}
+	offsetToLengthBuffer(offsetBuffer) {
+		const lengthBuffer = new Uint32Array(offsetBuffer.length - 1);
+		let previousOffset = offsetBuffer[0];
+		for (let i = 1; i < offsetBuffer.length; i++) {
+			const offset = offsetBuffer[i];
+			lengthBuffer[i - 1] = offset - previousOffset;
+			previousOffset = offset;
+		}
+		return lengthBuffer;
+	}
+};
+function decodeString$1(name, data, offset, numStreams, bitVector) {
+	let dictionaryLengthStream;
+	let offsetStream;
+	let dictionaryStream;
+	let symbolLengthStream;
+	let symbolTableStream;
+	let nullabilityBuffer = bitVector;
+	let plainLengthStream;
+	let plainDataStream;
+	for (let i = 0; i < numStreams; i++) {
+		const streamMetadata = decodeStreamMetadata(data, offset);
+		switch (streamMetadata.physicalStreamType) {
+			case "PRESENT": {
+				const presentStream = new BitVector(decodeBooleanRle(data, streamMetadata.numValues, streamMetadata.byteLength, offset), streamMetadata.numValues);
+				nullabilityBuffer = bitVector ?? presentStream;
+				break;
+			}
+			case "OFFSET":
+				offsetStream = decodeUnsignedInt32Stream(data, offset, streamMetadata, void 0, nullabilityBuffer);
+				break;
+			case "LENGTH": {
+				const lengthStream = decodeLengthStreamToOffsetBuffer(data, offset, streamMetadata);
+				if ("DICTIONARY" === streamMetadata.logicalStreamType.lengthType) dictionaryLengthStream = lengthStream;
+				else if ("SYMBOL" === streamMetadata.logicalStreamType.lengthType) symbolLengthStream = lengthStream;
+				else plainLengthStream = lengthStream;
+				break;
+			}
+			case "DATA": {
+				const dataStream = data.subarray(offset.get(), offset.get() + streamMetadata.byteLength);
+				offset.add(streamMetadata.byteLength);
+				const dictType = streamMetadata.logicalStreamType.dictionaryType;
+				if ("FSST" === dictType) symbolTableStream = dataStream;
+				else if ("SINGLE" === dictType || "SHARED" === dictType) dictionaryStream = dataStream;
+				else if ("NONE" === dictType) plainDataStream = dataStream;
+				break;
+			}
+		}
+	}
+	return decodeFsstDictionaryVector(name, symbolTableStream, offsetStream, dictionaryLengthStream, dictionaryStream, symbolLengthStream, nullabilityBuffer) ?? decodeDictionaryVector(name, dictionaryStream, offsetStream, dictionaryLengthStream, nullabilityBuffer) ?? decodePlainStringVector(name, plainLengthStream, plainDataStream, offsetStream, nullabilityBuffer);
+}
+function decodeFsstDictionaryVector(name, symbolTableStream, offsetStream, dictionaryLengthStream, dictionaryStream, symbolLengthStream, nullabilityBuffer) {
+	if (!symbolTableStream) return;
+	if (!offsetStream || !dictionaryLengthStream || !dictionaryStream || !symbolLengthStream) throw new Error(`Incomplete FSST dictionary string column "${name}"`);
+	return new StringFsstDictionaryVector(name, offsetStream, dictionaryLengthStream, dictionaryStream, symbolLengthStream, symbolTableStream, nullabilityBuffer);
+}
+function decodeDictionaryVector(name, dictionaryStream, offsetStream, dictionaryLengthStream, nullabilityBuffer) {
+	if (!dictionaryStream) return;
+	if (!offsetStream || !dictionaryLengthStream) throw new Error(`Incomplete dictionary string column "${name}"`);
+	return nullabilityBuffer ? new StringDictionaryVector(name, offsetStream, dictionaryLengthStream, dictionaryStream, nullabilityBuffer) : new StringDictionaryVector(name, offsetStream, dictionaryLengthStream, dictionaryStream);
+}
+function decodePlainStringVector(name, plainLengthStream, plainDataStream, offsetStream, nullabilityBuffer) {
+	if (!plainLengthStream || !plainDataStream) return;
+	if (offsetStream) return nullabilityBuffer ? new StringDictionaryVector(name, offsetStream, plainLengthStream, plainDataStream, nullabilityBuffer) : new StringDictionaryVector(name, offsetStream, plainLengthStream, plainDataStream);
+	if (nullabilityBuffer && nullabilityBuffer.size() !== plainLengthStream.length - 1) {
+		const sparseOffsetStream = new Uint32Array(nullabilityBuffer.size());
+		let valueIndex = 0;
+		for (let i = 0; i < nullabilityBuffer.size(); i++) if (nullabilityBuffer.get(i)) sparseOffsetStream[i] = valueIndex++;
+		else sparseOffsetStream[i] = 0;
+		return new StringDictionaryVector(name, sparseOffsetStream, plainLengthStream, plainDataStream, nullabilityBuffer);
+	}
+	return nullabilityBuffer ? new StringFlatVector(name, plainLengthStream, plainDataStream, nullabilityBuffer) : new StringFlatVector(name, plainLengthStream, plainDataStream);
+}
+function decodeSharedDictionary(data, offset, column, propertyColumnNames) {
+	let dictionaryOffsetBuffer;
+	let dictionaryBuffer;
+	let symbolOffsetBuffer;
+	let symbolTableBuffer;
+	let dictionaryStreamDecoded = false;
+	while (!dictionaryStreamDecoded) {
+		const streamMetadata = decodeStreamMetadata(data, offset);
+		switch (streamMetadata.physicalStreamType) {
+			case "LENGTH":
+				if ("DICTIONARY" === streamMetadata.logicalStreamType.lengthType) dictionaryOffsetBuffer = decodeLengthStreamToOffsetBuffer(data, offset, streamMetadata);
+				else symbolOffsetBuffer = decodeLengthStreamToOffsetBuffer(data, offset, streamMetadata);
+				break;
+			case "DATA":
+				if ("SINGLE" === streamMetadata.logicalStreamType.dictionaryType || "SHARED" === streamMetadata.logicalStreamType.dictionaryType) {
+					dictionaryBuffer = data.subarray(offset.get(), offset.get() + streamMetadata.byteLength);
+					dictionaryStreamDecoded = true;
+				} else symbolTableBuffer = data.subarray(offset.get(), offset.get() + streamMetadata.byteLength);
+				offset.add(streamMetadata.byteLength);
+		}
+	}
+	if (column.type !== "complexType") throw new Error(`Shared dictionary column ${column.name} must be a complex (struct) column.`);
+	if (!dictionaryOffsetBuffer || !dictionaryBuffer) throw new Error(`Incomplete shared dictionary for column "${column.name}"`);
+	const childFields = column.complexType.children;
+	const stringDictionaryVectors = [];
+	/** Shared by every FSST child-column vector in this SharedDict and populated on first access. */
+	const sharedDictionaryCache = symbolTableBuffer ? {} : void 0;
+	let i = 0;
+	for (const childField of childFields) {
+		const numStreams = decodeVarintInt32(data, offset, 1)[0];
+		if (numStreams === 0) continue;
+		const columnName = childField.name ? `${column.name}${childField.name}` : column.name;
+		if (propertyColumnNames) {
+			if (!propertyColumnNames.has(columnName)) {
+				skipColumn(numStreams, data, offset);
+				continue;
+			}
+		}
+		if (childField.type !== "scalarField" || childField.scalarField.physicalType !== ScalarType.STRING) throw new Error("Currently only scalar string fields are implemented for a struct.");
+		if (numStreams > 1 && !childField.nullable || numStreams === 1 && childField.nullable) throw new Error(`The number of streams for the child field ${childField.name} does not match its nullability. nullibilty: ${childField.nullable}, numStreams: ${numStreams}`);
+		let presentStreamBitVector;
+		if (childField.nullable) {
+			const presentStreamMetadata = decodeStreamMetadata(data, offset);
+			presentStreamBitVector = new BitVector(decodeBooleanRle(data, presentStreamMetadata.numValues, presentStreamMetadata.byteLength, offset), presentStreamMetadata.numValues);
+		}
+		const offsetStream = decodeUnsignedInt32Stream(data, offset, decodeStreamMetadata(data, offset), void 0, presentStreamBitVector);
+		if (symbolTableBuffer) {
+			if (!symbolOffsetBuffer) throw new Error(`Incomplete shared FSST dictionary for column "${columnName}"`);
+			stringDictionaryVectors[i++] = new StringFsstDictionaryVector(columnName, offsetStream, dictionaryOffsetBuffer, dictionaryBuffer, symbolOffsetBuffer, symbolTableBuffer, presentStreamBitVector, sharedDictionaryCache);
+		} else stringDictionaryVectors[i++] = new StringDictionaryVector(columnName, offsetStream, dictionaryOffsetBuffer, dictionaryBuffer, presentStreamBitVector);
+	}
+	return stringDictionaryVectors;
+}
+/**
+* Holds already-decoded values of arbitrary shape, one per feature.
+*
+* Unlike the other vectors there is no packed buffer to index into: nested property (MAP) columns
+* decode to plain JavaScript maps, arrays and scalars, so the values are kept as-is. Features
+* without a value are marked absent in the nullability buffer, so `has` reports them as missing and
+* `getValue` returns `null`.
+*/
+var ObjectFlatVector = class extends Vector {
+	constructor(name, values, nullabilityBuffer) {
+		super(name, /* @__PURE__ */ new Uint8Array(0), nullabilityBuffer ?? values.length);
+		this.values = values;
+	}
+	getValueFromBuffer(index) {
+		return this.values[index];
+	}
+};
+/**
+* Decodes a nested property (MAP) column into one vector per child column.
+*
+* The column is stored as a length stream (values per feature), a dictionary stream per value type
+* present, an optional presence stream, and a data stream of dictionary indices interleaved with
+* the control tokens that describe the map/list structure.
+*
+* Ported from the Java reference implementation (`MapPropertyDecoder`).
+*/
+function decodeMapPropertyColumn(data, offset, columnMetadata, numStreams) {
+	const columnNames = getMapColumnNames(columnMetadata);
+	if (numStreams === 0) return columnNames.map((name) => new ObjectFlatVector(name, []));
+	const streams = decodeMapStreams(data, offset, numStreams);
+	const featureCount = (streams.presentStream ? streams.presentCount : streams.lengthStream.length) / columnNames.length;
+	const vectors = [];
+	let countsCursor = 0;
+	let valuesCursor = 0;
+	for (let childIndex = 0; childIndex < columnNames.length; childIndex++) {
+		const child = decodeChildColumn(streams, childIndex, featureCount, countsCursor, valuesCursor);
+		vectors.push(new ObjectFlatVector(columnNames[childIndex], child.value, child.nullabilityBuffer));
+		countsCursor = child.countsEnd;
+		valuesCursor = child.valuesEnd;
+	}
+	return vectors;
+}
+/**
+* A single map column carries its own name. A shared column carries one child per sibling, whose
+* full name is the parent name followed by the child name.
+*/
+function getMapColumnNames(columnMetadata) {
+	const children = columnMetadata.type === "complexType" ? columnMetadata.complexType.children : void 0;
+	if (!children || children.length === 0) return [columnMetadata.name];
+	return children.map((child) => columnMetadata.name + (child.name ?? ""));
+}
+/** Reads the stream mask and every stream it announces, in the order the encoder wrote them. */
+function decodeMapStreams(data, offset, numStreams) {
+	const dictionaryMask = data[offset.get()];
+	offset.add(1);
+	const lengthStream = decodeUnsignedInt32Stream(data, offset, decodeStreamMetadata(data, offset));
+	let remainingStreams = numStreams - 1;
+	const dictionary = [];
+	if (dictionaryMask & 1) remainingStreams -= decodeStringDictionary(data, offset, dictionary);
+	remainingStreams -= decodeIntegerDictionaries(data, offset, dictionaryMask, dictionary);
+	remainingStreams -= decodeFloatingPointDictionaries(data, offset, dictionaryMask, dictionary);
+	let presentStream;
+	let presentCount = 0;
+	if (dictionaryMask & 128) {
+		const presence = decodePresenceStream(data, offset);
+		presentStream = presence.value;
+		presentCount = presence.count;
+		remainingStreams--;
+	}
+	let flattenedValues = /* @__PURE__ */ new Uint32Array(0);
+	if (remainingStreams > 0) {
+		flattenedValues = decodeUnsignedInt32Stream(data, offset, decodeStreamMetadata(data, offset));
+		remainingStreams--;
+	}
+	if (remainingStreams !== 0) throw new Error(`Unexpected number of remaining streams while decoding map column: ${remainingStreams}`);
+	return {
+		lengthStream,
+		dictionary,
+		presentStream,
+		presentCount,
+		flattenedValues
+	};
+}
+/** @returns the number of streams consumed, which the string encoding decides for itself. */
+function decodeStringDictionary(data, offset, dictionary) {
+	const stringStreamCount = data[offset.get()];
+	offset.add(1);
+	const strings = decodeString$1("", data, offset, stringStreamCount);
+	if (strings) for (let i = 0; i < strings.size; i++) dictionary.push(strings.getValue(i));
+	return stringStreamCount;
+}
+/**
+* Signed and unsigned integers each get at most one stream, whose width the encoder chose to fit
+* the widest value.
+*
+* @returns the number of streams consumed.
+*/
+function decodeIntegerDictionaries(data, offset, dictionaryMask, dictionary) {
+	let consumed = 0;
+	if (dictionaryMask & 2) {
+		pushAll(dictionary, decodeSignedInt32Stream(data, offset, decodeStreamMetadata(data, offset)));
+		consumed++;
+	} else if (dictionaryMask & 8) {
+		pushAll(dictionary, decodeSignedInt64Stream(data, offset, decodeStreamMetadata(data, offset)));
+		consumed++;
+	}
+	if (dictionaryMask & 4) {
+		pushAll(dictionary, decodeUnsignedInt32Stream(data, offset, decodeStreamMetadata(data, offset)));
+		consumed++;
+	} else if (dictionaryMask & 16) {
+		pushAll(dictionary, decodeUnsignedInt64Stream(data, offset, decodeStreamMetadata(data, offset)));
+		consumed++;
+	}
+	return consumed;
+}
+/** @returns the number of streams consumed. */
+function decodeFloatingPointDictionaries(data, offset, dictionaryMask, dictionary) {
+	let consumed = 0;
+	if (dictionaryMask & 32) {
+		pushAll(dictionary, decodeFloatsLE(data, offset, decodeStreamMetadata(data, offset).numValues));
+		consumed++;
+	}
+	if (dictionaryMask & 64) {
+		pushAll(dictionary, decodeDoublesLE(data, offset, decodeStreamMetadata(data, offset).numValues));
+		consumed++;
+	}
+	return consumed;
+}
+function decodePresenceStream(data, offset) {
+	const streamMetadata = decodeStreamMetadata(data, offset);
+	if (streamMetadata.physicalStreamType !== "PRESENT") throw new Error(`Expected PRESENT stream for map column but found: ${streamMetadata.physicalStreamType}`);
+	const count = streamMetadata.numValues;
+	const streamDataStart = offset.get();
+	const value = new BitVector(decodeBooleanRle(data, count, streamMetadata.byteLength, offset), count);
+	offset.set(streamDataStart + streamMetadata.byteLength);
+	return {
+		value,
+		count
+	};
+}
+/**
+* Decodes one child column's per-feature values.
+*
+* Lengths, presence bits and tokens are all laid out child-major, so each child picks up where the
+* previous one left off.
+*/
+function decodeChildColumn(streams, childIndex, featureCount, countsCursor, valuesCursor) {
+	const { lengthStream, flattenedValues, presentStream, dictionary } = streams;
+	const presentOffset = childIndex * featureCount;
+	let presentInChild = featureCount;
+	let nullabilityBuffer;
+	if (presentStream) {
+		nullabilityBuffer = new BitVector(new Uint8Array(Math.ceil(featureCount / 8)), featureCount);
+		presentInChild = 0;
+		for (let i = 0; i < featureCount; i++) if (presentStream.get(presentOffset + i)) {
+			nullabilityBuffer.set(i, true);
+			presentInChild++;
+		}
+	}
+	const countsEnd = countsCursor + presentInChild;
+	if (countsEnd > lengthStream.length) throw new Error("Merged map counts underflow while decoding child streams");
+	const value = new Array(featureCount);
+	let countCursor = countsCursor;
+	let flattenedIndex = valuesCursor;
+	for (let featureIndex = 0; featureIndex < featureCount; featureIndex++) {
+		if (presentStream && !presentStream.get(presentOffset + featureIndex)) {
+			value[featureIndex] = null;
+			continue;
+		}
+		const endIndex = flattenedIndex + lengthStream[countCursor++];
+		if (endIndex > flattenedValues.length) throw new Error("Map value stream underflow while decoding feature payload");
+		const decoded = decodeFeatureValue(flattenedValues, flattenedIndex, endIndex, dictionary);
+		value[featureIndex] = decoded.value;
+		flattenedIndex = decoded.nextIndex;
+	}
+	let childValueCount = 0;
+	for (let i = countsCursor; i < countsEnd; i++) childValueCount += lengthStream[i];
+	const valuesEnd = valuesCursor + childValueCount;
+	if (flattenedIndex !== valuesEnd) throw new Error("Unused flattened map values remain after decode");
+	return {
+		value,
+		nullabilityBuffer,
+		countsEnd,
+		valuesEnd
+	};
+}
+/**
+* A feature's payload is a bare sequence of map entries, unless it is a single token - a root-level
+* scalar - or opens with a list token. Those two shapes are what distinguish it from map entries.
+*/
+function decodeFeatureValue(flattenedValues, startIndex, endIndex, dictionary) {
+	if (endIndex - startIndex === 1 || flattenedValues[startIndex] === 3) return decodeValue(flattenedValues, startIndex, endIndex, dictionary);
+	return decodeMapEntries(flattenedValues, startIndex, endIndex, dictionary);
+}
+function decodeMapEntries(flattenedValues, startIndex, endIndex, dictionary) {
+	const value = Object.create(null);
+	let index = startIndex;
+	while (index < endIndex) {
+		const key = decodeScalarByIndex(flattenedValues[index++], dictionary);
+		if (typeof key !== "string") throw new Error(`Map key dictionary index does not resolve to a string: ${key}`);
+		const decoded = decodeValue(flattenedValues, index, endIndex, dictionary);
+		value[key] = decoded.value;
+		index = decoded.nextIndex;
+	}
+	return {
+		value,
+		nextIndex: index
+	};
+}
+function decodeValue(flattenedValues, startIndex, endIndex, dictionary) {
+	if (startIndex >= endIndex) throw new Error("Unexpected end of map value stream");
+	const token = flattenedValues[startIndex];
+	if (token === 0) return {
+		value: false,
+		nextIndex: startIndex + 1
+	};
+	if (token === 1) return {
+		value: true,
+		nextIndex: startIndex + 1
+	};
+	if (token === 2) {
+		const valueEndIndex = decodeNestedPayloadEnd(flattenedValues, startIndex, endIndex);
+		return {
+			value: decodeMapEntries(flattenedValues, startIndex + 2, valueEndIndex, dictionary).value,
+			nextIndex: valueEndIndex
+		};
+	}
+	if (token === 3) {
+		const valueEndIndex = decodeNestedPayloadEnd(flattenedValues, startIndex, endIndex);
+		const value = [];
+		let index = startIndex + 2;
+		while (index < valueEndIndex) {
+			const nested = decodeValue(flattenedValues, index, valueEndIndex, dictionary);
+			value.push(nested.value);
+			index = nested.nextIndex;
+		}
+		return {
+			value,
+			nextIndex: valueEndIndex
+		};
+	}
+	return {
+		value: decodeScalarByIndex(token, dictionary),
+		nextIndex: startIndex + 1
+	};
+}
+/**
+* Reads the length prefix of a nested payload and returns where it ends, the counterpart of
+* `encodeNestedPayloadLength`. The length covers the two header tokens as well.
+*/
+function decodeNestedPayloadEnd(flattenedValues, startIndex, endIndex) {
+	if (startIndex + 1 >= endIndex) throw new Error("Missing length for nested map/list payload");
+	const encodedLength = flattenedValues[startIndex + 1];
+	if (encodedLength < 2) throw new Error(`Invalid nested payload length: ${encodedLength}`);
+	const valueEndIndex = startIndex + encodedLength;
+	if (valueEndIndex > endIndex) throw new Error("Nested payload exceeds containing payload bounds");
+	return valueEndIndex;
+}
+function decodeScalarByIndex(token, dictionary) {
+	const dictionaryIndex = token - 4;
+	if (dictionaryIndex < 0 || dictionaryIndex >= dictionary.length) throw new Error(`Scalar dictionary index out of range: ${token}`);
+	return dictionary[dictionaryIndex];
+}
+function pushAll(dictionary, values) {
+	for (const value of values) dictionary.push(value);
+}
+function decodePropertyColumn(data, offset, columnMetadata, numStreams, numFeatures, propertyColumnNames) {
+	if (columnMetadata.type === "scalarType") {
+		if (propertyColumnNames && !propertyColumnNames.has(columnMetadata.name)) {
+			skipColumn(numStreams, data, offset);
+			return null;
+		}
+		return decodeScalarPropertyColumn(numStreams, data, offset, numFeatures, columnMetadata.scalarType, columnMetadata);
+	}
+	if (columnMetadata.complexType?.physicalType === ComplexType.MAP) return decodeMapPropertyColumn(data, offset, columnMetadata, numStreams);
+	if (numStreams === 0) return null;
+	return decodeSharedDictionary(data, offset, columnMetadata, propertyColumnNames);
+}
+function decodeScalarPropertyColumn(numStreams, data, offset, numFeatures, column, columnMetadata) {
+	let nullabilityBuffer;
+	if (numStreams === 0) return null;
+	if (columnMetadata.nullable) {
+		const presentStreamMetadata = decodeStreamMetadata(data, offset);
+		const numValues = presentStreamMetadata.numValues;
+		const streamDataStart = offset.get();
+		const presentVector = decodeBooleanRle(data, numValues, presentStreamMetadata.byteLength, offset);
+		offset.set(streamDataStart + presentStreamMetadata.byteLength);
+		nullabilityBuffer = new BitVector(presentVector, presentStreamMetadata.numValues);
+	}
+	const sizeOrNullabilityBuffer = nullabilityBuffer ?? numFeatures;
+	switch (column.physicalType) {
+		case ScalarType.UINT_32:
+		case ScalarType.INT_32: return decodeInt32Column(data, offset, columnMetadata, column, sizeOrNullabilityBuffer);
+		case ScalarType.STRING: {
+			const stringDataStreams = columnMetadata.nullable ? numStreams - 1 : numStreams;
+			return decodeString$1(columnMetadata.name, data, offset, stringDataStreams, nullabilityBuffer) ?? null;
+		}
+		case ScalarType.BOOLEAN: return decodeBooleanColumn(data, offset, columnMetadata, numFeatures, sizeOrNullabilityBuffer);
+		case ScalarType.UINT_64:
+		case ScalarType.INT_64: return decodeInt64Column(data, offset, columnMetadata, sizeOrNullabilityBuffer, column);
+		case ScalarType.FLOAT: return decodeFloatColumn(data, offset, columnMetadata, sizeOrNullabilityBuffer);
+		case ScalarType.DOUBLE: return decodeDoubleColumn(data, offset, columnMetadata, sizeOrNullabilityBuffer);
+		default: throw new Error(`The specified data type for the field is currently not supported: ${column}`);
+	}
+}
+function decodeBooleanColumn(data, offset, column, _numFeatures, sizeOrNullabilityBuffer) {
+	const dataStreamMetadata = decodeStreamMetadata(data, offset);
+	const numValues = dataStreamMetadata.numValues;
+	const streamDataStart = offset.get();
+	const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
+	const dataStream = decodeBooleanRle(data, numValues, dataStreamMetadata.byteLength, offset, nullabilityBuffer);
+	offset.set(streamDataStart + dataStreamMetadata.byteLength);
+	const dataVector = new BitVector(dataStream, numValues);
+	return new BooleanFlatVector(column.name, dataVector, sizeOrNullabilityBuffer);
+}
+function decodeFloatColumn(data, offset, column, sizeOrNullabilityBuffer) {
+	const dataStreamMetadata = decodeStreamMetadata(data, offset);
+	const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
+	const dataStream = decodeFloatsLE(data, offset, dataStreamMetadata.numValues, nullabilityBuffer);
+	return new FloatFlatVector(column.name, dataStream, sizeOrNullabilityBuffer);
+}
+function decodeDoubleColumn(data, offset, column, sizeOrNullabilityBuffer) {
+	const dataStreamMetadata = decodeStreamMetadata(data, offset);
+	const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
+	const dataStream = decodeDoublesLE(data, offset, dataStreamMetadata.numValues, nullabilityBuffer);
+	return new DoubleFlatVector(column.name, dataStream, sizeOrNullabilityBuffer);
+}
+function decodeInt64Column(data, offset, column, sizeOrNullabilityBuffer, scalarColumn) {
+	const dataStreamMetadata = decodeStreamMetadata(data, offset);
+	const vectorType = getVectorType(dataStreamMetadata, sizeOrNullabilityBuffer, data, offset, "int64");
+	const isSigned = scalarColumn.physicalType === ScalarType.INT_64;
+	if (vectorType === 0) {
+		const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
+		const dataStream = isSigned ? decodeSignedInt64Stream(data, offset, dataStreamMetadata, nullabilityBuffer) : decodeUnsignedInt64Stream(data, offset, dataStreamMetadata, nullabilityBuffer);
+		return new Int64FlatVector(column.name, dataStream, sizeOrNullabilityBuffer);
+	}
+	if (vectorType === 2) {
+		const id = decodeSequenceInt64Stream(data, offset, dataStreamMetadata);
+		return new Int64SequenceVector(column.name, id[0], id[1], dataStreamMetadata.numRleValues, isSigned);
+	}
+	const constValue = isSigned ? decodeSignedConstInt64Stream(data, offset, dataStreamMetadata) : decodeUnsignedConstInt64Stream(data, offset, dataStreamMetadata);
+	return new Int64ConstVector(column.name, constValue, sizeOrNullabilityBuffer, isSigned);
+}
+function decodeInt32Column(data, offset, column, scalarColumn, sizeOrNullabilityBuffer) {
+	const dataStreamMetadata = decodeStreamMetadata(data, offset);
+	const vectorType = getVectorType(dataStreamMetadata, sizeOrNullabilityBuffer, data, offset);
+	const isSigned = scalarColumn.physicalType === ScalarType.INT_32;
+	if (vectorType === 0) {
+		const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
+		const dataStream = isSigned ? decodeSignedInt32Stream(data, offset, dataStreamMetadata, void 0, nullabilityBuffer) : decodeUnsignedInt32Stream(data, offset, dataStreamMetadata, void 0, nullabilityBuffer);
+		return new Int32FlatVector(column.name, dataStream, sizeOrNullabilityBuffer);
+	}
+	if (vectorType === 2) {
+		const id = decodeSequenceInt32Stream(data, offset, dataStreamMetadata);
+		return new Int32SequenceVector(column.name, id[0], id[1], dataStreamMetadata.numRleValues, isSigned);
+	}
+	const constValue = isSigned ? decodeSignedConstInt32Stream(data, offset, dataStreamMetadata) : decodeUnsignedConstInt32Stream(data, offset, dataStreamMetadata);
+	return new Int32ConstVector(column.name, constValue, sizeOrNullabilityBuffer, isSigned);
+}
+function isNullabilityBuffer(sizeOrNullabilityBuffer) {
+	return sizeOrNullabilityBuffer instanceof BitVector;
+}
+/**
+* The single varint32 that introduces every column in the tile metadata, identifying what kind of
+* column follows. Ids occupy a small range of flagged codes, geometry has one code of its own, and
+* scalar properties are laid out from `SCALAR_BASE` upwards, two codes per type.
+*/
+const ColumnTypeCode = {
+	/** Id columns occupy 0..3. */
+	ID: 0,
+	/** Set on an id column whose values can be null. */
+	ID_NULLABLE: 1,
+	/** Set on an id column holding 64-bit rather than 32-bit ids. */
+	ID_LONG: 2,
+	GEOMETRY: 4,
+	/** Scalar properties are `SCALAR_BASE + scalarType * 2 + (nullable ? 1 : 0)`. */
+	SCALAR_BASE: 10,
+	STRUCT: 30,
+	MAP: 31
+};
+/**
+* The type code is a single varint32 that encodes:
+* - Physical or logical type
+* - Nullable flag
+* - Whether the column has a name (typeCode >= ColumnTypeCode.SCALAR_BASE)
+* - Whether the column has children (typeCode == 30 for STRUCT)
+* - For ID types: whether it uses long (64-bit) IDs
+*/
+/**
+* Decodes a type code into a Column structure.
+*
+* ID type codes (0..3):
+* - Bit 0: nullable
+* - Bit 1: longID (0/1 -> uint32 IDs, 2/3 -> uint64 IDs)
+*
+* ID columns are kept as logical types so they remain distinguishable
+* from feature properties that may also be named "id".
+*/
+function decodeColumnType(typeCode) {
+	switch (typeCode) {
+		case ColumnTypeCode.ID:
+		case ColumnTypeCode.ID | ColumnTypeCode.ID_NULLABLE:
+		case ColumnTypeCode.ID | ColumnTypeCode.ID_LONG:
+		case ColumnTypeCode.ID | ColumnTypeCode.ID_LONG | ColumnTypeCode.ID_NULLABLE: return {
+			nullable: (typeCode & ColumnTypeCode.ID_NULLABLE) !== 0,
+			columnScope: ColumnScope.FEATURE,
+			type: "scalarType",
+			scalarType: {
+				longID: (typeCode & ColumnTypeCode.ID_LONG) !== 0,
+				type: "logicalType",
+				logicalType: LogicalScalarType.ID
+			}
+		};
+		case ColumnTypeCode.GEOMETRY: return {
+			nullable: false,
+			columnScope: ColumnScope.FEATURE,
+			type: "complexType",
+			complexType: {
+				type: "physicalType",
+				physicalType: ComplexType.GEOMETRY,
+				children: []
+			}
+		};
+		case ColumnTypeCode.STRUCT: return {
+			nullable: false,
+			columnScope: ColumnScope.FEATURE,
+			type: "complexType",
+			complexType: {
+				type: "physicalType",
+				physicalType: ComplexType.STRUCT,
+				children: []
+			}
+		};
+		case ColumnTypeCode.MAP: return {
+			nullable: true,
+			columnScope: ColumnScope.FEATURE,
+			type: "complexType",
+			complexType: {
+				type: "physicalType",
+				physicalType: ComplexType.MAP,
+				children: []
+			}
+		};
+		default: return mapScalarType(typeCode);
+	}
+}
+/**
+* Returns true if this type code requires a name to be stored.
+* ID (0-3) and GEOMETRY (4) columns have implicit names.
+* All other types (>= ColumnTypeCode.SCALAR_BASE) require explicit names.
+*/
+function columnTypeHasName(typeCode) {
+	return typeCode >= ColumnTypeCode.SCALAR_BASE;
+}
+/**
+* Returns true if this type code has child fields.
+* STRUCT (typeCode 30) and MAP (typeCode 31) have children.
+*/
+function columnTypeHasChildren(typeCode) {
+	return typeCode === ColumnTypeCode.STRUCT || typeCode === ColumnTypeCode.MAP;
+}
+/**
+* Determines if a stream count needs to be read for this column.
+* Mirrors the logic in cpp/include/mlt/metadata/type_map.hpp lines 85-122
+*/
+function hasStreamCount(column) {
+	if (column.type === "scalarType") {
+		const scalarCol = column.scalarType;
+		if (scalarCol.type === "physicalType") switch (scalarCol.physicalType) {
+			case ScalarType.BOOLEAN:
+			case ScalarType.INT_8:
+			case ScalarType.UINT_8:
+			case ScalarType.INT_32:
+			case ScalarType.UINT_32:
+			case ScalarType.INT_64:
+			case ScalarType.UINT_64:
+			case ScalarType.FLOAT:
+			case ScalarType.DOUBLE: return false;
+			case ScalarType.STRING: return true;
+			default: return false;
+		}
+		if (scalarCol.type === "logicalType") return false;
+	} else if (column.type === "complexType") {
+		const complexCol = column.complexType;
+		if (complexCol.type === "physicalType") switch (complexCol.physicalType) {
+			case ComplexType.GEOMETRY:
+			case ComplexType.STRUCT:
+			case ComplexType.MAP: return true;
+			default: return false;
+		}
+	}
+	console.warn("Unexpected column type in hasStreamCount", column);
+	return false;
+}
+function isLogicalIdColumn(column) {
+	return column.type === "scalarType" && column.scalarType?.type === "logicalType" && column.scalarType.logicalType === LogicalScalarType.ID;
+}
+function isGeometryColumn(column) {
+	return column.type === "complexType" && column.complexType?.type === "physicalType" && column.complexType.physicalType === ComplexType.GEOMETRY;
+}
+/**
+* Maps a scalar type code to a Column with ScalarType.
+* Type codes 10-29 encode scalar types with nullable flag.
+* Even codes are non-nullable, odd codes are nullable.
+*/
+function mapScalarType(typeCode) {
+	let physicalType;
+	switch (typeCode) {
+		case 10:
+		case 11:
+			physicalType = ScalarType.BOOLEAN;
+			break;
+		case 12:
+		case 13:
+			physicalType = ScalarType.INT_8;
+			break;
+		case 14:
+		case 15:
+			physicalType = ScalarType.UINT_8;
+			break;
+		case 16:
+		case 17:
+			physicalType = ScalarType.INT_32;
+			break;
+		case 18:
+		case 19:
+			physicalType = ScalarType.UINT_32;
+			break;
+		case 20:
+		case 21:
+			physicalType = ScalarType.INT_64;
+			break;
+		case 22:
+		case 23:
+			physicalType = ScalarType.UINT_64;
+			break;
+		case 24:
+		case 25:
+			physicalType = ScalarType.FLOAT;
+			break;
+		case 26:
+		case 27:
+			physicalType = ScalarType.DOUBLE;
+			break;
+		case 28:
+		case 29:
+			physicalType = ScalarType.STRING;
+			break;
+		default: return null;
+	}
+	return {
+		nullable: (typeCode & 1) !== 0,
+		columnScope: ColumnScope.FEATURE,
+		type: "scalarType",
+		scalarType: {
+			longID: false,
+			type: "physicalType",
+			physicalType
+		}
+	};
+}
+const textDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
+const SUPPORTED_COLUMN_TYPES = "0-3(ID), 4(GEOMETRY), 10-29(scalars), 30(STRUCT), 31(MAP)";
+const SUPPORTED_FIELD_TYPES = "10-29(scalars), 30(STRUCT), 31(MAP)";
+/**
+* Decodes a length-prefixed UTF-8 string.
+* Layout: [len: varint32][bytes: len]
+*/
+function decodeString(src, offset) {
+	const length = decodeVarintInt32(src, offset, 1)[0];
+	if (length === 0) return "";
+	const start = offset.get();
+	const end = start + length;
+	const view = src.subarray(start, end);
+	offset.add(length);
+	return textDecoder.decode(view);
+}
+/**
+* Converts a Column to a Field.
+* Used when decoding Field metadata which has the same format as Column.
+*/
+function columnToField(column) {
+	const name = column.name;
+	const nullable = column.nullable;
+	return column.type === "scalarType" ? {
+		type: "scalarField",
+		scalarField: column.scalarType,
+		name,
+		nullable
+	} : {
+		type: "complexField",
+		complexField: column.complexType,
+		name,
+		nullable
+	};
+}
+/**
+* Decodes a Field used as part of complex types (STRUCT children).
+*/
+function decodeField(src, offset) {
+	const typeCode = decodeVarintInt32(src, offset, 1)[0] >>> 0;
+	const base = typeCode >= ColumnTypeCode.SCALAR_BASE ? decodeColumnType(typeCode) : null;
+	if (!base) throw new Error(`Unsupported field type code ${typeCode}. Supported: ${SUPPORTED_FIELD_TYPES}`);
+	const column = {
+		...base,
+		name: decodeString(src, offset)
+	};
+	if (column.type === "complexType" && columnTypeHasChildren(typeCode)) {
+		const complexCol = column.complexType;
+		const childCount = decodeVarintInt32(src, offset, 1)[0] >>> 0;
+		complexCol.children = new Array(childCount);
+		for (let i = 0; i < childCount; i++) complexCol.children[i] = decodeField(src, offset);
+	}
+	return columnToField(column);
+}
+/**
+* The typeCode encodes the column type, nullable flag, and whether it has name/children.
+*/
+function decodeColumn(src, offset) {
+	const typeCode = decodeVarintInt32(src, offset, 1)[0] >>> 0;
+	const base = decodeColumnType(typeCode);
+	if (!base) throw new Error(`Unsupported column type code ${typeCode}. Supported: ${SUPPORTED_COLUMN_TYPES}`);
+	let name;
+	if (columnTypeHasName(typeCode)) name = decodeString(src, offset);
+	else if (typeCode < ColumnTypeCode.GEOMETRY) name = "id";
+	else if (typeCode === ColumnTypeCode.GEOMETRY) name = "geometry";
+	else throw new Error(`Unsupported column type code ${typeCode}. Supported: ${SUPPORTED_COLUMN_TYPES}`);
+	const column = {
+		...base,
+		name
+	};
+	if (column.type === "complexType" && columnTypeHasChildren(typeCode)) {
+		const childCount = decodeVarintInt32(src, offset, 1)[0] >>> 0;
+		const complexCol = column.complexType;
+		complexCol.children = new Array(childCount);
+		for (let i = 0; i < childCount; i++) complexCol.children[i] = decodeField(src, offset);
+	}
+	return column;
+}
+/**
+* Top-level decoder for embedded tileset metadata.
+* Reads exactly ONE FeatureTableSchema from the stream.
+*
+* @param bytes The byte array containing the metadata
+* @param offset The current offset in the byte array (will be advanced)
+*/
+function decodeEmbeddedTileSetMetadata(bytes, offset) {
+	const meta = {};
+	meta.featureTables = [];
+	const table = {};
+	table.name = decodeString(bytes, offset);
+	if (table.name.length === 0) throw new Error("Missing layer name");
+	const extent = decodeVarintInt32(bytes, offset, 1)[0] >>> 0;
+	const columnCount = decodeVarintInt32(bytes, offset, 1)[0] >>> 0;
+	table.columns = new Array(columnCount);
+	for (let j = 0; j < columnCount; j++) table.columns[j] = decodeColumn(bytes, offset);
+	meta.featureTables.push(table);
+	return [meta, extent];
+}
+/**
+* Decodes a tile with embedded metadata (Tag 0x01 format).
+* This is the primary decoder function for MLT tiles.
+*
+* @param tile The tile data to decode (will be decompressed if gzip-compressed)
+* @param geometryScaling Optional geometry scaling parameters
+* @param idWithinMaxSafeInteger If true, limits ID values to JavaScript safe integer range (53 bits)
+* @param integersAsNumbers If true, features give 64-bit integer property values, nested ones included, as numbers
+* rather than bigints. Values beyond the safe integer range lose precision.
+*/
+function decodeTile(tile, geometryScaling, idWithinMaxSafeInteger = true, integersAsNumbers = false) {
+	const offset = new IntWrapper(0);
+	const featureTables = [];
+	while (offset.get() < tile.length) {
+		const blockLength = decodeVarintInt32(tile, offset, 1)[0] >>> 0;
+		const blockEnd = offset.get() + blockLength;
+		if (blockEnd > tile.length) throw new Error(`Block overruns tile: ${blockEnd} > ${tile.length}`);
+		if (decodeVarintInt32(tile, offset, 1)[0] >>> 0 !== 1) {
+			offset.set(blockEnd);
+			continue;
+		}
+		const [metadata, extent] = decodeEmbeddedTileSetMetadata(tile, offset);
+		const featureTableMetadata = metadata.featureTables[0];
+		let idVector = null;
+		let geometryVector = null;
+		const propertyVectors = [];
+		let numFeatures = 0;
+		for (const columnMetadata of featureTableMetadata.columns) {
+			const columnName = columnMetadata.name;
+			if (isLogicalIdColumn(columnMetadata)) {
+				let nullabilityBuffer = null;
+				if (columnMetadata.nullable) {
+					const presentStreamMetadata = decodeStreamMetadata(tile, offset);
+					const streamDataStart = offset.get();
+					const values = decodeBooleanRle(tile, presentStreamMetadata.numValues, presentStreamMetadata.byteLength, offset);
+					offset.set(streamDataStart + presentStreamMetadata.byteLength);
+					nullabilityBuffer = new BitVector(values, presentStreamMetadata.numValues);
+				}
+				const idDataStreamMetadata = decodeStreamMetadata(tile, offset);
+				numFeatures = nullabilityBuffer ? nullabilityBuffer.size() : idDataStreamMetadata.decompressedCount;
+				idVector = decodeIdColumn(tile, columnMetadata, offset, columnName, idDataStreamMetadata, nullabilityBuffer ?? numFeatures, idWithinMaxSafeInteger);
+			} else if (isGeometryColumn(columnMetadata)) {
+				const numStreams = decodeVarintInt32(tile, offset, 1)[0];
+				if (numFeatures === 0) {
+					const savedOffset = offset.get();
+					numFeatures = decodeStreamMetadata(tile, offset).decompressedCount;
+					offset.set(savedOffset);
+				}
+				if (geometryScaling) geometryScaling.scale = geometryScaling.extent / extent;
+				geometryVector = decodeGeometryColumn(tile, numStreams, offset, numFeatures, geometryScaling);
+			} else {
+				const numStreams = hasStreamCount(columnMetadata) ? decodeVarintInt32(tile, offset, 1)[0] : 1;
+				if (numStreams === 0) continue;
+				const propertyVector = decodePropertyColumn(tile, offset, columnMetadata, numStreams, numFeatures, void 0);
+				if (propertyVector) {
+					if (Array.isArray(propertyVector)) for (const property of propertyVector) propertyVectors.push(property);
+					else propertyVectors.push(propertyVector);
+				}
+			}
+		}
+		const featureTable = new FeatureTable(featureTableMetadata.name, geometryVector, idVector, propertyVectors, extent, integersAsNumbers);
+		featureTables.push(featureTable);
+		offset.set(blockEnd);
+	}
+	return featureTables;
+}
+function decodeIdColumn(tile, columnMetadata, offset, columnName, idDataStreamMetadata, sizeOrNullabilityBuffer, idWithinMaxSafeInteger = false) {
+	const idDataType = columnMetadata.scalarType?.longID ? ScalarType.UINT_64 : ScalarType.UINT_32;
+	const nullabilityBuffer = typeof sizeOrNullabilityBuffer === "number" ? void 0 : sizeOrNullabilityBuffer;
+	const vectorType = getVectorType(idDataStreamMetadata, sizeOrNullabilityBuffer, tile, offset, idDataType === ScalarType.UINT_64 ? "int64" : "int32");
+	if (idDataType === ScalarType.UINT_32) switch (vectorType) {
+		case 0: return new Int32FlatVector(columnName, decodeUnsignedInt32Stream(tile, offset, idDataStreamMetadata, void 0, nullabilityBuffer), sizeOrNullabilityBuffer);
+		case 2: {
+			const id = decodeSequenceInt32Stream(tile, offset, idDataStreamMetadata);
+			return new Int32SequenceVector(columnName, id[0], id[1], idDataStreamMetadata.numRleValues, false);
+		}
+		case 1: return new Int32ConstVector(columnName, decodeUnsignedConstInt32Stream(tile, offset, idDataStreamMetadata), sizeOrNullabilityBuffer, false);
+	}
+	switch (vectorType) {
+		case 0:
+			if (idWithinMaxSafeInteger) return new DoubleFlatVector(columnName, decodeUnsignedInt64AsFloat64Stream(tile, offset, idDataStreamMetadata, nullabilityBuffer), sizeOrNullabilityBuffer);
+			return new Int64FlatVector(columnName, decodeUnsignedInt64Stream(tile, offset, idDataStreamMetadata, nullabilityBuffer), sizeOrNullabilityBuffer);
+		case 2: {
+			const id = decodeSequenceInt64Stream(tile, offset, idDataStreamMetadata);
+			return new Int64SequenceVector(columnName, id[0], id[1], idDataStreamMetadata.numRleValues, false);
+		}
+		case 1: return new Int64ConstVector(columnName, decodeUnsignedConstInt64Stream(tile, offset, idDataStreamMetadata), sizeOrNullabilityBuffer, false);
+	}
+	throw new Error("Vector type not supported for id column.");
+}
+new TextEncoder();
+// src/source/vector_tile_mlt.ts
+/** Returns a copy of an MLT feature's properties with every `bigint` turned into a `number`. */
+function toNumberProperties(properties) {
+	const result = {};
+	for (const key in properties) {
+		const value = properties[key];
+		result[key] = typeof value === "bigint" ? Number(value) : value;
+	}
+	return result;
+}
+var MLTVectorTileFeature = class {
+	constructor(feature, extent) {
+		this._featureData = feature;
+		this.properties = toNumberProperties(this._featureData.properties);
+		switch (this._featureData.geometry?.type) {
+			case GEOMETRY_TYPE.POINT:
+			case GEOMETRY_TYPE.MULTIPOINT:
+				this.type = 1;
+				break;
+			case GEOMETRY_TYPE.LINESTRING:
+			case GEOMETRY_TYPE.MULTILINESTRING:
+				this.type = 2;
+				break;
+			case GEOMETRY_TYPE.POLYGON:
+			case GEOMETRY_TYPE.MULTIPOLYGON:
+				this.type = 3;
+				break;
+			default: this.type = 0;
+		}
+		this.extent = extent;
+		this.id = Number(this._featureData.id);
+	}
+	loadGeometry() {
+		const points = [];
+		for (const ring of this._featureData.geometry.coordinates) {
+			const pointRing = [];
+			for (const coord of ring) pointRing.push(new Point(coord.x, coord.y));
+			points.push(pointRing);
+		}
+		return points;
+	}
+};
+var MLTVectorTileLayer = class {
+	constructor(featureTable) {
+		this.features = [];
+		this.featureTable = featureTable;
+		this.name = featureTable.name;
+		this.extent = featureTable.extent;
+		this.version = 2;
+		this.features = featureTable.getFeatures();
+		this.length = this.features.length;
+	}
+	feature(i) {
+		return new MLTVectorTileFeature(this.features[i], this.extent);
+	}
+};
+var MLTVectorTile = class {
+	constructor(buffer) {
+		this.layers = {};
+		const features = decodeTile(new Uint8Array(buffer));
+		this.layers = features.reduce((acc, f) => ({
+			...acc,
+			[f.name]: new MLTVectorTileLayer(f)
+		}), {});
+	}
+};
+// src/data/feature_index.ts
+/**
+* An in memory index class to allow fast interaction with features
+*/
+var FeatureIndex = class {
+	constructor(tileID, promoteId) {
+		this.tileID = tileID;
+		this.x = tileID.canonical.x;
+		this.y = tileID.canonical.y;
+		this.z = tileID.canonical.z;
+		this.grid = new TransferableGridIndex(EXTENT$1, 16, 0);
+		this.grid3D = new TransferableGridIndex(EXTENT$1, 16, 0);
+		this.featureIndexArray = new FeatureIndexArray();
+		this.promoteId = promoteId;
+	}
+	insert(feature, geometry, featureIndex, sourceLayerIndex, bucketIndex, is3D) {
+		const key = this.featureIndexArray.length;
+		this.featureIndexArray.emplaceBack(featureIndex, sourceLayerIndex, bucketIndex);
+		const grid = is3D ? this.grid3D : this.grid;
+		for (const ring of geometry) {
+			const bbox = [
+				1e400,
+				1e400,
+				-1e400,
+				-1e400
+			];
+			for (const p of ring) {
+				bbox[0] = Math.min(bbox[0], p.x);
+				bbox[1] = Math.min(bbox[1], p.y);
+				bbox[2] = Math.max(bbox[2], p.x);
+				bbox[3] = Math.max(bbox[3], p.y);
+			}
+			if (bbox[0] < 8192 && bbox[1] < 8192 && bbox[2] >= 0 && bbox[3] >= 0) grid.insert(key, bbox[0], bbox[1], bbox[2], bbox[3]);
+		}
+	}
+	loadVTLayers() {
+		if (!this.vtLayers) {
+			switch (this.encoding) {
+				case "mlt":
+					this.vtLayers = new MLTVectorTile(this.rawTileData).layers;
+					break;
+				default: this.vtLayers = new VectorTile(new PbfReader(this.rawTileData)).layers;
+			}
+			this.sourceLayerCoder = new DictionaryCoder(this.vtLayers ? Object.keys(this.vtLayers).sort() : [GEOJSON_TILE_LAYER_NAME]);
+		}
+		return this.vtLayers;
+	}
+	query(args, styleLayers, serializedLayers, sourceFeatureState) {
+		this.loadVTLayers();
+		const params = args.params;
+		const pixelsToTileUnits = EXTENT$1 / args.tileSize / args.scale;
+		const filter = featureFilter(params.filter, "queryRenderedFeatures filter", params.globalState);
+		const queryGeometry = args.queryGeometry;
+		const queryPadding = args.queryPadding * pixelsToTileUnits;
+		const bounds = Bounds.fromPoints(queryGeometry);
+		const matching = this.grid.query(bounds.minX - queryPadding, bounds.minY - queryPadding, bounds.maxX + queryPadding, bounds.maxY + queryPadding);
+		const cameraBounds = Bounds.fromPoints(args.cameraQueryGeometry).expandBy(queryPadding);
+		const matching3D = this.grid3D.query(cameraBounds.minX, cameraBounds.minY, cameraBounds.maxX, cameraBounds.maxY, (bx1, by1, bx2, by2) => {
+			return polygonIntersectsBox(args.cameraQueryGeometry, bx1 - queryPadding, by1 - queryPadding, bx2 + queryPadding, by2 + queryPadding);
+		});
+		for (const key of matching3D) matching.push(key);
+		if (!matching.length) return {};
+		matching.sort(topDownFeatureComparator);
+		const result = {};
+		const unwrappedTileID = this.tileID.toUnwrapped();
+		let previousIndex;
+		for (const index of matching) {
+			if (index === previousIndex) continue;
+			previousIndex = index;
+			const match = this.featureIndexArray.get(index);
+			let featureGeometry = null;
+			this.loadMatchingFeature(result, match.bucketIndex, match.sourceLayerIndex, match.featureIndex, filter, params.layers, params.availableImages, styleLayers, serializedLayers, args.worldCoordinateHelper, sourceFeatureState, (feature, styleLayer, featureState) => {
+				featureGeometry ||= loadGeometry(feature);
+				return styleLayer.queryIntersectsFeature({
+					queryGeometry,
+					feature,
+					featureState,
+					geometry: featureGeometry,
+					zoom: this.z,
+					projectedCamera: args.projectedCamera,
+					pixelsToTileUnits,
+					unwrappedTileID,
+					getElevation: args.getElevation
+				});
+			});
+		}
+		return result;
+	}
+	loadMatchingFeature(result, bucketIndex, sourceLayerIndex, featureIndex, filter, filterLayerIDs, availableImages, styleLayers, serializedLayers, worldCoordinateHelper, sourceFeatureState, intersectionTest) {
+		const layerIDs = this.bucketLayerIDs[bucketIndex];
+		if (filterLayerIDs && !layerIDs.some((id) => filterLayerIDs.has(id))) return;
+		const sourceLayerName = this.sourceLayerCoder.decode(sourceLayerIndex);
+		const feature = this.vtLayers[sourceLayerName].feature(featureIndex);
+		const id = this.getId(feature, sourceLayerName);
+		this.setPromotedId(feature, sourceLayerName, id);
+		const canonical = this.tileID.canonical;
+		const filterFeature = filter.needGeometry ? queryEvaluationFeature(feature) : void 0;
+		if (!filter.filter(new EvaluationParameters(this.tileID.overscaledZ), filterFeature ?? feature, canonical)) return;
+		const evaluationFeature = filterFeature ?? queryEvaluationFeature(feature);
+		for (const layerID of layerIDs) {
+			if (filterLayerIDs && !filterLayerIDs.has(layerID)) continue;
+			const styleLayer = styleLayers[layerID];
+			if (!styleLayer) continue;
+			let featureState = {};
+			if (id && sourceFeatureState) featureState = sourceFeatureState.getState(styleLayer.sourceLayer || "_geojsonTileLayer", id);
+			const serializedLayer = { ...serializedLayers[layerID] };
+			serializedLayer.paint = evaluateProperties(serializedLayer.paint, styleLayer.paint, evaluationFeature, featureState, canonical, availableImages);
+			serializedLayer.layout = evaluateProperties(serializedLayer.layout, styleLayer.layout, evaluationFeature, featureState, canonical, availableImages);
+			const intersectionZ = !intersectionTest || intersectionTest(feature, styleLayer, featureState);
+			if (!intersectionZ) continue;
+			const geojsonFeature = new GeoJSONFeature(feature, this.z, this.x, this.y, id, worldCoordinateHelper);
+			geojsonFeature.layer = serializedLayer;
+			let layerResult = result[layerID];
+			if (layerResult === void 0) layerResult = result[layerID] = [];
+			layerResult.push({
+				featureIndex,
+				feature: geojsonFeature,
+				intersectionZ
+			});
+		}
+	}
+	lookupSymbolFeatures(symbolFeatureIndexes, serializedLayers, bucketIndex, sourceLayerIndex, filterParams, filterLayerIDs, availableImages, styleLayers) {
+		const result = {};
+		this.loadVTLayers();
+		const filter = featureFilter(filterParams.filterSpec, "queryRenderedFeatures symbol filter", filterParams.globalState);
+		for (const symbolFeatureIndex of symbolFeatureIndexes) this.loadMatchingFeature(result, bucketIndex, sourceLayerIndex, symbolFeatureIndex, filter, filterLayerIDs, availableImages, styleLayers, serializedLayers, filterParams.worldCoordinateHelper);
+		return result;
+	}
+	hasLayer(id) {
+		for (const layerIDs of this.bucketLayerIDs) for (const layerID of layerIDs) if (id === layerID) return true;
+		return false;
+	}
+	getId(feature, sourceLayerId) {
+		let id = feature.id;
+		if (this.promoteId) {
+			const propName = typeof this.promoteId === "string" ? this.promoteId : this.promoteId[sourceLayerId];
+			id = feature.properties[propName];
+			if (typeof id === "boolean") id = Number(id);
+			if (id === void 0 && feature.properties?.cluster && this.promoteId) id = Number(feature.properties.cluster_id);
+		}
+		return id;
+	}
+	setPromotedId(feature, sourceLayerId, id) {
+		if (this.promoteId && sourceLayerId === "_geojsonTileLayer" && id !== void 0) feature.id = id;
+	}
+};
+register("FeatureIndex", FeatureIndex, { omit: ["rawTileData", "sourceLayerCoder"] });
+/** Supplies geometry to spatial expressions only when the feature contains coordinates. */
+function queryEvaluationFeature(feature) {
+	const evaluated = toEvaluationFeature(feature, true);
+	return evaluated.geometry.some((ring) => ring.length > 0) ? evaluated : feature;
+}
+/**
+* Whether a possibly-evaluated property still has to be evaluated against a feature, as a
+* data-driven one does.
+*
+* A data-constant property is already the value it will be drawn with, and that value is often a
+* primitive -- `'map'` for an alignment, a number for an opacity -- which the `in` operator throws
+* on, so it is not reached for until the value is known to be an object.
+*/
+function needsEvaluating(value) {
+	return typeof value === "object" && value !== null && "evaluate" in value;
+}
+/**
+* Evaluates a serialized layer's paint or layout properties against one feature, so that a queried
+* feature reports the values it was actually drawn with.
+*
+* A property the layer does not carry as a possibly-evaluated value, or one that is already a plain
+* value, is passed through as it is.
+*/
+function evaluateProperties(serializedProperties, styleLayerProperties, feature, featureState, canonical, availableImages) {
+	return Object.fromEntries(Object.keys(serializedProperties ?? {}).map((key) => {
+		const value = styleLayerProperties instanceof PossiblyEvaluated ? styleLayerProperties.get(key) : null;
+		return [key, needsEvaluating(value) ? value.evaluate(feature, featureState, canonical, availableImages) : value];
+	}));
+}
+function topDownFeatureComparator(a, b) {
+	return b - a;
+}
+// src/style/style_layer_index.ts
+var StyleLayerIndex = class {
+	constructor(layerConfigs, globalState) {
+		this.keyCache = {};
+		if (layerConfigs) this.replace(layerConfigs, globalState);
+	}
+	replace(layerConfigs, globalState) {
+		this._layerConfigs = {};
+		this._layers = {};
+		this.update(layerConfigs, [], globalState);
+	}
+	update(layerConfigs, removedIds, globalState) {
+		for (const layerConfig of layerConfigs) {
+			const layer = createWorkerStyleLayer(layerConfig, globalState);
+			if (!layer) {
+				this._remove(layerConfig.id);
+				continue;
+			}
+			this._layerConfigs[layerConfig.id] = layerConfig;
+			this._layers[layerConfig.id] = layer;
+			layer._featureFilter = featureFilter(layer.filter, `layers[${layerConfig.id}].filter`, globalState);
+			if (this.keyCache[layerConfig.id]) delete this.keyCache[layerConfig.id];
+		}
+		for (const id of removedIds) this._remove(id);
+		this.familiesBySource = Object.create(null);
+		const groups = groupByLayout(Object.values(this._layerConfigs), this.keyCache);
+		for (const layerConfigs of groups) {
+			const layers = layerConfigs.map((layerConfig) => this._layers[layerConfig.id]);
+			const layer = layers[0];
+			if (layer.isHidden()) continue;
+			const sourceId = layer.source || "";
+			let sourceGroup = this.familiesBySource[sourceId];
+			sourceGroup ||= this.familiesBySource[sourceId] = Object.create(null);
+			const sourceLayerId = layer.sourceLayer || "_geojsonTileLayer";
+			let sourceLayerFamilies = sourceGroup[sourceLayerId];
+			sourceLayerFamilies ||= sourceGroup[sourceLayerId] = [];
+			sourceLayerFamilies.push(layers);
+		}
+	}
+	_remove(id) {
+		delete this.keyCache[id];
+		delete this._layerConfigs[id];
+		delete this._layers[id];
+	}
+};
+// src/style/style_image.ts
+function isStyleImageWebGLData(data) {
+	return typeof data?.renderWithWebGL === "function";
+}
+// node_modules/potpack/index.js
+/**
+* @typedef {Object} PotpackBox
+* @property {number} w Box width.
+* @property {number} h Box height.
+* @property {number} [x] X coordinate in the resulting container.
+* @property {number} [y] Y coordinate in the resulting container.
+*/
+/**
+* @typedef {Object} PotpackStats
+* @property {number} w Width of the resulting container.
+* @property {number} h Height of the resulting container.
+* @property {number} fill The space utilization value (0 to 1). Higher is better.
+*/
+/**
+* Packs 2D rectangles into a near-square container.
+*
+* Mutates the {@link boxes} array: it's sorted (by height/width),
+* and box objects are augmented with `x`, `y` coordinates.
+*
+* @param {PotpackBox[]} boxes
+* @return {PotpackStats}
+*/
+function potpack(boxes) {
+	let area = 0;
+	let maxWidth = 0;
+	for (const box of boxes) {
+		area += box.w * box.h;
+		maxWidth = Math.max(maxWidth, box.w);
+	}
+	boxes.sort((a, b) => b.h - a.h);
+	const spaces = [{
+		x: 0,
+		y: 0,
+		w: Math.max(Math.ceil(Math.sqrt(area / .95)), maxWidth),
+		h: 1e400
+	}];
+	let width = 0;
+	let height = 0;
+	for (const box of boxes) for (let i = spaces.length - 1; i >= 0; i--) {
+		const space = spaces[i];
+		if (box.w > space.w || box.h > space.h) continue;
+		box.x = space.x;
+		box.y = space.y;
+		height = Math.max(height, box.y + box.h);
+		width = Math.max(width, box.x + box.w);
+		if (box.w === space.w && box.h === space.h) {
+			const last = spaces.pop();
+			if (last && i < spaces.length) spaces[i] = last;
+		} else if (box.h === space.h) {
+			space.x += box.w;
+			space.w -= box.w;
+		} else if (box.w === space.w) {
+			space.y += box.h;
+			space.h -= box.h;
+		} else {
+			spaces.push({
+				x: space.x + box.w,
+				y: space.y,
+				w: space.w - box.w,
+				h: box.h
+			});
+			space.y += box.h;
+			space.h -= box.h;
+		}
+		break;
+	}
+	return {
+		w: width,
+		h: height,
+		fill: area / (width * height) || 0
+	};
+}
+var ImagePosition = class {
+	constructor(paddedRect, { pixelRatio, version, isWebGLImage = false, stretchX, stretchY, content, textFitWidth, textFitHeight }) {
+		this.paddedRect = paddedRect;
+		this.pixelRatio = pixelRatio;
+		this.stretchX = stretchX;
+		this.stretchY = stretchY;
+		this.content = content;
+		this.version = version;
+		this.needsFirstWebGLRender = isWebGLImage;
+		this.textFitWidth = textFitWidth;
+		this.textFitHeight = textFitHeight;
+	}
+	get tl() {
+		return [this.paddedRect.x + 1, this.paddedRect.y + 1];
+	}
+	get br() {
+		return [this.paddedRect.x + this.paddedRect.w - 1, this.paddedRect.y + this.paddedRect.h - 1];
+	}
+	get tlbr() {
+		return this.tl.concat(this.br);
+	}
+	get displaySize() {
+		return [(this.paddedRect.w - 2) / this.pixelRatio, (this.paddedRect.h - 2) / this.pixelRatio];
+	}
+};
+/**
+* A single tile's packed copy of the icons and patterns its features reference, built in the
+* worker so that the symbol layout can bake the positions within it straight into the vertex
+* buffers. Each tile owns one, along with the texture it is uploaded to - as opposed to
+* {@link ImageManager}, which owns the images of the whole style.
+* @internal
+*/
+var ImageAtlas = class {
+	constructor(icons, patterns) {
+		const iconPositions = {}, patternPositions = {};
+		this.haveRenderCallbacks = [];
+		this.patchedUpdateVersion = -1;
+		const bins = [];
+		this.addImages(icons, iconPositions, bins);
+		this.addImages(patterns, patternPositions, bins);
+		const { w, h } = potpack(bins);
+		const image = new RGBAImage({
+			width: w || 1,
+			height: h || 1
+		});
+		for (const id in icons) {
+			const src = icons[id];
+			if (src.isWebGLImage) continue;
+			const bin = iconPositions[id].paddedRect;
+			RGBAImage.copy(src.data, image, {
+				x: 0,
+				y: 0
+			}, {
+				x: bin.x + 1,
+				y: bin.y + 1
+			}, src.data);
+		}
+		for (const id in patterns) {
+			const src = patterns[id];
+			const bin = patternPositions[id].paddedRect;
+			const x = bin.x + 1, y = bin.y + 1, w = src.data.width, h = src.data.height;
+			RGBAImage.copy(src.data, image, {
+				x: 0,
+				y: 0
+			}, {
+				x,
+				y
+			}, src.data);
+			RGBAImage.copy(src.data, image, {
+				x: 0,
+				y: h - 1
+			}, {
+				x,
+				y: y - 1
+			}, {
+				width: w,
+				height: 1
+			});
+			RGBAImage.copy(src.data, image, {
+				x: 0,
+				y: 0
+			}, {
+				x,
+				y: y + h
+			}, {
+				width: w,
+				height: 1
+			});
+			RGBAImage.copy(src.data, image, {
+				x: w - 1,
+				y: 0
+			}, {
+				x: x - 1,
+				y
+			}, {
+				width: 1,
+				height: h
+			});
+			RGBAImage.copy(src.data, image, {
+				x: 0,
+				y: 0
+			}, {
+				x: x + w,
+				y
+			}, {
+				width: 1,
+				height: h
+			});
+		}
+		this.image = image;
+		this.iconPositions = iconPositions;
+		this.patternPositions = patternPositions;
+	}
+	addImages(images, positions, bins) {
+		for (const id in images) {
+			const src = images[id];
+			const bin = {
+				x: 0,
+				y: 0,
+				w: src.data.width + 2,
+				h: src.data.height + 2
+			};
+			bins.push(bin);
+			positions[id] = new ImagePosition(bin, src);
+			if (src.hasRenderCallback) this.haveRenderCallbacks.push(id);
+		}
+	}
+	/**
+	* Brings this atlas' texture back in sync with the images it was built from, re-uploading the
+	* ones that were replaced in the meantime.
+	*
+	* This runs for every in-view tile on every frame, so the common case of nothing having
+	* changed has to cost nothing: a single comparison against {@link ImageManager.updateVersion}
+	* ends the call. When something did change, only the images this atlas actually holds are
+	* looked at - a handful per tile - and {@link ImageAtlas.patchUpdatedImage} then skips the
+	* ones whose version still matches, leaving just the genuinely stale ones to upload.
+	*
+	* The render callbacks are dispatched first because they may update images themselves, and
+	* those updates have to be part of the version this call catches up with - otherwise an
+	* animated image would always be uploaded a frame late.
+	*/
+	patchUpdatedImages(imageManager, texture) {
+		imageManager.dispatchRenderCallbacks(this.haveRenderCallbacks);
+		if (this.patchedUpdateVersion === imageManager.updateVersion) return;
+		this.patchedUpdateVersion = imageManager.updateVersion;
+		for (const name in this.iconPositions) this.patchUpdatedImage(this.iconPositions[name], imageManager.getImage(name), texture);
+		for (const name in this.patternPositions) this.patchUpdatedImage(this.patternPositions[name], imageManager.getImage(name), texture);
+	}
+	patchUpdatedImage(position, image, texture) {
+		if (!position || !image) return;
+		if (!position.needsFirstWebGLRender && position.version === image.version) return;
+		position.needsFirstWebGLRender = false;
+		position.version = image.version;
+		const [x, y] = position.tl;
+		const data = image.userImage?.data;
+		if (!isStyleImageWebGLData(data)) {
+			texture.update(image.data, void 0, {
+				x,
+				y
+			});
+			return;
+		}
+		const { width, height } = image.data;
+		texture.context.setCustomLayerDefaults();
+		data.renderWithWebGL({
+			gl: texture.context.gl,
+			texture: texture.texture,
+			x,
+			y,
+			width,
+			height
+		});
+		texture.context.setDirty();
+	}
+};
+register("ImagePosition", ImagePosition);
+register("ImageAtlas", ImageAtlas);
+// src/render/glyph_atlas.ts
+const padding = 1;
+var GlyphAtlas = class {
+	constructor(stacks) {
+		const positions = {};
+		const bins = [];
+		for (const stack in stacks) {
+			const stackPositions = positions[stack] = {};
+			for (const variant in stacks[stack]) {
+				const glyphs = stacks[stack][variant];
+				stackPositions[variant] = {};
+				for (const id in glyphs) {
+					const src = glyphs[id];
+					if (!src || src.bitmap.width === 0 || src.bitmap.height === 0) continue;
+					const bin = {
+						x: 0,
+						y: 0,
+						w: src.bitmap.width + 2,
+						h: src.bitmap.height + 2
+					};
+					bins.push(bin);
+					stackPositions[variant][id] = {
+						rect: bin,
+						metrics: src.metrics
+					};
+				}
+			}
+		}
+		const { w, h } = potpack(bins);
+		const image = new AlphaImage({
+			width: w || 1,
+			height: h || 1
+		});
+		for (const stack in stacks) for (const variant in stacks[stack]) {
+			const glyphs = stacks[stack][variant];
+			for (const id in glyphs) {
+				const src = glyphs[id];
+				if (!src || src.bitmap.width === 0 || src.bitmap.height === 0) continue;
+				const bin = positions[stack][variant][id].rect;
+				AlphaImage.copy(src.bitmap, image, {
+					x: 0,
+					y: 0
+				}, {
+					x: bin.x + padding,
+					y: bin.y + padding
+				}, src.bitmap);
+			}
+		}
+		this.image = image;
+		this.positions = positions;
+	}
+};
+register("GlyphAtlas", GlyphAtlas);
+// src/data/bucket/circle_attributes.ts
+const layout$2 = createLayout([{
+	name: "a_pos",
+	components: 2,
+	type: "Int16"
+}], 4);
+const members$5 = layout$2.members;
+layout$2.size;
+layout$2.alignment;
+// src/data/bucket/circle_bucket.ts
+/**
+* @internal
+* Circles are represented by two triangles.
+*
+* Each corner has a pos that is the center of the circle and an extrusion
+* vector that is where it points.
+*/
+var CircleBucket = class {
+	constructor(options) {
+		this.zoom = options.zoom;
+		this.overscaling = options.overscaling;
+		this.layers = options.layers;
+		this.layerIds = this.layers.map((layer) => layer.id);
+		this.index = options.index;
+		this.layoutVertexArray = new CircleLayoutArray();
+		this.indexArray = new TriangleIndexArray();
+		this.segments = new SegmentVector();
+		this.programConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
+		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
+	}
+	update(states, vtLayer, imagePositions) {
+		if (!this.stateDependentLayers.length) return;
+		this.programConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, { imagePositions });
+	}
+	isEmpty() {
+		return this.layoutVertexArray.length === 0;
+	}
+	uploadPending() {
+		return !this.uploaded || this.programConfigurations.needsUpload;
+	}
+	upload(context) {
+		if (!this.uploaded) {
+			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, members$5);
+			this.indexBuffer = context.createIndexBuffer(this.indexArray);
+		}
+		this.programConfigurations.upload(context);
+		this.uploaded = true;
+	}
+	destroy() {
+		if (!this.layoutVertexBuffer) return;
+		this.layoutVertexBuffer.destroy();
+		this.indexBuffer.destroy();
+		this.programConfigurations.destroy();
+		this.segments.destroy();
+	}
+};
+// src/data/bucket/fill_attributes.ts
+const layout$1 = createLayout([{
+	name: "a_pos",
+	components: 2,
+	type: "Int16"
+}], 4);
+const members$4 = layout$1.members;
+layout$1.size;
+layout$1.alignment;
+// src/data/bucket/fill_bucket.ts
+var FillBucket = class {
+	constructor(options) {
+		this.zoom = options.zoom;
+		this.overscaling = options.overscaling;
+		this.layers = options.layers;
+		this.layerIds = this.layers.map((layer) => layer.id);
+		this.index = options.index;
+		this.sdfPatterns = {};
+		this.layoutVertexArray = new FillLayoutArray();
+		this.indexArray = new TriangleIndexArray();
+		this.indexArray2 = new LineIndexArray();
+		this.programConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
+		this.segments = new SegmentVector();
+		this.segments2 = new SegmentVector();
+		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
+	}
+	update(states, vtLayer, imagePositions) {
+		if (!this.stateDependentLayers.length) return;
+		this.programConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, { imagePositions });
+	}
+	isEmpty() {
+		return this.layoutVertexArray.length === 0;
+	}
+	uploadPending() {
+		return !this.uploaded || this.programConfigurations.needsUpload;
+	}
+	upload(context) {
+		if (!this.uploaded) {
+			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, members$4);
+			this.indexBuffer = context.createIndexBuffer(this.indexArray);
+			this.indexBuffer2 = context.createIndexBuffer(this.indexArray2);
+		}
+		this.programConfigurations.upload(context);
+		this.uploaded = true;
+	}
+	destroy() {
+		if (!this.layoutVertexBuffer) return;
+		this.layoutVertexBuffer.destroy();
+		this.indexBuffer.destroy();
+		this.indexBuffer2.destroy();
+		this.programConfigurations.destroy();
+		this.segments.destroy();
+		this.segments2.destroy();
+	}
+};
+// src/data/bucket/heatmap_line_attributes.ts
+/**
+* The vertex layout of one corner of a line segment's quad in a heatmap.
+*
+* Every corner carries both ends of its segment, so the shader can place the corner around the
+* segment and compute the exact kernel at each fragment. `a_corner` says which corner it is: x is
+* 0 at the segment's start and 1 at its end, y is -1 on one side and 1 on the other.
+*/
+const layout = createLayout([{
+	name: "a_segment",
+	components: 4,
+	type: "Int16"
+}, {
+	name: "a_corner",
+	components: 2,
+	type: "Int16"
+}], 4);
+const members$3 = layout.members;
+layout.size;
+layout.alignment;
+// src/data/bucket/heatmap_bucket.ts
+/**
+* The geometry of one kind of shape in a heatmap bucket, its lines or its polygons: triangles with
+* their vertices, the GPU buffers they are uploaded to, and their paint attributes.
+*/
+var HeatmapBuffers = class {
+	constructor(layoutVertexArray, programConfigurations) {
+		this.layoutVertexArray = layoutVertexArray;
+		this.indexArray = new TriangleIndexArray();
+		this.segments = new SegmentVector();
+		this.programConfigurations = programConfigurations;
+	}
+	isEmpty() {
+		return this.layoutVertexArray.length === 0;
+	}
+	update(states, vtLayer, layers, imagePositions) {
+		this.programConfigurations.updatePaintArrays(states, vtLayer, layers, { imagePositions });
+	}
+	upload(context, attributes) {
+		if (this.isEmpty()) return;
+		if (!this.layoutVertexBuffer) {
+			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, attributes);
+			this.indexBuffer = context.createIndexBuffer(this.indexArray);
+		}
+		this.programConfigurations.upload(context);
+	}
+	destroy() {
+		if (!this.layoutVertexBuffer) return;
+		this.layoutVertexBuffer.destroy();
+		this.indexBuffer.destroy();
+		this.programConfigurations.destroy();
+		this.segments.destroy();
+	}
+};
+/**
+* The bucket of a `heatmap` layer, which `HeatmapBucketBuilder` fills on the worker.
+*
+* With `heatmap-geometry-mode: point`, every vertex of every feature is drawn as a point kernel,
+* which is what `CircleBucket` holds. With `line` and `polygon`, points are still drawn that way,
+* but each segment of a line becomes a quad whose shader integrates the kernel along the segment.
+* With `line`, the rings of a polygon are drawn as lines; with `polygon`, each polygon is
+* triangulated so its coverage can be drawn and then blurred by the kernel.
+*/
+var HeatmapBucket = class extends CircleBucket {
+	constructor(options) {
+		super(options);
+		this.lines = new HeatmapBuffers(new HeatmapLineLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
+		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom, () => true, (property) => property === "heatmap-radius"));
+	}
+	update(states, vtLayer, imagePositions) {
+		super.update(states, vtLayer, imagePositions);
+		if (!this.stateDependentLayers.length) return;
+		this.lines.update(states, vtLayer, this.stateDependentLayers, imagePositions);
+		this.fills.update(states, vtLayer, this.stateDependentLayers, imagePositions);
+	}
+	isEmpty() {
+		return super.isEmpty() && this.lines.isEmpty() && this.fills.isEmpty();
+	}
+	uploadPending() {
+		return super.uploadPending() || this.lines.programConfigurations.needsUpload || this.fills.programConfigurations.needsUpload;
+	}
+	upload(context) {
+		this.lines.upload(context, members$3);
+		this.fills.upload(context, members$4);
+		super.upload(context);
+	}
+	destroy() {
+		this.lines.destroy();
+		this.fills.destroy();
+		super.destroy();
+	}
+};
+// src/data/bucket/line_attributes.ts
+const lineLayoutAttributes = createLayout([
+	{
+		name: "a_pos_normal",
+		components: 2,
+		type: "Int16"
+	},
+	{
+		name: "a_data",
+		components: 4,
+		type: "Uint8"
+	},
+	{
+		name: "a_offset_normal",
+		components: 2,
+		type: "Int8"
+	}
+], 2);
+const members$2 = lineLayoutAttributes.members;
+lineLayoutAttributes.size;
+lineLayoutAttributes.alignment;
+// src/data/bucket/line_attributes_ext.ts
+const lineLayoutAttributesExt = createLayout([{
+	name: "a_uv_x",
+	components: 1,
+	type: "Float32"
+}, {
+	name: "a_split_index",
+	components: 1,
+	type: "Float32"
+}]);
+const members$1 = lineLayoutAttributesExt.members;
+lineLayoutAttributesExt.size;
+lineLayoutAttributesExt.alignment;
+// src/data/bucket/line_attributes_offset.ts
+/**
+* Per vertex, how much longer the `line-offset` line is than the line itself up to that vertex, for an offset
+* of one unit of line distance. Dashes add `line-offset` times this to the distance along the line.
+*/
+const lineLayoutAttributesOffset = createLayout([{
+	name: "a_offset_distance",
+	components: 1,
+	type: "Float32"
+}]);
+const members = lineLayoutAttributesOffset.members;
+lineLayoutAttributesOffset.size;
+lineLayoutAttributesOffset.alignment;
+// src/data/bucket/line_bucket.ts
+/** Whether a layer draws dashes along a `line-offset` line, which needs {@link LineBucket.offsetDistanceArray}. */
+function dashesOffsetLine(layer) {
+	return !!layer.paint.get("line-dasharray").constantOr(1) && layer.paint.get("line-offset").constantOr(1) !== 0;
+}
+/**
+* @internal
+* Line bucket class
+*/
+var LineBucket = class {
+	constructor(options) {
+		this.zoom = options.zoom;
+		this.overscaling = options.overscaling;
+		this.layers = options.layers;
+		this.layerIds = this.layers.map((layer) => layer.id);
+		this.index = options.index;
+		this.lineClipsArray = [];
+		this.gradients = {};
+		for (const layer of this.layers) this.gradients[layer.id] = {};
+		this.layoutVertexArray = new LineLayoutArray();
+		this.layoutVertexArray2 = new LineExtLayoutArray();
+		this.offsetDistanceArray = this.layers.some(dashesOffsetLine) ? new LineOffsetLayoutArray() : void 0;
+		this.offsetDistanceBuffer = void 0;
+		this.indexArray = new TriangleIndexArray();
+		this.programConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
+		this.segments = new SegmentVector();
+		this.maxLineLength = 0;
+		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
+	}
+	update(states, vtLayer, imagePositions, dashPositions) {
+		if (!this.stateDependentLayers.length) return;
+		this.programConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, {
+			imagePositions,
+			dashPositions
+		});
+	}
+	isEmpty() {
+		return this.layoutVertexArray.length === 0;
+	}
+	uploadPending() {
+		return !this.uploaded || this.programConfigurations.needsUpload;
+	}
+	upload(context) {
+		if (!this.uploaded) {
+			if (this.layoutVertexArray2.length !== 0) this.layoutVertexBuffer2 = context.createVertexBuffer(this.layoutVertexArray2, members$1);
+			if (this.offsetDistanceArray?.length) this.offsetDistanceBuffer = context.createVertexBuffer(this.offsetDistanceArray, members);
+			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, members$2);
+			this.indexBuffer = context.createIndexBuffer(this.indexArray);
+		}
+		this.programConfigurations.upload(context);
+		this.uploaded = true;
+	}
+	destroy() {
+		if (!this.layoutVertexBuffer) return;
+		this.layoutVertexBuffer.destroy();
+		this.offsetDistanceBuffer?.destroy();
+		this.indexBuffer.destroy();
+		this.programConfigurations.destroy();
+		this.segments.destroy();
+	}
+};
+// src/data/bucket/symbol_attributes.ts
+const symbolLayoutAttributes = createLayout([
+	{
+		name: "a_pos_offset",
+		components: 4,
+		type: "Int16"
+	},
+	{
+		name: "a_data",
+		components: 4,
+		type: "Uint16"
+	},
+	{
+		name: "a_pixeloffset",
+		components: 4,
+		type: "Int16"
+	},
+	{
+		name: "a_height_offset",
+		components: 1,
+		type: "Float32"
+	}
+], 4);
+const dynamicLayoutAttributes = createLayout([{
+	name: "a_projected_pos",
+	components: 3,
+	type: "Float32"
+}], 4);
+createLayout([{
+	name: "a_fade_opacity",
+	components: 1,
+	type: "Uint32"
+}], 4);
+const collisionVertexAttributes = createLayout([
+	{
+		name: "a_placed",
+		components: 2,
+		type: "Uint8"
+	},
+	{
+		name: "a_shift",
+		components: 2,
+		type: "Float32"
+	},
+	{
+		name: "a_box_real",
+		components: 2,
+		type: "Int16"
+	}
+]);
+createLayout([
+	{
+		type: "Int16",
+		name: "anchorPointX"
+	},
+	{
+		type: "Int16",
+		name: "anchorPointY"
+	},
+	{
+		type: "Int16",
+		name: "x1"
+	},
+	{
+		type: "Int16",
+		name: "y1"
+	},
+	{
+		type: "Int16",
+		name: "x2"
+	},
+	{
+		type: "Int16",
+		name: "y2"
+	},
+	{
+		type: "Uint32",
+		name: "featureIndex"
+	},
+	{
+		type: "Uint16",
+		name: "sourceLayerIndex"
+	},
+	{
+		type: "Uint16",
+		name: "bucketIndex"
+	}
+]);
+const collisionBoxLayout = createLayout([
+	{
+		name: "a_pos",
+		components: 2,
+		type: "Int16"
+	},
+	{
+		name: "a_anchor_pos",
+		components: 2,
+		type: "Int16"
+	},
+	{
+		name: "a_extrude",
+		components: 2,
+		type: "Int16"
+	}
+], 4);
+createLayout([
+	{
+		name: "a_pos",
+		components: 2,
+		type: "Float32"
+	},
+	{
+		name: "a_radius",
+		components: 1,
+		type: "Float32"
+	},
+	{
+		name: "a_flags",
+		components: 2,
+		type: "Int16"
+	}
+], 4);
+createLayout([{
+	name: "triangle",
+	components: 3,
+	type: "Uint16"
+}]);
+createLayout([
+	{
+		type: "Int16",
+		name: "anchorX"
+	},
+	{
+		type: "Int16",
+		name: "anchorY"
+	},
+	{
+		type: "Uint32",
+		name: "glyphStartIndex"
+	},
+	{
+		type: "Uint16",
+		name: "numGlyphs"
+	},
+	{
+		type: "Uint32",
+		name: "vertexStartIndex"
+	},
+	{
+		type: "Uint32",
+		name: "lineStartIndex"
+	},
+	{
+		type: "Uint32",
+		name: "lineLength"
+	},
+	{
+		type: "Uint16",
+		name: "segment"
+	},
+	{
+		type: "Uint16",
+		name: "lowerSize"
+	},
+	{
+		type: "Uint16",
+		name: "upperSize"
+	},
+	{
+		type: "Float32",
+		name: "lineOffsetX"
+	},
+	{
+		type: "Float32",
+		name: "lineOffsetY"
+	},
+	{
+		type: "Uint8",
+		name: "writingMode"
+	},
+	{
+		type: "Uint8",
+		name: "placedOrientation"
+	},
+	{
+		type: "Uint8",
+		name: "hidden"
+	},
+	{
+		type: "Uint32",
+		name: "crossTileID"
+	},
+	{
+		type: "Int16",
+		name: "associatedIconIndex"
+	},
+	{
+		type: "Float32",
+		name: "heightOffset"
+	}
+]);
+createLayout([
+	{
+		type: "Int16",
+		name: "anchorX"
+	},
+	{
+		type: "Int16",
+		name: "anchorY"
+	},
+	{
+		type: "Int16",
+		name: "rightJustifiedTextSymbolIndex"
+	},
+	{
+		type: "Int16",
+		name: "centerJustifiedTextSymbolIndex"
+	},
+	{
+		type: "Int16",
+		name: "leftJustifiedTextSymbolIndex"
+	},
+	{
+		type: "Int16",
+		name: "verticalPlacedTextSymbolIndex"
+	},
+	{
+		type: "Int16",
+		name: "placedIconSymbolIndex"
+	},
+	{
+		type: "Int16",
+		name: "verticalPlacedIconSymbolIndex"
+	},
+	{
+		type: "Uint16",
+		name: "key"
+	},
+	{
+		type: "Uint16",
+		name: "textBoxStartIndex"
+	},
+	{
+		type: "Uint16",
+		name: "textBoxEndIndex"
+	},
+	{
+		type: "Uint16",
+		name: "verticalTextBoxStartIndex"
+	},
+	{
+		type: "Uint16",
+		name: "verticalTextBoxEndIndex"
+	},
+	{
+		type: "Uint16",
+		name: "iconBoxStartIndex"
+	},
+	{
+		type: "Uint16",
+		name: "iconBoxEndIndex"
+	},
+	{
+		type: "Uint16",
+		name: "verticalIconBoxStartIndex"
+	},
+	{
+		type: "Uint16",
+		name: "verticalIconBoxEndIndex"
+	},
+	{
+		type: "Uint16",
+		name: "featureIndex"
+	},
+	{
+		type: "Uint16",
+		name: "numHorizontalGlyphVertices"
+	},
+	{
+		type: "Uint16",
+		name: "numVerticalGlyphVertices"
+	},
+	{
+		type: "Uint16",
+		name: "numIconVertices"
+	},
+	{
+		type: "Uint16",
+		name: "numVerticalIconVertices"
+	},
+	{
+		type: "Uint16",
+		name: "useRuntimeCollisionCircles"
+	},
+	{
+		type: "Uint32",
+		name: "crossTileID"
+	},
+	{
+		type: "Float32",
+		name: "textBoxScale"
+	},
+	{
+		type: "Float32",
+		name: "collisionCircleDiameter"
+	},
+	{
+		type: "Uint16",
+		name: "textAnchorOffsetStartIndex"
+	},
+	{
+		type: "Uint16",
+		name: "textAnchorOffsetEndIndex"
+	},
+	{
+		type: "Float32",
+		name: "heightOffset"
+	}
+]);
+createLayout([{
+	type: "Float32",
+	name: "offsetX"
+}]);
+createLayout([
+	{
+		type: "Int16",
+		name: "x"
+	},
+	{
+		type: "Int16",
+		name: "y"
+	},
+	{
+		type: "Int16",
+		name: "tileUnitDistanceFromAnchor"
+	}
+]);
+createLayout([{
+	type: "Uint16",
+	name: "textAnchor"
+}, {
+	type: "Float32",
+	components: 2,
+	name: "textOffset"
+}]);
+// src/symbol/writing_mode.ts
+let WritingMode = /* @__PURE__ */ function(WritingMode) {
+	WritingMode[WritingMode["none"] = 0] = "none";
+	WritingMode[WritingMode["horizontal"] = 1] = "horizontal";
+	WritingMode[WritingMode["vertical"] = 2] = "vertical";
+	WritingMode[WritingMode["horizontalOnly"] = 3] = "horizontalOnly";
+	return WritingMode;
+}({});
+const MAX_PACKED_SIZE = 32640;
+/**
+* The maximum number of glyphs per symbol bucket. UInt16 `glyphOffsetArrayStart`
+* is the first index that can overflow at 65,535; see
+* https://github.com/mapbox/mapbox-gl-js/issues/2907 for the motivation.
+* Line and text-box starts could in theory overflow too, but there are far
+* fewer boxes and lines than glyphs.
+*/
+const MAX_GLYPHS = 65535;
+/**
+* Gets the bucket-level size data the painter needs to set symbol size uniforms.
+*/
+function getSizeData(tileZoom, value) {
+	const { expression } = value;
+	if (expression.kind === "constant") return {
+		kind: "constant",
+		layoutSize: expression.evaluate(new EvaluationParameters(tileZoom + 1))
+	};
+	else if (expression.kind === "source") return { kind: "source" };
+	else if (expression.kind === "composite") {
+		const { minZoom, maxZoom } = getCoveringZoomStops(expression.zoomStops, tileZoom);
+		return {
+			kind: "composite",
+			minZoom,
+			maxZoom,
+			interpolationType: expression.interpolationType
+		};
+	} else {
+		const sizes = evaluateSizesAtZoomStops(expression);
+		const layoutSize = expression.evaluate(new EvaluationParameters(tileZoom + 1));
+		return {
+			kind: "camera",
+			zoomStops: expression.zoomStops,
+			sizes,
+			layoutSize,
+			interpolationType: expression.interpolationType
+		};
+	}
+}
+/**
+* Finds the pair of zoom stops covering `[tileZoom, tileZoom + 1]`. A composite size
+* bakes each feature's size at these two zooms into the vertex data.
+*/
+function getCoveringZoomStops(zoomStops, tileZoom) {
+	let lower = 0;
+	while (lower < zoomStops.length && zoomStops[lower] <= tileZoom) lower++;
+	lower = Math.max(0, lower - 1);
+	let upper = lower;
+	while (upper < zoomStops.length && zoomStops[upper] < tileZoom + 1) upper++;
+	upper = Math.min(zoomStops.length - 1, upper);
+	return {
+		minZoom: zoomStops[lower],
+		maxZoom: zoomStops[upper]
+	};
+}
+/**
+* Evaluates a camera size expression at each of its zoom stops. A step's first stop is
+* `-Infinity`, so its base value is sampled just below the second stop instead.
+*/
+function evaluateSizesAtZoomStops(expression) {
+	return expression.zoomStops.map((zoomStop) => expression.evaluate(new EvaluationParameters(zoomStop === -1e400 ? expression.zoomStops[1] - 1 : zoomStop)));
+}
+// src/style/style_layer/overlap_mode.ts
+function getOverlapMode(layout, overlapProp, allowOverlapProp) {
+	let result = "never";
+	const overlap = layout.get(overlapProp);
+	if (overlap) result = overlap;
+	else if (layout.get(allowOverlapProp)) result = "always";
+	return result;
+}
+// src/data/bucket/symbol_bucket.ts
+const shaderOpacityAttributes = [{
+	name: "a_fade_opacity",
+	components: 1,
+	type: "Uint8",
+	offset: 0
+}];
+function addVertex$1(array, anchorX, anchorY, ox, oy, tx, ty, sizeVertex, isSDF, pixelOffsetX, pixelOffsetY, minFontScaleX, minFontScaleY, elevation) {
+	const aSizeX = sizeVertex ? Math.min(MAX_PACKED_SIZE, Math.round(sizeVertex[0])) : 0;
+	const aSizeY = sizeVertex ? Math.min(MAX_PACKED_SIZE, Math.round(sizeVertex[1])) : 0;
+	array.emplaceBack(anchorX, anchorY, Math.round(ox * 32), Math.round(oy * 32), tx, ty, (aSizeX << 1) + (isSDF ? 1 : 0), aSizeY, pixelOffsetX * 16, pixelOffsetY * 16, minFontScaleX * 256, minFontScaleY * 256, elevation);
+}
+function addDynamicAttributes(dynamicLayoutVertexArray, p, angle) {
+	dynamicLayoutVertexArray.emplaceBack(p.x, p.y, angle);
+	dynamicLayoutVertexArray.emplaceBack(p.x, p.y, angle);
+	dynamicLayoutVertexArray.emplaceBack(p.x, p.y, angle);
+	dynamicLayoutVertexArray.emplaceBack(p.x, p.y, angle);
+}
+var SymbolBuffers = class {
+	constructor(programConfigurations) {
+		this.layoutVertexArray = new SymbolLayoutArray();
+		this.indexArray = new TriangleIndexArray();
+		this.programConfigurations = programConfigurations;
+		this.segments = new SegmentVector();
+		this.dynamicLayoutVertexArray = new SymbolDynamicLayoutArray();
+		this.opacityVertexArray = new SymbolOpacityArray();
+		this.hasVisibleVertices = false;
+		this.placedSymbolArray = new PlacedSymbolArray();
+	}
+	isEmpty() {
+		return this.layoutVertexArray.length === 0 && this.indexArray.length === 0 && this.dynamicLayoutVertexArray.length === 0 && this.opacityVertexArray.length === 0;
+	}
+	upload(context, dynamicIndexBuffer, upload, update) {
+		if (this.isEmpty()) return;
+		if (upload) {
+			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, symbolLayoutAttributes.members);
+			this.indexBuffer = context.createIndexBuffer(this.indexArray, dynamicIndexBuffer);
+			this.dynamicLayoutVertexBuffer = context.createVertexBuffer(this.dynamicLayoutVertexArray, dynamicLayoutAttributes.members, true);
+			this.opacityVertexBuffer = context.createVertexBuffer(this.opacityVertexArray, shaderOpacityAttributes, true);
+			this.opacityVertexBuffer.itemSize = 1;
+		}
+		if (upload || update) this.programConfigurations.upload(context);
+	}
+	destroy() {
+		if (!this.layoutVertexBuffer) return;
+		this.layoutVertexBuffer.destroy();
+		this.indexBuffer.destroy();
+		this.programConfigurations.destroy();
+		this.segments.destroy();
+		this.dynamicLayoutVertexBuffer.destroy();
+		this.opacityVertexBuffer.destroy();
+	}
+};
+register("SymbolBuffers", SymbolBuffers);
+var CollisionBuffers = class {
+	constructor(LayoutArray, layoutAttributes, IndexArray) {
+		this.layoutVertexArray = new LayoutArray();
+		this.layoutAttributes = layoutAttributes;
+		this.indexArray = new IndexArray();
+		this.segments = new SegmentVector();
+		this.collisionVertexArray = new CollisionVertexArray();
+	}
+	upload(context) {
+		this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, this.layoutAttributes);
+		this.indexBuffer = context.createIndexBuffer(this.indexArray);
+		this.collisionVertexBuffer = context.createVertexBuffer(this.collisionVertexArray, collisionVertexAttributes.members, true);
+	}
+	destroy() {
+		if (!this.layoutVertexBuffer) return;
+		this.layoutVertexBuffer.destroy();
+		this.indexBuffer.destroy();
+		this.segments.destroy();
+		this.collisionVertexBuffer.destroy();
+	}
+};
+register("CollisionBuffers", CollisionBuffers);
+/**
+* @internal
+* Unlike other buckets, whose builders simply implement `addFeature` with type-specific
+* logic for (essentially) triangulating feature geometries, SymbolBucket
+* requires specialized behavior:
+*
+* 1. WorkerTile.parse(), the logical owner of the bucket creation process,
+*    calls SymbolBucketBuilder.populate(), which resolves text and icon tokens on
+*    each feature, adds each glyphs and symbols needed to the passed-in
+*    collections options.glyphDependencies and options.iconDependencies, and
+*    stores the feature data for use in subsequent step (this.features).
+*
+* 2. WorkerTile asynchronously requests from the main thread all of the glyphs
+*    and icons needed (by this bucket and any others).
+*
+* 3. WorkerTile calls SymbolBucketBuilder.build(), which delegates text shaping
+*    and layout to performSymbolLayout(). This step populates:
+*      `this.symbolInstances`: metadata on generated symbols
+*      `this.collisionBoxArray`: collision data for use by foreground
+*      `this.text`: SymbolBuffers for text symbols
+*      `this.icons`: SymbolBuffers for icons
+*      `this.iconCollisionBox`: Debug SymbolBuffers for icon collision boxes
+*      `this.textCollisionBox`: Debug SymbolBuffers for text collision boxes
+*    The results are sent to the foreground for rendering
+*
+* 4. placement.ts is run on the foreground,
+*    and uses the CollisionIndex along with current camera settings to determine
+*    which symbols can actually show on the map. Collided symbols are hidden
+*    using a dynamic "OpacityVertexArray".
+*/
+var SymbolBucket = class {
+	constructor(options) {
+		this.collisionBoxArray = options.collisionBoxArray;
+		this.zoom = options.zoom;
+		this.overscaling = options.overscaling;
+		this.layers = options.layers;
+		this.layerIds = this.layers.map((layer) => layer.id);
+		this.index = options.index;
+		this.pixelRatio = options.pixelRatio;
+		this.sourceLayerIndex = options.sourceLayerIndex;
+		this.hasRTLText = false;
+		this.hasCursiveText = false;
+		this.maxHeightOffset = 0;
+		this.sortKeyRanges = [];
+		this.collisionCircleArray = [];
+		this.maxGlyphs = MAX_GLYPHS;
+		const unevaluatedLayoutValues = this.layers[0]._unevaluatedLayout._values;
+		this.textSizeData = getSizeData(this.zoom, unevaluatedLayoutValues["text-size"]);
+		this.iconSizeData = getSizeData(this.zoom, unevaluatedLayoutValues["icon-size"]);
+		const layout = this.layers[0].layout;
+		const sortKey = layout.get("symbol-sort-key");
+		const zOrder = layout.get("symbol-z-order");
+		this.canOverlap = getOverlapMode(layout, "text-overlap", "text-allow-overlap") !== "never" || getOverlapMode(layout, "icon-overlap", "icon-allow-overlap") !== "never" || layout.get("text-ignore-placement") || layout.get("icon-ignore-placement");
+		this.sortFeaturesByKey = zOrder !== "viewport-y" && !sortKey.isConstant();
+		const zOrderByViewportY = zOrder === "viewport-y" || zOrder === "auto" && !this.sortFeaturesByKey;
+		this.sortFeaturesByY = zOrderByViewportY && this.canOverlap;
+		if (layout.get("symbol-placement") === "point") this.writingModes = layout.get("text-writing-mode").map((wm) => WritingMode[wm]);
+		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
+		this.sourceID = options.sourceID;
+	}
+	createArrays() {
+		this.text = new SymbolBuffers(new ProgramConfigurationSet(this.layers, this.zoom, (property) => property.startsWith("text")));
+		this.icon = new SymbolBuffers(new ProgramConfigurationSet(this.layers, this.zoom, (property) => property.startsWith("icon")));
+		this.glyphOffsetArray = new GlyphOffsetArray();
+		this.lineVertexArray = new SymbolLineVertexArray();
+		this.symbolInstances = new SymbolInstanceArray();
+		this.textAnchorOffsets = new TextAnchorOffsetArray();
+	}
+	update(states, vtLayer, imagePositions) {
+		if (!this.stateDependentLayers.length) return;
+		this.text.programConfigurations.updatePaintArrays(states, vtLayer, this.layers, { imagePositions });
+		this.icon.programConfigurations.updatePaintArrays(states, vtLayer, this.layers, { imagePositions });
+	}
+	isEmpty() {
+		return this.symbolInstances.length === 0;
+	}
+	uploadPending() {
+		return !this.uploaded || this.text.programConfigurations.needsUpload || this.icon.programConfigurations.needsUpload;
+	}
+	upload(context) {
+		if (!this.uploaded && this.hasDebugData()) {
+			this.textCollisionBox.upload(context);
+			this.iconCollisionBox.upload(context);
+		}
+		this.text.upload(context, this.sortFeaturesByY, !this.uploaded, this.text.programConfigurations.needsUpload);
+		this.icon.upload(context, this.sortFeaturesByY, !this.uploaded, this.icon.programConfigurations.needsUpload);
+		this.uploaded = true;
+	}
+	destroyDebugData() {
+		this.textCollisionBox.destroy();
+		this.iconCollisionBox.destroy();
+	}
+	destroy() {
+		this.text.destroy();
+		this.icon.destroy();
+		if (this.hasDebugData()) this.destroyDebugData();
+	}
+	addToLineVertexArray(anchor, line) {
+		const lineStartIndex = this.lineVertexArray.length;
+		if (anchor.segment !== void 0) {
+			let sumForwardLength = anchor.dist(line[anchor.segment + 1]);
+			let sumBackwardLength = anchor.dist(line[anchor.segment]);
+			const vertices = {};
+			for (let i = anchor.segment + 1; i < line.length; i++) {
+				vertices[i] = {
+					x: line[i].x,
+					y: line[i].y,
+					tileUnitDistanceFromAnchor: sumForwardLength
+				};
+				if (i < line.length - 1) sumForwardLength += line[i + 1].dist(line[i]);
+			}
+			for (let i = anchor.segment || 0; i >= 0; i--) {
+				vertices[i] = {
+					x: line[i].x,
+					y: line[i].y,
+					tileUnitDistanceFromAnchor: sumBackwardLength
+				};
+				if (i > 0) sumBackwardLength += line[i - 1].dist(line[i]);
+			}
+			for (let i = 0; i < line.length; i++) {
+				const vertex = vertices[i];
+				this.lineVertexArray.emplaceBack(vertex.x, vertex.y, vertex.tileUnitDistanceFromAnchor);
+			}
+		}
+		return {
+			lineStartIndex,
+			lineLength: this.lineVertexArray.length - lineStartIndex
+		};
+	}
+	addSymbols(arrays, quads, sizeVertex, lineOffset, alongLine, feature, writingMode, labelAnchor, lineStartIndex, lineLength, associatedIconIndex, canonical, elevation) {
+		const indexArray = arrays.indexArray;
+		const layoutVertexArray = arrays.layoutVertexArray;
+		const segment = arrays.segments.prepareSegment(4 * quads.length, layoutVertexArray, indexArray, this.canOverlap ? feature.sortKey : void 0);
+		const glyphOffsetArrayStart = this.glyphOffsetArray.length;
+		const vertexStartIndex = segment.vertexLength;
+		const angle = this.allowVerticalPlacement && writingMode === 2 ? Math.PI / 2 : 0;
+		const sections = feature.text && feature.text.sections;
+		for (let i = 0; i < quads.length; i++) {
+			const { tl, tr, bl, br, tex, pixelOffsetTL, pixelOffsetBR, minFontScaleX, minFontScaleY, glyphOffset, isSDF, sectionIndex } = quads[i];
+			const index = segment.vertexLength;
+			const y = glyphOffset[1];
+			addVertex$1(layoutVertexArray, labelAnchor.x, labelAnchor.y, tl.x, y + tl.y, tex.x, tex.y, sizeVertex, isSDF, pixelOffsetTL.x, pixelOffsetTL.y, minFontScaleX, minFontScaleY, elevation);
+			addVertex$1(layoutVertexArray, labelAnchor.x, labelAnchor.y, tr.x, y + tr.y, tex.x + tex.w, tex.y, sizeVertex, isSDF, pixelOffsetBR.x, pixelOffsetTL.y, minFontScaleX, minFontScaleY, elevation);
+			addVertex$1(layoutVertexArray, labelAnchor.x, labelAnchor.y, bl.x, y + bl.y, tex.x, tex.y + tex.h, sizeVertex, isSDF, pixelOffsetTL.x, pixelOffsetBR.y, minFontScaleX, minFontScaleY, elevation);
+			addVertex$1(layoutVertexArray, labelAnchor.x, labelAnchor.y, br.x, y + br.y, tex.x + tex.w, tex.y + tex.h, sizeVertex, isSDF, pixelOffsetBR.x, pixelOffsetBR.y, minFontScaleX, minFontScaleY, elevation);
+			addDynamicAttributes(arrays.dynamicLayoutVertexArray, labelAnchor, angle);
+			indexArray.emplaceBack(index, index + 2, index + 1);
+			indexArray.emplaceBack(index + 1, index + 2, index + 3);
+			segment.vertexLength += 4;
+			segment.primitiveLength += 2;
+			this.glyphOffsetArray.emplaceBack(glyphOffset[0]);
+			if (i === quads.length - 1 || sectionIndex !== quads[i + 1].sectionIndex) arrays.programConfigurations.populatePaintArrays(layoutVertexArray.length, feature, feature.index, {
+				imagePositions: {},
+				canonical,
+				formattedSection: sections?.[sectionIndex]
+			});
+		}
+		arrays.placedSymbolArray.emplaceBack(labelAnchor.x, labelAnchor.y, glyphOffsetArrayStart, this.glyphOffsetArray.length - glyphOffsetArrayStart, vertexStartIndex, lineStartIndex, lineLength, labelAnchor.segment, sizeVertex ? sizeVertex[0] : 0, sizeVertex ? sizeVertex[1] : 0, lineOffset[0], lineOffset[1], writingMode, 0, false, 0, associatedIconIndex, elevation);
+	}
+	_addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, point, anchorX, anchorY, extrude) {
+		collisionVertexArray.emplaceBack(0, 0);
+		return layoutVertexArray.emplaceBack(point.x, point.y, anchorX, anchorY, Math.round(extrude.x), Math.round(extrude.y));
+	}
+	addCollisionDebugVertices(x1, y1, x2, y2, arrays, boxAnchorPoint, symbolInstance) {
+		const segment = arrays.segments.prepareSegment(4, arrays.layoutVertexArray, arrays.indexArray);
+		const index = segment.vertexLength;
+		const layoutVertexArray = arrays.layoutVertexArray;
+		const collisionVertexArray = arrays.collisionVertexArray;
+		const anchorX = symbolInstance.anchorX;
+		const anchorY = symbolInstance.anchorY;
+		this._addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, boxAnchorPoint, anchorX, anchorY, new Point(x1, y1));
+		this._addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, boxAnchorPoint, anchorX, anchorY, new Point(x2, y1));
+		this._addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, boxAnchorPoint, anchorX, anchorY, new Point(x2, y2));
+		this._addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, boxAnchorPoint, anchorX, anchorY, new Point(x1, y2));
+		segment.vertexLength += 4;
+		const indexArray = arrays.indexArray;
+		indexArray.emplaceBack(index, index + 1);
+		indexArray.emplaceBack(index + 1, index + 2);
+		indexArray.emplaceBack(index + 2, index + 3);
+		indexArray.emplaceBack(index + 3, index);
+		segment.primitiveLength += 4;
+	}
+	addDebugCollisionBoxes(startIndex, endIndex, symbolInstance, isText) {
+		for (let b = startIndex; b < endIndex; b++) {
+			const box = this.collisionBoxArray.get(b);
+			const x1 = box.x1;
+			const y1 = box.y1;
+			const x2 = box.x2;
+			const y2 = box.y2;
+			this.addCollisionDebugVertices(x1, y1, x2, y2, isText ? this.textCollisionBox : this.iconCollisionBox, box.anchorPoint, symbolInstance);
+		}
+	}
+	generateCollisionDebugBuffers() {
+		if (this.hasDebugData()) this.destroyDebugData();
+		this.textCollisionBox = new CollisionBuffers(CollisionBoxLayoutArray, collisionBoxLayout.members, LineIndexArray);
+		this.iconCollisionBox = new CollisionBuffers(CollisionBoxLayoutArray, collisionBoxLayout.members, LineIndexArray);
+		for (let i = 0; i < this.symbolInstances.length; i++) {
+			const symbolInstance = this.symbolInstances.get(i);
+			this.addDebugCollisionBoxes(symbolInstance.textBoxStartIndex, symbolInstance.textBoxEndIndex, symbolInstance, true);
+			this.addDebugCollisionBoxes(symbolInstance.verticalTextBoxStartIndex, symbolInstance.verticalTextBoxEndIndex, symbolInstance, true);
+			this.addDebugCollisionBoxes(symbolInstance.iconBoxStartIndex, symbolInstance.iconBoxEndIndex, symbolInstance, false);
+			this.addDebugCollisionBoxes(symbolInstance.verticalIconBoxStartIndex, symbolInstance.verticalIconBoxEndIndex, symbolInstance, false);
+		}
+	}
+	_deserializeCollisionBoxesForSymbol(collisionBoxArray, textStartIndex, textEndIndex, verticalTextStartIndex, verticalTextEndIndex, iconStartIndex, iconEndIndex, verticalIconStartIndex, verticalIconEndIndex) {
+		const collisionArrays = {};
+		for (let k = textStartIndex; k < textEndIndex; k++) {
+			const box = collisionBoxArray.get(k);
+			collisionArrays.textBox = {
+				x1: box.x1,
+				y1: box.y1,
+				x2: box.x2,
+				y2: box.y2,
+				anchorPointX: box.anchorPointX,
+				anchorPointY: box.anchorPointY
+			};
+			collisionArrays.textFeatureIndex = box.featureIndex;
+			break;
+		}
+		for (let k = verticalTextStartIndex; k < verticalTextEndIndex; k++) {
+			const box = collisionBoxArray.get(k);
+			collisionArrays.verticalTextBox = {
+				x1: box.x1,
+				y1: box.y1,
+				x2: box.x2,
+				y2: box.y2,
+				anchorPointX: box.anchorPointX,
+				anchorPointY: box.anchorPointY
+			};
+			collisionArrays.verticalTextFeatureIndex = box.featureIndex;
+			break;
+		}
+		for (let k = iconStartIndex; k < iconEndIndex; k++) {
+			const box = collisionBoxArray.get(k);
+			collisionArrays.iconBox = {
+				x1: box.x1,
+				y1: box.y1,
+				x2: box.x2,
+				y2: box.y2,
+				anchorPointX: box.anchorPointX,
+				anchorPointY: box.anchorPointY
+			};
+			collisionArrays.iconFeatureIndex = box.featureIndex;
+			break;
+		}
+		for (let k = verticalIconStartIndex; k < verticalIconEndIndex; k++) {
+			const box = collisionBoxArray.get(k);
+			collisionArrays.verticalIconBox = {
+				x1: box.x1,
+				y1: box.y1,
+				x2: box.x2,
+				y2: box.y2,
+				anchorPointX: box.anchorPointX,
+				anchorPointY: box.anchorPointY
+			};
+			collisionArrays.verticalIconFeatureIndex = box.featureIndex;
+			break;
+		}
+		return collisionArrays;
+	}
+	deserializeCollisionBoxes(collisionBoxArray) {
+		this.collisionArrays = [];
+		for (let i = 0; i < this.symbolInstances.length; i++) {
+			const symbolInstance = this.symbolInstances.get(i);
+			this.collisionArrays.push(this._deserializeCollisionBoxesForSymbol(collisionBoxArray, symbolInstance.textBoxStartIndex, symbolInstance.textBoxEndIndex, symbolInstance.verticalTextBoxStartIndex, symbolInstance.verticalTextBoxEndIndex, symbolInstance.iconBoxStartIndex, symbolInstance.iconBoxEndIndex, symbolInstance.verticalIconBoxStartIndex, symbolInstance.verticalIconBoxEndIndex));
+		}
+	}
+	hasTextData() {
+		return this.text.segments.get().length > 0;
+	}
+	hasIconData() {
+		return this.icon.segments.get().length > 0;
+	}
+	hasDebugData() {
+		return this.textCollisionBox && this.iconCollisionBox;
+	}
+	hasTextCollisionBoxData() {
+		return this.hasDebugData() && this.textCollisionBox.segments.get().length > 0;
+	}
+	hasIconCollisionBoxData() {
+		return this.hasDebugData() && this.iconCollisionBox.segments.get().length > 0;
+	}
+	addIndicesForPlacedSymbol(iconOrText, placedSymbolIndex) {
+		const placedSymbol = iconOrText.placedSymbolArray.get(placedSymbolIndex);
+		const endIndex = placedSymbol.vertexStartIndex + placedSymbol.numGlyphs * 4;
+		for (let vertexIndex = placedSymbol.vertexStartIndex; vertexIndex < endIndex; vertexIndex += 4) {
+			iconOrText.indexArray.emplaceBack(vertexIndex, vertexIndex + 2, vertexIndex + 1);
+			iconOrText.indexArray.emplaceBack(vertexIndex + 1, vertexIndex + 2, vertexIndex + 3);
+		}
+	}
+	getSortedSymbolIndexes(angle) {
+		if (this.sortedAngle === angle && this.symbolInstanceIndexes !== void 0) return this.symbolInstanceIndexes;
+		const sin = Math.sin(angle);
+		const cos = Math.cos(angle);
+		const rotatedYs = [];
+		const featureIndexes = [];
+		const result = [];
+		for (let i = 0; i < this.symbolInstances.length; ++i) {
+			result.push(i);
+			const symbolInstance = this.symbolInstances.get(i);
+			rotatedYs.push(Math.round(sin * symbolInstance.anchorX + cos * symbolInstance.anchorY) | 0);
+			featureIndexes.push(symbolInstance.featureIndex);
+		}
+		result.sort((aIndex, bIndex) => {
+			return rotatedYs[aIndex] - rotatedYs[bIndex] || featureIndexes[bIndex] - featureIndexes[aIndex];
+		});
+		return result;
+	}
+	addToSortKeyRanges(symbolInstanceIndex, sortKey) {
+		const last = this.sortKeyRanges[this.sortKeyRanges.length - 1];
+		if (last?.sortKey === sortKey) last.symbolInstanceEnd = symbolInstanceIndex + 1;
+		else this.sortKeyRanges.push({
+			sortKey,
+			symbolInstanceStart: symbolInstanceIndex,
+			symbolInstanceEnd: symbolInstanceIndex + 1
+		});
+	}
+	sortFeatures(angle) {
+		if (!this.sortFeaturesByY) return;
+		if (this.sortedAngle === angle) return;
+		if (this.text.segments.get().length > 1 || this.icon.segments.get().length > 1) return;
+		this.symbolInstanceIndexes = this.getSortedSymbolIndexes(angle);
+		this.sortedAngle = angle;
+		this.text.indexArray.clear();
+		this.icon.indexArray.clear();
+		this.featureSortOrder = [];
+		for (const i of this.symbolInstanceIndexes) {
+			const symbolInstance = this.symbolInstances.get(i);
+			this.featureSortOrder.push(symbolInstance.featureIndex);
+			const textIndices = [
+				symbolInstance.rightJustifiedTextSymbolIndex,
+				symbolInstance.centerJustifiedTextSymbolIndex,
+				symbolInstance.leftJustifiedTextSymbolIndex
+			];
+			for (let i = 0; i < textIndices.length; i++) {
+				const index = textIndices[i];
+				if (index >= 0 && textIndices.indexOf(index) === i) this.addIndicesForPlacedSymbol(this.text, index);
+			}
+			if (symbolInstance.verticalPlacedTextSymbolIndex >= 0) this.addIndicesForPlacedSymbol(this.text, symbolInstance.verticalPlacedTextSymbolIndex);
+			if (symbolInstance.placedIconSymbolIndex >= 0) this.addIndicesForPlacedSymbol(this.icon, symbolInstance.placedIconSymbolIndex);
+			if (symbolInstance.verticalPlacedIconSymbolIndex >= 0) this.addIndicesForPlacedSymbol(this.icon, symbolInstance.verticalPlacedIconSymbolIndex);
+		}
+		if (this.text.indexBuffer) this.text.indexBuffer.updateData(this.text.indexArray);
+		if (this.icon.indexBuffer) this.icon.indexBuffer.updateData(this.icon.indexArray);
+	}
+};
+// src/data/bucket.ts
+register("CircleBucket", CircleBucket, { omit: ["layers"] });
+register("FillBucket", FillBucket, { omit: ["layers"] });
+register("FillExtrusionBucket", FillExtrusionBucket, { omit: ["layers"] });
+register("HeatmapBuffers", HeatmapBuffers);
+register("HeatmapBucket", HeatmapBucket, { omit: ["layers"] });
+register("LineBucket", LineBucket, { omit: ["layers"] });
+register("SymbolBucket", SymbolBucket, { omit: [
+	"layers",
+	"collisionBoxArray",
+	"features",
+	"compareText"
+] });
 Bounds.fromPoints([new Point(0, 0), new Point(EXTENT$1, EXTENT$1)]);
 /**
 * Whether an edge runs along one of the lines the tile was cut out of the world at. Clipping happens
@@ -15525,34 +24451,50 @@ function isEntirelyOutside(ring) {
 function isOutsideTile(p) {
 	return p.x < 0 || p.x >= 8192 || p.y < 0 || p.y >= 8192;
 }
-// src/data/bucket/circle_bucket.ts
+// src/data/bucket/circle_bucket_builder.ts
 const VERTEX_MIN_VALUE = -32768;
+/** Symmetric vertex positions along each axis, packed into the three low bits of the circle center. */
+const circleExtrudes = {
+	1: [0, 7],
+	3: [
+		0,
+		2,
+		5,
+		7
+	],
+	5: [
+		0,
+		1,
+		3,
+		4,
+		6,
+		7
+	],
+	7: [
+		0,
+		1,
+		2,
+		3,
+		4,
+		5,
+		6,
+		7
+	]
+};
 function addCircleVertex(layoutVertexArray, x, y, extrudeX, extrudeY) {
 	layoutVertexArray.emplaceBack(VERTEX_MIN_VALUE + x * 8 + extrudeX, VERTEX_MIN_VALUE + y * 8 + extrudeY);
 }
 /**
 * @internal
-* Circles are represented by two triangles.
-*
-* Each corner has a pos that is the center of the circle and an extrusion
-* vector that is where it points.
+* Builds a {@link CircleBucket} on the worker.
 */
-var CircleBucket = class {
-	constructor(options) {
-		this.zoom = options.zoom;
-		this.overscaling = options.overscaling;
-		this.layers = options.layers;
-		this.layerIds = this.layers.map((layer) => layer.id);
-		this.index = options.index;
+var CircleBucketBuilder = class {
+	constructor(bucket) {
 		this.hasDependencies = false;
-		this.layoutVertexArray = new CircleLayoutArray();
-		this.indexArray = new TriangleIndexArray();
-		this.segments = new SegmentVector();
-		this.programConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
-		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
+		this.bucket = bucket;
 	}
 	populate(features, options, canonical) {
-		const styleLayer = this.layers[0];
+		const styleLayer = this.bucket.layers[0];
 		const bucketFeatures = [];
 		let circleSortKey = null;
 		let sortFeaturesByKey = false;
@@ -15564,11 +24506,11 @@ var CircleBucket = class {
 			subdivide ||= circleStyle.paint.get("circle-pitch-alignment") === "map";
 		}
 		const granularity = subdivide ? options.subdivisionGranularity.circle : 1;
-		const globalProperties = new EvaluationParameters(this.zoom);
-		const needGeometry = this.layers[0]._featureFilter.needGeometry;
+		const globalProperties = new EvaluationParameters(this.bucket.zoom);
+		const needGeometry = this.bucket.layers[0]._featureFilter.needGeometry;
 		for (const { feature, id, index, sourceLayerIndex } of features) {
 			const evaluationFeature = toEvaluationFeature(feature, needGeometry);
-			if (!this.layers[0]._featureFilter.filter(globalProperties, evaluationFeature, canonical)) continue;
+			if (!this.bucket.layers[0]._featureFilter.filter(globalProperties, evaluationFeature, canonical)) continue;
 			const sortKey = sortFeaturesByKey ? circleSortKey.evaluate(evaluationFeature, {}, canonical) : void 0;
 			const bucketFeature = {
 				id,
@@ -15599,2887 +24541,37 @@ var CircleBucket = class {
 	addBucketFeature(bucketFeature, feature, options, canonical, granularity) {
 		const { geometry, index, sourceLayerIndex } = bucketFeature;
 		this.addFeature(bucketFeature, geometry, index, canonical, granularity);
-		options.featureIndex.insert(feature, geometry, index, sourceLayerIndex, this.index);
+		options.featureIndex.insert(feature, geometry, index, sourceLayerIndex, this.bucket.index);
 	}
-	update(states, vtLayer, imagePositions) {
-		if (!this.stateDependentLayers.length) return;
-		this.programConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, { imagePositions });
-	}
-	addFeatures(_parameters) {}
-	isEmpty() {
-		return this.layoutVertexArray.length === 0;
-	}
-	uploadPending() {
-		return !this.uploaded || this.programConfigurations.needsUpload;
-	}
-	upload(context) {
-		if (!this.uploaded) {
-			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, members$6);
-			this.indexBuffer = context.createIndexBuffer(this.indexArray);
-		}
-		this.programConfigurations.upload(context);
-		this.uploaded = true;
-	}
-	destroy() {
-		if (!this.layoutVertexBuffer) return;
-		this.layoutVertexBuffer.destroy();
-		this.indexBuffer.destroy();
-		this.programConfigurations.destroy();
-		this.segments.destroy();
+	build() {
+		return this.bucket;
 	}
 	addFeature(feature, geometry, index, canonical, granularity = 1) {
-		let extrudes;
-		switch (granularity) {
-			case 1:
-				extrudes = [0, 7];
-				break;
-			case 3:
-				extrudes = [
-					0,
-					2,
-					5,
-					7
-				];
-				break;
-			case 5:
-				extrudes = [
-					0,
-					1,
-					3,
-					4,
-					6,
-					7
-				];
-				break;
-			case 7:
-				extrudes = [
-					0,
-					1,
-					2,
-					3,
-					4,
-					5,
-					6,
-					7
-				];
-				break;
-			default: throw new Error(`Invalid circle bucket granularity: ${granularity}; valid values are 1, 3, 5, 7.`);
-		}
+		const extrudes = circleExtrudes[granularity];
+		if (!extrudes) throw new Error(`Invalid circle bucket granularity: ${granularity}; valid values are 1, 3, 5, 7.`);
 		const verticesPerAxis = extrudes.length;
 		for (const ring of geometry) for (const point of ring) {
 			const vx = point.x;
 			const vy = point.y;
 			if (isOutsideTile(point)) continue;
-			const segment = this.segments.prepareSegment(verticesPerAxis * verticesPerAxis, this.layoutVertexArray, this.indexArray, feature.sortKey);
+			const segment = this.bucket.segments.prepareSegment(verticesPerAxis * verticesPerAxis, this.bucket.layoutVertexArray, this.bucket.indexArray, feature.sortKey);
 			const index = segment.vertexLength;
-			for (let y = 0; y < verticesPerAxis; y++) for (let x = 0; x < verticesPerAxis; x++) addCircleVertex(this.layoutVertexArray, vx, vy, extrudes[x], extrudes[y]);
+			for (let y = 0; y < verticesPerAxis; y++) for (let x = 0; x < verticesPerAxis; x++) addCircleVertex(this.bucket.layoutVertexArray, vx, vy, extrudes[x], extrudes[y]);
 			for (let y = 0; y < verticesPerAxis - 1; y++) for (let x = 0; x < verticesPerAxis - 1; x++) {
 				const lowerIndex = index + y * verticesPerAxis + x;
 				const upperIndex = index + (y + 1) * verticesPerAxis + x;
-				this.indexArray.emplaceBack(lowerIndex, upperIndex + 1, lowerIndex + 1);
-				this.indexArray.emplaceBack(lowerIndex, upperIndex, upperIndex + 1);
+				this.bucket.indexArray.emplaceBack(lowerIndex, upperIndex + 1, lowerIndex + 1);
+				this.bucket.indexArray.emplaceBack(lowerIndex, upperIndex, upperIndex + 1);
 			}
 			segment.vertexLength += verticesPerAxis * verticesPerAxis;
 			segment.primitiveLength += (verticesPerAxis - 1) * (verticesPerAxis - 1) * 2;
 		}
-		this.programConfigurations.populatePaintArrays(this.layoutVertexArray.length, feature, index, {
+		this.bucket.programConfigurations.populatePaintArrays(this.bucket.layoutVertexArray.length, feature, index, {
 			imagePositions: {},
 			canonical
 		});
 	}
 };
-register("CircleBucket", CircleBucket, { omit: ["layers"] });
-// src/util/intersection_tests.ts
-function polygonIntersectsPolygon(polygonA, polygonB) {
-	for (const point of polygonA) if (polygonContainsPoint(polygonB, point)) return true;
-	for (const point of polygonB) if (polygonContainsPoint(polygonA, point)) return true;
-	return lineIntersectsLine(polygonA, polygonB);
-}
-function polygonIntersectsBufferedPoint(polygon, point, radius) {
-	if (polygonContainsPoint(polygon, point)) return true;
-	return pointIntersectsBufferedLine(point, polygon, radius);
-}
-function polygonIntersectsMultiPolygon(polygon, multiPolygon) {
-	if (polygon.length === 1) return multiPolygonContainsPoint(multiPolygon, polygon[0]);
-	for (const ring of multiPolygon) for (const point of ring) if (polygonContainsPoint(polygon, point)) return true;
-	for (const point of polygon) if (multiPolygonContainsPoint(multiPolygon, point)) return true;
-	for (const ring of multiPolygon) if (lineIntersectsLine(polygon, ring)) return true;
-	return false;
-}
-function polygonIntersectsBufferedMultiLine(polygon, multiLine, radius) {
-	for (const line of multiLine) {
-		if (polygon.length >= 3) {
-			for (const point of line) if (polygonContainsPoint(polygon, point)) return true;
-		}
-		if (lineIntersectsBufferedLine(polygon, line, radius)) return true;
-	}
-	return false;
-}
-function lineIntersectsBufferedLine(lineA, lineB, radius) {
-	if (lineA.length > 1) {
-		if (lineIntersectsLine(lineA, lineB)) return true;
-		for (const point of lineB) if (pointIntersectsBufferedLine(point, lineA, radius)) return true;
-	}
-	for (const point of lineA) if (pointIntersectsBufferedLine(point, lineB, radius)) return true;
-	return false;
-}
-function lineIntersectsLine(lineA, lineB) {
-	if (lineA.length === 0 || lineB.length === 0) return false;
-	for (let i = 0; i < lineA.length - 1; i++) {
-		const a0 = lineA[i];
-		const a1 = lineA[i + 1];
-		for (let j = 0; j < lineB.length - 1; j++) if (lineSegmentIntersectsLineSegment(a0, a1, lineB[j], lineB[j + 1])) return true;
-	}
-	return false;
-}
-function lineSegmentIntersectsLineSegment(a0, a1, b0, b1) {
-	return isCounterClockwise(a0, b0, b1) !== isCounterClockwise(a1, b0, b1) && isCounterClockwise(a0, a1, b0) !== isCounterClockwise(a0, a1, b1);
-}
-function pointIntersectsBufferedLine(p, line, radius) {
-	const radiusSquared = radius * radius;
-	if (line.length === 1) return p.distSqr(line[0]) < radiusSquared;
-	for (let i = 1; i < line.length; i++) if (distToSegmentSquared(p, line[i - 1], line[i]) < radiusSquared) return true;
-	return false;
-}
-function distToSegmentSquared(p, v, w) {
-	const l2 = v.distSqr(w);
-	if (l2 === 0) return p.distSqr(v);
-	const t = ((p.x - v.x) * (w.x - v.x) + (p.y - v.y) * (w.y - v.y)) / l2;
-	if (t < 0) return p.distSqr(v);
-	if (t > 1) return p.distSqr(w);
-	return p.distSqr(w.sub(v)._mult(t)._add(v));
-}
-function multiPolygonContainsPoint(rings, p) {
-	let c = false, ring, p1, p2;
-	for (const currentRing of rings) {
-		ring = currentRing;
-		for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-			p1 = ring[i];
-			p2 = ring[j];
-			if (p1.y > p.y !== p2.y > p.y && p.x < (p2.x - p1.x) * (p.y - p1.y) / (p2.y - p1.y) + p1.x) c = !c;
-		}
-	}
-	return c;
-}
-function polygonContainsPoint(ring, p) {
-	let c = false;
-	for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-		const p1 = ring[i];
-		const p2 = ring[j];
-		if (p1.y > p.y !== p2.y > p.y && p.x < (p2.x - p1.x) * (p.y - p1.y) / (p2.y - p1.y) + p1.x) c = !c;
-	}
-	return c;
-}
-function polygonIntersectsBox(ring, boxX1, boxY1, boxX2, boxY2) {
-	for (const p of ring) if (boxX1 <= p.x && boxY1 <= p.y && boxX2 >= p.x && boxY2 >= p.y) return true;
-	const corners = [
-		new Point(boxX1, boxY1),
-		new Point(boxX1, boxY2),
-		new Point(boxX2, boxY2),
-		new Point(boxX2, boxY1)
-	];
-	if (ring.length > 2) {
-		for (const corner of corners) if (polygonContainsPoint(ring, corner)) return true;
-	}
-	for (let i = 0; i < ring.length - 1; i++) if (edgeIntersectsBox(ring[i], ring[i + 1], corners)) return true;
-	return false;
-}
-function edgeIntersectsBox(e1, e2, corners) {
-	const tl = corners[0];
-	const br = corners[2];
-	if (e1.x < tl.x && e2.x < tl.x || e1.x > br.x && e2.x > br.x || e1.y < tl.y && e2.y < tl.y || e1.y > br.y && e2.y > br.y) return false;
-	const dir = isCounterClockwise(e1, e2, corners[0]);
-	return dir !== isCounterClockwise(e1, e2, corners[1]) || dir !== isCounterClockwise(e1, e2, corners[2]) || dir !== isCounterClockwise(e1, e2, corners[3]);
-}
-// src/geo/lng_lat.ts
-const earthRadius = 6371008.8;
-/**
-* A `LngLat` object represents a given longitude and latitude coordinate, measured in degrees.
-* These coordinates are based on the [WGS84 (EPSG:4326) standard](https://en.wikipedia.org/wiki/World_Geodetic_System#WGS84).
-*
-* MapLibre GL JS uses longitude, latitude coordinate order (as opposed to latitude, longitude) to match the
-* [GeoJSON specification](https://tools.ietf.org/html/rfc7946).
-*
-* Note that any MapLibre GL JS method that accepts a `LngLat` object as an argument or option
-* can also accept an `Array` of two numbers and will perform an implicit conversion.
-* This flexible type is documented as {@link LngLatLike}.
-*
-* @group Geography and Geometry
-*
-* @example
-* ```ts
-* let ll = new LngLat(-123.9749, 40.7736);
-* ll.lng; // = -123.9749
-* ```
-* @see [Get coordinates of the mouse pointer](https://maplibre.org/maplibre-gl-js/docs/examples/get-coordinates-of-the-mouse-pointer/)
-*/
-var LngLat = class LngLat {
-	/**
-	* @param lng - Longitude, measured in degrees.
-	* @param lat - Latitude, measured in degrees.
-	*/
-	constructor(lng, lat) {
-		if (isNaN(lng) || isNaN(lat)) throw new Error(`Invalid LngLat object: (${lng}, ${lat})`);
-		this.lng = +lng;
-		this.lat = +lat;
-		if (this.lat > 90 || this.lat < -90) throw new Error("Invalid LngLat latitude value: must be between -90 and 90");
-	}
-	/**
-	* Returns a new `LngLat` object whose longitude is wrapped to the range (-180, 180).
-	*
-	* @returns The wrapped `LngLat` object.
-	* @example
-	* ```ts
-	* let ll = new LngLat(286.0251, 40.7736);
-	* let wrapped = ll.wrap();
-	* wrapped.lng; // = -73.9749
-	* ```
-	*/
-	wrap() {
-		return new LngLat(wrap$1(this.lng, -180, 180), this.lat);
-	}
-	/**
-	* Returns the coordinates represented as an array of two numbers.
-	*
-	* @returns The coordinates represented as an array of longitude and latitude.
-	* @example
-	* ```ts
-	* let ll = new LngLat(-73.9749, 40.7736);
-	* ll.toArray(); // = [-73.9749, 40.7736]
-	* ```
-	*/
-	toArray() {
-		return [this.lng, this.lat];
-	}
-	/**
-	* Returns the coordinates represent as a string.
-	*
-	* @returns The coordinates represented as a string of the format `'LngLat(lng, lat)'`.
-	* @example
-	* ```ts
-	* let ll = new LngLat(-73.9749, 40.7736);
-	* ll.toString(); // = "LngLat(-73.9749, 40.7736)"
-	* ```
-	*/
-	toString() {
-		return `LngLat(${this.lng}, ${this.lat})`;
-	}
-	/**
-	* Returns the approximate distance between a pair of coordinates in meters
-	* Uses the Haversine Formula (from R.W. Sinnott, "Virtues of the Haversine", Sky and Telescope, vol. 68, no. 2, 1984, p. 159)
-	*
-	* @param lngLat - coordinates to compute the distance to
-	* @returns Distance in meters between the two coordinates.
-	* @example
-	* ```ts
-	* let new_york = new LngLat(-74.0060, 40.7128);
-	* let los_angeles = new LngLat(-118.2437, 34.0522);
-	* new_york.distanceTo(los_angeles); // = 3935751.690893987, "true distance" using a non-spherical approximation is ~3966km
-	* ```
-	*/
-	distanceTo(lngLat) {
-		const rad = Math.PI / 180;
-		const lat1 = this.lat * rad;
-		const lat2 = lngLat.lat * rad;
-		const a = Math.sin(lat1) * Math.sin(lat2) + Math.cos(lat1) * Math.cos(lat2) * Math.cos((lngLat.lng - this.lng) * rad);
-		return earthRadius * Math.acos(clamp$2(a, -1, 1));
-	}
-	/**
-	* Converts an array of two numbers or an object with `lng` and `lat` or `lon` and `lat` properties
-	* to a `LngLat` object.
-	*
-	* If a `LngLat` object is passed in, the function returns it unchanged.
-	*
-	* @param input - An array of two numbers or object to convert, or a `LngLat` object to return.
-	* @returns A new `LngLat` object, if a conversion occurred, or the original `LngLat` object.
-	* @example
-	* ```ts
-	* let arr = [-73.9749, 40.7736];
-	* let ll = LngLat.convert(arr);
-	* ll;   // = LngLat {lng: -73.9749, lat: 40.7736}
-	* ```
-	*/
-	static convert(input) {
-		if (input instanceof LngLat) return input;
-		if (Array.isArray(input) && (input.length === 2 || input.length === 3)) return new LngLat(Number(input[0]), Number(input[1]));
-		if (!Array.isArray(input) && typeof input === "object" && input !== null) return new LngLat(Number("lng" in input ? input.lng : input.lon), Number(input.lat));
-		throw new Error("`LngLatLike` argument must be specified as a LngLat instance, an object {lng: <lng>, lat: <lat>}, an object {lon: <lng>, lat: <lat>}, or an array of [<lng>, <lat>]");
-	}
-};
-// src/geo/projection/tile_matrix_set.ts
-/** WGS84 spherical radius used by EPSG:3857, distinct from the mean earth radius MercatorCoordinate is built on. */
-const EPSG3857_RADIUS = 6378137;
-/**
-* @internal
-* The EPSG:3857 tile matrix set in meters, the grid of the mercator, globe and vertical-perspective projections:
-* tile 0/0/0 spans half the circumference in every direction from the origin.
-*/
-const mercatorTileMatrixSet = {
-	origin: [-Math.PI * EPSG3857_RADIUS, Math.PI * EPSG3857_RADIUS],
-	extentAtZoom0: 2 * Math.PI * EPSG3857_RADIUS
-};
-// src/geo/mercator_coordinate.ts
-const earthCircumference = 2 * Math.PI * earthRadius;
-function circumferenceAtLatitude(latitude) {
-	return earthCircumference * Math.cos(latitude * Math.PI / 180);
-}
-function mercatorXfromLng(lng) {
-	return (180 + lng) / 360;
-}
-function mercatorYfromLat(lat) {
-	return (180 - 180 / Math.PI * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))) / 360;
-}
-function mercatorZfromAltitude(altitude, lat) {
-	return altitude / circumferenceAtLatitude(lat);
-}
-function lngFromMercatorX(x) {
-	return x * 360 - 180;
-}
-function latFromMercatorY(y) {
-	const y2 = 180 - y * 360;
-	return 360 / Math.PI * Math.atan(Math.exp(y2 * Math.PI / 180)) - 90;
-}
-function altitudeFromMercatorZ(z, y) {
-	return z * circumferenceAtLatitude(latFromMercatorY(y));
-}
-/**
-* Determine the Mercator scale factor for a given latitude, see
-* https://en.wikipedia.org/wiki/Mercator_projection#Scale_factor
-*
-* At the equator the scale factor will be 1, which increases at higher latitudes.
-*
-* @param lat - Latitude
-* @returns scale factor
-*/
-function mercatorScale(lat) {
-	return 1 / Math.cos(lat * Math.PI / 180);
-}
-/**
-* A `MercatorCoordinate` object represents a projected three dimensional position.
-*
-* `MercatorCoordinate` uses the web mercator projection ([EPSG:3857](https://epsg.io/3857)) with slightly different units:
-*
-* - the size of 1 unit is the width of the projected world instead of the "mercator meter"
-* - the origin of the coordinate space is at the north-west corner instead of the middle
-*
-* For example, `MercatorCoordinate(0, 0, 0)` is the north-west corner of the mercator world and
-* `MercatorCoordinate(1, 1, 0)` is the south-east corner. If you are familiar with
-* [vector tiles](https://github.com/mapbox/vector-tile-spec) it may be helpful to think
-* of the coordinate space as the `0/0/0` tile with an extent of `1`.
-*
-* The `z` dimension of `MercatorCoordinate` is conformal. A cube in the mercator coordinate space would be rendered as a cube.
-*
-* @group Geography and Geometry
-*
-* @example
-* ```ts
-* let nullIsland = new MercatorCoordinate(0.5, 0.5, 0);
-* ```
-* @see [Add a custom style layer](https://maplibre.org/maplibre-gl-js/docs/examples/add-a-custom-style-layer/)
-* @see [Add 3D Tiles, 3D objects and models using Three.js](https://maplibre.org/maplibre-gl-js/docs/examples/add-3d-tiles-3d-objects-and-models-using-threejs/)
-* @see [Add a simple custom layer on a globe](https://maplibre.org/maplibre-gl-js/docs/examples/add-a-simple-custom-layer-on-a-globe/)
-*/
-var MercatorCoordinate = class MercatorCoordinate {
-	/**
-	* @param x - The x component of the position.
-	* @param y - The y component of the position.
-	* @param z - The z component of the position.
-	*/
-	constructor(x, y, z = 0) {
-		this.x = +x;
-		this.y = +y;
-		this.z = +z;
-	}
-	/**
-	* Project a `LngLat` to a `MercatorCoordinate`.
-	*
-	* @param lngLatLike - The location to project.
-	* @param altitude - The altitude in meters of the position.
-	* @returns The projected mercator coordinate.
-	* @example
-	* ```ts
-	* let coord = MercatorCoordinate.fromLngLat({ lng: 0, lat: 0}, 0);
-	* coord; // MercatorCoordinate(0.5, 0.5, 0)
-	* ```
-	*/
-	static fromLngLat(lngLatLike, altitude = 0) {
-		const lngLat = LngLat.convert(lngLatLike);
-		return new MercatorCoordinate(mercatorXfromLng(lngLat.lng), mercatorYfromLat(lngLat.lat), mercatorZfromAltitude(altitude, lngLat.lat));
-	}
-	/**
-	* Returns the `LngLat` for the coordinate.
-	*
-	* @returns The `LngLat` object.
-	* @example
-	* ```ts
-	* let coord = new MercatorCoordinate(0.5, 0.5, 0);
-	* let lngLat = coord.toLngLat(); // LngLat(0, 0)
-	* ```
-	*/
-	toLngLat() {
-		return new LngLat(lngFromMercatorX(this.x), latFromMercatorY(this.y));
-	}
-	/**
-	* Returns the altitude in meters of the coordinate.
-	*
-	* @returns The altitude in meters.
-	* @example
-	* ```ts
-	* let coord = new MercatorCoordinate(0, 0, 0.02);
-	* coord.toAltitude(); // 6914.281956295339
-	* ```
-	*/
-	toAltitude() {
-		return altitudeFromMercatorZ(this.z, this.y);
-	}
-	/**
-	* Returns the distance of 1 meter in `MercatorCoordinate` units at this latitude.
-	*
-	* For coordinates in real world units using meters, this naturally provides the scale
-	* to transform into `MercatorCoordinate`s.
-	*
-	* @returns Distance of 1 meter in `MercatorCoordinate` units.
-	*/
-	meterInMercatorCoordinateUnits() {
-		return 1 / earthCircumference * mercatorScale(latFromMercatorY(this.y));
-	}
-};
-/**
-* @internal
-* The Web Mercator world mapping used by the mercator, globe, and vertical-perspective projections.
-* `metersPerWorldUnit` is the inverse of `MercatorCoordinate.meterInMercatorCoordinateUnits`.
-* Lives next to the mercator functions it calls so they stay module-local on the camera paths.
-*/
-var MercatorWorldCoordinateHelper$1 = class {
-	constructor() {
-		this.name = "mercator";
-		this.wraps = true;
-		this.tileMatrixSet = mercatorTileMatrixSet;
-	}
-	worldFromLngLat(lng, lat, altitude) {
-		return new MercatorCoordinate(mercatorXfromLng(lng), mercatorYfromLat(lat), altitude === void 0 ? 0 : mercatorZfromAltitude(altitude, lat));
-	}
-	lngLatFromWorld(x, y) {
-		return new LngLat(lngFromMercatorX(x), latFromMercatorY(y));
-	}
-	hasLngLat(_x, _y) {
-		return true;
-	}
-	metersPerWorldUnit(_x, y) {
-		return 1 / (1 / earthCircumference * mercatorScale(latFromMercatorY(y)));
-	}
-	worldZFromAltitude(altitude, lngLat) {
-		return mercatorZfromAltitude(altitude, lngLat.lat);
-	}
-};
-/**
-* @internal
-* The one mercator world mapping: it holds no state, so every mercator-based camera shares this instance.
-*/
-const mercatorWorldCoordinateHelper$1 = new MercatorWorldCoordinateHelper$1();
-// src/util/world_bounds.ts
-/**
-* Returns true if a given tile zoom (Z), X, and Y are in the bounds of the world.
-* Zoom bounds are the minimum zoom (inclusive) through the maximum zoom (inclusive).
-* X and Y bounds are 0 (inclusive) to their respective zoom-dependent maxima (exclusive).
-*
-* @param zoom - the tile zoom (Z)
-* @param x - the tile X
-* @param y - the tile Y
-* @returns `true` if a given tile zoom, X, and Y are in the bounds of the world.
-*/
-function isInBoundsForTileZoomXY(zoom, x, y) {
-	return !(zoom < 0 || zoom > 25 || y < 0 || y >= Math.pow(2, zoom) || x < 0 || x >= Math.pow(2, zoom));
-}
-// src/tile/tile_id.ts
-/**
-* A canonical way to define a tile ID
-*/
-var CanonicalTileID = class {
-	constructor(z, x, y) {
-		if (!isInBoundsForTileZoomXY(z, x, y)) throw new Error(`x=${x}, y=${y}, z=${z} outside of bounds. 0<=x<${Math.pow(2, z)}, 0<=y<${Math.pow(2, z)} 0<=z<=25 `);
-		this.z = z;
-		this.x = x;
-		this.y = y;
-		this.key = calculateTileKey(0, z, z, x, y);
-	}
-	equals(id) {
-		return this.z === id.z && this.x === id.x && this.y === id.y;
-	}
-	/**
-	* given a list of urls, choose a url template and return a tile URL
-	* @param tileMatrixSet - the tile grid the `{bbox}` token is expressed in, the map projection's; optional only because
-	* the style spec's `ICanonicalTileID.url` has three parameters, and absent means the EPSG:3857 grid of `{bbox-epsg-3857}`
-	*/
-	url(urls, pixelRatio, scheme, tileMatrixSet = mercatorTileMatrixSet) {
-		const quadkey = getQuadkey(this.z, this.x, this.y);
-		return urls[(this.x + this.y) % urls.length].replace(/{prefix}/g, (this.x % 16).toString(16) + (this.y % 16).toString(16)).replace(/{z}/g, String(this.z)).replace(/{x}/g, String(this.x)).replace(/{y}/g, String(scheme === "tms" ? Math.pow(2, this.z) - this.y - 1 : this.y)).replace(/{ratio}/g, pixelRatio > 1 ? "@2x" : "").replace(/{quadkey}/g, quadkey).replace(/{bbox-epsg-3857}/g, () => getTileBBox(this.x, this.y, this.z, mercatorTileMatrixSet)).replace(/{bbox}/g, () => getTileBBox(this.x, this.y, this.z, tileMatrixSet));
-	}
-	isChildOf(parent) {
-		const dz = this.z - parent.z;
-		return dz > 0 && parent.x === this.x >> dz && parent.y === this.y >> dz;
-	}
-	getTilePoint(coord) {
-		const tilesAtZoom = Math.pow(2, this.z);
-		return new Point((coord.x * tilesAtZoom - this.x) * EXTENT$1, (coord.y * tilesAtZoom - this.y) * EXTENT$1);
-	}
-	toString() {
-		return `${this.z}/${this.x}/${this.y}`;
-	}
-};
-/**
-* @internal
-* An unwrapped tile identifier
-*/
-var UnwrappedTileID = class {
-	constructor(wrap, canonical) {
-		this.wrap = wrap;
-		this.canonical = canonical;
-		this.key = calculateTileKey(wrap, canonical.z, canonical.z, canonical.x, canonical.y);
-	}
-};
-/**
-* An overscaled tile identifier
-*/
-var OverscaledTileID = class OverscaledTileID {
-	constructor(overscaledZ, wrap, z, x, y) {
-		this.terrainRttPosMatrix32f = null;
-		if (overscaledZ < z) throw new Error(`overscaledZ should be >= z; overscaledZ = ${overscaledZ}; z = ${z}`);
-		this.overscaledZ = overscaledZ;
-		this.wrap = wrap;
-		this.canonical = new CanonicalTileID(z, +x, +y);
-		this.key = calculateTileKey(wrap, overscaledZ, z, x, y);
-	}
-	clone() {
-		return new OverscaledTileID(this.overscaledZ, this.wrap, this.canonical.z, this.canonical.x, this.canonical.y);
-	}
-	equals(id) {
-		return this.overscaledZ === id.overscaledZ && this.wrap === id.wrap && this.canonical.equals(id.canonical);
-	}
-	/**
-	* Returns a new `OverscaledTileID` representing the tile at the target zoom level.
-	* When targetZ is greater than the current canonical z, the canonical coordinates are unchanged.
-	* When targetZ is less than the current canonical z, the canonical coordinates are updated.
-	* @param targetZ - the zoom level to scale to. Must be less than or equal to this.overscaledZ
-	* @returns a new OverscaledTileID representing the tile at the target zoom level
-	* @throws if targetZ is greater than this.overscaledZ
-	*/
-	scaledTo(targetZ) {
-		if (targetZ > this.overscaledZ) throw new Error(`targetZ > this.overscaledZ; targetZ = ${targetZ}; overscaledZ = ${this.overscaledZ}`);
-		const zDifference = this.canonical.z - targetZ;
-		if (targetZ > this.canonical.z) return new OverscaledTileID(targetZ, this.wrap, this.canonical.z, this.canonical.x, this.canonical.y);
-		else return new OverscaledTileID(targetZ, this.wrap, targetZ, this.canonical.x >> zDifference, this.canonical.y >> zDifference);
-	}
-	isOverscaled() {
-		return this.overscaledZ > this.canonical.z;
-	}
-	calculateScaledKey(targetZ, withWrap) {
-		if (targetZ > this.overscaledZ) throw new Error(`targetZ > this.overscaledZ; targetZ = ${targetZ}; overscaledZ = ${this.overscaledZ}`);
-		const zDifference = this.canonical.z - targetZ;
-		if (targetZ > this.canonical.z) return calculateTileKey(this.wrap * +withWrap, targetZ, this.canonical.z, this.canonical.x, this.canonical.y);
-		else return calculateTileKey(this.wrap * +withWrap, targetZ, targetZ, this.canonical.x >> zDifference, this.canonical.y >> zDifference);
-	}
-	isChildOf(parent) {
-		if (parent.wrap !== this.wrap) return false;
-		if (this.overscaledZ - parent.overscaledZ <= 0) return false;
-		if (parent.overscaledZ === 0) return this.overscaledZ > 0;
-		const dz = this.canonical.z - parent.canonical.z;
-		if (dz < 0) return false;
-		return parent.canonical.x === this.canonical.x >> dz && parent.canonical.y === this.canonical.y >> dz;
-	}
-	children(sourceMaxZoom) {
-		if (this.overscaledZ >= sourceMaxZoom) return [new OverscaledTileID(this.overscaledZ + 1, this.wrap, this.canonical.z, this.canonical.x, this.canonical.y)];
-		const z = this.canonical.z + 1;
-		const x = this.canonical.x * 2;
-		const y = this.canonical.y * 2;
-		return [
-			new OverscaledTileID(z, this.wrap, z, x, y),
-			new OverscaledTileID(z, this.wrap, z, x + 1, y),
-			new OverscaledTileID(z, this.wrap, z, x, y + 1),
-			new OverscaledTileID(z, this.wrap, z, x + 1, y + 1)
-		];
-	}
-	isLessThan(rhs) {
-		if (this.wrap < rhs.wrap) return true;
-		if (this.wrap > rhs.wrap) return false;
-		if (this.overscaledZ < rhs.overscaledZ) return true;
-		if (this.overscaledZ > rhs.overscaledZ) return false;
-		if (this.canonical.x < rhs.canonical.x) return true;
-		if (this.canonical.x > rhs.canonical.x) return false;
-		return this.canonical.y < rhs.canonical.y;
-	}
-	wrapped() {
-		return new OverscaledTileID(this.overscaledZ, 0, this.canonical.z, this.canonical.x, this.canonical.y);
-	}
-	unwrapTo(wrap) {
-		return new OverscaledTileID(this.overscaledZ, wrap, this.canonical.z, this.canonical.x, this.canonical.y);
-	}
-	overscaleFactor() {
-		return Math.pow(2, this.overscaledZ - this.canonical.z);
-	}
-	toUnwrapped() {
-		return new UnwrappedTileID(this.wrap, this.canonical);
-	}
-	toString() {
-		return `${this.overscaledZ}/${this.canonical.x}/${this.canonical.y}`;
-	}
-	getTilePoint(coord) {
-		return this.canonical.getTilePoint(new MercatorCoordinate(coord.x - this.wrap, coord.y));
-	}
-	/**
-	* Maps tile-local coordinates that may fall outside the `[0, extent)` range
-	* to the correct neighbor tile and the corresponding in-tile position.
-	*
-	* Coordinates can exceed tile bounds when geometry (e.g. symbol labels along
-	* lines) extends across tile edges. This method resolves such coordinates to
-	* the appropriate adjacent tile, wrapping horizontally across world boundaries
-	* and returning `null` when the target falls beyond the polar tile-grid limits.
-	*
-	* When the coordinates are already in bounds, the original tile ID is returned.
-	*
-	* @param x - x coordinate relative to this tile, may be outside `[0, extent)`
-	* @param y - y coordinate relative to this tile, may be outside `[0, extent)`
-	* @param extent - tile coordinate extent, default {@link EXTENT}
-	* @returns the resolved tile ID and in-tile coordinates, or `null` if the
-	*          target is beyond the tile grid (e.g. past the poles)
-	*/
-	normalizeCoordinates(x, y, extent = EXTENT$1) {
-		if (x >= 0 && x < extent && y >= 0 && y < extent) return {
-			tileID: this,
-			x,
-			y
-		};
-		const tileOffsetX = Math.floor(x / extent);
-		const tileOffsetY = Math.floor(y / extent);
-		const newX = x - tileOffsetX * extent;
-		const newY = y - tileOffsetY * extent;
-		const z = this.canonical.z;
-		const dim = 1 << z;
-		const newCanonicalY = this.canonical.y + tileOffsetY;
-		if (newCanonicalY < 0 || newCanonicalY >= dim) return null;
-		let newCanonicalX = this.canonical.x + tileOffsetX;
-		let newWrap = this.wrap;
-		if (newCanonicalX < 0) {
-			newWrap -= Math.ceil(-newCanonicalX / dim);
-			newCanonicalX = (newCanonicalX % dim + dim) % dim;
-		} else if (newCanonicalX >= dim) {
-			newWrap += Math.floor(newCanonicalX / dim);
-			newCanonicalX = newCanonicalX % dim;
-		}
-		return {
-			tileID: new OverscaledTileID(this.overscaledZ, newWrap, z, newCanonicalX, newCanonicalY),
-			x: newX,
-			y: newY
-		};
-	}
-};
-function calculateTileKey(wrap, overscaledZ, z, x, y) {
-	wrap *= 2;
-	if (wrap < 0) wrap = wrap * -1 - 1;
-	const dim = 1 << z;
-	return (dim * dim * wrap + dim * y + x).toString(36) + z.toString(36) + overscaledZ.toString(36);
-}
-/**
-* Builds the `{bbox}` and `{bbox-epsg-3857}` tokens used in WMS tile URLs: the tile's bounding box in the tile matrix set's
-* CRS units as a `minX,minY,maxX,maxY` string, y up.
-*
-* The EPSG:3857 form of this formula was inlined from the archived \@mapbox/whoots-js (ISC, Copyright (c) 2017 Mapbox).
-*/
-function getTileBBox(x, y, z, tileMatrixSet) {
-	const tilesAtZoom = Math.pow(2, z);
-	const tileExtent = tileMatrixSet.extentAtZoom0 / tilesAtZoom;
-	const [gridMinX, gridMaxY] = tileMatrixSet.origin;
-	const gridMinY = gridMaxY - tileMatrixSet.extentAtZoom0;
-	const rowFromBottom = tilesAtZoom - y - 1;
-	return `${gridMinX + x * tileExtent},${gridMinY + rowFromBottom * tileExtent},${gridMinX + (x + 1) * tileExtent},${gridMinY + (rowFromBottom + 1) * tileExtent}`;
-}
-function getQuadkey(z, x, y) {
-	let quadkey = "";
-	for (let i = z; i > 0; i--) {
-		const mask = 1 << i - 1;
-		quadkey += (x & mask ? 1 : 0) + (y & mask ? 2 : 0);
-	}
-	return quadkey;
-}
-register("CanonicalTileID", CanonicalTileID);
-register("OverscaledTileID", OverscaledTileID, { omit: ["terrainRttPosMatrix32f"] });
-// src/geo/lng_lat_bounds.ts
-/**
-* A `LngLatBounds` object represents a geographical bounding box,
-* defined by its southwest and northeast points in longitude and latitude.
-*
-* If no arguments are provided to the constructor, a `null` bounding box is created.
-*
-* Note that any MapLibre GL method that accepts a `LngLatBounds` object as an argument or option
-* can also accept an `Array` of two {@link LngLatLike} constructs and will perform an implicit conversion.
-* This flexible type is documented as {@link LngLatBoundsLike}.
-*
-* @group Geography and Geometry
-*
-* @example
-* ```ts
-* let sw = new LngLat(-73.9876, 40.7661);
-* let ne = new LngLat(-73.9397, 40.8002);
-* let llb = new LngLatBounds(sw, ne);
-* ```
-* @see [Fit to the bounds of a LineString](https://maplibre.org/maplibre-gl-js/docs/examples/fit-to-the-bounds-of-a-linestring/)
-*/
-var LngLatBounds = class LngLatBounds {
-	/**
-	* @param sw - The southwest corner of the bounding box.
-	* OR array of 4 numbers in the order of  west, south, east, north
-	* OR array of 2 LngLatLike: `[sw, ne]`
-	* @param ne - The northeast corner of the bounding box.
-	* @example
-	* ```ts
-	* let sw = new LngLat(-73.9876, 40.7661);
-	* let ne = new LngLat(-73.9397, 40.8002);
-	* let llb = new LngLatBounds(sw, ne);
-	* ```
-	* OR
-	* ```ts
-	* let llb = new LngLatBounds([-73.9876, 40.7661, -73.9397, 40.8002]);
-	* ```
-	* OR
-	* ```ts
-	* let llb = new LngLatBounds([sw, ne]);
-	* ```
-	*/
-	constructor(sw, ne) {
-		if (!sw) {} else if (ne) this.setSouthWest(sw).setNorthEast(ne);
-		else if (Array.isArray(sw)) {
-			if (sw.length === 4) this.setSouthWest([sw[0], sw[1]]).setNorthEast([sw[2], sw[3]]);
-			else this.setSouthWest(sw[0]).setNorthEast(sw[1]);
-		}
-	}
-	/**
-	* Set the northeast corner of the bounding box
-	*
-	* @param ne - a {@link LngLatLike} object describing the northeast corner of the bounding box.
-	*/
-	setNorthEast(ne) {
-		this._ne = ne instanceof LngLat ? new LngLat(ne.lng, ne.lat) : LngLat.convert(ne);
-		return this;
-	}
-	/**
-	* Set the southwest corner of the bounding box
-	*
-	* @param sw - a {@link LngLatLike} object describing the southwest corner of the bounding box.
-	*/
-	setSouthWest(sw) {
-		this._sw = sw instanceof LngLat ? new LngLat(sw.lng, sw.lat) : LngLat.convert(sw);
-		return this;
-	}
-	/**
-	* Extend the bounds to include a given LngLatLike or LngLatBoundsLike.
-	*
-	* @param obj - object to extend to
-	*/
-	extend(obj) {
-		const sw = this._sw, ne = this._ne;
-		let sw2, ne2;
-		if (obj instanceof LngLat) {
-			sw2 = obj;
-			ne2 = obj;
-		} else if (obj instanceof LngLatBounds) {
-			sw2 = obj._sw;
-			ne2 = obj._ne;
-			if (!sw2 || !ne2) return this;
-		} else {
-			if (Array.isArray(obj)) {
-				if (obj.length === 4 || obj.every(Array.isArray)) {
-					const lngLatBoundsObj = obj;
-					return this.extend(LngLatBounds.convert(lngLatBoundsObj));
-				} else {
-					const lngLatObj = obj;
-					return this.extend(LngLat.convert(lngLatObj));
-				}
-			} else if (obj && ("lng" in obj || "lon" in obj) && "lat" in obj) return this.extend(LngLat.convert(obj));
-			return this;
-		}
-		if (!sw && !ne) {
-			this._sw = new LngLat(sw2.lng, sw2.lat);
-			this._ne = new LngLat(ne2.lng, ne2.lat);
-		} else {
-			sw.lng = Math.min(sw2.lng, sw.lng);
-			sw.lat = Math.min(sw2.lat, sw.lat);
-			ne.lng = Math.max(ne2.lng, ne.lng);
-			ne.lat = Math.max(ne2.lat, ne.lat);
-		}
-		return this;
-	}
-	/**
-	* Returns the geographical coordinate equidistant from the bounding box's corners.
-	*
-	* @returns The bounding box's center.
-	* @example
-	* ```ts
-	* let llb = new LngLatBounds([-73.9876, 40.7661], [-73.9397, 40.8002]);
-	* llb.getCenter(); // = LngLat {lng: -73.96365, lat: 40.78315}
-	* ```
-	*/
-	getCenter() {
-		return new LngLat((this._sw.lng + this._ne.lng) / 2, (this._sw.lat + this._ne.lat) / 2);
-	}
-	/**
-	* Returns the southwest corner of the bounding box.
-	*
-	* @returns The southwest corner of the bounding box.
-	*/
-	getSouthWest() {
-		return this._sw;
-	}
-	/**
-	* Returns the northeast corner of the bounding box.
-	*
-	* @returns The northeast corner of the bounding box.
-	*/
-	getNorthEast() {
-		return this._ne;
-	}
-	/**
-	* Returns the northwest corner of the bounding box.
-	*
-	* @returns The northwest corner of the bounding box.
-	*/
-	getNorthWest() {
-		return new LngLat(this.getWest(), this.getNorth());
-	}
-	/**
-	* Returns the southeast corner of the bounding box.
-	*
-	* @returns The southeast corner of the bounding box.
-	*/
-	getSouthEast() {
-		return new LngLat(this.getEast(), this.getSouth());
-	}
-	/**
-	* Returns the west edge of the bounding box.
-	*
-	* @returns The west edge of the bounding box.
-	*/
-	getWest() {
-		return this._sw.lng;
-	}
-	/**
-	* Returns the south edge of the bounding box.
-	*
-	* @returns The south edge of the bounding box.
-	*/
-	getSouth() {
-		return this._sw.lat;
-	}
-	/**
-	* Returns the east edge of the bounding box.
-	*
-	* @returns The east edge of the bounding box.
-	*/
-	getEast() {
-		return this._ne.lng;
-	}
-	/**
-	* Returns the north edge of the bounding box.
-	*
-	* @returns The north edge of the bounding box.
-	*/
-	getNorth() {
-		return this._ne.lat;
-	}
-	/**
-	* Returns the bounding box represented as an array.
-	*
-	* @returns The bounding box represented as an array, consisting of the
-	* southwest and northeast coordinates of the bounding represented as arrays of numbers.
-	* @example
-	* ```ts
-	* let llb = new LngLatBounds([-73.9876, 40.7661], [-73.9397, 40.8002]);
-	* llb.toArray(); // = [[-73.9876, 40.7661], [-73.9397, 40.8002]]
-	* ```
-	*/
-	toArray() {
-		return [this._sw.toArray(), this._ne.toArray()];
-	}
-	/**
-	* Return the bounding box represented as a string.
-	*
-	* @returns The bounding box represents as a string of the format
-	* `'LngLatBounds(LngLat(lng, lat), LngLat(lng, lat))'`.
-	* @example
-	* ```ts
-	* let llb = new LngLatBounds([-73.9876, 40.7661], [-73.9397, 40.8002]);
-	* llb.toString(); // = "LngLatBounds(LngLat(-73.9876, 40.7661), LngLat(-73.9397, 40.8002))"
-	* ```
-	*/
-	toString() {
-		return `LngLatBounds(${this._sw.toString()}, ${this._ne.toString()})`;
-	}
-	/**
-	* Check if the bounding box is an empty/`null`-type box.
-	*
-	* @returns True if bounds have been defined, otherwise false.
-	*/
-	isEmpty() {
-		return !(this._sw && this._ne);
-	}
-	/**
-	* Check if the point is within the bounding box.
-	*
-	* @param lnglat - geographic point to check against.
-	* @returns `true` if the point is within the bounding box.
-	* @example
-	* ```ts
-	* let llb = new LngLatBounds(
-	*   new LngLat(-73.9876, 40.7661),
-	*   new LngLat(-73.9397, 40.8002)
-	* );
-	*
-	* let ll = new LngLat(-73.9567, 40.7789);
-	*
-	* console.log(llb.contains(ll)); // = true
-	* ```
-	*/
-	contains(lnglat) {
-		const { lng, lat } = LngLat.convert(lnglat);
-		const containsLatitude = this._sw.lat <= lat && lat <= this._ne.lat;
-		let containsLongitude = this._sw.lng <= lng && lng <= this._ne.lng;
-		if (this._sw.lng > this._ne.lng) containsLongitude = this._sw.lng >= lng && lng >= this._ne.lng;
-		return containsLatitude && containsLongitude;
-	}
-	/**
-	* Checks if this bounding box intersects with another bounding box.
-	*
-	* Returns true if the bounding boxes share any area, including cases where
-	* they only touch along an edge or at a corner.
-	*
-	* This method properly handles cases where either or both bounding boxes cross
-	* the antimeridian (date line).
-	*/
-	intersects(other) {
-		other = LngLatBounds.convert(other);
-		if (!(other.getNorth() >= this.getSouth() && other.getSouth() <= this.getNorth())) return false;
-		const thisSpan = Math.abs(this.getEast() - this.getWest());
-		const otherSpan = Math.abs(other.getEast() - other.getWest());
-		if (thisSpan >= 360 || otherSpan >= 360) return true;
-		const thisWest = wrap$1(this.getWest(), -180, 180);
-		const thisEast = wrap$1(this.getEast(), -180, 180);
-		const otherWest = wrap$1(other.getWest(), -180, 180);
-		const otherEast = wrap$1(other.getEast(), -180, 180);
-		const thisWraps = thisWest > thisEast;
-		const otherWraps = otherWest > otherEast;
-		if (thisWraps && otherWraps) return true;
-		if (thisWraps) return otherEast >= thisWest || otherWest <= thisEast;
-		if (otherWraps) return thisEast >= otherWest || thisWest <= otherEast;
-		return otherWest <= thisEast && otherEast >= thisWest;
-	}
-	/**
-	* Converts an array to a `LngLatBounds` object.
-	*
-	* If a `LngLatBounds` object is passed in, the function returns it unchanged.
-	*
-	* Internally, the function calls {@link LngLat.convert} to convert arrays to `LngLat` values.
-	*
-	* @param input - An array of two coordinates to convert, or a `LngLatBounds` object to return.
-	* @returns A new `LngLatBounds` object, if a conversion occurred, or the original `LngLatBounds` object.
-	* @example
-	* ```ts
-	* let arr = [[-73.9876, 40.7661], [-73.9397, 40.8002]];
-	* let llb = LngLatBounds.convert(arr); // = LngLatBounds {_sw: LngLat {lng: -73.9876, lat: 40.7661}, _ne: LngLat {lng: -73.9397, lat: 40.8002}}
-	* ```
-	*/
-	static convert(input) {
-		if (input instanceof LngLatBounds) return input;
-		if (!input) return input;
-		return new LngLatBounds(input);
-	}
-	/**
-	* Returns a `LngLatBounds` from the coordinates extended by a given `radius`. The returned `LngLatBounds` completely contains the `radius`.
-	*
-	* @param center - center coordinates of the new bounds.
-	* @param radius - Distance in meters from the coordinates to extend the bounds.
-	* @returns A new `LngLatBounds` object representing the coordinates extended by the `radius`.
-	* @example
-	* ```ts
-	* let center = new LngLat(-73.9749, 40.7736);
-	* LngLatBounds.fromLngLat(100).toArray(); // = [[-73.97501862141328, 40.77351016847229], [-73.97478137858673, 40.77368983152771]]
-	* ```
-	*/
-	static fromLngLat(center, radius = 0) {
-		const latAccuracy = 360 * radius / 40075017, lngAccuracy = latAccuracy / Math.cos(Math.PI / 180 * center.lat);
-		return new LngLatBounds(new LngLat(center.lng - lngAccuracy, center.lat - latAccuracy), new LngLat(center.lng + lngAccuracy, center.lat + latAccuracy));
-	}
-	/**
-	* Adjusts the given bounds to handle the case where the bounds cross the 180th meridian (antimeridian).
-	*
-	* @returns The adjusted LngLatBounds
-	* @example
-	* ```ts
-	* let bounds = new LngLatBounds([175.813127, -20.157768], [-178. 340903, -15.449124]);
-	* let adjustedBounds = bounds.adjustAntiMeridian();
-	* // adjustedBounds will be: [[175.813127, -20.157768], [181.659097, -15.449124]]
-	* ```
-	*/
-	adjustAntiMeridian() {
-		const sw = new LngLat(this._sw.lng, this._sw.lat);
-		const ne = new LngLat(this._ne.lng, this._ne.lat);
-		if (sw.lng > ne.lng) return new LngLatBounds(sw, new LngLat(ne.lng + 360, ne.lat));
-		return new LngLatBounds(sw, ne);
-	}
-};
-// src/geo/projection/mercator_utils.ts
-const maxMercatorHorizonAngle = 89.25;
-/**
-* Returns mercator coordinates in range 0..1 for given coordinates inside a specified tile.
-* @param inTileX - X coordinate in tile units - range [0..EXTENT].
-* @param inTileY - Y coordinate in tile units - range [0..EXTENT].
-* @param canonicalTileID - Tile canonical ID - mercator X, Y and zoom.
-* @returns Mercator coordinates of the specified point in range [0..1].
-*/
-function tileCoordinatesToMercatorCoordinates(inTileX, inTileY, canonicalTileID) {
-	const scale = 1 / (1 << canonicalTileID.z);
-	return new MercatorCoordinate(inTileX / EXTENT$1 * scale + canonicalTileID.x * scale, inTileY / EXTENT$1 * scale + canonicalTileID.y * scale);
-}
-/**
-* A tile's `[x, y, scaleX, scaleY]` in the world's 0..1 coordinates, where `x` and `y` are its top-left corner and
-* both scales are the size of one tile unit, `1 / EXTENT` of the tile. Without a tile it is `[0, 0, 1, 1]`.
-*/
-function getMercatorTileCoordinates(overscaledTileID) {
-	if (!overscaledTileID) return [
-		0,
-		0,
-		1,
-		1
-	];
-	const scale = overscaledTileID.canonical.z >= 0 ? 1 << overscaledTileID.canonical.z : Math.pow(2, overscaledTileID.canonical.z);
-	return [
-		overscaledTileID.canonical.x / scale,
-		overscaledTileID.canonical.y / scale,
-		1 / scale / EXTENT$1,
-		1 / scale / EXTENT$1
-	];
-}
-/**
-* Returns LngLat for given in-tile coordinates and tile ID.
-* @param inTileX - X coordinate in tile units - range [0..EXTENT].
-* @param inTileY - Y coordinate in tile units - range [0..EXTENT].
-* @param canonicalTileID - Tile canonical ID - mercator X, Y and zoom.
-*/
-function tileCoordinatesToLocation(inTileX, inTileY, canonicalTileID) {
-	return tileCoordinatesToMercatorCoordinates(inTileX, inTileY, canonicalTileID).toLngLat();
-}
-/**
-* Calculate pixel height of the visible horizon in relation to map-center (e.g. height/2),
-* multiplied by a static factor to simulate the earth-radius.
-* The calculated value is the horizontal line from the camera-height to sea-level.
-* @returns Horizon above center in pixels.
-*/
-function getMercatorHorizon(camera) {
-	return camera.cameraToCenterDistance * Math.min(Math.tan(degreesToRadians(90 - camera.pitch)) * .85, Math.tan(degreesToRadians(maxMercatorHorizonAngle - camera.pitch)));
-}
-function calculateTileMatrix(unwrappedTileID, worldSize) {
-	const canonical = unwrappedTileID.canonical;
-	const scale = worldSize / zoomScale(canonical.z);
-	const unwrappedX = canonical.x + Math.pow(2, canonical.z) * unwrappedTileID.wrap;
-	const worldMatrix = /* @__PURE__ */ new Float64Array(16);
-	identity$2(worldMatrix);
-	translate$2(worldMatrix, worldMatrix, [
-		unwrappedX * scale,
-		canonical.y * scale,
-		0
-	]);
-	scale$5(worldMatrix, worldMatrix, [
-		scale / EXTENT$1,
-		scale / EXTENT$1,
-		1
-	]);
-	return worldMatrix;
-}
-/**
-* Returns the camera position for a center already mapped to world coordinates.
-* Callers resolve the center through the projection's `WorldCoordinateHelper`; keeping the helper
-* out of this function lets the engine inline it on the per-frame camera path.
-* @param centerMercator - the center in world coordinates, with its elevation in `z`
-* @param dMercator - camera to center distance in world units
-*/
-function cameraMercatorCoordinateFromCenterAndRotation(centerMercator, pitch, bearing, dMercator) {
-	const { x, y, z } = cameraDirectionFromPitchBearing(pitch, bearing);
-	const dxMercator = dMercator * -x;
-	const dyMercator = dMercator * -y;
-	const dzMercator = dMercator * z;
-	return new MercatorCoordinate(centerMercator.x + dxMercator, centerMercator.y + dyMercator, centerMercator.z + dzMercator);
-}
-function cameraDirectionFromPitchBearing(pitch, bearing) {
-	const pitchRadians = degreesToRadians(pitch);
-	const bearingRadians = degreesToRadians(bearing);
-	const z = Math.cos(-pitchRadians);
-	const h = Math.sin(pitchRadians);
-	return {
-		x: h * Math.sin(bearingRadians),
-		y: -h * Math.cos(bearingRadians),
-		z
-	};
-}
-/**
-* Transforms the x and y of a point by a matrix, faster than `vec4.transformMat4` where neither the z output nor a w
-* input other than 1 is needed, as in line label layout. Writes x, y and w; leaves z as it was.
-*/
-function xyTransformMat4(out, a, m) {
-	const x = a[0], y = a[1];
-	out[0] = m[0] * x + m[4] * y + m[12];
-	out[1] = m[1] * x + m[5] * y + m[13];
-	out[3] = m[3] * x + m[7] * y + m[15];
-	return out;
-}
-/**
-* @internal
-* The camera as the projection it is drawn with projects it: as it is, or for the globe as the vertical perspective
-* projects it while the globe renders and as mercator does once it has turned into mercator.
-*/
-function renderedProjectedCamera(projectedCamera) {
-	if (projectedCamera.projection !== "globe") return projectedCamera;
-	return projectedCamera.globeness > 0 ? projectedCamera.verticalPerspective : projectedCamera.mercator;
-}
-/**
-* @internal
-* Whether the camera draws the globe rather than mercator, which a globe does until it has turned into mercator at
-* high zoom levels.
-*/
-function isGlobeRendering(projectedCamera) {
-	return renderedProjectedCamera(projectedCamera).projection === "vertical-perspective";
-}
-/**
-* @internal
-* The point on the screen right under the camera: the center point moved down by the pitch and turned by the roll.
-*/
-function getCameraPoint(projectedCamera) {
-	const offset = Math.tan(projectedCamera.pitchInRadians) * (projectedCamera.cameraToCenterDistance || 1);
-	return projectedCamera.centerPoint.add(new Point(offset * Math.sin(projectedCamera.rollInRadians), offset * Math.cos(projectedCamera.rollInRadians)));
-}
-/**
-* @internal
-* The geometry a query for features that may extrude up into the query area covers on a plane: for a point query the
-* line from the point to the camera point, see {@link getCameraPoint}, and for other geometries their envelope with the
-* camera point. Every position on the screen where the base of a visible extrusion could be is inside it.
-*/
-function cameraPointQueryGeometry(projectedCamera, queryGeometry) {
-	const cameraPoint = getCameraPoint(projectedCamera);
-	if (queryGeometry.length === 1) return [queryGeometry[0], cameraPoint];
-	const { minX, minY, maxX, maxY } = Bounds.fromPoints(queryGeometry).extend(cameraPoint);
-	return [
-		new Point(minX, minY),
-		new Point(maxX, minY),
-		new Point(maxX, maxY),
-		new Point(minX, maxY),
-		new Point(minX, minY)
-	];
-}
-/**
-* @internal
-* Divides a clip point, a position already transformed by `clipSpaceToPixelsMatrix`, by its `w` to get its screen
-* point in pixels. A position behind the camera (`w <= 0`) gets a point outside the viewport, on the side it left
-* the screen through.
-*/
-function clipPointToScreenPoint(projectedCamera, p) {
-	const w = p[3];
-	if (w > 0) return new Point(p[0] / w, p[1] / w);
-	return offScreenPointBehindCamera(projectedCamera, p[0], p[1], w);
-}
-/**
-* Returns a screen point outside the viewport for a coordinate that is behind the camera.
-* The point lies on the boundary of the viewport enlarged by one viewport size on each side,
-* on whichever edge the ray from the screen center in the coordinate's direction reaches first.
-* A coordinate exactly behind the camera has no direction to leave through, so it is placed straight down.
-* @param x - the x component of the position in pixels, before the division by w
-* @param y - the y component of the position in pixels, before the division by w
-* @param w - the w component of the clip space position, zero or negative
-* @returns screen point outside the viewport
-*/
-function offScreenPointBehindCamera(projectedCamera, x, y, w) {
-	const cx = projectedCamera.width / 2;
-	const cy = projectedCamera.height / 2;
-	const dx = x - cx * w;
-	let dy = y - cy * w;
-	if (dx === 0 && dy === 0) dy = 1;
-	const halfExtentX = cx + projectedCamera.width;
-	const halfExtentY = cy + projectedCamera.height;
-	const scale = Math.min(dx !== 0 ? halfExtentX / Math.abs(dx) : 1e400, dy !== 0 ? halfExtentY / Math.abs(dy) : 1e400);
-	return new Point(cx + dx * scale, cy + dy * scale);
-}
-// src/util/primitives/frustum.ts
-/**
-* The frustum an inverse projection matrix unprojects clip space into.
-* @param horizonPlane - a plane to bring the far plane in to, so that the frustum ends at the horizon
-* @param flippedNearFar - whether the projection puts the far plane at clip z -1
-*/
-function createFrustum(invProj, worldSize = 1, zoom = 0, horizonPlane, flippedNearFar) {
-	const clipSpaceCorners = [
-		[
-			-1,
-			1,
-			-1,
-			1
-		],
-		[
-			1,
-			1,
-			-1,
-			1
-		],
-		[
-			1,
-			-1,
-			-1,
-			1
-		],
-		[
-			-1,
-			-1,
-			-1,
-			1
-		],
-		[
-			-1,
-			1,
-			1,
-			1
-		],
-		[
-			1,
-			1,
-			1,
-			1
-		],
-		[
-			1,
-			-1,
-			1,
-			1
-		],
-		[
-			-1,
-			-1,
-			1,
-			1
-		]
-	];
-	const frustumPlanePointIndices = flippedNearFar ? [
-		[
-			6,
-			5,
-			4
-		],
-		[
-			0,
-			1,
-			2
-		],
-		[
-			0,
-			3,
-			7
-		],
-		[
-			2,
-			1,
-			5
-		],
-		[
-			3,
-			2,
-			6
-		],
-		[
-			0,
-			4,
-			5
-		]
-	] : [
-		[
-			0,
-			1,
-			2
-		],
-		[
-			6,
-			5,
-			4
-		],
-		[
-			0,
-			3,
-			7
-		],
-		[
-			2,
-			1,
-			5
-		],
-		[
-			3,
-			2,
-			6
-		],
-		[
-			0,
-			4,
-			5
-		]
-	];
-	const scale = Math.pow(2, zoom);
-	const frustumCoords = clipSpaceCorners.map((v) => unprojectClipSpacePoint(v, invProj, worldSize, scale));
-	if (horizonPlane) adjustFarPlaneByHorizonPlane(frustumCoords, frustumPlanePointIndices[0], horizonPlane, flippedNearFar);
-	const frustumPlanes = frustumPlanePointIndices.map((p) => {
-		const n = normalize$4([], cross$2([], sub$2([], frustumCoords[p[0]], frustumCoords[p[1]]), sub$2([], frustumCoords[p[2]], frustumCoords[p[1]])));
-		const d = -dot$5(n, frustumCoords[p[1]]);
-		return n.concat(d);
-	});
-	const min = [
-		Number.POSITIVE_INFINITY,
-		Number.POSITIVE_INFINITY,
-		Number.POSITIVE_INFINITY
-	];
-	const max = [
-		Number.NEGATIVE_INFINITY,
-		Number.NEGATIVE_INFINITY,
-		Number.NEGATIVE_INFINITY
-	];
-	for (const p of frustumCoords) for (let i = 0; i < 3; i++) {
-		min[i] = Math.min(min[i], p[i]);
-		max[i] = Math.max(max[i], p[i]);
-	}
-	return {
-		points: frustumCoords,
-		planes: frustumPlanes,
-		aabb: {
-			min,
-			max
-		}
-	};
-}
-function unprojectClipSpacePoint(point, invProj, worldSize, scale) {
-	const v = transformMat4$1([], point, invProj);
-	const s = 1 / v[3] / worldSize * scale;
-	return mul$3(v, v, [
-		s,
-		s,
-		1 / v[3],
-		s
-	]);
-}
-/**
-* Modifies points in the supplied `frustumCoords` array so that the frustum's far plane only lies as far as the horizon,
-* which improves frustum culling effectiveness.
-* @param frustumCoords - Points of the frustum.
-* @param nearPlanePointsIndices - Which indices in the `frustumCoords` form the near plane.
-* @param horizonPlane - The horizon plane.
-*/
-function adjustFarPlaneByHorizonPlane(frustumCoords, nearPlanePointsIndices, horizonPlane, flippedNearFar) {
-	const nearPlanePointsOffset = flippedNearFar ? 4 : 0;
-	const farPlanePointsOffset = flippedNearFar ? 0 : 4;
-	let maxDist = 0;
-	const cornerRayLengths = [];
-	const cornerRayNormalizedDirections = [];
-	for (let i = 0; i < 4; i++) {
-		const dir = sub$2([], frustumCoords[i + farPlanePointsOffset], frustumCoords[i + nearPlanePointsOffset]);
-		const len = length$4(dir);
-		scale$4(dir, dir, 1 / len);
-		cornerRayLengths.push(len);
-		cornerRayNormalizedDirections.push(dir);
-	}
-	for (let i = 0; i < 4; i++) {
-		const dist = rayPlaneIntersection(frustumCoords[i + nearPlanePointsOffset], cornerRayNormalizedDirections[i], horizonPlane);
-		if (dist !== null && dist >= 0) maxDist = Math.max(maxDist, dist);
-		else maxDist = Math.max(maxDist, cornerRayLengths[i]);
-	}
-	const nearPlaneNormalized = getNormalizedNearPlane(frustumCoords, nearPlanePointsIndices);
-	const idealFarPlaneDistanceFromNearPlane = getIdealNearFarPlaneDistance(horizonPlane, nearPlaneNormalized);
-	if (idealFarPlaneDistanceFromNearPlane !== null) {
-		const idealCornerRayLength = idealFarPlaneDistanceFromNearPlane / dot$5(cornerRayNormalizedDirections[0], nearPlaneNormalized);
-		maxDist = Math.min(maxDist, idealCornerRayLength);
-	}
-	for (let i = 0; i < 4; i++) {
-		const targetLength = Math.min(maxDist, cornerRayLengths[i]);
-		frustumCoords[i + farPlanePointsOffset] = [
-			frustumCoords[i + nearPlanePointsOffset][0] + cornerRayNormalizedDirections[i][0] * targetLength,
-			frustumCoords[i + nearPlanePointsOffset][1] + cornerRayNormalizedDirections[i][1] * targetLength,
-			frustumCoords[i + nearPlanePointsOffset][2] + cornerRayNormalizedDirections[i][2] * targetLength,
-			1
-		];
-	}
-}
-/**
-* Returns the near plane equation with unit length direction.
-* @param frustumCoords - Points of the frustum.
-* @param nearPlanePointsIndices - Which indices in the `frustumCoords` form the near plane.
-*/
-function getNormalizedNearPlane(frustumCoords, nearPlanePointsIndices) {
-	const nearPlaneA = sub$2([], frustumCoords[nearPlanePointsIndices[0]], frustumCoords[nearPlanePointsIndices[1]]);
-	const nearPlaneB = sub$2([], frustumCoords[nearPlanePointsIndices[2]], frustumCoords[nearPlanePointsIndices[1]]);
-	const nearPlaneNormalized = [
-		0,
-		0,
-		0,
-		0
-	];
-	normalize$4(nearPlaneNormalized, cross$2([], nearPlaneA, nearPlaneB));
-	nearPlaneNormalized[3] = -dot$5(nearPlaneNormalized, frustumCoords[nearPlanePointsIndices[0]]);
-	return nearPlaneNormalized;
-}
-/**
-* Returns the ideal distance between the frustum's near and far plane so that the far plane only lies as far as the horizon.
-*/
-function getIdealNearFarPlaneDistance(horizonPlane, nearPlaneNormalized) {
-	const normalizedHorizonPlane = scale$3([], horizonPlane, 1 / len$4(horizonPlane));
-	const projectedViewDirection = sub$2([], nearPlaneNormalized, scale$4([], normalizedHorizonPlane, dot$5(nearPlaneNormalized, normalizedHorizonPlane)));
-	const projectedViewLength = len$4(projectedViewDirection);
-	if (projectedViewLength > 0) {
-		const horizonCircleRadius = Math.sqrt(1 - normalizedHorizonPlane[3] * normalizedHorizonPlane[3]);
-		return pointPlaneSignedDistance(nearPlaneNormalized, add$4([], scale$4([], normalizedHorizonPlane, -normalizedHorizonPlane[3]), scale$4([], projectedViewDirection, horizonCircleRadius / projectedViewLength)));
-	} else return null;
-}
-// src/render/terrain_coverage.ts
-const MAX_BISECTIONS = 40;
-const HIT_EPSILON_M = 1e-6;
-/** Tile coordinates run from 0 up to but not including `EXTENT`; a point on the far edge is clamped back into the tile. */
-const MAX_TILE_COORD = EXTENT$1 * (1 - 1e-12);
-const NOT_COVERED = {
-	covered: false,
-	demLoaded: false,
-	elevation: 0
-};
-/**
-* Elevation of the rendered terrain surface at a world position, and whether it is covered at all.
-* A covered tile whose DEM has not loaded yet is flat at zero, which is what the terrain mesh renders.
-* @param wraps - whether x wraps into world copies (mercator); a planar CRS has no terrain outside its world square
-*/
-function sampleAt(index, exaggeration, worldX, worldY, wraps) {
-	if (worldY < 0 || worldY >= 1) return NOT_COVERED;
-	if (!wraps && (worldX < 0 || worldX >= 1)) return NOT_COVERED;
-	const wrap = wraps ? Math.floor(worldX) : 0;
-	const wrappedX = worldX - wrap;
-	for (const z of index.zooms) {
-		const scale = 1 << z;
-		const scaledX = wrappedX * scale;
-		const scaledY = worldY * scale;
-		const tileX = Math.floor(scaledX);
-		const tileY = Math.floor(scaledY);
-		const key = `${wrap}/${z}/${tileX}/${tileY}`;
-		if (!index.samplerPerTile.has(key)) continue;
-		const sampler = index.samplerPerTile.get(key);
-		if (!sampler) return {
-			covered: true,
-			demLoaded: false,
-			elevation: 0
-		};
-		return {
-			covered: true,
-			demLoaded: true,
-			elevation: sampler(Math.min((scaledX - tileX) * EXTENT$1, MAX_TILE_COORD), Math.min((scaledY - tileY) * EXTENT$1, MAX_TILE_COORD), EXTENT$1) * exaggeration
-		};
-	}
-	return NOT_COVERED;
-}
-/**
-* Whether a height in meters is at or below the sampled terrain surface.
-* The epsilon absorbs rounding when a bracket endpoint lands exactly on the surface.
-*/
-function isBelowTerrainSample(sample, height) {
-	return sample.covered && height <= sample.elevation + HIT_EPSILON_M;
-}
-/**
-* Narrows the bracket `[lo, hi]` around the surface crossing until it is shorter than `tolerance` in ray parameter units.
-*/
-function bisect(ray, isBelowTerrain, lo, hi, tolerance) {
-	for (let j = 0; j < MAX_BISECTIONS && hi - lo > tolerance; j++) {
-		const mid = (lo + hi) / 2;
-		if (isBelowTerrain(ray, mid)) hi = mid;
-		else lo = mid;
-	}
-	return {
-		lo,
-		hi
-	};
-}
-// src/camera/mercator_camera_math.ts
-/**
-* The tile matrices computed for each projected camera, kept for as long as it is. Nothing writes into a projected
-* camera, and every change of the camera projects a new one, so they never go stale.
-*/
-const matrixCaches = /* @__PURE__ */ new WeakMap();
-/** @internal The tile matrices computed for a projected camera, see {@link matrixCaches}. */
-function getMatrixCache(projectedCamera) {
-	let cache = matrixCaches.get(projectedCamera);
-	if (!cache) {
-		cache = {
-			posMatrices: /* @__PURE__ */ new Map(),
-			alignedPosMatrices: /* @__PURE__ */ new Map(),
-			fogMatrices: /* @__PURE__ */ new Map()
-		};
-		matrixCaches.set(projectedCamera, cache);
-	}
-	return cache;
-}
-const TARGET_WORLD_STEP_PX = 4;
-const MAX_SAMPLES = 512;
-const MERCATOR_BISECT_EPSILON_WORLD_PX = .001;
-/**
-* The clip-space depth of the near clipping plane, where the ray segment through a screen pixel starts for a terrain
-* pick so that it holds all the view shows; see {@link getRaySegmentFromPixel}.
-*/
-const NEAR_PLANE_CLIP_Z = -1;
-/** The {@link getMercatorHorizon} of the camera. */
-function getHorizon(projectedCamera) {
-	return getMercatorHorizon(projectedCamera);
-}
-/**
-* Maps a world position back to lng/lat through the projection, or `undefined` when the point missed
-* the world (a screen point above the horizon or off the terrain).
-*/
-function worldToLngLat(worldCoordinateHelper, coord) {
-	return coord ? worldCoordinateHelper.lngLatFromWorld(coord.x, coord.y) : void 0;
-}
-/** The first point where the segment from `near` to `far` enters the terrain from above, or null. */
-function raycastTerrain(projectedCamera, worldCoordinateHelper, near, far, terrain) {
-	const index = terrain.getCoverageIndex();
-	if (!index) return null;
-	const worldSize = projectedCamera.worldSize;
-	const dx = far[0] - near[0];
-	const dy = far[1] - near[1];
-	const dz = far[2] - near[2];
-	const ray = {
-		index,
-		exaggeration: terrain.exaggeration,
-		near,
-		dx,
-		dy,
-		dz,
-		worldSize,
-		wraps: worldCoordinateHelper.wraps
-	};
-	let tStart = 0;
-	let tEnd = 1;
-	if (dz === 0) {
-		if (near[2] > index.maxElevation || near[2] < index.minElevation) return null;
-	} else {
-		const tHigh = (index.maxElevation - near[2]) / dz;
-		const tLow = (index.minElevation - near[2]) / dz;
-		tStart = Math.max(tStart, Math.min(tHigh, tLow));
-		tEnd = Math.min(tEnd, Math.max(tHigh, tLow));
-		if (tStart > tEnd) return null;
-	}
-	const horizontalLength = Math.hypot(dx, dy);
-	const samples = clamp$2(Math.ceil(horizontalLength * (tEnd - tStart) / TARGET_WORLD_STEP_PX), 1, MAX_SAMPLES);
-	let previousT = 0;
-	let aboveTerrain = !mercatorIsBelowTerrain(ray, 0);
-	for (let i = 0; i <= samples; i++) {
-		const t = tStart + (tEnd - tStart) * i / samples;
-		if (!aboveTerrain) aboveTerrain = !mercatorIsBelowTerrain(ray, t);
-		else if (mercatorIsBelowTerrain(ray, t)) {
-			const { lo, hi } = bisect(ray, mercatorIsBelowTerrain, previousT, t, MERCATOR_BISECT_EPSILON_WORLD_PX / horizontalLength);
-			const sampleLo = mercatorSampleAt(ray, lo);
-			const sampleHi = mercatorSampleAt(ray, hi);
-			const fLo = near[2] + lo * dz - sampleLo.elevation;
-			const fHi = near[2] + hi * dz - sampleHi.elevation;
-			const hit = sampleLo.covered && fLo > fHi ? clamp$2(lo + fLo * (hi - lo) / (fLo - fHi), lo, hi) : hi;
-			return new MercatorCoordinate((near[0] + hit * dx) / worldSize, (near[1] + hit * dy) / worldSize, mercatorSampleAt(ray, hit).elevation);
-		}
-		previousT = t;
-	}
-	return null;
-}
-/**
-* Returns the segment of the ray through the given screen pixel from its point at depth `clipZ` in clip space to the
-* far clipping plane. The default of 0 lies at about twice the near clipping plane's distance from the camera, which
-* is all a plane intersection needs; `NEAR_PLANE_CLIP_Z` starts the segment at the near clipping plane, so it holds
-* all the view shows, as terrain picks need.
-*/
-function getRaySegmentFromPixel(projectedCamera, p, clipZ = 0) {
-	const coord0 = [
-		p.x,
-		p.y,
-		clipZ,
-		1
-	];
-	const coord1 = [
-		p.x,
-		p.y,
-		1,
-		1
-	];
-	transformMat4$1(coord0, coord0, projectedCamera.pixelMatrixInverse);
-	transformMat4$1(coord1, coord1, projectedCamera.pixelMatrixInverse);
-	const w0 = coord0[3];
-	const w1 = coord1[3];
-	const elevation = projectedCamera.elevation;
-	return {
-		near: [
-			coord0[0] / w0,
-			coord0[1] / w0,
-			coord0[2] / w0 + elevation
-		],
-		far: [
-			coord1[0] / w1,
-			coord1[1] / w1,
-			coord1[2] / w1 + elevation
-		]
-	};
-}
-/**
-* Intersects the ray through a screen point with the horizontal plane at `z`,
-* given in meters relative to the plane at the center's elevation (not mercator units).
-*/
-function screenPointToMercatorCoordinateAtZ(projectedCamera, p, z) {
-	const targetZ = z ? z : 0;
-	const { near, far } = getRaySegmentFromPixel(projectedCamera, p);
-	const t = near[2] === far[2] ? 0 : (targetZ + projectedCamera.elevation - near[2]) / (far[2] - near[2]);
-	return new MercatorCoordinate(interpolateFactory.number(near[0], far[0], t) / projectedCamera.worldSize, interpolateFactory.number(near[1], far[1], t) / projectedCamera.worldSize, targetZ);
-}
-/**
-* Given a coordinate, return the screen point that corresponds to it
-* @param coord - the coordinates
-* @param elevation - the elevation
-* @param pixelMatrix - the pixel matrix
-* @returns screen point. Point will be outside the viewport if the coordinate is behind the camera.
-*/
-function coordinatePoint(projectedCamera, coord, elevation = 0, pixelMatrix = projectedCamera.pixelMatrix) {
-	return clipPointToScreenPoint(projectedCamera, coordinateClipPoint(projectedCamera, coord, elevation, pixelMatrix));
-}
-/**
-* The coordinate in the clip space of `pixelMatrix`: pixel x and y and NDC depth, each times `w`, which is positive
-* in front of the camera.
-*/
-function coordinateClipPoint(projectedCamera, coord, elevation, pixelMatrix) {
-	const p = [
-		coord.x * projectedCamera.worldSize,
-		coord.y * projectedCamera.worldSize,
-		elevation,
-		1
-	];
-	return transformMat4$1(p, p, pixelMatrix);
-}
-function calculatePosMatrix(projectedCamera, tileID, aligned = false, useFloat32 = false) {
-	const posMatrixKey = tileID.key ?? calculateTileKey(tileID.wrap, tileID.canonical.z, tileID.canonical.z, tileID.canonical.x, tileID.canonical.y);
-	const cache = aligned ? getMatrixCache(projectedCamera).alignedPosMatrices : getMatrixCache(projectedCamera).posMatrices;
-	if (cache.has(posMatrixKey)) {
-		const matrices = cache.get(posMatrixKey);
-		return useFloat32 ? matrices.f32 : matrices.f64;
-	}
-	const tileMatrix = calculateTileMatrix(tileID, projectedCamera.worldSize);
-	multiply$6(tileMatrix, aligned ? projectedCamera.alignedModelViewProjectionMatrix : projectedCamera.modelViewProjectionMatrix, tileMatrix);
-	const matrices = {
-		f64: tileMatrix,
-		f32: new Float32Array(tileMatrix)
-	};
-	cache.set(posMatrixKey, matrices);
-	return useFloat32 ? matrices.f32 : matrices.f64;
-}
-function mercatorSampleAt(ray, t) {
-	return sampleAt(ray.index, ray.exaggeration, (ray.near[0] + t * ray.dx) / ray.worldSize, (ray.near[1] + t * ray.dy) / ray.worldSize, ray.wraps);
-}
-function mercatorIsBelowTerrain(ray, t) {
-	return isBelowTerrainSample(mercatorSampleAt(ray, t), ray.near[2] + t * ray.dz);
-}
-/**
-* Where the point of `segment` closest to the given world pixel position and elevation lies along it,
-* as the fraction from `near` (0) to `far` (1).
-*/
-function raySegmentParameter({ near, far }, worldX, worldY, elevation) {
-	const dx = far[0] - near[0];
-	const dy = far[1] - near[1];
-	const dz = far[2] - near[2];
-	return ((worldX - near[0]) * dx + (worldY - near[1]) * dy + (elevation - near[2]) * dz) / (dx * dx + dy * dy + dz * dz);
-}
-/** @internal The {@link CameraMath} of the mercator projection, which draws the world flat. */
-var MercatorCameraMath = class {
-	/** The copies of the world a tile is drawn in, which a world that wraps repeats across the screen. */
-	getVisibleUnwrappedCoordinates(projectedCamera, worldCoordinateHelper, tileID) {
-		const result = [new UnwrappedTileID(0, tileID)];
-		if (projectedCamera.renderWorldCopies && worldCoordinateHelper.wraps) {
-			const utl = screenPointToMercatorCoordinateAtZ(projectedCamera, new Point(0, 0));
-			const utr = screenPointToMercatorCoordinateAtZ(projectedCamera, new Point(projectedCamera.width, 0));
-			const ubl = screenPointToMercatorCoordinateAtZ(projectedCamera, new Point(projectedCamera.width, projectedCamera.height));
-			const ubr = screenPointToMercatorCoordinateAtZ(projectedCamera, new Point(0, projectedCamera.height));
-			const w0 = Math.floor(Math.min(utl.x, utr.x, ubl.x, ubr.x));
-			const w1 = Math.floor(Math.max(utl.x, utr.x, ubl.x, ubr.x));
-			const extraWorldCopy = 1;
-			for (let w = w0 - extraWorldCopy; w <= w1 + extraWorldCopy; w++) {
-				if (w === 0) continue;
-				result.push(new UnwrappedTileID(w, tileID));
-			}
-		}
-		return result;
-	}
-	getCameraFrustum(projectedCamera) {
-		return createFrustum(projectedCamera.inverseModelViewProjectionMatrix, projectedCamera.worldSize);
-	}
-	locationToScreenPoint(projectedCamera, worldCoordinateHelper, lnglat, terrain) {
-		const coord = worldCoordinateHelper.worldFromLngLat(lnglat.lng, lnglat.lat);
-		return terrain ? coordinatePoint(projectedCamera, coord, terrain.getElevationForLngLat(lnglat, projectedCamera.tileZoom), projectedCamera.pixelMatrix3D) : coordinatePoint(projectedCamera, coord);
-	}
-	screenPointToLocation(projectedCamera, worldCoordinateHelper, p, terrain) {
-		return worldToLngLat(worldCoordinateHelper, this.screenPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain));
-	}
-	screenPointToLocationAtElevation(projectedCamera, worldCoordinateHelper, p, elevation) {
-		return worldToLngLat(worldCoordinateHelper, screenPointToMercatorCoordinateAtZ(projectedCamera, p, elevation - projectedCamera.elevation));
-	}
-	screenPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain) {
-		if (terrain) {
-			const coordinate = this.screenTerrainPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain);
-			if (coordinate != null) return coordinate;
-		}
-		return screenPointToMercatorCoordinateAtZ(projectedCamera, p);
-	}
-	/** See {@link CameraMath.screenTerrainPointToMercatorCoordinate}. */
-	screenTerrainPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain) {
-		const { near, far } = getRaySegmentFromPixel(projectedCamera, p, NEAR_PLANE_CLIP_Z);
-		return raycastTerrain(projectedCamera, worldCoordinateHelper, near, far, terrain);
-	}
-	getBounds(projectedCamera, worldCoordinateHelper) {
-		const top = Math.max(0, projectedCamera.height / 2 - getHorizon(projectedCamera));
-		return new LngLatBounds().extend(this.screenPointToLocation(projectedCamera, worldCoordinateHelper, new Point(0, top))).extend(this.screenPointToLocation(projectedCamera, worldCoordinateHelper, new Point(projectedCamera.width, top))).extend(this.screenPointToLocation(projectedCamera, worldCoordinateHelper, new Point(projectedCamera.width, projectedCamera.height))).extend(this.screenPointToLocation(projectedCamera, worldCoordinateHelper, new Point(0, projectedCamera.height)));
-	}
-	isPointOnMapSurface(projectedCamera, worldCoordinateHelper, p, terrain) {
-		if (terrain) return this.screenTerrainPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain) != null;
-		const belowHorizon = p.y > projectedCamera.centerPoint.y - getHorizon(projectedCamera);
-		if (!belowHorizon || worldCoordinateHelper.wraps) return belowHorizon;
-		const coordinate = screenPointToMercatorCoordinateAtZ(projectedCamera, p);
-		return worldCoordinateHelper.hasLngLat(coordinate.x, coordinate.y);
-	}
-	calculateFogMatrix(projectedCamera, unwrappedTileID) {
-		const posMatrixKey = unwrappedTileID.key;
-		const cache = getMatrixCache(projectedCamera).fogMatrices;
-		if (cache.has(posMatrixKey)) return cache.get(posMatrixKey);
-		const fogMatrix = calculateTileMatrix(unwrappedTileID, projectedCamera.worldSize);
-		multiply$6(fogMatrix, projectedCamera.fogMatrix, fogMatrix);
-		cache.set(posMatrixKey, new Float32Array(fogMatrix));
-		return cache.get(posMatrixKey);
-	}
-	maxPitchScaleFactor(projectedCamera) {
-		if (!projectedCamera.pixelMatrixInverse) return 1;
-		const coord = screenPointToMercatorCoordinateAtZ(projectedCamera, new Point(0, 0));
-		const p = [
-			coord.x * projectedCamera.worldSize,
-			coord.y * projectedCamera.worldSize,
-			0,
-			1
-		];
-		return transformMat4$1(p, p, projectedCamera.pixelMatrix)[3] / projectedCamera.cameraToCenterDistance;
-	}
-	getCameraAltitude(projectedCamera) {
-		return Math.cos(projectedCamera.pitchInRadians) * projectedCamera.cameraToCenterDistance / projectedCamera.pixelsPerMeter + projectedCamera.elevation;
-	}
-	getCameraLngLat(projectedCamera, worldCoordinateHelper) {
-		const center = projectedCamera.center;
-		const mercUnitsPerMeter = worldCoordinateHelper.worldZFromAltitude(1, center);
-		const pixelPerMeter = mercUnitsPerMeter * projectedCamera.worldSize;
-		const cameraToCenterDistanceMeters = projectedCamera.cameraToCenterDistance / pixelPerMeter;
-		const camMercator = cameraMercatorCoordinateFromCenterAndRotation(worldCoordinateHelper.worldFromLngLat(center.lng, center.lat, projectedCamera.elevation), projectedCamera.pitch, projectedCamera.bearing, cameraToCenterDistanceMeters * mercUnitsPerMeter);
-		return worldCoordinateHelper.lngLatFromWorld(camMercator.x, camMercator.y);
-	}
-	getProjectionData(projectedCamera, params) {
-		const { overscaledTileID, aligned, applyTerrainMatrix } = params;
-		const mercatorTileCoordinates = getMercatorTileCoordinates(overscaledTileID);
-		const tilePosMatrix = overscaledTileID ? calculatePosMatrix(projectedCamera, overscaledTileID, aligned, true) : null;
-		let mainMatrix;
-		if (overscaledTileID?.terrainRttPosMatrix32f && applyTerrainMatrix) mainMatrix = overscaledTileID.terrainRttPosMatrix32f;
-		else if (tilePosMatrix) mainMatrix = tilePosMatrix;
-		else mainMatrix = createIdentityMat4f32();
-		return {
-			mainMatrix,
-			tileMercatorCoords: mercatorTileCoordinates,
-			clippingPlane: [
-				0,
-				0,
-				0,
-				0
-			],
-			tileOrigin: [
-				0,
-				0,
-				0,
-				0
-			],
-			tileOriginPosition: [0, 0],
-			projectionTransition: 0,
-			fallbackMatrix: mainMatrix,
-			clipAntimeridian: false
-		};
-	}
-	/** See {@link CameraMath.isLocationOccluded}. */
-	isLocationOccluded(projectedCamera, worldCoordinateHelper, lngLat, terrain, elevation) {
-		if (!terrain?.getCoverageIndex()) return false;
-		const location = worldCoordinateHelper.worldFromLngLat(lngLat.lng, lngLat.lat);
-		elevation ??= terrain.getElevationForLngLat(lngLat, projectedCamera.tileZoom);
-		const clip = coordinateClipPoint(projectedCamera, location, elevation, projectedCamera.pixelMatrix3D);
-		const w = clip[3];
-		if (w <= 0 || clip[2] > w) return true;
-		const p = new Point(clip[0] / w, clip[1] / w);
-		const hit = this.screenTerrainPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain);
-		if (hit == null) return false;
-		const segment = getRaySegmentFromPixel(projectedCamera, p, NEAR_PLANE_CLIP_Z);
-		const tLocation = raySegmentParameter(segment, location.x * projectedCamera.worldSize, location.y * projectedCamera.worldSize, elevation);
-		return raySegmentParameter(segment, hit.x * projectedCamera.worldSize, hit.y * projectedCamera.worldSize, hit.z) < tLocation * .99;
-	}
-	/** Mercator draws everything at the scale it projects it, so it corrects nothing. */
-	getPixelScale(_data) {
-		return 1;
-	}
-	/** See {@link getPixelScale}. */
-	getCircleRadiusCorrection(_data) {
-		return 1;
-	}
-	/** See {@link getPixelScale}. */
-	getPitchedTextCorrection(_data, _textAnchorX, _textAnchorY, _tileID) {
-		return 1;
-	}
-	/** The light direction, in the same space as mercator's 3D features. */
-	transformLightDirection(_data, dir) {
-		return clone$5(dir);
-	}
-	projectTileCoordinates(projectedCamera, x, y, unwrappedTileID, elevation) {
-		const matrix = calculatePosMatrix(projectedCamera, unwrappedTileID);
-		let pos;
-		if (elevation != null) {
-			pos = [
-				x,
-				y,
-				elevation,
-				1
-			];
-			transformMat4$1(pos, pos, matrix);
-		} else {
-			pos = [
-				x,
-				y,
-				0,
-				1
-			];
-			xyTransformMat4(pos, pos, matrix);
-		}
-		const w = pos[3];
-		return {
-			point: new Point(pos[0] / w, pos[1] / w),
-			signedDistanceFromCamera: w,
-			isOccluded: false
-		};
-	}
-	getProjectionDataForCustomLayer(projectedCamera, applyGlobeMatrix = true) {
-		const tileID = new OverscaledTileID(0, 0, 0, 0, 0);
-		const rendererProjectionData = this.getProjectionData(projectedCamera, {
-			overscaledTileID: tileID,
-			applyGlobeMatrix
-		});
-		const tileMatrix = calculateTileMatrix(tileID, projectedCamera.worldSize);
-		multiply$6(tileMatrix, projectedCamera.modelViewProjectionMatrix, tileMatrix);
-		const scale = [
-			EXTENT$1,
-			EXTENT$1,
-			projectedCamera.worldSize / projectedCamera.pixelsPerMeter
-		];
-		const projectionMatrixScaled = createMat4f64();
-		scale$5(projectionMatrixScaled, tileMatrix, scale);
-		return {
-			...rendererProjectionData,
-			tileMercatorCoords: [
-				0,
-				0,
-				1,
-				1
-			],
-			fallbackMatrix: projectionMatrixScaled,
-			mainMatrix: projectionMatrixScaled
-		};
-	}
-	getFastPathSimpleProjectionMatrix(projectedCamera, tileID) {
-		return calculatePosMatrix(projectedCamera, tileID);
-	}
-	getClippingPlane(_projectedCamera) {
-		return null;
-	}
-	getRayDirectionFromPixel(_projectedCamera, _p) {
-		throw new Error("Not implemented.");
-	}
-	getCameraQueryGeometry(projectedCamera, queryGeometry) {
-		return cameraPointQueryGeometry(projectedCamera, queryGeometry);
-	}
-};
-/**
-* For given mercator coordinates in range 0..1, returns the angular coordinates on the sphere's surface, in radians.
-*/
-function mercatorCoordinatesToAngularCoordinatesRadians(mercatorX, mercatorY) {
-	return [mod(mercatorX * Math.PI * 2 + Math.PI, Math.PI * 2), 2 * Math.atan(Math.exp(Math.PI - mercatorY * Math.PI * 2)) - Math.PI * .5];
-}
-/**
-* For a given longitude and latitude (note: in radians) returns the normalized vector from the planet center to the specified place on the surface.
-* @param lngRadians - Longitude in radians.
-* @param latRadians - Latitude in radians.
-*/
-function angularCoordinatesRadiansToVector(lngRadians, latRadians) {
-	const len = Math.cos(latRadians);
-	const vec = /* @__PURE__ */ new Float64Array(3);
-	vec[0] = Math.sin(lngRadians) * len;
-	vec[1] = Math.sin(latRadians);
-	vec[2] = Math.cos(lngRadians) * len;
-	return vec;
-}
-/**
-* Projects a point within a tile to the surface of the unit sphere globe.
-* @param inTileX - X coordinate inside the tile in range [0 .. 8192].
-* @param inTileY - Y coordinate inside the tile in range [0 .. 8192].
-* @param tileIdX - Tile's X coordinate in range [0 .. 2^zoom - 1].
-* @param tileIdY - Tile's Y coordinate in range [0 .. 2^zoom - 1].
-* @param tileIdZ - Tile's zoom.
-* @returns A 3D vector - coordinates of the projected point on a unit sphere.
-*/
-function projectTileCoordinatesToSphere(inTileX, inTileY, tileIdX, tileIdY, tileIdZ) {
-	const scale = 1 / (1 << tileIdZ);
-	const mercatorX = inTileX / EXTENT$1 * scale + tileIdX * scale;
-	const mercatorY = inTileY / EXTENT$1 * scale + tileIdY * scale;
-	const sphericalX = mod(mercatorX * Math.PI * 2 + Math.PI, Math.PI * 2);
-	const sphericalY = 2 * Math.atan(Math.exp(Math.PI - mercatorY * Math.PI * 2)) - Math.PI * .5;
-	const len = Math.cos(sphericalY);
-	const vec = /* @__PURE__ */ new Float64Array(3);
-	vec[0] = Math.sin(sphericalX) * len;
-	vec[1] = Math.sin(sphericalY);
-	vec[2] = Math.cos(sphericalX) * len;
-	return vec;
-}
-/**
-* For a given longitude and latitude (note: in degrees) returns the normalized vector from the planet center to the specified place on the surface.
-*/
-function angularCoordinatesToSurfaceVector(lngLat) {
-	return angularCoordinatesRadiansToVector(lngLat.lng * Math.PI / 180, lngLat.lat * Math.PI / 180);
-}
-/** Returns the distance from the center of the globe to a point `elevation` meters above sea level, in globe radii. */
-function radiusAtElevation(elevation) {
-	return 1 + elevation / earthRadius;
-}
-/**
-* Given a 3D point on the surface of a unit sphere, returns its angular coordinates in degrees.
-* The input vector must be normalized.
-*/
-function sphereSurfacePointToCoordinates(surface) {
-	const latDegrees = Math.asin(surface[1]) / Math.PI * 180;
-	const lengthXZ = Math.sqrt(surface[0] * surface[0] + surface[2] * surface[2]);
-	if (lengthXZ > 1e-6) {
-		const projX = surface[0] / lengthXZ;
-		const projZ = surface[2] / lengthXZ;
-		const acosZ = Math.acos(projZ);
-		return new LngLat(wrap$1((projX > 0 ? acosZ : -acosZ) / Math.PI * 180, -180, 180), latDegrees);
-	} else return new LngLat(0, latDegrees);
-}
-/**
-* Given a normalized horizon plane in Ax+By+Cz+D=0 format, compute the center and radius of
-* the circle in that plain that contains the entire visible portion of the unit sphere from horizon
-* to horizon.
-* @param horizonPlane - The plane that passes through visible horizon in Ax + By + Cz + D = 0 format where mag(A,B,C)=1
-* @returns the center point and radius of the disc that passes through the entire visible horizon
-*/
-function horizonPlaneToCenterAndRadius(horizonPlane) {
-	const center = createVec3f64();
-	center[0] = horizonPlane[0] * -horizonPlane[3];
-	center[1] = horizonPlane[1] * -horizonPlane[3];
-	center[2] = horizonPlane[2] * -horizonPlane[3];
-	return {
-		center,
-		radius: Math.sqrt(1 - horizonPlane[3] * horizonPlane[3])
-	};
-}
-/**
-* Computes the closest point on a sphere to `point`.
-* @param center - Center of the sphere
-* @param radius - Radius of the sphere
-* @param point - Point inside or outside the sphere
-* @returns A 3d vector of the point on the sphere closest to `point`
-*/
-function clampToSphere(center, radius, point) {
-	const relativeToCenter = createVec3f64();
-	sub$2(relativeToCenter, point, center);
-	const clamped = createVec3f64();
-	scaleAndAdd$2(clamped, center, relativeToCenter, radius / len$4(relativeToCenter));
-	return clamped;
-}
-/**
-* Returns the cosine of the given center latitude, which the globe radius is divided by so that zoom levels match
-* mercator at the map center. Mercator ends at {@link MAX_VALID_LATITUDE}, so past it the globe keeps its size there.
-*/
-function planetScaleAtLatitude(latitudeDegrees) {
-	return Math.cos(Math.min(Math.abs(latitudeDegrees), MAX_VALID_LATITUDE) * Math.PI / 180);
-}
-/**
-* Returns the two intersection points of the ray and a sphere centered at the origin,
-* or null if no intersection occurs.
-* The intersections are encoded as the parameter for parametric ray equation,
-* with `tMin` being the first intersection and `tMax` being the second.
-* The quadratic is solved as suggested in Ray Tracing Gems, chapter 7, since the
-* schoolbook approach leads to floating point precision issues:
-* https://www.realtimerendering.com/raytracinggems/rtg/index.html
-* @param origin - The ray origin.
-* @param direction - The normalized ray direction.
-* @param radius - The sphere radius, defaults to the unit sphere of the planet.
-*/
-function raySphereIntersection(origin, direction, radius = 1) {
-	const originDotDirection = dot$5(origin, direction);
-	const radiusSquared = radius * radius;
-	const inner = createVec3f64();
-	const scaledDir = createVec3f64();
-	scale$4(scaledDir, direction, originDotDirection);
-	sub$2(inner, origin, scaledDir);
-	const discriminant = radiusSquared - dot$5(inner, inner);
-	if (discriminant < 0) return null;
-	const c = dot$5(origin, origin) - radiusSquared;
-	const q = -originDotDirection + (originDotDirection < 0 ? 1 : -1) * Math.sqrt(discriminant);
-	const t0 = c / q;
-	const t1 = q;
-	const tMax = Math.max(t0, t1);
-	if (tMax < 0) return null;
-	return {
-		tMin: Math.min(t0, t1),
-		tMax
-	};
-}
-// src/camera/vertical_perspective_camera_math.ts
-const GLOBE_SAMPLES = 256;
-const GLOBE_BISECT_EPSILON_T = 1e-12;
-/** Latitudes outside the mercator range project past the world edge; the globe mesh still covers them. */
-const MAX_MERCATOR_Y = 1 - 1e-9;
-/**
-* The camera zoom from which tiles are drawn relative to their origin, the zoom at which the globe starts to turn into
-* mercator. Below it float32 positions relative to the planet center are within a tenth of a pixel.
-*/
-const MIN_TILE_RELATIVE_ZOOM = 10;
-/** The tile-relative matrices computed for each projected camera, by tile key, kept for as long as it is. */
-const tileRelativeMatrixCaches = /* @__PURE__ */ new WeakMap();
-/**
-* The globe matrix moved to the tile's origin, its point nearest the camera's center, on a whole tile unit so the
-* shader subtracts it from a vertex exactly. It is built in float64, so the float32 copy and the shader only carry
-* the small offsets of what is drawn around the center, as the mercator tile matrices do for a tile.
-*
-* The origin's unit vector gives the values of `tileOrigin`: divided by the cosine of the latitude, its x and z are
-* the sine and cosine of the longitude, and one plus its y is `tan(PI / 4 + latitude / 2)`.
-*
-* The clipping plane moves to the origin too, scaled to give one on the ground below the camera and zero on the
-* horizon. Unscaled it gives less than a millionth from a few meters up, which float32 loses when the shader
-* subtracts it from one.
-*/
-function getTileRelativeMatrix(projectedCamera, canonical) {
-	let cache = tileRelativeMatrixCaches.get(projectedCamera);
-	if (!cache) {
-		cache = /* @__PURE__ */ new Map();
-		tileRelativeMatrixCaches.set(projectedCamera, cache);
-	}
-	const cached = cache.get(canonical.key);
-	if (cached) return cached;
-	const scale = 1 << canonical.z;
-	const centerX = wrap$1(mercatorXfromLng(projectedCamera.center.lng) * scale - canonical.x, .5 - scale / 2, .5 + scale / 2);
-	const centerY = mercatorYfromLat(projectedCamera.center.lat) * scale - canonical.y;
-	const x = Math.round(clamp$2(centerX, 0, 1) * EXTENT$1);
-	const y = Math.round(clamp$2(centerY, 0, 1) * EXTENT$1);
-	const origin = projectTileCoordinatesToSphere(x, y, canonical.x, canonical.y, canonical.z);
-	const cosLat = Math.hypot(origin[0], origin[2]);
-	const matrix = createMat4f32();
-	translate$2(matrix, projectedCamera.modelViewProjectionMatrix, origin);
-	const plane = projectedCamera.clippingPlane;
-	const planeBelowCamera = 1 + plane[3];
-	const planeAtOrigin = plane[3] + plane[0] * origin[0] + plane[1] * origin[1] + plane[2] * origin[2];
-	const entry = {
-		matrix,
-		clippingPlane: [
-			plane[0] / planeBelowCamera,
-			plane[1] / planeBelowCamera,
-			plane[2] / planeBelowCamera,
-			planeAtOrigin / planeBelowCamera
-		],
-		tileOrigin: [
-			origin[0] / cosLat,
-			origin[2] / cosLat,
-			(1 + origin[1]) / cosLat,
-			1
-		],
-		tileOriginPosition: [x, y]
-	};
-	cache.set(canonical.key, entry);
-	return entry;
-}
-/**
-* @internal
-* The projection data of a tile with positions relative to the planet center, which is what a custom layer's own
-* positions are relative to. The globe draws its tiles with it, since it is mercator by the zoom where float32 runs out.
-*/
-function getPlanetRelativeProjectionData(projectedCamera, overscaledTileID, applyGlobeMatrix) {
-	return {
-		mainMatrix: projectedCamera.modelViewProjectionMatrix32f,
-		tileMercatorCoords: getMercatorTileCoordinates(overscaledTileID),
-		clippingPlane: projectedCamera.clippingPlane,
-		tileOrigin: [
-			0,
-			0,
-			0,
-			0
-		],
-		tileOriginPosition: [0, 0],
-		projectionTransition: applyGlobeMatrix ? 1 : 0,
-		fallbackMatrix: projectedCamera.modelViewProjectionMatrix32f,
-		clipAntimeridian: overscaledTileID?.canonical.z === 0
-	};
-}
-/**
-* The plane of the horizon a camera sees on a sphere centered at the origin, with the visible part of the sphere in
-* its positive half-space, so that the shaders can clip the rest with it. A tangent from the camera meets the radius
-* at a right angle, which puts the plane `radius * radius / distance` from the center.
-* @param camera - The position of the camera, relative to the center of the sphere.
-* @param radius - The radius of the sphere, in the units of the camera position.
-*/
-function horizonPlaneFromCamera(camera, radius = 1) {
-	const distance = length$4(camera);
-	return [
-		camera[0] / distance,
-		camera[1] / distance,
-		camera[2] / distance,
-		-radius * radius / distance
-	];
-}
-/**
-* The elevation of the sphere the horizon and the lines of sight are worked out on: sea level, or the center's
-* elevation where that is lower, since a camera looking at such a center may itself be below sea level.
-*/
-function globeSurfaceElevation(centerElevation) {
-	return Math.min(0, centerElevation);
-}
-/** The radius of the sphere at {@link globeSurfaceElevation}, in globe radii. */
-function globeSurfaceRadius(centerElevation) {
-	return radiusAtElevation(globeSurfaceElevation(centerElevation));
-}
-/**
-* True when the segment from the camera to the given point, both in unit-globe coordinates, passes through the planet.
-*/
-function isLineOfSightBlocked(projectedCamera, x, y, z) {
-	const cam = projectedCamera.cameraPosition;
-	const dx = x - cam[0];
-	const dy = y - cam[1];
-	const dz = z - cam[2];
-	const lengthSq = dx * dx + dy * dy + dz * dz;
-	if (lengthSq === 0) return false;
-	const t = clamp$2(-(cam[0] * dx + cam[1] * dy + cam[2] * dz) / lengthSq, 0, 1);
-	const cx = cam[0] + t * dx;
-	const cy = cam[1] + t * dy;
-	const cz = cam[2] + t * dz;
-	const radius = globeSurfaceRadius(projectedCamera.elevation);
-	return cx * cx + cy * cy + cz * cz < radius * radius;
-}
-/** The number of segments a point query's path to the camera is sampled with to follow the curve of the globe. */
-const CAMERA_QUERY_ARC_SEGMENTS = 8;
-/**
-* Projects a given vector on the surface of a unit sphere (or possibly above the surface)
-* and returns its coordinates on screen in pixels.
-* The point is outside the viewport if the vector is behind the camera.
-*/
-function projectSurfacePointToScreen(projectedCamera, pos) {
-	return clipPointToScreenPoint(projectedCamera, projectSurfacePointToClipPoint(projectedCamera, pos));
-}
-/**
-* Projects a given vector on the surface of a unit sphere (or possibly above the surface) to a clip point,
-* see {@link clipPointToScreenPoint}.
-*/
-function projectSurfacePointToClipPoint(projectedCamera, pos) {
-	const projected = createVec4f64();
-	transformMat4$1(projected, [...pos, 1], projectedCamera.modelViewProjectionMatrix);
-	return transformMat4$1(projected, projected, projectedCamera.clipSpaceToPixelsMatrix);
-}
-/** Whether the ray through a screen point meets the globe. */
-function isRayOnGlobe(projectedCamera, p) {
-	return !!raySphereIntersection(projectedCamera.cameraPosition, rayDirectionFromPixel(projectedCamera, p), globeSurfaceRadius(projectedCamera.elevation));
-}
-/**
-* Computes normalized direction of a ray from the camera to the given screen pixel.
-*/
-function rayDirectionFromPixel(projectedCamera, p) {
-	const pos = createVec4f64();
-	pos[0] = p.x / projectedCamera.width * 2 - 1;
-	pos[1] = (p.y / projectedCamera.height * 2 - 1) * -1;
-	pos[2] = 1;
-	pos[3] = 1;
-	transformMat4$1(pos, pos, projectedCamera.inverseModelViewProjectionMatrix);
-	pos[0] /= pos[3];
-	pos[1] /= pos[3];
-	pos[2] /= pos[3];
-	const ray = createVec3f64();
-	ray[0] = pos[0] - projectedCamera.cameraPosition[0];
-	ray[1] = pos[1] - projectedCamera.cameraPosition[1];
-	ray[2] = pos[2] - projectedCamera.cameraPosition[2];
-	const rayNormalized = createVec3f64();
-	normalize$4(rayNormalized, ray);
-	return rayNormalized;
-}
-/**
-* For a given point on the unit sphere of the planet, or raised above it, returns whether it lies on the camera's
-* side of the horizon plane, the plane the globe shaders clip with (not taking into account camera rotation at all).
-*/
-function isSurfacePointVisible(projectedCamera, p) {
-	const plane = projectedCamera.clippingPlane;
-	return plane[0] * p[0] + plane[1] * p[1] + plane[2] * p[2] + plane[3] >= 0;
-}
-/**
-* Returns whether surface point is visible on screen.
-* It must both project to a pixel in screen bounds and not be occluded by the planet.
-*/
-function isSurfacePointOnScreen(projectedCamera, vec) {
-	if (!isSurfacePointVisible(projectedCamera, vec)) return false;
-	const projected = createVec4f64();
-	transformMat4$1(projected, [...vec, 1], projectedCamera.modelViewProjectionMatrix);
-	projected[0] /= projected[3];
-	projected[1] /= projected[3];
-	projected[2] /= projected[3];
-	return projected[0] > -1 && projected[0] < 1 && projected[1] > -1 && projected[1] < 1 && projected[2] > -1 && projected[2] < 1;
-}
-/**
-* Returns a {@link LngLat} representing geographical coordinates that correspond to the specified pixel coordinates.
-* Note: if the point does not lie on the globe, returns a location on the visible globe horizon (edge) that is
-* as close to the point as possible.
-* @param p - Screen point in pixels to unproject.
-* @param elevation - The elevation in meters of the sphere to unproject onto.
-*/
-function unprojectScreenPoint(projectedCamera, p, elevation) {
-	const rayOrigin = scale$4(createVec3f64(), projectedCamera.cameraPosition, 1 / radiusAtElevation(elevation));
-	const rayDirection = rayDirectionFromPixel(projectedCamera, p);
-	const intersection = raySphereIntersection(rayOrigin, rayDirection);
-	if (intersection) {
-		const t = intersection.tMin >= 0 ? intersection.tMin : intersection.tMax;
-		const intersectionPoint = createVec3f64();
-		scaleAndAdd$2(intersectionPoint, rayOrigin, rayDirection, t);
-		const sphereSurface = createVec3f64();
-		normalize$4(sphereSurface, intersectionPoint);
-		return sphereSurfacePointToCoordinates(sphereSurface);
-	}
-	const horizonPlane = horizonPlaneFromCamera(rayOrigin);
-	const directionDotPlaneXyz = horizonPlane[0] * rayDirection[0] + horizonPlane[1] * rayDirection[1] + horizonPlane[2] * rayDirection[2];
-	const distanceToIntersection = -pointPlaneSignedDistance(horizonPlane, rayOrigin) / directionDotPlaneXyz;
-	const maxRayLength = 2;
-	const planeIntersection = createVec3f64();
-	if (distanceToIntersection > 0) add$4(planeIntersection, rayOrigin, [
-		rayDirection[0] * distanceToIntersection,
-		rayDirection[1] * distanceToIntersection,
-		rayDirection[2] * distanceToIntersection
-	]);
-	else {
-		const distantPoint = createVec3f64();
-		add$4(distantPoint, rayOrigin, [
-			rayDirection[0] * maxRayLength,
-			rayDirection[1] * maxRayLength,
-			rayDirection[2] * maxRayLength
-		]);
-		const distanceFromPlane = pointPlaneSignedDistance(horizonPlane, distantPoint);
-		sub$2(planeIntersection, distantPoint, [
-			horizonPlane[0] * distanceFromPlane,
-			horizonPlane[1] * distanceFromPlane,
-			horizonPlane[2] * distanceFromPlane
-		]);
-	}
-	const horizonDisk = horizonPlaneToCenterAndRadius(horizonPlane);
-	return sphereSurfacePointToCoordinates(clampToSphere(horizonDisk.center, horizonDisk.radius, planeIntersection));
-}
-function globeSampleAt(ray, t) {
-	const position = createVec3f64();
-	scaleAndAdd$2(position, ray.origin, ray.direction, t);
-	const radius = length$4(position);
-	const surface = createVec3f64();
-	scale$4(surface, position, 1 / radius);
-	const lngLat = sphereSurfacePointToCoordinates(surface);
-	const projected = MercatorCoordinate.fromLngLat(lngLat);
-	const mercator = new MercatorCoordinate(projected.x, clamp$2(projected.y, 0, MAX_MERCATOR_Y));
-	const sample = sampleAt(ray.index, ray.exaggeration, mercator.x, mercator.y, false);
-	const elevation = Math.abs(lngLat.lat) > 85.051129 ? 0 : sample.elevation;
-	return {
-		sample: {
-			...sample,
-			elevation
-		},
-		radius,
-		mercator
-	};
-}
-function globeIsBelowTerrain(ray, t) {
-	const { sample, radius } = globeSampleAt(ray, t);
-	return isBelowTerrainSample(sample, (radius - 1) * earthRadius);
-}
-/**
-* @internal
-* The location as a vector from the globe's center in globe radii, raised `elevation` meters above the surface.
-*/
-function raisedSurfaceVector(lngLat, elevation) {
-	const vector = angularCoordinatesToSurfaceVector(lngLat);
-	return scale$4(vector, vector, radiusAtElevation(elevation));
-}
-/**
-* Where the point of the ray closest to `point` lies along it, in units of `direction` from `origin`.
-*/
-function rayParameter(origin, direction, point) {
-	return dot$5(subtract$2(createVec3f64(), point, origin), direction);
-}
-const IDENTITY_FOG_MATRIX = createIdentityMat4f32();
-/** @internal The {@link CameraMath} of the vertical perspective projection, which draws the planet as a sphere. */
-var VerticalPerspectiveCameraMath = class {
-	getProjectionData(projectedCamera, params) {
-		const { overscaledTileID, applyGlobeMatrix, applyTerrainMatrix } = params;
-		const projectionData = getPlanetRelativeProjectionData(projectedCamera, overscaledTileID, applyGlobeMatrix);
-		if (overscaledTileID?.terrainRttPosMatrix32f && applyTerrainMatrix) projectionData.fallbackMatrix = overscaledTileID.terrainRttPosMatrix32f;
-		if (!(applyGlobeMatrix && overscaledTileID != null && projectedCamera.zoom >= MIN_TILE_RELATIVE_ZOOM)) return projectionData;
-		const tileRelative = getTileRelativeMatrix(projectedCamera, overscaledTileID.canonical);
-		projectionData.mainMatrix = tileRelative.matrix;
-		projectionData.clippingPlane = tileRelative.clippingPlane;
-		projectionData.tileOrigin = tileRelative.tileOrigin;
-		projectionData.tileOriginPosition = tileRelative.tileOriginPosition;
-		return projectionData;
-	}
-	/** See {@link CameraMath.isLocationOccluded}. */
-	isLocationOccluded(projectedCamera, worldCoordinateHelper, lngLat, terrain, elevation) {
-		const coverage = terrain?.getCoverageIndex();
-		elevation ??= coverage ? terrain.getElevationForLngLat(lngLat, projectedCamera.tileZoom) : 0;
-		const location = raisedSurfaceVector(lngLat, elevation);
-		if (!isSurfacePointVisible(projectedCamera, location)) return true;
-		if (!coverage) return false;
-		const clip = projectSurfacePointToClipPoint(projectedCamera, location);
-		const w = clip[3];
-		if (w <= 0) return true;
-		const p = new Point(clip[0] / w, clip[1] / w);
-		const origin = projectedCamera.cameraPosition;
-		const direction = rayDirectionFromPixel(projectedCamera, p);
-		const tLocation = rayParameter(origin, direction, location);
-		const hit = this.screenTerrainPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain);
-		return hit != null && rayParameter(origin, direction, raisedSurfaceVector(hit.toLngLat(), hit.z)) < tLocation * .99;
-	}
-	transformLightDirection(projectedCamera, dir) {
-		const sphereX = projectedCamera.center.lng * Math.PI / 180;
-		const sphereY = projectedCamera.center.lat * Math.PI / 180;
-		const len = Math.cos(sphereY);
-		const spherePos = [
-			Math.sin(sphereX) * len,
-			Math.sin(sphereY),
-			Math.cos(sphereX) * len
-		];
-		const axisRight = [
-			spherePos[2],
-			0,
-			-spherePos[0]
-		];
-		const axisDown = [
-			0,
-			0,
-			0
-		];
-		cross$2(axisDown, axisRight, spherePos);
-		normalize$4(axisRight, axisRight);
-		normalize$4(axisDown, axisDown);
-		const transformed = [
-			axisRight[0] * dir[0] + axisDown[0] * dir[1] + spherePos[0] * dir[2],
-			axisRight[1] * dir[0] + axisDown[1] * dir[1] + spherePos[1] * dir[2],
-			axisRight[2] * dir[0] + axisDown[2] * dir[1] + spherePos[2] * dir[2]
-		];
-		const normalized = [
-			0,
-			0,
-			0
-		];
-		normalize$4(normalized, transformed);
-		return normalized;
-	}
-	getPixelScale(projectedCamera) {
-		return 1 / planetScaleAtLatitude(projectedCamera.center.lat);
-	}
-	getCircleRadiusCorrection(projectedCamera) {
-		return planetScaleAtLatitude(projectedCamera.center.lat);
-	}
-	getPitchedTextCorrection(projectedCamera, textAnchorX, textAnchorY, tileID) {
-		const mercator = tileCoordinatesToMercatorCoordinates(textAnchorX, textAnchorY, tileID.canonical);
-		const angular = mercatorCoordinatesToAngularCoordinatesRadians(mercator.x, mercator.y);
-		return this.getCircleRadiusCorrection(projectedCamera) / Math.cos(angular[1]);
-	}
-	projectTileCoordinates(projectedCamera, x, y, unwrappedTileID, elevation) {
-		const canonical = unwrappedTileID.canonical;
-		const spherePos = projectTileCoordinatesToSphere(x, y, canonical.x, canonical.y, canonical.z);
-		const vectorMultiplier = radiusAtElevation(elevation ?? 0);
-		const elevatedX = spherePos[0] * vectorMultiplier;
-		const elevatedY = spherePos[1] * vectorMultiplier;
-		const elevatedZ = spherePos[2] * vectorMultiplier;
-		const pos = [
-			elevatedX,
-			elevatedY,
-			elevatedZ,
-			1
-		];
-		transformMat4$1(pos, pos, projectedCamera.modelViewProjectionMatrix);
-		let isOccluded;
-		if (vectorMultiplier <= 1) {
-			const plane = projectedCamera.clippingPlane;
-			isOccluded = plane[0] * spherePos[0] + plane[1] * spherePos[1] + plane[2] * spherePos[2] + plane[3] < 0;
-		} else isOccluded = isLineOfSightBlocked(projectedCamera, elevatedX, elevatedY, elevatedZ);
-		return {
-			point: new Point(pos[0] / pos[3], pos[1] / pos[3]),
-			signedDistanceFromCamera: pos[3],
-			isOccluded
-		};
-	}
-	calculateFogMatrix(_data, _unwrappedTileID) {
-		return IDENTITY_FOG_MATRIX;
-	}
-	/** Globe has no wrap. */
-	getVisibleUnwrappedCoordinates(_projectedCamera, _worldCoordinateHelper, tileID) {
-		return [new UnwrappedTileID(0, tileID)];
-	}
-	getCameraFrustum(projectedCamera) {
-		return projectedCamera.frustum;
-	}
-	/** The mercator version reads the pixel matrix, which the vertical perspective does not have. */
-	maxPitchScaleFactor(_data) {
-		return 1;
-	}
-	/**
-	* The altitude of the rendered camera above sea level, which the center elevation lifts as on mercator.
-	* `calculateCameraOptionsFromTo` of `VerticalPerspectiveCameraSolver` is the inverse.
-	*/
-	getCameraAltitude(projectedCamera) {
-		return (length$4(projectedCamera.cameraPosition) - 1) * earthRadius;
-	}
-	getCameraLngLat(projectedCamera, _worldCoordinateHelper) {
-		const surface = createVec3f64();
-		normalize$4(surface, projectedCamera.cameraPosition);
-		return sphereSurfacePointToCoordinates(surface);
-	}
-	getBounds(projectedCamera, _worldCoordinateHelper) {
-		const xMid = projectedCamera.width * .5;
-		const yMid = projectedCamera.height * .5;
-		const testPoints = [
-			new Point(0, 0),
-			new Point(xMid, 0),
-			new Point(projectedCamera.width, 0),
-			new Point(projectedCamera.width, yMid),
-			new Point(projectedCamera.width, projectedCamera.height),
-			new Point(xMid, projectedCamera.height),
-			new Point(0, projectedCamera.height),
-			new Point(0, yMid)
-		];
-		const projectedPoints = [];
-		for (const p of testPoints) projectedPoints.push(unprojectScreenPoint(projectedCamera, p, projectedCamera.elevation));
-		let mostEast = 0, mostWest = 0, mostNorth = 0, mostSouth = 0;
-		const center = projectedCamera.center;
-		for (const p of projectedPoints) {
-			const dLng = differenceOfAnglesDegrees(center.lng, p.lng);
-			const dLat = differenceOfAnglesDegrees(center.lat, p.lat);
-			if (dLng < mostWest) mostWest = dLng;
-			if (dLng > mostEast) mostEast = dLng;
-			if (dLat < mostSouth) mostSouth = dLat;
-			if (dLat > mostNorth) mostNorth = dLat;
-		}
-		const boundsArray = [
-			center.lng + mostWest,
-			center.lat + mostSouth,
-			center.lng + mostEast,
-			center.lat + mostNorth
-		];
-		if (isSurfacePointOnScreen(projectedCamera, [
-			0,
-			1,
-			0
-		])) {
-			boundsArray[3] = 90;
-			boundsArray[0] = -180;
-			boundsArray[2] = 180;
-		}
-		if (isSurfacePointOnScreen(projectedCamera, [
-			0,
-			-1,
-			0
-		])) {
-			boundsArray[1] = -90;
-			boundsArray[0] = -180;
-			boundsArray[2] = 180;
-		}
-		return new LngLatBounds(boundsArray);
-	}
-	/** Projects the location at its terrain elevation, or without terrain at the center's, as on mercator. */
-	locationToScreenPoint(projectedCamera, _worldCoordinateHelper, lnglat, terrain) {
-		return projectSurfacePointToScreen(projectedCamera, raisedSurfaceVector(lnglat, terrain ? terrain.getElevationForLngLat(lnglat, projectedCamera.tileZoom) : projectedCamera.elevation));
-	}
-	/**
-	* For a point query on the globe, the path from the query point to the point on the globe below the camera, sampled
-	* along the arc it follows on the sphere. An extrusion visible at the query point stands on that path. Box queries
-	* and points off the globe get the geometry every projection uses, see `cameraPointQueryGeometry` in
-	* `projected_camera.ts`.
-	*/
-	getCameraQueryGeometry(projectedCamera, queryGeometry) {
-		if (queryGeometry.length !== 1 || !isRayOnGlobe(projectedCamera, queryGeometry[0])) return cameraPointQueryGeometry(projectedCamera, queryGeometry);
-		const elevation = globeSurfaceElevation(projectedCamera.elevation);
-		const radius = radiusAtElevation(elevation);
-		const query = angularCoordinatesToSurfaceVector(unprojectScreenPoint(projectedCamera, queryGeometry[0], elevation));
-		const nadir = normalize$4(createVec3f64(), projectedCamera.cameraPosition);
-		const geometry = [queryGeometry[0]];
-		for (let i = 1; i <= CAMERA_QUERY_ARC_SEGMENTS; i++) {
-			const point = lerp$5(createVec3f64(), query, nadir, i / CAMERA_QUERY_ARC_SEGMENTS);
-			geometry.push(projectSurfacePointToScreen(projectedCamera, scale$4(point, normalize$4(point, point), radius)));
-		}
-		return geometry;
-	}
-	screenPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain) {
-		if (terrain) {
-			const coordinate = this.screenTerrainPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain);
-			if (coordinate) return coordinate;
-		}
-		return MercatorCoordinate.fromLngLat(unprojectScreenPoint(projectedCamera, p, projectedCamera.elevation));
-	}
-	/** See {@link CameraMath.screenTerrainPointToMercatorCoordinate}. */
-	screenTerrainPointToMercatorCoordinate(projectedCamera, _worldCoordinateHelper, p, terrain) {
-		const index = terrain.getCoverageIndex();
-		if (!index) return null;
-		const origin = projectedCamera.cameraPosition;
-		const direction = rayDirectionFromPixel(projectedCamera, p);
-		const outer = raySphereIntersection(origin, direction, radiusAtElevation(index.maxElevation));
-		if (!outer) return null;
-		const inner = raySphereIntersection(origin, direction, radiusAtElevation(index.minElevation));
-		const tStart = Math.max(outer.tMin, 0);
-		const tEnd = inner ? inner.tMin : outer.tMax;
-		if (tEnd <= tStart) return null;
-		const ray = {
-			index,
-			exaggeration: terrain.exaggeration,
-			origin,
-			direction
-		};
-		let previousT = 0;
-		for (let i = 0; i <= GLOBE_SAMPLES; i++) {
-			const t = tStart + (tEnd - tStart) * i / GLOBE_SAMPLES;
-			if (globeIsBelowTerrain(ray, t)) {
-				const { hi } = bisect(ray, globeIsBelowTerrain, previousT, t, GLOBE_BISECT_EPSILON_T);
-				const { sample, mercator } = globeSampleAt(ray, hi);
-				return new MercatorCoordinate(mercator.x, mercator.y, sample.elevation);
-			}
-			previousT = t;
-		}
-		return null;
-	}
-	screenPointToLocation(projectedCamera, worldCoordinateHelper, p, terrain) {
-		return this.screenPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain)?.toLngLat();
-	}
-	/** No flat ground plane to intersect at an elevation: uses the planet surface. */
-	screenPointToLocationAtElevation(projectedCamera, worldCoordinateHelper, p, _elevation) {
-		return this.screenPointToLocation(projectedCamera, worldCoordinateHelper, p);
-	}
-	isPointOnMapSurface(projectedCamera, _worldCoordinateHelper, p, _terrain) {
-		return isRayOnGlobe(projectedCamera, p);
-	}
-	getProjectionDataForCustomLayer(projectedCamera, applyGlobeMatrix = true) {
-		const globeData = getPlanetRelativeProjectionData(projectedCamera, new OverscaledTileID(0, 0, 0, 0, 0), applyGlobeMatrix);
-		const mainMatrix = createMat4f64();
-		copy$5(mainMatrix, projectedCamera.modelViewProjectionMatrix);
-		return {
-			...globeData,
-			mainMatrix,
-			tileMercatorCoords: [
-				0,
-				0,
-				1,
-				1
-			]
-		};
-	}
-	getFastPathSimpleProjectionMatrix(_data, _tileID) {}
-	getClippingPlane(projectedCamera) {
-		return projectedCamera.clippingPlane;
-	}
-	getRayDirectionFromPixel(projectedCamera, p) {
-		return rayDirectionFromPixel(projectedCamera, p);
-	}
-};
-// src/camera/globe_camera_math.ts
-/**
-* @internal
-* The {@link CameraMath} of the globe, which draws as the vertical perspective while it renders and as mercator once
-* it has turned into mercator at high zoom levels, see {@link renderedProjectedCamera}. Most methods answer from the
-* projection the globe renders with; the matrices and corrections the renderer draws the transition with blend the
-* two by the globe's `globeness`.
-*/
-var GlobeCameraMath = class {
-	constructor(mercator, verticalPerspective) {
-		this._mercator = mercator;
-		this._verticalPerspective = verticalPerspective;
-	}
-	/** The math of the projection the globe renders with, which is handed {@link renderedProjectedCamera}. */
-	_renderedMath(projectedCamera) {
-		return isGlobeRendering(projectedCamera) ? this._verticalPerspective : this._mercator;
-	}
-	getProjectionData(projectedCamera, params) {
-		const mercatorProjectionData = this._mercator.getProjectionData(projectedCamera.mercator, params);
-		const verticalPerspectiveProjectionData = getPlanetRelativeProjectionData(projectedCamera.verticalPerspective, params.overscaledTileID, params.applyGlobeMatrix);
-		return {
-			mainMatrix: isGlobeRendering(projectedCamera) ? verticalPerspectiveProjectionData.mainMatrix : mercatorProjectionData.mainMatrix,
-			clippingPlane: verticalPerspectiveProjectionData.clippingPlane,
-			tileMercatorCoords: verticalPerspectiveProjectionData.tileMercatorCoords,
-			tileOrigin: verticalPerspectiveProjectionData.tileOrigin,
-			tileOriginPosition: verticalPerspectiveProjectionData.tileOriginPosition,
-			projectionTransition: params.applyGlobeMatrix ? projectedCamera.globeness : 0,
-			fallbackMatrix: mercatorProjectionData.fallbackMatrix,
-			clipAntimeridian: verticalPerspectiveProjectionData.clipAntimeridian
-		};
-	}
-	getProjectionDataForCustomLayer(projectedCamera, applyGlobeMatrix = true) {
-		const mercatorData = this._mercator.getProjectionDataForCustomLayer(projectedCamera.mercator, applyGlobeMatrix);
-		if (!isGlobeRendering(projectedCamera)) return mercatorData;
-		const globeData = this._verticalPerspective.getProjectionDataForCustomLayer(projectedCamera.verticalPerspective, applyGlobeMatrix);
-		globeData.fallbackMatrix = mercatorData.mainMatrix;
-		globeData.projectionTransition = projectedCamera.globeness;
-		return globeData;
-	}
-	getFastPathSimpleProjectionMatrix(projectedCamera, tileID) {
-		return this._renderedMath(projectedCamera).getFastPathSimpleProjectionMatrix(renderedProjectedCamera(projectedCamera), tileID);
-	}
-	projectTileCoordinates(projectedCamera, x, y, unwrappedTileID, elevation) {
-		return this._renderedMath(projectedCamera).projectTileCoordinates(renderedProjectedCamera(projectedCamera), x, y, unwrappedTileID, elevation);
-	}
-	getPitchedTextCorrection(projectedCamera, textAnchorX, textAnchorY, tileID) {
-		return lerp(this._mercator.getPitchedTextCorrection(projectedCamera.mercator, textAnchorX, textAnchorY, tileID), this._verticalPerspective.getPitchedTextCorrection(projectedCamera.verticalPerspective, textAnchorX, textAnchorY, tileID), projectedCamera.globeness);
-	}
-	getCircleRadiusCorrection(projectedCamera) {
-		return this._renderedMath(projectedCamera).getCircleRadiusCorrection(renderedProjectedCamera(projectedCamera));
-	}
-	getPixelScale(projectedCamera) {
-		return lerp(this._mercator.getPixelScale(projectedCamera.mercator), this._verticalPerspective.getPixelScale(projectedCamera.verticalPerspective), projectedCamera.globeness);
-	}
-	transformLightDirection(projectedCamera, dir) {
-		return this._renderedMath(projectedCamera).transformLightDirection(renderedProjectedCamera(projectedCamera), dir);
-	}
-	/** Vertical perspective's fog matrix on the full globe; mercator's during and after the transition. */
-	calculateFogMatrix(projectedCamera, unwrappedTileID) {
-		return projectedCamera.globeness >= 1 ? this._verticalPerspective.calculateFogMatrix(projectedCamera.verticalPerspective, unwrappedTileID) : this._mercator.calculateFogMatrix(projectedCamera.mercator, unwrappedTileID);
-	}
-	getVisibleUnwrappedCoordinates(projectedCamera, worldCoordinateHelper, tileID) {
-		return this._renderedMath(projectedCamera).getVisibleUnwrappedCoordinates(renderedProjectedCamera(projectedCamera), worldCoordinateHelper, tileID);
-	}
-	getCameraFrustum(projectedCamera) {
-		return this._renderedMath(projectedCamera).getCameraFrustum(renderedProjectedCamera(projectedCamera));
-	}
-	getClippingPlane(projectedCamera) {
-		return this._renderedMath(projectedCamera).getClippingPlane(renderedProjectedCamera(projectedCamera));
-	}
-	/** Read from the mercator pixel matrix whatever the globe renders with. */
-	maxPitchScaleFactor(projectedCamera) {
-		return this._mercator.maxPitchScaleFactor(projectedCamera.mercator);
-	}
-	getCameraAltitude(projectedCamera) {
-		return this._renderedMath(projectedCamera).getCameraAltitude(renderedProjectedCamera(projectedCamera));
-	}
-	getCameraLngLat(projectedCamera, worldCoordinateHelper) {
-		return this._renderedMath(projectedCamera).getCameraLngLat(renderedProjectedCamera(projectedCamera), worldCoordinateHelper);
-	}
-	getBounds(projectedCamera, worldCoordinateHelper) {
-		return this._renderedMath(projectedCamera).getBounds(renderedProjectedCamera(projectedCamera), worldCoordinateHelper);
-	}
-	isLocationOccluded(projectedCamera, worldCoordinateHelper, lngLat, terrain, elevation) {
-		return this._renderedMath(projectedCamera).isLocationOccluded(renderedProjectedCamera(projectedCamera), worldCoordinateHelper, lngLat, terrain, elevation);
-	}
-	locationToScreenPoint(projectedCamera, worldCoordinateHelper, lngLat, terrain) {
-		return this._renderedMath(projectedCamera).locationToScreenPoint(renderedProjectedCamera(projectedCamera), worldCoordinateHelper, lngLat, terrain);
-	}
-	screenPointToLocation(projectedCamera, worldCoordinateHelper, p, terrain) {
-		return this._renderedMath(projectedCamera).screenPointToLocation(renderedProjectedCamera(projectedCamera), worldCoordinateHelper, p, terrain);
-	}
-	screenPointToLocationAtElevation(projectedCamera, worldCoordinateHelper, p, elevation) {
-		return this._renderedMath(projectedCamera).screenPointToLocationAtElevation(renderedProjectedCamera(projectedCamera), worldCoordinateHelper, p, elevation);
-	}
-	screenPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain) {
-		return this._renderedMath(projectedCamera).screenPointToMercatorCoordinate(renderedProjectedCamera(projectedCamera), worldCoordinateHelper, p, terrain);
-	}
-	screenTerrainPointToMercatorCoordinate(projectedCamera, worldCoordinateHelper, p, terrain) {
-		return this._renderedMath(projectedCamera).screenTerrainPointToMercatorCoordinate(renderedProjectedCamera(projectedCamera), worldCoordinateHelper, p, terrain);
-	}
-	isPointOnMapSurface(projectedCamera, worldCoordinateHelper, p, terrain) {
-		return this._renderedMath(projectedCamera).isPointOnMapSurface(renderedProjectedCamera(projectedCamera), worldCoordinateHelper, p, terrain);
-	}
-	/** Answered from the vertical perspective whatever the globe renders with: only the globe camera controls ask. */
-	getRayDirectionFromPixel(projectedCamera, p) {
-		return this._verticalPerspective.getRayDirectionFromPixel(projectedCamera.verticalPerspective, p);
-	}
-	getCameraQueryGeometry(projectedCamera, queryGeometry) {
-		return this._renderedMath(projectedCamera).getCameraQueryGeometry(renderedProjectedCamera(projectedCamera), queryGeometry);
-	}
-};
-// src/camera/camera_math_factory.ts
-/** The math of each projection holds nothing, so every camera of a projection shares one. */
-const mercatorCameraMath = new MercatorCameraMath();
-const verticalPerspectiveCameraMath = new VerticalPerspectiveCameraMath();
-const globeCameraMath = new GlobeCameraMath(mercatorCameraMath, verticalPerspectiveCameraMath);
-/** @internal The {@link CameraMath} of the projection a camera was projected in. */
-function getCameraMath(projectedCamera) {
-	switch (projectedCamera.projection) {
-		case "mercator": return mercatorCameraMath;
-		case "vertical-perspective": return verticalPerspectiveCameraMath;
-		case "globe": return globeCameraMath;
-	}
-}
-// src/style/query_utils.ts
-function getMaximumPaintValue(property, layer, buffers) {
-	const value = layer.paint.get(property).value;
-	if (value.kind === "constant") return value.value;
-	else return buffers.programConfigurations.get(layer.id).getMaxValue(property);
-}
-function translateDistance(translate) {
-	return Math.sqrt(translate[0] * translate[0] + translate[1] * translate[1]);
-}
-/**
-* @internal
-* Translates a geometry by a certain pixels in tile coordinates
-* @param queryGeometry - The geometry to translate in tile coordinates
-* @param translate - The translation in pixels
-* @param translateAnchor - The anchor of the translation
-* @param bearing - The bearing of the map
-* @param pixelsToTileUnits - The scale factor from pixels to tile units
-* @returns the translated geometry in tile coordinates
-*/
-function translate(queryGeometry, translate, translateAnchor, bearing, pixelsToTileUnits) {
-	if (!translate[0] && !translate[1]) return queryGeometry;
-	const pt = Point.convert(translate)._mult(pixelsToTileUnits);
-	if (translateAnchor === "viewport") pt._rotate(-bearing);
-	const translated = [];
-	for (const point of queryGeometry) translated.push(point.sub(pt));
-	return translated;
-}
-/**
-* Filter out consecutive duplicate points from a line
-*/
-function _stripDuplicates(ring) {
-	const filteredRing = [];
-	for (let index = 0; index < ring.length; index++) {
-		const point = ring[index];
-		const prevPoint = filteredRing.at(-1);
-		if (index === 0 || prevPoint && !point.equals(prevPoint)) filteredRing.push(point);
-	}
-	return filteredRing;
-}
-function offsetLine(rings, offset) {
-	const newRings = [];
-	for (const rawRing of rings) {
-		const ring = _stripDuplicates(rawRing);
-		const newRing = [];
-		for (let index = 0; index < ring.length; index++) {
-			const point = ring[index];
-			const prevPoint = ring[index - 1];
-			const nextPoint = ring[index + 1];
-			const unitNormalAB = index === 0 ? new Point(0, 0) : point.sub(prevPoint)._unit()._perp();
-			const unitNormalBC = index === ring.length - 1 ? new Point(0, 0) : nextPoint.sub(point)._unit()._perp();
-			const bisectorDir = unitNormalAB._add(unitNormalBC)._unit();
-			const cosHalfAngle = bisectorDir.x * unitNormalBC.x + bisectorDir.y * unitNormalBC.y;
-			if (cosHalfAngle !== 0) bisectorDir._mult(1 / cosHalfAngle);
-			newRing.push(bisectorDir._mult(offset)._add(point));
-		}
-		newRings.push(newRing);
-	}
-	return newRings;
-}
-function intersectionTestMapMap({ queryGeometry, size }, point) {
-	return polygonIntersectsBufferedPoint(queryGeometry, point, size);
-}
-function intersectionTestMapViewport({ queryGeometry, size, projectedCamera, unwrappedTileID, getElevation }, point) {
-	return polygonIntersectsBufferedPoint(queryGeometry, point, size * (getCameraMath(projectedCamera).projectTileCoordinates(projectedCamera, point.x, point.y, unwrappedTileID, getElevation?.(point.x, point.y)).signedDistanceFromCamera / projectedCamera.cameraToCenterDistance));
-}
-function intersectionTestViewportMap({ queryGeometry, size, projectedCamera, unwrappedTileID, getElevation }, point) {
-	const w = getCameraMath(projectedCamera).projectTileCoordinates(projectedCamera, point.x, point.y, unwrappedTileID, getElevation?.(point.x, point.y)).signedDistanceFromCamera;
-	const adjustedSize = size * (projectedCamera.cameraToCenterDistance / w);
-	return polygonIntersectsBufferedPoint(queryGeometry, projectPoint$1(point, projectedCamera, unwrappedTileID, getElevation), adjustedSize);
-}
-function intersectionTestViewportViewport({ queryGeometry, size, projectedCamera, unwrappedTileID, getElevation }, point) {
-	return polygonIntersectsBufferedPoint(queryGeometry, projectPoint$1(point, projectedCamera, unwrappedTileID, getElevation), size);
-}
-function circleIntersection({ queryGeometry, size, projectedCamera, unwrappedTileID, getElevation, pitchAlignment = "map", pitchScale = "map" }, geometry) {
-	const intersectionTest = pitchAlignment === "map" ? pitchScale === "map" ? intersectionTestMapMap : intersectionTestMapViewport : pitchScale === "map" ? intersectionTestViewportMap : intersectionTestViewportViewport;
-	const param = {
-		queryGeometry,
-		size,
-		projectedCamera,
-		unwrappedTileID,
-		getElevation
-	};
-	for (const ring of geometry) for (const point of ring) if (intersectionTest(param, point)) return true;
-	return false;
-}
-function projectPoint$1(tilePoint, projectedCamera, unwrappedTileID, getElevation) {
-	const clipPoint = getCameraMath(projectedCamera).projectTileCoordinates(projectedCamera, tilePoint.x, tilePoint.y, unwrappedTileID, getElevation?.(tilePoint.x, tilePoint.y)).point;
-	return new Point((clipPoint.x * .5 + .5) * projectedCamera.width, (-clipPoint.y * .5 + .5) * projectedCamera.height);
-}
-function projectQueryGeometry(queryGeometry, projectedCamera, unwrappedTileID, getElevation) {
-	return queryGeometry.map((p) => {
-		return projectPoint$1(p, projectedCamera, unwrappedTileID, getElevation);
-	});
-}
-// src/style/style_layer/circle_style_layer_properties.g.ts
-let layout$8;
-const getLayout$5 = () => layout$8 = layout$8 || new Properties({ "circle-sort-key": new DataDrivenProperty(latest["layout_circle"]["circle-sort-key"], "circle-sort-key") });
-let paint$5;
-const getPaint$5 = () => paint$5 = paint$5 || new Properties({
-	"circle-radius": new DataDrivenProperty(latest["paint_circle"]["circle-radius"], "circle-radius"),
-	"circle-color": new DataDrivenProperty(latest["paint_circle"]["circle-color"], "circle-color"),
-	"circle-blur": new DataDrivenProperty(latest["paint_circle"]["circle-blur"], "circle-blur"),
-	"circle-opacity": new DataDrivenProperty(latest["paint_circle"]["circle-opacity"], "circle-opacity"),
-	"circle-translate": new DataConstantProperty(latest["paint_circle"]["circle-translate"], "circle-translate"),
-	"circle-translate-anchor": new DataConstantProperty(latest["paint_circle"]["circle-translate-anchor"], "circle-translate-anchor"),
-	"circle-pitch-scale": new DataConstantProperty(latest["paint_circle"]["circle-pitch-scale"], "circle-pitch-scale"),
-	"circle-pitch-alignment": new DataConstantProperty(latest["paint_circle"]["circle-pitch-alignment"], "circle-pitch-alignment"),
-	"circle-stroke-width": new DataDrivenProperty(latest["paint_circle"]["circle-stroke-width"], "circle-stroke-width"),
-	"circle-stroke-color": new DataDrivenProperty(latest["paint_circle"]["circle-stroke-color"], "circle-stroke-color"),
-	"circle-stroke-opacity": new DataDrivenProperty(latest["paint_circle"]["circle-stroke-opacity"], "circle-stroke-opacity")
-});
-var circle_style_layer_properties_g_default = {
-	get paint() {
-		return getPaint$5();
-	},
-	get layout() {
-		return getLayout$5();
-	}
-};
-/**
-* A style layer that defines a circle
-*/
-var CircleStyleLayer = class extends StyleLayer {
-	constructor(layer, globalState) {
-		super(layer, circle_style_layer_properties_g_default, globalState);
-	}
-	createBucket(parameters) {
-		return new CircleBucket(parameters);
-	}
-	queryRadius(bucket) {
-		const circleBucket = bucket;
-		return getMaximumPaintValue("circle-radius", this, circleBucket) + getMaximumPaintValue("circle-stroke-width", this, circleBucket) + translateDistance(this.paint.get("circle-translate"));
-	}
-	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
-		const translatedPolygon = translate(queryGeometry, this.paint.get("circle-translate"), this.paint.get("circle-translate-anchor"), -projectedCamera.bearingInRadians, pixelsToTileUnits);
-		const size = this.paint.get("circle-radius").evaluate(feature, featureState) + this.paint.get("circle-stroke-width").evaluate(feature, featureState);
-		const pitchScale = this.paint.get("circle-pitch-scale");
-		const pitchAlignment = this.paint.get("circle-pitch-alignment");
-		let transformedPolygon;
-		let transformedSize;
-		if (pitchAlignment === "map") {
-			transformedPolygon = translatedPolygon;
-			transformedSize = size * pixelsToTileUnits;
-		} else {
-			transformedPolygon = projectQueryGeometry(translatedPolygon, projectedCamera, unwrappedTileID, getElevation);
-			transformedSize = size;
-		}
-		return circleIntersection({
-			queryGeometry: transformedPolygon,
-			size: transformedSize,
-			projectedCamera,
-			unwrappedTileID,
-			getElevation,
-			pitchAlignment,
-			pitchScale
-		}, geometry);
-	}
-};
-// src/data/bucket/fill_attributes.ts
-const layout$7 = createLayout([{
-	name: "a_pos",
-	components: 2,
-	type: "Int16"
-}], 4);
-const members$5 = layout$7.members;
-layout$7.size;
-layout$7.alignment;
 // src/data/bucket/pattern_bucket_features.ts
 function hasPattern(type, layers, options) {
 	const patterns = options.patternDependencies;
@@ -18581,7 +24673,7 @@ function earcut(data, holeIndices, dim = 2) {
 function linkedList(data, start, end, dim, clockwise) {
 	/** @type {Node | null} */
 	let last = null;
-	if (clockwise === signedArea$1(data, start, end, dim) > 0) for (let i = start; i < end; i += dim) last = insertNode(i / dim | 0, data[i], data[i + 1], last);
+	if (clockwise === signedArea(data, start, end, dim) > 0) for (let i = start; i < end; i += dim) last = insertNode(i / dim | 0, data[i], data[i + 1], last);
 	else for (let i = end - dim; i >= start; i -= dim) last = insertNode(i / dim | 0, data[i], data[i + 1], last);
 	if (last && equals(last, last.next)) {
 		removeNode(last);
@@ -19061,7 +25153,7 @@ function createNode(i, x, y) {
 	};
 }
 /** @param {ArrayLike<number>} data @param {number} start @param {number} end @param {number} dim @returns {number} */
-function signedArea$1(data, start, end, dim) {
+function signedArea(data, start, end, dim) {
 	let sum = 0;
 	for (let i = start, j = end - dim; i < end; i += dim) {
 		sum += (data[j] - data[i]) * (data[i + 1] + data[j + 1]);
@@ -20040,38 +26132,30 @@ function appendRoundCorner(newRing, prev, current, next, distanceInTileUnits) {
 	const numSegments = Math.max(2, Math.ceil(Math.abs(sweepAngle) / (Math.PI / 6) - 1e-6));
 	for (let s = 0; s <= numSegments; s++) newRing.push(tangentA.rotateAround(sweepAngle * (s / numSegments), center));
 }
-// src/data/bucket/fill_bucket.ts
-const EARCUT_MAX_RINGS$2 = 500;
-var FillBucket = class {
-	constructor(options) {
-		this.zoom = options.zoom;
-		this.overscaling = options.overscaling;
-		this.layers = options.layers;
-		this.layerIds = this.layers.map((layer) => layer.id);
-		this.index = options.index;
+// src/data/bucket/fill_bucket_builder.ts
+const EARCUT_MAX_RINGS$1 = 500;
+/**
+* @internal
+* Builds a {@link FillBucket} on the worker.
+*/
+var FillBucketBuilder = class {
+	constructor(bucket) {
+		this.bucket = bucket;
 		this.hasDependencies = false;
-		this.sdfPatterns = {};
 		this.patternFeatures = [];
-		this.layoutVertexArray = new FillLayoutArray();
-		this.indexArray = new TriangleIndexArray();
-		this.indexArray2 = new LineIndexArray();
-		this.programConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
-		this.segments = new SegmentVector();
-		this.segments2 = new SegmentVector();
-		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
 	}
 	populate(features, options, canonical) {
-		this.hasDependencies = hasPattern("fill", this.layers, options);
-		const fillSortKey = this.layers[0].layout.get("fill-sort-key");
+		this.hasDependencies = hasPattern("fill", this.bucket.layers, options);
+		const fillSortKey = this.bucket.layers[0].layout.get("fill-sort-key");
 		const sortFeaturesByKey = !fillSortKey.isConstant();
 		const bucketFeatures = [];
-		const globalProperties = new EvaluationParameters(this.zoom);
-		const needGeometry = this.layers[0]._featureFilter.needGeometry;
-		const roundedCornerDistanceInMeters = this.layers[0].paint.get("fill-rounded-corner-distance");
+		const globalProperties = new EvaluationParameters(this.bucket.zoom);
+		const needGeometry = this.bucket.layers[0]._featureFilter.needGeometry;
+		const roundedCornerDistanceInMeters = this.bucket.layers[0].paint.get("fill-rounded-corner-distance");
 		const roundedCornerDistance = roundedCornerDistanceInMeters > 0 ? getTileUnitsForMeters(roundedCornerDistanceInMeters, canonical) : 0;
 		for (const { feature, id, index, sourceLayerIndex } of features) {
 			const evaluationFeature = toEvaluationFeature(feature, needGeometry);
-			if (!this.layers[0]._featureFilter.filter(globalProperties, evaluationFeature, canonical)) continue;
+			if (!this.bucket.layers[0]._featureFilter.filter(globalProperties, evaluationFeature, canonical)) continue;
 			const sortKey = sortFeaturesByKey ? fillSortKey.evaluate(evaluationFeature, {}, canonical, options.availableImages) : void 0;
 			const bucketFeature = {
 				id,
@@ -20102,18 +26186,17 @@ var FillBucket = class {
 	addBucketFeature(bucketFeature, feature, options, canonical) {
 		const { geometry, index, sourceLayerIndex } = bucketFeature;
 		if (this.hasDependencies) {
-			const patternFeature = addPatternDependencies("fill", this.layers, bucketFeature, { zoom: this.zoom }, options);
+			const patternFeature = addPatternDependencies("fill", this.bucket.layers, bucketFeature, { zoom: this.bucket.zoom }, options);
 			this.patternFeatures.push(patternFeature);
 		} else this.addFeature(bucketFeature, geometry, index, canonical, {}, options.subdivisionGranularity);
-		options.featureIndex.insert(feature, geometry, index, sourceLayerIndex, this.index);
+		options.featureIndex.insert(feature, geometry, index, sourceLayerIndex, this.bucket.index);
 	}
-	update(states, vtLayer, imagePositions) {
-		if (!this.stateDependentLayers.length) return;
-		this.programConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, { imagePositions });
-	}
-	addFeatures({ options, canonical, patternPositions, patternMap }) {
+	build(dependencies) {
+		if (!this.hasDependencies) return this.bucket;
+		const { options, canonical, patternPositions, patternMap } = dependencies;
 		this.detectSdfPatterns(patternMap);
 		for (const feature of this.patternFeatures) this.addFeature(feature, feature.geometry, feature.index, canonical, patternPositions, options.subdivisionGranularity);
+		return this.bucket;
 	}
 	detectSdfPatterns(imageMap) {
 		for (const feature of this.patternFeatures) for (const layerId in feature.patterns) {
@@ -20122,7 +26205,7 @@ var FillBucket = class {
 			this.recordSdfPattern(layerId, imageMap[pattern.mid]);
 			this.recordSdfPattern(layerId, imageMap[pattern.max]);
 		}
-		for (const layer of this.layers) {
+		for (const layer of this.bucket.layers) {
 			const pattern = layer.paint.get("fill-pattern").constantOr(null);
 			if (pattern) {
 				this.recordSdfPattern(layer.id, imageMap[pattern.from.toString()]);
@@ -20133,426 +26216,43 @@ var FillBucket = class {
 	recordSdfPattern(layerId, image) {
 		if (!image) return;
 		const isSdf = image.sdf === true;
-		const existing = this.sdfPatterns[layerId];
-		if (existing === void 0) this.sdfPatterns[layerId] = isSdf;
+		const existing = this.bucket.sdfPatterns[layerId];
+		if (existing === void 0) this.bucket.sdfPatterns[layerId] = isSdf;
 		else if (existing !== isSdf) warnOnce(`Style sheet warning: Cannot mix SDF and non-SDF fill patterns in layer "${layerId}"`);
 	}
-	isEmpty() {
-		return this.layoutVertexArray.length === 0;
-	}
-	uploadPending() {
-		return !this.uploaded || this.programConfigurations.needsUpload;
-	}
-	upload(context) {
-		if (!this.uploaded) {
-			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, members$5);
-			this.indexBuffer = context.createIndexBuffer(this.indexArray);
-			this.indexBuffer2 = context.createIndexBuffer(this.indexArray2);
-		}
-		this.programConfigurations.upload(context);
-		this.uploaded = true;
-	}
-	destroy() {
-		if (!this.layoutVertexBuffer) return;
-		this.layoutVertexBuffer.destroy();
-		this.indexBuffer.destroy();
-		this.indexBuffer2.destroy();
-		this.programConfigurations.destroy();
-		this.segments.destroy();
-		this.segments2.destroy();
-	}
 	addFeature(feature, geometry, index, canonical, imagePositions, subdivisionGranularity) {
-		for (const polygon of classifyRings$1(geometry, EARCUT_MAX_RINGS$2)) {
+		for (const polygon of classifyRings$2(geometry, EARCUT_MAX_RINGS$1)) {
 			const subdivided = subdividePolygon(polygon, canonical, subdivisionGranularity.fill.getGranularityForZoomLevel(canonical.z));
-			const vertexArray = this.layoutVertexArray;
+			const vertexArray = this.bucket.layoutVertexArray;
 			fillLargeMeshArrays((x, y) => {
 				vertexArray.emplaceBack(x, y);
-			}, this.segments, this.layoutVertexArray, this.indexArray, subdivided.verticesFlattened, subdivided.indicesTriangles, this.segments2, this.indexArray2, subdivided.indicesLineList);
+			}, this.bucket.segments, this.bucket.layoutVertexArray, this.bucket.indexArray, subdivided.verticesFlattened, subdivided.indicesTriangles, this.bucket.segments2, this.bucket.indexArray2, subdivided.indicesLineList);
 		}
-		this.programConfigurations.populatePaintArrays(this.layoutVertexArray.length, feature, index, {
+		this.bucket.programConfigurations.populatePaintArrays(this.bucket.layoutVertexArray.length, feature, index, {
 			imagePositions,
 			canonical
 		});
 	}
 };
-register("FillBucket", FillBucket, { omit: ["layers", "patternFeatures"] });
-// src/style/style_layer/fill_style_layer_properties.g.ts
-let layout$6;
-const getLayout$4 = () => layout$6 = layout$6 || new Properties({ "fill-sort-key": new DataDrivenProperty(latest["layout_fill"]["fill-sort-key"], "fill-sort-key") });
-let paint$4;
-const getPaint$4 = () => paint$4 = paint$4 || new Properties({
-	"fill-antialias": new DataConstantProperty(latest["paint_fill"]["fill-antialias"], "fill-antialias"),
-	"fill-opacity": new DataDrivenProperty(latest["paint_fill"]["fill-opacity"], "fill-opacity"),
-	"fill-layer-opacity": new DataConstantProperty(latest["paint_fill"]["fill-layer-opacity"], "fill-layer-opacity"),
-	"fill-layer-blend": new DataConstantProperty(latest["paint_fill"]["fill-layer-blend"], "fill-layer-blend"),
-	"fill-color": new DataDrivenProperty(latest["paint_fill"]["fill-color"], "fill-color"),
-	"fill-outline-color": new DataDrivenProperty(latest["paint_fill"]["fill-outline-color"], "fill-outline-color"),
-	"fill-translate": new DataConstantProperty(latest["paint_fill"]["fill-translate"], "fill-translate"),
-	"fill-translate-anchor": new DataConstantProperty(latest["paint_fill"]["fill-translate-anchor"], "fill-translate-anchor"),
-	"fill-pattern": new CrossFadedDataDrivenProperty(latest["paint_fill"]["fill-pattern"], "fill-pattern"),
-	"fill-rounded-corner-distance": new DataConstantProperty(latest["paint_fill"]["fill-rounded-corner-distance"], "fill-rounded-corner-distance")
-});
-var fill_style_layer_properties_g_default = {
-	get paint() {
-		return getPaint$4();
-	},
-	get layout() {
-		return getLayout$4();
-	}
-};
-var FillStyleLayer = class extends StyleLayer {
-	constructor(layer, globalState) {
-		super(layer, fill_style_layer_properties_g_default, globalState);
-	}
-	recalculate(parameters, availableImages) {
-		super.recalculate(parameters, availableImages);
-		const outlineColor = this.paint._values["fill-outline-color"];
-		if (outlineColor.value.kind === "constant" && outlineColor.value.value === void 0) this.paint._values["fill-outline-color"] = this.paint._values["fill-color"];
-	}
-	/** Rebuilds the tiles when `fill-rounded-corner-distance` changes, since the bucket rounds the geometry by it. */
-	_paintPropertyRequiresRelayout(name) {
-		return name === "fill-rounded-corner-distance";
-	}
-	createBucket(parameters) {
-		return new FillBucket(parameters);
-	}
-	queryRadius() {
-		return translateDistance(this.paint.get("fill-translate"));
-	}
-	queryIntersectsFeature({ queryGeometry, geometry, projectedCamera, pixelsToTileUnits }) {
-		return polygonIntersectsMultiPolygon(translate(queryGeometry, this.paint.get("fill-translate"), this.paint.get("fill-translate-anchor"), -projectedCamera.bearingInRadians, pixelsToTileUnits), geometry);
-	}
-	isTileClipped() {
-		return true;
-	}
-};
-// src/data/bucket/fill_extrusion_attributes.ts
-const layout$5 = createLayout([{
-	name: "a_pos",
-	components: 2,
-	type: "Int16"
-}, {
-	name: "a_normal_ed",
-	components: 4,
-	type: "Int16"
-}], 4);
-const centroidAttributes = createLayout([{
-	name: "a_centroid",
-	components: 2,
-	type: "Int16"
-}], 4);
-const members$4 = layout$5.members;
-layout$5.size;
-layout$5.alignment;
-// node_modules/@mapbox/vector-tile/index.js
-/** @import {PbfReader} from 'pbf' */
-/** @import {Feature} from 'geojson' */
-var VectorTileFeature = class {
-	/**
-	* @param {PbfReader} pbf
-	* @param {number} end
-	* @param {number} extent
-	* @param {string[]} keys
-	* @param {(number | string | boolean)[]} values
-	*/
-	constructor(pbf, end, extent, keys, values) {
-		/** @type {Record<string, number | string | boolean>} */
-		this.properties = Object.create(null);
-		this.extent = extent;
-		/** @type {0 | 1 | 2 | 3} */
-		this.type = 0;
-		/** @type {number | undefined} */
-		this.id = void 0;
-		/** @private */
-		this._pbf = pbf;
-		/** @private */
-		this._geometry = -1;
-		/** @private */
-		this._keys = keys;
-		/** @private */
-		this._values = values;
-		while (pbf.pos < end) {
-			const tag = pbf.readVarint();
-			if (tag === 8) this.id = pbf.readVarint();
-			else if (tag === 18) {
-				const tagsEnd = pbf.readVarint() + pbf.pos;
-				while (pbf.pos < tagsEnd) {
-					const key = keys[pbf.readVarint()];
-					const value = values[pbf.readVarint()];
-					this.properties[key] = value;
-				}
-			} else if (tag === 24) this.type = pbf.readVarint();
-			else if (tag === 34) {
-				this._geometry = pbf.pos;
-				pbf.skip(tag);
-			} else pbf.skip(tag);
-		}
-	}
-	loadGeometry() {
-		if (this._geometry < 0) throw new Error("feature has no geometry");
-		const pbf = this._pbf;
-		pbf.pos = this._geometry;
-		const end = pbf.readVarint() + pbf.pos;
-		/** @type Point[][] */
-		const lines = [];
-		/** @type Point[] | undefined */
-		let line;
-		let cmd = 1;
-		let length = 0;
-		let x = 0;
-		let y = 0;
-		while (pbf.pos < end) {
-			if (length <= 0) {
-				const cmdLen = pbf.readVarint();
-				cmd = cmdLen & 7;
-				length = cmdLen >> 3;
-				if (length === 0) continue;
-			}
-			length--;
-			if (cmd === 1) {
-				x += pbf.readSVarint();
-				y += pbf.readSVarint();
-				if (line) lines.push(line);
-				line = [new Point(x, y)];
-			} else if (cmd === 2) {
-				x += pbf.readSVarint();
-				y += pbf.readSVarint();
-				if (line) line.push(new Point(x, y));
-			} else if (cmd === 7) {
-				if (line) line.push(line[0].clone());
-			} else throw new Error(`unknown command ${cmd}`);
-		}
-		if (line) lines.push(line);
-		return lines;
-	}
-	bbox() {
-		if (this._geometry < 0) throw new Error("feature has no geometry");
-		const pbf = this._pbf;
-		pbf.pos = this._geometry;
-		const end = pbf.readVarint() + pbf.pos;
-		let cmd = 1, length = 0, x = 0, y = 0, x1 = 1e400, x2 = -1e400, y1 = 1e400, y2 = -1e400;
-		while (pbf.pos < end) {
-			if (length <= 0) {
-				const cmdLen = pbf.readVarint();
-				cmd = cmdLen & 7;
-				length = cmdLen >> 3;
-				if (length === 0) continue;
-			}
-			length--;
-			if (cmd === 1 || cmd === 2) {
-				x += pbf.readSVarint();
-				y += pbf.readSVarint();
-				if (x < x1) x1 = x;
-				if (x > x2) x2 = x;
-				if (y < y1) y1 = y;
-				if (y > y2) y2 = y;
-			} else if (cmd !== 7) throw new Error(`unknown command ${cmd}`);
-		}
-		return [
-			x1,
-			y1,
-			x2,
-			y2
-		];
-	}
-	/**
-	* @param {number} x
-	* @param {number} y
-	* @param {number} z
-	* @return {Feature}
-	*/
-	toGeoJSON(x, y, z) {
-		const size = this.extent * Math.pow(2, z), x0 = this.extent * x, y0 = this.extent * y, vtCoords = this.loadGeometry();
-		/** @param {Point} p */
-		function projectPoint(p) {
-			return [(p.x + x0) * 360 / size - 180, 360 / Math.PI * Math.atan(Math.exp((1 - (p.y + y0) * 2 / size) * Math.PI)) - 90];
-		}
-		/** @param {Point[]} line */
-		function projectLine(line) {
-			return line.map(projectPoint);
-		}
-		/** @type {Feature["geometry"]} */
-		let geometry;
-		if (this.type === 1) {
-			const points = [];
-			for (const line of vtCoords) points.push(line[0]);
-			const coordinates = projectLine(points);
-			geometry = points.length === 1 ? {
-				type: "Point",
-				coordinates: coordinates[0]
-			} : {
-				type: "MultiPoint",
-				coordinates
-			};
-		} else if (this.type === 2) {
-			const coordinates = vtCoords.map(projectLine);
-			geometry = coordinates.length === 1 ? {
-				type: "LineString",
-				coordinates: coordinates[0]
-			} : {
-				type: "MultiLineString",
-				coordinates
-			};
-		} else if (this.type === 3) {
-			const polygons = classifyRings(vtCoords);
-			const coordinates = [];
-			for (const polygon of polygons) coordinates.push(polygon.map(projectLine));
-			geometry = coordinates.length === 1 ? {
-				type: "Polygon",
-				coordinates: coordinates[0]
-			} : {
-				type: "MultiPolygon",
-				coordinates
-			};
-		} else throw new Error("unknown feature type");
-		/** @type {Feature} */
-		const result = {
-			type: "Feature",
-			geometry,
-			properties: this.properties
-		};
-		if (this.id != null) result.id = this.id;
-		return result;
-	}
-};
-/** @type {['Unknown', 'Point', 'LineString', 'Polygon']} */
-VectorTileFeature.types = [
-	"Unknown",
-	"Point",
-	"LineString",
-	"Polygon"
-];
-/** classifies an array of rings into polygons with outer rings and holes
-* @param {Point[][]} rings
-*/
-function classifyRings(rings) {
-	const len = rings.length;
-	if (len <= 1) return [rings];
-	const polygons = [];
-	let polygon, ccw;
-	for (let i = 0; i < len; i++) {
-		const area = signedArea(rings[i]);
-		if (area === 0) continue;
-		if (ccw === void 0) ccw = area < 0;
-		if (ccw === area < 0) {
-			if (polygon) polygons.push(polygon);
-			polygon = [rings[i]];
-		} else if (polygon) polygon.push(rings[i]);
-	}
-	if (polygon) polygons.push(polygon);
-	return polygons;
-}
-/** @param {Point[]} ring */
-function signedArea(ring) {
-	let sum = 0;
-	for (let i = 0, len = ring.length, j = len - 1, p1, p2; i < len; j = i++) {
-		p1 = ring[i];
-		p2 = ring[j];
-		sum += (p2.x - p1.x) * (p1.y + p2.y);
-	}
-	return sum;
-}
-var VectorTileLayer = class {
-	/**
-	* @param {PbfReader} pbf
-	* @param {number} [end]
-	*/
-	constructor(pbf, end) {
-		this.version = 1;
-		this.name = "";
-		this.extent = 4096;
-		this.length = 0;
-		/** @private */
-		this._pbf = pbf;
-		/** @private
-		* @type {string[]} */
-		this._keys = [];
-		/** @private
-		* @type {(number | string | boolean)[]} */
-		this._values = [];
-		/** @private
-		* @type {number[]} */
-		this._features = [];
-		if (end === void 0) end = pbf.length;
-		while (pbf.pos < end) {
-			const tag = pbf.readVarint();
-			if (tag === 10) this.name = pbf.readString();
-			else if (tag === 18) {
-				this._features.push(pbf.pos);
-				pbf.skip(tag);
-			} else if (tag === 26) this._keys.push(pbf.readString());
-			else if (tag === 34) this._values.push(readValueMessage(pbf));
-			else if (tag === 40) this.extent = pbf.readVarint();
-			else if (tag === 120) this.version = pbf.readVarint();
-			else pbf.skip(tag);
-		}
-		this.length = this._features.length;
-	}
-	/** return feature `i` from this layer as a `VectorTileFeature`
-	* @param {number} i
-	*/
-	feature(i) {
-		if (i < 0 || i >= this._features.length) throw new Error("feature index out of bounds");
-		this._pbf.pos = this._features[i];
-		const end = this._pbf.readVarint() + this._pbf.pos;
-		return new VectorTileFeature(this._pbf, end, this.extent, this._keys, this._values);
-	}
-};
-/**
-* @param {PbfReader} pbf
-*/
-function readValueMessage(pbf) {
-	let value = null;
-	const end = pbf.readVarint() + pbf.pos;
-	while (pbf.pos < end) {
-		const tag = pbf.readVarint();
-		value = tag === 10 ? pbf.readString() : tag === 21 ? pbf.readFloat() : tag === 25 ? pbf.readDouble() : tag === 32 ? pbf.readVarint(true) : tag === 40 ? pbf.readVarint() : tag === 48 ? pbf.readSVarint() : tag === 56 ? pbf.readBoolean() : (pbf.skip(tag), null);
-	}
-	if (value == null) throw new Error("unknown feature value");
-	return value;
-}
-var VectorTile = class {
-	/**
-	* @param {PbfReader} pbf
-	* @param {number} [end]
-	*/
-	constructor(pbf, end = pbf.length) {
-		/** @type {Record<string, VectorTileLayer>} */
-		const layers = Object.create(null);
-		while (pbf.pos < end) {
-			const tag = pbf.readVarint();
-			if (tag === 26) {
-				const layer = new VectorTileLayer(pbf, pbf.readVarint() + pbf.pos);
-				if (layer.length) layers[layer.name] = layer;
-			} else pbf.skip(tag);
-		}
-		this.layers = layers;
-	}
-};
+// src/data/bucket/fill_extrusion_bucket_builder.ts
 const FACTOR = Math.pow(2, 13);
-function addVertex$1(vertexArray, x, y, nx, ny, nz, t, e) {
+function addVertex(vertexArray, x, y, nx, ny, nz, t, e) {
 	vertexArray.emplaceBack(x, y, Math.floor(nx * FACTOR) * 2 + t, ny * FACTOR * 2, nz * FACTOR * 2, Math.round(e));
 }
-var FillExtrusionBucket = class {
-	constructor(options) {
-		this.zoom = options.zoom;
-		this.overscaling = options.overscaling;
-		this.layers = options.layers;
-		this.layerIds = this.layers.map((layer) => layer.id);
-		this.index = options.index;
+/**
+* @internal
+* Builds a {@link FillExtrusionBucket} on the worker.
+*/
+var FillExtrusionBucketBuilder = class {
+	constructor(bucket) {
+		this.bucket = bucket;
 		this.hasDependencies = false;
-		this.layoutVertexArray = new FillExtrusionLayoutArray();
-		this.centroidVertexArray = new PosArray();
-		this.indexArray = new TriangleIndexArray();
-		this.programConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
-		this.segments = new SegmentVector();
-		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
 	}
 	populate(features, options, canonical) {
 		this.features = [];
-		this.hasDependencies = hasPattern("fill-extrusion", this.layers, options);
-		const globalProperties = new EvaluationParameters(this.zoom);
-		const layer = this.layers[0];
+		this.hasDependencies = hasPattern("fill-extrusion", this.bucket.layers, options);
+		const globalProperties = new EvaluationParameters(this.bucket.zoom);
+		const layer = this.bucket.layers[0];
 		const roundedCornerDistanceInMeters = layer.layout.get("fill-extrusion-rounded-corner-distance");
 		const roundedCornerDistance = roundedCornerDistanceInMeters > 0 ? getTileUnitsForMeters(roundedCornerDistanceInMeters, canonical) : 0;
 		const needGeometry = layer._featureFilter.needGeometry;
@@ -20568,54 +26268,30 @@ var FillExtrusionBucket = class {
 				type: feature.type,
 				patterns: {}
 			};
-			if (this.hasDependencies) this.features.push(addPatternDependencies("fill-extrusion", this.layers, bucketFeature, { zoom: this.zoom }, options));
+			if (this.hasDependencies) this.features.push(addPatternDependencies("fill-extrusion", this.bucket.layers, bucketFeature, { zoom: this.bucket.zoom }, options));
 			else this.addFeature(bucketFeature, bucketFeature.geometry, index, canonical, {}, options.subdivisionGranularity);
-			options.featureIndex.insert(feature, bucketFeature.geometry, index, sourceLayerIndex, this.index, true);
+			options.featureIndex.insert(feature, bucketFeature.geometry, index, sourceLayerIndex, this.bucket.index, true);
 		}
 	}
-	addFeatures({ options, canonical, patternPositions }) {
+	build(dependencies) {
+		if (!this.hasDependencies) return this.bucket;
+		const { options, canonical, patternPositions } = dependencies;
 		for (const feature of this.features) {
 			const { geometry } = feature;
 			this.addFeature(feature, geometry, feature.index, canonical, patternPositions, options.subdivisionGranularity);
 		}
-	}
-	update(states, vtLayer, imagePositions) {
-		if (!this.stateDependentLayers.length) return;
-		this.programConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, { imagePositions });
-	}
-	isEmpty() {
-		return this.layoutVertexArray.length === 0 && this.centroidVertexArray.length === 0;
-	}
-	uploadPending() {
-		return !this.uploaded || this.programConfigurations.needsUpload;
-	}
-	upload(context) {
-		if (!this.uploaded) {
-			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, members$4);
-			this.centroidVertexBuffer = context.createVertexBuffer(this.centroidVertexArray, centroidAttributes.members, true);
-			this.indexBuffer = context.createIndexBuffer(this.indexArray);
-		}
-		this.programConfigurations.upload(context);
-		this.uploaded = true;
-	}
-	destroy() {
-		if (!this.layoutVertexBuffer) return;
-		this.layoutVertexBuffer.destroy();
-		this.indexBuffer.destroy();
-		this.programConfigurations.destroy();
-		this.segments.destroy();
-		this.centroidVertexBuffer.destroy();
+		return this.bucket;
 	}
 	addFeature(feature, geometry, index, canonical, imagePositions, subdivisionGranularity) {
-		for (const polygon of classifyRings$1(geometry, 500)) {
-			const oldVertexCount = this.layoutVertexArray.length;
+		for (const polygon of classifyRings$2(geometry, 500)) {
+			const oldVertexCount = this.bucket.layoutVertexArray.length;
 			this.processPolygon(canonical, feature, polygon, subdivisionGranularity);
-			const addedVertices = this.layoutVertexArray.length - oldVertexCount;
+			const addedVertices = this.bucket.layoutVertexArray.length - oldVertexCount;
 			if (addedVertices === 0) continue;
 			const centroid = getFillExtrusionPolygonCentroid(polygon);
-			for (let i = 0; i < addedVertices; i++) this.centroidVertexArray.emplaceBack(centroid.x, centroid.y);
+			for (let i = 0; i < addedVertices; i++) this.bucket.centroidVertexArray.emplaceBack(centroid.x, centroid.y);
 		}
-		this.programConfigurations.populatePaintArrays(this.layoutVertexArray.length, feature, index, {
+		this.bucket.programConfigurations.populatePaintArrays(this.bucket.layoutVertexArray.length, feature, index, {
 			imagePositions,
 			canonical
 		});
@@ -20623,21 +26299,20 @@ var FillExtrusionBucket = class {
 	processPolygon(canonical, feature, polygon, subdivisionGranularity) {
 		if (polygon.length < 1) return;
 		if (isEntirelyOutside(polygon[0])) return;
-		const segmentReference = { segment: this.segments.prepareSegment(4, this.layoutVertexArray, this.indexArray) };
+		const segmentReference = { segment: this.bucket.segments.prepareSegment(4, this.bucket.layoutVertexArray, this.bucket.indexArray) };
 		const granularity = subdivisionGranularity.fill.getGranularityForZoomLevel(canonical.z);
 		const isPolygon = VectorTileFeature.types[feature.type] === "Polygon";
 		for (const ring of polygon) {
-			if (ring.length === 0) continue;
 			if (isEntirelyOutside(ring)) continue;
 			const subdividedRing = subdivideVertexLine(ring, granularity, isPolygon);
 			this._generateSideFaces(subdividedRing, segmentReference);
 		}
 		if (!isPolygon) return;
 		const subdividedPolygon = subdividePolygon(polygon, canonical, granularity, false);
-		const vertexArray = this.layoutVertexArray;
+		const vertexArray = this.bucket.layoutVertexArray;
 		fillLargeMeshArrays((x, y) => {
-			addVertex$1(vertexArray, x, y, 0, 0, 1, 1, 0);
-		}, this.segments, this.layoutVertexArray, this.indexArray, subdividedPolygon.verticesFlattened, subdividedPolygon.indicesTriangles);
+			addVertex(vertexArray, x, y, 0, 0, 1, 1, 0);
+		}, this.bucket.segments, this.bucket.layoutVertexArray, this.bucket.indexArray, subdividedPolygon.verticesFlattened, subdividedPolygon.indicesTriangles);
 	}
 	/**
 	* Generates side faces for the supplied geometry. Assumes `geometry` to be a line string, like the output of {@link subdivideVertexLine}.
@@ -20645,12 +26320,12 @@ var FillExtrusionBucket = class {
 	*/
 	_generateSideFaces(geometry, segmentReference) {
 		let edgeDistance = 0;
-		const wallNormals = this.layers[0].layout.get("fill-extrusion-rounded-corner-distance") > 0 ? roundedWallNormals(geometry) : null;
+		const wallNormals = this.bucket.layers[0].layout.get("fill-extrusion-rounded-corner-distance") > 0 ? roundedWallNormals(geometry) : null;
 		for (let p = 1; p < geometry.length; p++) {
 			const p1 = geometry[p];
 			const p2 = geometry[p - 1];
 			if (isBoundaryEdge(p1, p2) || wallNormals && !wallNormals[p]) continue;
-			if (segmentReference.segment.vertexLength + 4 > SegmentVector.MAX_VERTEX_ARRAY_LENGTH) segmentReference.segment = this.segments.prepareSegment(4, this.layoutVertexArray, this.indexArray);
+			if (segmentReference.segment.vertexLength + 4 > SegmentVector.MAX_VERTEX_ARRAY_LENGTH) segmentReference.segment = this.bucket.segments.prepareSegment(4, this.bucket.layoutVertexArray, this.bucket.indexArray);
 			const perp = p1.sub(p2)._perp()._unit();
 			const { start, end } = wallNormals ? wallNormals[p] : {
 				start: perp,
@@ -20658,229 +26333,19 @@ var FillExtrusionBucket = class {
 			};
 			const dist = p2.dist(p1);
 			if (edgeDistance + dist > 32768) edgeDistance = 0;
-			addVertex$1(this.layoutVertexArray, p1.x, p1.y, end.x, end.y, 0, 0, edgeDistance);
-			addVertex$1(this.layoutVertexArray, p1.x, p1.y, end.x, end.y, 0, 1, edgeDistance);
+			addVertex(this.bucket.layoutVertexArray, p1.x, p1.y, end.x, end.y, 0, 0, edgeDistance);
+			addVertex(this.bucket.layoutVertexArray, p1.x, p1.y, end.x, end.y, 0, 1, edgeDistance);
 			edgeDistance += dist;
-			addVertex$1(this.layoutVertexArray, p2.x, p2.y, start.x, start.y, 0, 0, edgeDistance);
-			addVertex$1(this.layoutVertexArray, p2.x, p2.y, start.x, start.y, 0, 1, edgeDistance);
+			addVertex(this.bucket.layoutVertexArray, p2.x, p2.y, start.x, start.y, 0, 0, edgeDistance);
+			addVertex(this.bucket.layoutVertexArray, p2.x, p2.y, start.x, start.y, 0, 1, edgeDistance);
 			const bottomRight = segmentReference.segment.vertexLength;
-			this.indexArray.emplaceBack(bottomRight, bottomRight + 2, bottomRight + 1);
-			this.indexArray.emplaceBack(bottomRight + 1, bottomRight + 2, bottomRight + 3);
+			this.bucket.indexArray.emplaceBack(bottomRight, bottomRight + 2, bottomRight + 1);
+			this.bucket.indexArray.emplaceBack(bottomRight + 1, bottomRight + 2, bottomRight + 3);
 			segmentReference.segment.vertexLength += 4;
 			segmentReference.segment.primitiveLength += 2;
 		}
 	}
 };
-/**
-* The point, in tile coordinates, at which the terrain elevation that raises an extruded polygon is sampled: the
-* centroid of the vertices of the un-subdivided polygon, rounded down to whole tile units.
-* The renderer raises the whole polygon by the elevation at this point, so querying must use the same point.
-*/
-function getFillExtrusionPolygonCentroid(polygon) {
-	const centroid = {
-		x: 0,
-		y: 0,
-		sampleCount: 0
-	};
-	for (const ring of polygon) {
-		if (ring.length === 0) continue;
-		accumulatePointsToCentroid(centroid, ring);
-	}
-	if (centroid.sampleCount === 0) return {
-		x: 0,
-		y: 0
-	};
-	return {
-		x: Math.floor(centroid.x / centroid.sampleCount),
-		y: Math.floor(centroid.y / centroid.sampleCount)
-	};
-}
-/**
-* Accumulates geometry to centroid. Geometry can be either a polygon ring, a line string or a closed line string.
-* In case of a polygon ring or line ring, the last vertex is ignored if it is the same as the first vertex.
-*/
-function accumulatePointsToCentroid(centroid, geometry) {
-	for (let i = 0; i < geometry.length; i++) {
-		const p = geometry[i];
-		if (i === geometry.length - 1 && geometry[0].x === p.x && geometry[0].y === p.y) continue;
-		centroid.x += p.x;
-		centroid.y += p.y;
-		centroid.sampleCount++;
-	}
-}
-register("FillExtrusionBucket", FillExtrusionBucket, { omit: ["layers", "features"] });
-// src/style/style_layer/fill_extrusion_style_layer_properties.g.ts
-let layout$4;
-const getLayout$3 = () => layout$4 = layout$4 || new Properties({
-	"fill-extrusion-rounded-corner-distance": new DataConstantProperty(latest["layout_fill-extrusion"]["fill-extrusion-rounded-corner-distance"], "fill-extrusion-rounded-corner-distance"),
-	"fill-extrusion-roof-shape": new DataDrivenProperty(latest["layout_fill-extrusion"]["fill-extrusion-roof-shape"], "fill-extrusion-roof-shape"),
-	"fill-extrusion-roof-direction": new DataDrivenProperty(latest["layout_fill-extrusion"]["fill-extrusion-roof-direction"], "fill-extrusion-roof-direction")
-});
-let paint$3;
-const getPaint$3 = () => paint$3 = paint$3 || new Properties({
-	"fill-extrusion-opacity": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-opacity"], "fill-extrusion-opacity"),
-	"fill-extrusion-color": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-color"], "fill-extrusion-color"),
-	"fill-extrusion-roof-color": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-roof-color"], "fill-extrusion-roof-color"),
-	"fill-extrusion-roof-height": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-roof-height"], "fill-extrusion-roof-height"),
-	"fill-extrusion-translate": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-translate"], "fill-extrusion-translate"),
-	"fill-extrusion-translate-anchor": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-translate-anchor"], "fill-extrusion-translate-anchor"),
-	"fill-extrusion-pattern": new CrossFadedDataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-pattern"], "fill-extrusion-pattern"),
-	"fill-extrusion-height": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-height"], "fill-extrusion-height"),
-	"fill-extrusion-base": new DataDrivenProperty(latest["paint_fill-extrusion"]["fill-extrusion-base"], "fill-extrusion-base"),
-	"fill-extrusion-vertical-gradient": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-vertical-gradient"], "fill-extrusion-vertical-gradient"),
-	"fill-extrusion-ambient-occlusion-wall-intensity": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-ambient-occlusion-wall-intensity"], "fill-extrusion-ambient-occlusion-wall-intensity"),
-	"fill-extrusion-ambient-occlusion-wall-radius": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-ambient-occlusion-wall-radius"], "fill-extrusion-ambient-occlusion-wall-radius"),
-	"fill-extrusion-ambient-occlusion-ground-intensity": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-ambient-occlusion-ground-intensity"], "fill-extrusion-ambient-occlusion-ground-intensity"),
-	"fill-extrusion-ambient-occlusion-ground-radius": new DataConstantProperty(latest["paint_fill-extrusion"]["fill-extrusion-ambient-occlusion-ground-radius"], "fill-extrusion-ambient-occlusion-ground-radius")
-});
-var fill_extrusion_style_layer_properties_g_default = {
-	get paint() {
-		return getPaint$3();
-	},
-	get layout() {
-		return getLayout$3();
-	}
-};
-var FillExtrusionStyleLayer = class extends StyleLayer {
-	constructor(layer, globalState) {
-		super(layer, fill_extrusion_style_layer_properties_g_default, globalState);
-	}
-	createBucket(parameters) {
-		return new FillExtrusionBucket(parameters);
-	}
-	queryRadius() {
-		return translateDistance(this.paint.get("fill-extrusion-translate"));
-	}
-	is3D() {
-		return true;
-	}
-	/**
-	* Tests whether the query geometry intersects an extruded feature in clip space.
-	*
-	* When terrain is active, the query geometry was mapped onto the terrain surface and is projected
-	* back from that elevation to recover its screen position. Each polygon's base and height are
-	* clamped to ground level and raised by the terrain elevation at its centroid (with a 10 m
-	* basement for ground-level bases), matching `fill_extrusion.vertex.glsl`.
-	*/
-	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
-		const translatedPolygon = translate(queryGeometry, this.paint.get("fill-extrusion-translate"), this.paint.get("fill-extrusion-translate-anchor"), -projectedCamera.bearingInRadians, pixelsToTileUnits);
-		const height = this.paint.get("fill-extrusion-height").evaluate(feature, featureState);
-		const base = this.paint.get("fill-extrusion-base").evaluate(feature, featureState);
-		const projectedQueryGeometry = translatedPolygon.map((p) => projectPoint(p, getElevation ? getElevation(p.x, p.y) : 0, projectedCamera, unwrappedTileID));
-		const terrainOffsets = getElevation ? getRingTerrainElevations(geometry, getElevation) : void 0;
-		const projectedBase = [];
-		const projectedTop = [];
-		for (const ring of geometry) {
-			const terrainElevation = terrainOffsets?.get(ring) ?? 0;
-			const baseElevation = Math.max(0, base) + terrainElevation - (getElevation && !(base > 0) ? 10 : 0);
-			const topElevation = Math.max(0, height) + terrainElevation;
-			projectedBase.push(ring.map((p) => projectPoint(p, baseElevation, projectedCamera, unwrappedTileID)));
-			projectedTop.push(ring.map((p) => projectPoint(p, topElevation, projectedCamera, unwrappedTileID)));
-		}
-		return checkIntersection(projectedBase, projectedTop, projectedQueryGeometry);
-	}
-};
-/**
-* The terrain elevation that the renderer raises each ring of a feature by: the elevation at the centroid of the
-* polygon the ring belongs to, see `FillExtrusionBucket.addFeature`.
-*/
-function getRingTerrainElevations(geometry, getElevation) {
-	const elevations = /* @__PURE__ */ new Map();
-	for (const polygon of classifyRings$1(geometry, 500)) {
-		const centroid = getFillExtrusionPolygonCentroid(polygon);
-		const elevation = getElevation(centroid.x, centroid.y);
-		for (const ring of polygon) elevations.set(ring, elevation);
-	}
-	return elevations;
-}
-/**
-* Projects a point in tile coordinates at `elevation` to clip space, with the distance from the camera as its `z`.
-*/
-function projectPoint(point, elevation, projectedCamera, tileID) {
-	const { point: projected, signedDistanceFromCamera } = getCameraMath(projectedCamera).projectTileCoordinates(projectedCamera, point.x, point.y, tileID, elevation);
-	const result = projected;
-	result.z = signedDistanceFromCamera;
-	return result;
-}
-function dot(a, b) {
-	return a.x * b.x + a.y * b.y;
-}
-function getIntersectionDistance(projectedQueryGeometry, projectedFace) {
-	if (projectedQueryGeometry.length === 1) {
-		let i = 0;
-		const a = projectedFace[i++];
-		let b;
-		while (!b || a.equals(b)) {
-			b = projectedFace[i++];
-			if (!b) return 1e400;
-		}
-		for (; i < projectedFace.length; i++) {
-			const c = projectedFace[i];
-			const p = projectedQueryGeometry[0];
-			const ab = b.sub(a);
-			const ac = c.sub(a);
-			const ap = p.sub(a);
-			const dotABAB = dot(ab, ab);
-			const dotABAC = dot(ab, ac);
-			const dotACAC = dot(ac, ac);
-			const dotAPAB = dot(ap, ab);
-			const dotAPAC = dot(ap, ac);
-			const denom = dotABAB * dotACAC - dotABAC * dotABAC;
-			const v = (dotACAC * dotAPAB - dotABAC * dotAPAC) / denom;
-			const w = (dotABAB * dotAPAC - dotABAC * dotAPAB) / denom;
-			const u = 1 - v - w;
-			const distance = a.z * u + b.z * v + c.z * w;
-			if (isFinite(distance)) return distance;
-		}
-		return 1e400;
-	} else {
-		let closestDistance = 1e400;
-		for (const p of projectedFace) closestDistance = Math.min(closestDistance, p.z);
-		return closestDistance;
-	}
-}
-function checkIntersection(projectedBase, projectedTop, projectedQueryGeometry) {
-	let closestDistance = 1e400;
-	if (polygonIntersectsMultiPolygon(projectedQueryGeometry, projectedTop)) closestDistance = getIntersectionDistance(projectedQueryGeometry, projectedTop[0]);
-	for (let r = 0; r < projectedTop.length; r++) {
-		const ringTop = projectedTop[r];
-		const ringBase = projectedBase[r];
-		for (let p = 0; p < ringTop.length - 1; p++) {
-			const topA = ringTop[p];
-			const topB = ringTop[p + 1];
-			const baseA = ringBase[p];
-			const face = [
-				topA,
-				topB,
-				ringBase[p + 1],
-				baseA,
-				topA
-			];
-			if (polygonIntersectsPolygon(projectedQueryGeometry, face)) closestDistance = Math.min(closestDistance, getIntersectionDistance(projectedQueryGeometry, face));
-		}
-	}
-	return closestDistance === 1e400 ? false : closestDistance;
-}
-// src/data/bucket/heatmap_line_attributes.ts
-/**
-* The vertex layout of one corner of a line segment's quad in a heatmap.
-*
-* Every corner carries both ends of its segment, so the shader can place the corner around the
-* segment and compute the exact kernel at each fragment. `a_corner` says which corner it is: x is
-* 0 at the segment's start and 1 at its end, y is -1 on one side and 1 on the other.
-*/
-const layout$3 = createLayout([{
-	name: "a_segment",
-	components: 4,
-	type: "Int16"
-}, {
-	name: "a_corner",
-	components: 2,
-	type: "Int16"
-}], 4);
-const members$3 = layout$3.members;
-layout$3.size;
-layout$3.alignment;
 // src/symbol/clip_line.ts
 /**
 * Returns the part of a multiline that intersects with the provided rectangular box.
@@ -21026,7 +26491,7 @@ function intersectionPointY(p1, p2, y) {
 	const t = (y - p1.y) / (p2.y - p1.y);
 	return new Point(p1.x + (p2.x - p1.x) * t, y);
 }
-// src/data/bucket/heatmap_bucket.ts
+// src/data/bucket/heatmap_bucket_builder.ts
 const EARCUT_MAX_RINGS = 500;
 /**
 * The fewest cells per tile side that lines and polygons are subdivided into. Their shaders place
@@ -21051,61 +26516,25 @@ function closeRing(ring) {
 	return [...ring, ring[0]];
 }
 /**
-* The geometry of one kind of shape in a heatmap bucket, its lines or its polygons: triangles with
-* their vertices, the GPU buffers they are uploaded to, and their paint attributes.
+* @internal
+* Builds a {@link HeatmapBucket} on the worker: points as `CircleBucketBuilder` builds them, and
+* lines and polygons as `heatmap-geometry-mode` asks.
 */
-var HeatmapBuffers = class {
-	constructor(layoutVertexArray, programConfigurations) {
-		this.layoutVertexArray = layoutVertexArray;
-		this.indexArray = new TriangleIndexArray();
-		this.segments = new SegmentVector();
-		this.programConfigurations = programConfigurations;
-	}
-	isEmpty() {
-		return this.layoutVertexArray.length === 0;
-	}
-	update(states, vtLayer, layers, imagePositions) {
-		this.programConfigurations.updatePaintArrays(states, vtLayer, layers, { imagePositions });
-	}
-	upload(context, attributes) {
-		if (this.isEmpty()) return;
-		if (!this.layoutVertexBuffer) {
-			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, attributes);
-			this.indexBuffer = context.createIndexBuffer(this.indexArray);
-		}
-		this.programConfigurations.upload(context);
-	}
-	destroy() {
-		if (!this.layoutVertexBuffer) return;
-		this.layoutVertexBuffer.destroy();
-		this.indexBuffer.destroy();
-		this.programConfigurations.destroy();
-		this.segments.destroy();
-	}
-};
-register("HeatmapBuffers", HeatmapBuffers);
-/**
-* The bucket of a `heatmap` layer.
-*
-* With `heatmap-geometry-mode: point`, every vertex of every feature is drawn as a point kernel,
-* which is what `CircleBucket` builds. With `line` and `polygon`, points are still drawn that way,
-* but each segment of a line becomes a quad whose shader integrates the kernel along the segment.
-* With `line`, the rings of a polygon are drawn as lines; with `polygon`, each polygon is
-* triangulated so its coverage can be drawn and then blurred by the kernel.
-*/
-var HeatmapBucket = class extends CircleBucket {
-	constructor(options) {
-		super(options);
-		this.lines = new HeatmapBuffers(new HeatmapLineLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
-		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom, () => true, (property) => property === "heatmap-radius"));
+var HeatmapBucketBuilder = class extends CircleBucketBuilder {
+	constructor(bucket) {
+		super(bucket);
+		this.heatmapBucket = bucket;
 	}
 	populate(features, options, canonical) {
 		this.subdivisionGranularity = options.subdivisionGranularity;
 		super.populate(features, options, canonical);
 		this.subdivisionGranularity = void 0;
 	}
+	build() {
+		return this.heatmapBucket;
+	}
 	addFeature(feature, geometry, index, canonical, granularity = 1) {
-		const layer = this.layers[0];
+		const layer = this.heatmapBucket.layers[0];
 		if (layer.isFillingPolygons() && feature.type === POLYGON) this.addPolygonFeature(feature, geometry, index, canonical);
 		else if (layer.isSpreadingLines() && feature.type === POLYGON) this.addLineFeature(feature, geometry.map(closeRing), index, canonical);
 		else if (layer.isSpreadingLines() && feature.type === LINE_STRING) this.addLineFeature(feature, geometry, index, canonical);
@@ -21120,7 +26549,7 @@ var HeatmapBucket = class extends CircleBucket {
 		const granularity = Math.max(this.subdivisionGranularity?.line.getGranularityForZoomLevel(canonical.z) ?? 1, MIN_SHAPE_GRANULARITY);
 		const subdivided = geometry.map((line) => subdivideVertexLine(line, granularity));
 		for (const points of clipLine(subdivided, 0, 0, EXTENT$1, EXTENT$1)) for (let i = 0; i < points.length - 1; i++) this.addLineSegment(points[i], points[i + 1]);
-		this.lines.programConfigurations.populatePaintArrays(this.lines.layoutVertexArray.length, feature, index, {
+		this.heatmapBucket.lines.programConfigurations.populatePaintArrays(this.heatmapBucket.lines.layoutVertexArray.length, feature, index, {
 			imagePositions: {},
 			canonical
 		});
@@ -21128,7 +26557,7 @@ var HeatmapBucket = class extends CircleBucket {
 	addLineSegment(a, b) {
 		const x0 = Math.round(a.x), y0 = Math.round(a.y), x1 = Math.round(b.x), y1 = Math.round(b.y);
 		if (x0 === x1 && y0 === y1) return;
-		const { layoutVertexArray, indexArray, segments } = this.lines;
+		const { layoutVertexArray, indexArray, segments } = this.heatmapBucket.lines;
 		const segment = segments.prepareSegment(4, layoutVertexArray, indexArray);
 		const first = segment.vertexLength;
 		layoutVertexArray.emplaceBack(x0, y0, x1, y1, 0, -1);
@@ -21143,260 +26572,17 @@ var HeatmapBucket = class extends CircleBucket {
 	/** Triangulates the part of each polygon inside the tile, subdivided to follow the globe and the terrain. */
 	addPolygonFeature(feature, geometry, index, canonical) {
 		const granularity = Math.max(this.subdivisionGranularity?.fill.getGranularityForZoomLevel(canonical.z) ?? 1, MIN_SHAPE_GRANULARITY);
-		const { layoutVertexArray: vertexArray, indexArray, segments } = this.fills;
-		for (const polygon of classifyRings$1(geometry, EARCUT_MAX_RINGS)) {
+		const { layoutVertexArray: vertexArray, indexArray, segments } = this.heatmapBucket.fills;
+		for (const polygon of classifyRings$2(geometry, EARCUT_MAX_RINGS)) {
 			const outer = clipRingToTile(polygon[0]);
 			if (outer.length < 4) continue;
 			const subdivided = subdividePolygon([outer, ...polygon.slice(1).map(clipRingToTile).filter((ring) => ring.length >= 4)], canonical, granularity, false);
 			fillLargeMeshArrays((x, y) => vertexArray.emplaceBack(x, y), segments, vertexArray, indexArray, subdivided.verticesFlattened, subdivided.indicesTriangles);
 		}
-		this.fills.programConfigurations.populatePaintArrays(vertexArray.length, feature, index, {
+		this.heatmapBucket.fills.programConfigurations.populatePaintArrays(vertexArray.length, feature, index, {
 			imagePositions: {},
 			canonical
 		});
-	}
-	update(states, vtLayer, imagePositions) {
-		super.update(states, vtLayer, imagePositions);
-		if (!this.stateDependentLayers.length) return;
-		this.lines.update(states, vtLayer, this.stateDependentLayers, imagePositions);
-		this.fills.update(states, vtLayer, this.stateDependentLayers, imagePositions);
-	}
-	isEmpty() {
-		return super.isEmpty() && this.lines.isEmpty() && this.fills.isEmpty();
-	}
-	uploadPending() {
-		return super.uploadPending() || this.lines.programConfigurations.needsUpload || this.fills.programConfigurations.needsUpload;
-	}
-	upload(context) {
-		this.lines.upload(context, members$3);
-		this.fills.upload(context, members$5);
-		super.upload(context);
-	}
-	destroy() {
-		this.lines.destroy();
-		this.fills.destroy();
-		super.destroy();
-	}
-};
-register("HeatmapBucket", HeatmapBucket, { omit: ["layers", "subdivisionGranularity"] });
-// src/style/style_layer/heatmap_style_layer_properties.g.ts
-let layout$2;
-const getLayout$2 = () => layout$2 = layout$2 || new Properties({ "heatmap-geometry-mode": new DataConstantProperty(latest["layout_heatmap"]["heatmap-geometry-mode"], "heatmap-geometry-mode") });
-let paint$2;
-const getPaint$2 = () => paint$2 = paint$2 || new Properties({
-	"heatmap-radius": new DataDrivenProperty(latest["paint_heatmap"]["heatmap-radius"], "heatmap-radius"),
-	"heatmap-weight": new DataDrivenProperty(latest["paint_heatmap"]["heatmap-weight"], "heatmap-weight"),
-	"heatmap-intensity": new DataConstantProperty(latest["paint_heatmap"]["heatmap-intensity"], "heatmap-intensity"),
-	"heatmap-color": new ColorRampProperty(latest["paint_heatmap"]["heatmap-color"], "heatmap-color"),
-	"heatmap-opacity": new DataConstantProperty(latest["paint_heatmap"]["heatmap-opacity"], "heatmap-opacity")
-});
-var heatmap_style_layer_properties_g_default = {
-	get paint() {
-		return getPaint$2();
-	},
-	get layout() {
-		return getLayout$2();
-	}
-};
-// src/util/image.ts
-function createImage(image, { width, height }, channels, data) {
-	if (!data) data = new Uint8Array(width * height * channels);
-	else if (data instanceof Uint8ClampedArray) data = new Uint8Array(data.buffer);
-	else if (data.length !== width * height * channels) throw new RangeError(`mismatched image size. expected: ${data.length} but got: ${width * height * channels}`);
-	image.width = width;
-	image.height = height;
-	image.data = data;
-	return image;
-}
-function resizeImage(image, { width, height }, channels) {
-	if (width === image.width && height === image.height) return;
-	const newImage = createImage({}, {
-		width,
-		height
-	}, channels);
-	copyImage(image, newImage, {
-		x: 0,
-		y: 0
-	}, {
-		x: 0,
-		y: 0
-	}, {
-		width: Math.min(image.width, width),
-		height: Math.min(image.height, height)
-	}, channels);
-	image.width = width;
-	image.height = height;
-	image.data = newImage.data;
-}
-function copyImage(srcImg, dstImg, srcPt, dstPt, size, channels) {
-	if (size.width === 0 || size.height === 0) return dstImg;
-	if (size.width > srcImg.width || size.height > srcImg.height || srcPt.x > srcImg.width - size.width || srcPt.y > srcImg.height - size.height) throw new RangeError("out of range source coordinates for image copy");
-	if (size.width > dstImg.width || size.height > dstImg.height || dstPt.x > dstImg.width - size.width || dstPt.y > dstImg.height - size.height) throw new RangeError("out of range destination coordinates for image copy");
-	const srcData = srcImg.data;
-	const dstData = dstImg.data;
-	if (srcData === dstData) throw new Error("srcData equals dstData, so image is already copied");
-	for (let y = 0; y < size.height; y++) {
-		const srcOffset = ((srcPt.y + y) * srcImg.width + srcPt.x) * channels;
-		const dstOffset = ((dstPt.y + y) * dstImg.width + dstPt.x) * channels;
-		for (let i = 0; i < size.width * channels; i++) dstData[dstOffset + i] = srcData[srcOffset + i];
-	}
-	return dstImg;
-}
-/**
-* An image with alpha color value
-*/
-var AlphaImage = class AlphaImage {
-	constructor(size, data) {
-		createImage(this, size, 1, data);
-	}
-	resize(size) {
-		resizeImage(this, size, 1);
-	}
-	clone() {
-		return new AlphaImage({
-			width: this.width,
-			height: this.height
-		}, new Uint8Array(this.data));
-	}
-	static copy(srcImg, dstImg, srcPt, dstPt, size) {
-		copyImage(srcImg, dstImg, srcPt, dstPt, size, 1);
-	}
-};
-/**
-* An object to store image data not premultiplied, because ImageData is not premultiplied.
-* Premultiplication is applied in JS before uploading to a texture.
-*/
-var RGBAImage = class RGBAImage {
-	constructor(size, data) {
-		createImage(this, size, 4, data);
-	}
-	resize(size) {
-		resizeImage(this, size, 4);
-	}
-	replace(data, copy) {
-		if (copy) this.data.set(data);
-		else if (data instanceof Uint8ClampedArray) this.data = new Uint8Array(data.buffer);
-		else this.data = data;
-	}
-	clone() {
-		return new RGBAImage({
-			width: this.width,
-			height: this.height
-		}, new Uint8Array(this.data));
-	}
-	static copy(srcImg, dstImg, srcPt, dstPt, size) {
-		copyImage(srcImg, dstImg, srcPt, dstPt, size, 4);
-	}
-	setPixel(row, col, value) {
-		const rLocation = (row * this.width + col) * 4;
-		this.data[rLocation + 0] = Math.round(value.r * 255 / value.a);
-		this.data[rLocation + 1] = Math.round(value.g * 255 / value.a);
-		this.data[rLocation + 2] = Math.round(value.b * 255 / value.a);
-		this.data[rLocation + 3] = Math.round(value.a * 255);
-	}
-};
-register("AlphaImage", AlphaImage);
-register("RGBAImage", RGBAImage);
-// src/util/color_ramp.ts
-/**
-* Given an expression that should evaluate to a color ramp,
-* return a RGBA image representing that ramp expression.
-*/
-function renderColorRamp(params) {
-	const evaluationGlobals = {};
-	const width = params.resolution || 256;
-	const height = params.clips ? params.clips.length : 1;
-	const image = params.image || new RGBAImage({
-		width,
-		height
-	});
-	if (!isPowerOfTwo(width)) throw new Error(`width is not a power of 2 - ${width}`);
-	const renderPixel = (stride, index, progress) => {
-		evaluationGlobals[params.evaluationKey] = progress;
-		const pxColor = params.expression.evaluate(evaluationGlobals);
-		image.setPixel(stride / 4 / width, index / 4, pxColor);
-	};
-	if (!params.clips) for (let i = 0, j = 0; i < width; i++, j += 4) {
-		const progress = i / (width - 1);
-		renderPixel(0, j, progress);
-	}
-	else for (let clip = 0, stride = 0; clip < height; ++clip, stride += width * 4) for (let i = 0, j = 0; i < width; i++, j += 4) {
-		const progress = i / (width - 1);
-		const { start, end } = params.clips[clip];
-		const evaluationProgress = start * (1 - progress) + end * progress;
-		renderPixel(stride, j, evaluationProgress);
-	}
-	return image;
-}
-/**
-* A style layer that defines a heatmap
-*/
-var HeatmapStyleLayer = class extends StyleLayer {
-	createBucket(options) {
-		return new HeatmapBucket(options);
-	}
-	constructor(layer, globalState) {
-		super(layer, heatmap_style_layer_properties_g_default, globalState);
-		this.heatmapFbos = /* @__PURE__ */ new Map();
-		this._updateColorRamp();
-	}
-	_handleSpecialPaintPropertyUpdate(name) {
-		if (name === "heatmap-color") this._updateColorRamp();
-	}
-	_updateColorRamp() {
-		const expression = this._transitionablePaint._values["heatmap-color"].value.expression;
-		this.colorRamp = renderColorRamp({
-			expression,
-			evaluationKey: "heatmapDensity",
-			image: this.colorRamp
-		});
-		this.colorRampTexture = null;
-	}
-	/** Frees the layer's density textures, which are sized to the screen and remade at the new size. */
-	resize() {
-		for (const fbo of this.heatmapFbos.values()) fbo.destroy();
-		this.heatmapFbos.clear();
-	}
-	/**
-	* Whether lines are spread along their length rather than drawn at their vertices, with
-	* `heatmap-geometry-mode: line` or `polygon`. Polygons are then spread too: along their
-	* outlines with `line`, and over their area with `polygon`.
-	*/
-	isSpreadingLines() {
-		const mode = this.layout.get("heatmap-geometry-mode");
-		return mode === "line" || mode === "polygon";
-	}
-	/** Whether polygons are filled over their area rather than drawn as outlines, with `heatmap-geometry-mode: polygon`. */
-	isFillingPolygons() {
-		return this.layout.get("heatmap-geometry-mode") === "polygon";
-	}
-	queryRadius(bucket) {
-		const heatmapBucket = bucket;
-		return Math.max(...[
-			heatmapBucket,
-			heatmapBucket.lines,
-			heatmapBucket.fills
-		].map((buffers) => getMaximumPaintValue("heatmap-radius", this, buffers)));
-	}
-	/**
-	* With `heatmap-geometry-mode: line`, lines and polygon outlines are hit anywhere within their
-	* radius, and with `polygon` so is anywhere inside a polygon, since its heat spreads that far past
-	* its edge. Points, and every feature with `point`, are hit within the radius of a vertex.
-	*/
-	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits, unwrappedTileID, getElevation }) {
-		const radius = this.paint.get("heatmap-radius").evaluate(feature, featureState) * pixelsToTileUnits;
-		if (this.isFillingPolygons() && feature.type === 3 && polygonIntersectsMultiPolygon(queryGeometry, geometry)) return true;
-		if (this.isSpreadingLines() && feature.type !== 1) return polygonIntersectsBufferedMultiLine(queryGeometry, geometry, radius);
-		return circleIntersection({
-			queryGeometry,
-			size: radius,
-			projectedCamera,
-			unwrappedTileID,
-			getElevation
-		}, geometry);
-	}
-	hasOffscreenPass() {
-		return this.paint.get("heatmap-opacity") !== 0 && !this.isHidden();
 	}
 };
 // node_modules/@maplibre/geojson-vt/dist/geojson-vt.mjs
@@ -22594,7 +27780,7 @@ const MAX_INTEGER = 0x7fffffff;
 /**
 * A projected coordinate in steps from the center of the world, see `SCALE`.
 */
-function encode$1(coord) {
+function encode(coord) {
 	return (coord - .5) * SCALE;
 }
 function decode(value) {
@@ -22605,7 +27791,7 @@ function decode(value) {
 * world does not, and neither does one that is not a number.
 */
 function fitsInteger(coord) {
-	return Math.abs(encode$1(coord)) < MAX_INTEGER;
+	return Math.abs(encode(coord)) < MAX_INTEGER;
 }
 const OFFSET_ZOOM = 0;
 const OFFSET_ID = 1;
@@ -22721,8 +27907,8 @@ var ClusterTileIndex = class {
 		for (let i = 0; i < points.length; i++) {
 			const p = points[i];
 			if (!fitsInteger(p.x) || !fitsInteger(p.y)) continue;
-			coords[numItems * 2] = Math.round(encode$1(p.x));
-			coords[numItems * 2 + 1] = Math.round(encode$1(p.y));
+			coords[numItems * 2] = Math.round(encode(p.x));
+			coords[numItems * 2 + 1] = Math.round(encode(p.y));
 			const k = numItems * stride;
 			data[k + OFFSET_ZOOM] = notProcessed;
 			data[k + OFFSET_ID] = i;
@@ -22836,7 +28022,7 @@ var ClusterTileIndex = class {
 	*/
 	getClustersInRange([minX, minY, maxX, maxY], zoom) {
 		const tree = this.trees[this.limitZoom(zoom)];
-		const ids = tree.range(encode$1(minX), encode$1(minY), encode$1(maxX), encode$1(maxY));
+		const ids = tree.range(encode(minX), encode(minY), encode(maxX), encode(maxY));
 		const coords = tree.flatCoords;
 		const data = tree.flatData;
 		const clusters = [];
@@ -22897,12 +28083,12 @@ var ClusterTileIndex = class {
 		if (!this.options.wrap && (x < 0 || x >= z2 || y < 0 || y >= z2)) return null;
 		const { extent, radius } = this.options;
 		const p = radius / extent;
-		const top = encode$1((y - p) / z2);
-		const bottom = encode$1((y + 1 + p) / z2);
+		const top = encode((y - p) / z2);
+		const bottom = encode((y + 1 + p) / z2);
 		const tile = { features: [] };
-		this.addTileFeatures(tree.range(encode$1((x - p) / z2), top, encode$1((x + 1 + p) / z2), bottom), tree, x, y, z2, tile);
-		if (this.options.wrap && x === 0) this.addTileFeatures(tree.range(encode$1(1 - p / z2), top, encode$1(1), bottom), tree, z2, y, z2, tile);
-		if (this.options.wrap && x === z2 - 1) this.addTileFeatures(tree.range(encode$1(0), top, encode$1(p / z2), bottom), tree, -1, y, z2, tile);
+		this.addTileFeatures(tree.range(encode((x - p) / z2), top, encode((x + 1 + p) / z2), bottom), tree, x, y, z2, tile);
+		if (this.options.wrap && x === 0) this.addTileFeatures(tree.range(encode(1 - p / z2), top, encode(1), bottom), tree, z2, y, z2, tile);
+		if (this.options.wrap && x === z2 - 1) this.addTileFeatures(tree.range(encode(0), top, encode(p / z2), bottom), tree, -1, y, z2, tile);
 		return tile;
 	}
 	/**
@@ -23775,54 +28961,7 @@ var GeoJSONVT = class {
 		return this.tileIndex.getLeaves(clusterId, limit, offset);
 	}
 };
-// src/data/bucket/line_attributes.ts
-const lineLayoutAttributes = createLayout([
-	{
-		name: "a_pos_normal",
-		components: 2,
-		type: "Int16"
-	},
-	{
-		name: "a_data",
-		components: 4,
-		type: "Uint8"
-	},
-	{
-		name: "a_offset_normal",
-		components: 2,
-		type: "Int8"
-	}
-], 2);
-const members$2 = lineLayoutAttributes.members;
-lineLayoutAttributes.size;
-lineLayoutAttributes.alignment;
-// src/data/bucket/line_attributes_ext.ts
-const lineLayoutAttributesExt = createLayout([{
-	name: "a_uv_x",
-	components: 1,
-	type: "Float32"
-}, {
-	name: "a_split_index",
-	components: 1,
-	type: "Float32"
-}]);
-const members$1 = lineLayoutAttributesExt.members;
-lineLayoutAttributesExt.size;
-lineLayoutAttributesExt.alignment;
-// src/data/bucket/line_attributes_offset.ts
-/**
-* Per vertex, how much longer the `line-offset` line is than the line itself up to that vertex, for an offset
-* of one unit of line distance. Dashes add `line-offset` times this to the distance along the line.
-*/
-const lineLayoutAttributesOffset = createLayout([{
-	name: "a_offset_distance",
-	components: 1,
-	type: "Float32"
-}]);
-const members = lineLayoutAttributesOffset.members;
-lineLayoutAttributesOffset.size;
-lineLayoutAttributesOffset.alignment;
-// src/data/bucket/line_bucket.ts
+// src/data/bucket/line_bucket_builder.ts
 const EXTRUDE_SCALE = 63;
 const COS_HALF_SHARP_CORNER = Math.cos(37.5 * (Math.PI / 180));
 const SHARP_CORNER_OFFSET = 15;
@@ -23863,48 +29002,28 @@ function offsetNormalNearJoin(normal, offsetNormal) {
 	if (alongLength > maxAlong) along._mult(maxAlong / alongLength);
 	return along._add(normal);
 }
-/** Whether a layer draws dashes along a `line-offset` line, which needs {@link LineBucket.offsetDistanceArray}. */
-function dashesOffsetLine(layer) {
-	return !!layer.paint.get("line-dasharray").constantOr(1) && layer.paint.get("line-offset").constantOr(1) !== 0;
-}
 const LINE_DISTANCE_SCALE = .5;
 const MAX_LINE_DISTANCE = Math.pow(2, 14) / LINE_DISTANCE_SCALE;
 /**
 * @internal
-* Line bucket class
+* Builds a {@link LineBucket} on the worker.
 */
-var LineBucket = class {
-	constructor(options) {
-		this.zoom = options.zoom;
-		this.overscaling = options.overscaling;
-		this.layers = options.layers;
-		this.layerIds = this.layers.map((layer) => layer.id);
-		this.index = options.index;
+var LineBucketBuilder = class {
+	constructor(bucket) {
+		this.bucket = bucket;
 		this.hasDependencies = false;
 		this.patternFeatures = [];
-		this.lineClipsArray = [];
-		this.gradients = {};
-		for (const layer of this.layers) this.gradients[layer.id] = {};
-		this.layoutVertexArray = new LineLayoutArray();
-		this.layoutVertexArray2 = new LineExtLayoutArray();
-		this.offsetDistanceArray = this.layers.some(dashesOffsetLine) ? new LineOffsetLayoutArray() : void 0;
-		this.offsetDistanceBuffer = void 0;
-		this.indexArray = new TriangleIndexArray();
-		this.programConfigurations = new ProgramConfigurationSet(options.layers, options.zoom);
-		this.segments = new SegmentVector();
-		this.maxLineLength = 0;
-		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
 	}
 	populate(features, options, canonical) {
-		this.hasDependencies = hasPattern("line", this.layers, options) || this.hasLineDasharray(this.layers);
-		const lineSortKey = this.layers[0].layout.get("line-sort-key");
+		this.hasDependencies = hasPattern("line", this.bucket.layers, options) || this.hasLineDasharray(this.bucket.layers);
+		const lineSortKey = this.bucket.layers[0].layout.get("line-sort-key");
 		const sortFeaturesByKey = !lineSortKey.isConstant();
 		const bucketFeatures = [];
-		const globalProperties = new EvaluationParameters(this.zoom);
-		const needGeometry = this.layers[0]._featureFilter.needGeometry;
+		const globalProperties = new EvaluationParameters(this.bucket.zoom);
+		const needGeometry = this.bucket.layers[0]._featureFilter.needGeometry;
 		for (const { feature, id, index, sourceLayerIndex } of features) {
 			const evaluationFeature = toEvaluationFeature(feature, needGeometry);
-			if (!this.layers[0]._featureFilter.filter(globalProperties, evaluationFeature, canonical)) continue;
+			if (!this.bucket.layers[0]._featureFilter.filter(globalProperties, evaluationFeature, canonical)) continue;
 			const sortKey = sortFeaturesByKey ? lineSortKey.evaluate(evaluationFeature, {}, canonical) : void 0;
 			const bucketFeature = {
 				id,
@@ -23939,45 +29058,17 @@ var LineBucket = class {
 	addBucketFeature(bucketFeature, feature, options, canonical) {
 		const { geometry, index, sourceLayerIndex } = bucketFeature;
 		if (this.hasDependencies) {
-			if (hasPattern("line", this.layers, options)) addPatternDependencies("line", this.layers, bucketFeature, { zoom: this.zoom }, options);
-			else if (this.hasLineDasharray(this.layers)) this.addLineDashDependencies(this.layers, bucketFeature, this.zoom, options);
+			if (hasPattern("line", this.bucket.layers, options)) addPatternDependencies("line", this.bucket.layers, bucketFeature, { zoom: this.bucket.zoom }, options);
+			else if (this.hasLineDasharray(this.bucket.layers)) this.addLineDashDependencies(this.bucket.layers, bucketFeature, this.bucket.zoom, options);
 			this.patternFeatures.push(bucketFeature);
 		} else this.addFeature(bucketFeature, geometry, index, canonical, {}, {}, options.subdivisionGranularity);
-		options.featureIndex.insert(feature, geometry, index, sourceLayerIndex, this.index);
+		options.featureIndex.insert(feature, geometry, index, sourceLayerIndex, this.bucket.index);
 	}
-	update(states, vtLayer, imagePositions, dashPositions) {
-		if (!this.stateDependentLayers.length) return;
-		this.programConfigurations.updatePaintArrays(states, vtLayer, this.stateDependentLayers, {
-			imagePositions,
-			dashPositions
-		});
-	}
-	addFeatures({ options, canonical, patternPositions, dashPositions }) {
+	build(dependencies) {
+		if (!this.hasDependencies) return this.bucket;
+		const { options, canonical, patternPositions, dashPositions } = dependencies;
 		for (const feature of this.patternFeatures) this.addFeature(feature, feature.geometry, feature.index, canonical, patternPositions, dashPositions, options.subdivisionGranularity);
-	}
-	isEmpty() {
-		return this.layoutVertexArray.length === 0;
-	}
-	uploadPending() {
-		return !this.uploaded || this.programConfigurations.needsUpload;
-	}
-	upload(context) {
-		if (!this.uploaded) {
-			if (this.layoutVertexArray2.length !== 0) this.layoutVertexBuffer2 = context.createVertexBuffer(this.layoutVertexArray2, members$1);
-			if (this.offsetDistanceArray?.length) this.offsetDistanceBuffer = context.createVertexBuffer(this.offsetDistanceArray, members);
-			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, members$2);
-			this.indexBuffer = context.createIndexBuffer(this.indexArray);
-		}
-		this.programConfigurations.upload(context);
-		this.uploaded = true;
-	}
-	destroy() {
-		if (!this.layoutVertexBuffer) return;
-		this.layoutVertexBuffer.destroy();
-		this.offsetDistanceBuffer?.destroy();
-		this.indexBuffer.destroy();
-		this.programConfigurations.destroy();
-		this.segments.destroy();
+		return this.bucket;
 	}
 	lineFeatureClips(feature) {
 		if (!!feature.properties && Object.hasOwn(feature.properties, "geojsonvt_clip_start") && Object.hasOwn(feature.properties, "geojsonvt_clip_end")) return {
@@ -23986,18 +29077,18 @@ var LineBucket = class {
 		};
 	}
 	addFeature(feature, geometry, index, canonical, imagePositions, dashPositions, subdivisionGranularity) {
-		const layout = this.layers[0].layout;
+		const layout = this.bucket.layers[0].layout;
 		const join = layout.get("line-join").evaluate(feature, {});
 		const cap = layout.get("line-cap").evaluate(feature, {});
 		const miterLimit = layout.get("line-miter-limit").evaluate(feature, {});
 		const roundLimit = layout.get("line-round-limit").evaluate(feature, {});
 		this.lineClips = this.lineFeatureClips(feature);
 		for (const line of geometry) {
-			const start = this.layoutVertexArray.length;
+			const start = this.bucket.layoutVertexArray.length;
 			this.addLine(line, feature, join, cap, miterLimit, roundLimit, canonical, subdivisionGranularity);
-			if (this.offsetDistanceArray) this.addOffsetDistances(start);
+			if (this.bucket.offsetDistanceArray) this.addOffsetDistances(start);
 		}
-		this.programConfigurations.populatePaintArrays(this.layoutVertexArray.length, feature, index, {
+		this.bucket.programConfigurations.populatePaintArrays(this.bucket.layoutVertexArray.length, feature, index, {
 			imagePositions,
 			dashPositions,
 			canonical
@@ -24010,10 +29101,10 @@ var LineBucket = class {
 		const granularity = canonical ? subdivisionGranularity.line.getGranularityForZoomLevel(canonical.z) : 1;
 		vertices = subdivideVertexLine(vertices, granularity);
 		if (this.lineClips) {
-			this.lineClipsArray.push(this.lineClips);
+			this.bucket.lineClipsArray.push(this.lineClips);
 			for (let i = 0; i < vertices.length - 1; i++) this.totalDistance += vertices[i].dist(vertices[i + 1]);
 			this.updateScaledDistance();
-			this.maxLineLength = Math.max(this.maxLineLength, this.totalDistance);
+			this.bucket.maxLineLength = Math.max(this.bucket.maxLineLength, this.totalDistance);
 		}
 		const isPolygon = VectorTileFeature.types[feature.type] === "Polygon";
 		let len = vertices.length;
@@ -24022,8 +29113,8 @@ var LineBucket = class {
 		while (first < len - 1 && vertices[first].equals(vertices[first + 1])) first++;
 		if (len - first < (isPolygon ? 3 : 2)) return;
 		if (join === "bevel") miterLimit = 1.05;
-		const sharpCornerOffset = this.overscaling <= 16 ? SHARP_CORNER_OFFSET * EXTENT$1 / (512 * this.overscaling) : 0;
-		const segment = this.segments.prepareSegment(len * 10, this.layoutVertexArray, this.indexArray);
+		const sharpCornerOffset = this.bucket.overscaling <= 16 ? SHARP_CORNER_OFFSET * EXTENT$1 / (512 * this.bucket.overscaling) : 0;
+		const segment = this.bucket.segments.prepareSegment(len * 10, this.bucket.layoutVertexArray, this.bucket.indexArray);
 		let currentVertex;
 		let prevVertex;
 		let nextVertex;
@@ -24172,14 +29263,14 @@ var LineBucket = class {
 	*/
 	addHalfVertex({ x, y }, extrudeX, extrudeY, offsetX, offsetY, round, up, segment) {
 		const linesofarScaled = (this.lineClips ? this.scaledDistance * (MAX_LINE_DISTANCE - 1) : this.scaledDistance) * LINE_DISTANCE_SCALE;
-		this.layoutVertexArray.emplaceBack((x << 1) + (round ? 1 : 0), (y << 1) + (up ? 1 : 0), Math.round(EXTRUDE_SCALE * extrudeX) + 128, Math.round(EXTRUDE_SCALE * extrudeY) + 128, (linesofarScaled & 63) << 2, linesofarScaled >> 6, Math.round(EXTRUDE_SCALE * offsetX), Math.round(EXTRUDE_SCALE * offsetY));
+		this.bucket.layoutVertexArray.emplaceBack((x << 1) + (round ? 1 : 0), (y << 1) + (up ? 1 : 0), Math.round(EXTRUDE_SCALE * extrudeX) + 128, Math.round(EXTRUDE_SCALE * extrudeY) + 128, (linesofarScaled & 63) << 2, linesofarScaled >> 6, Math.round(EXTRUDE_SCALE * offsetX), Math.round(EXTRUDE_SCALE * offsetY));
 		if (this.lineClips) {
 			const uvX = (this.scaledDistance - this.lineClips.start) / (this.lineClips.end - this.lineClips.start);
-			this.layoutVertexArray2.emplaceBack(uvX, this.lineClipsArray.length);
+			this.bucket.layoutVertexArray2.emplaceBack(uvX, this.bucket.lineClipsArray.length);
 		}
 		const e = segment.vertexLength++;
 		if (this.e1 >= 0 && this.e2 >= 0) {
-			this.indexArray.emplaceBack(this.e1, e, this.e2);
+			this.bucket.indexArray.emplaceBack(this.e1, e, this.e2);
 			segment.primitiveLength++;
 		}
 		if (up) this.e2 = e;
@@ -24193,21 +29284,21 @@ var LineBucket = class {
 		this.updateScaledDistance();
 	}
 	/**
-	* Fills {@link offsetDistanceArray} for the vertices of the line that {@link addLine} added from `start` on.
+	* Fills {@link LineBucket.offsetDistanceArray} for the vertices of the line that {@link addLine} added from `start` on.
 	*
 	* It reads the vertices back rather than tracking the offset line while they are added, so lines without
 	* dashes along an offset pay nothing for it. Between two vertices of one segment, the offset line is longer than
 	* the segment by the offset times the change in how far their offset vectors reach along it. The vertices of a
 	* join share one position and are offset to the same corner, so the offset line gains nothing there.
 	*
-	* @param start - the index of the first vertex of the line in {@link layoutVertexArray}
+	* @param start - the index of the first vertex of the line in {@link LineBucket.layoutVertexArray}
 	*/
 	addOffsetDistances(start) {
-		const { int16, int8 } = this.layoutVertexArray;
+		const { int16, int8 } = this.bucket.layoutVertexArray;
 		const linesofarPerDistance = this.lineClips ? (this.lineClips.end - this.lineClips.start) * (MAX_LINE_DISTANCE - 1) / this.totalDistance : 1;
 		let offsetDistance = 0;
 		let x = 0, y = 0, offsetX = 0, offsetY = 0;
-		for (let i = start; i < this.layoutVertexArray.length; i++) {
+		for (let i = start; i < this.bucket.layoutVertexArray.length; i++) {
 			const nextX = int16[i * 5] >> 1;
 			const nextY = int16[i * 5 + 1] >> 1;
 			const side = int16[i * 5 + 1] & 1 ? -1 : 1;
@@ -24216,7 +29307,7 @@ var LineBucket = class {
 			const dx = nextX - x;
 			const dy = nextY - y;
 			if (i > start && (dx !== 0 || dy !== 0)) offsetDistance += ((nextOffsetX - offsetX) * dx + (nextOffsetY - offsetY) * dy) / Math.hypot(dx, dy);
-			this.offsetDistanceArray.emplaceBack(offsetDistance * linesofarPerDistance);
+			this.bucket.offsetDistanceArray.emplaceBack(offsetDistance * linesofarPerDistance);
 			x = nextX;
 			y = nextY;
 			offsetX = nextOffsetX;
@@ -24267,450 +29358,6 @@ var LineBucket = class {
 		}
 	}
 };
-register("LineBucket", LineBucket, { omit: ["layers", "patternFeatures"] });
-// src/style/style_layer/line_style_layer_properties.g.ts
-let layout$1;
-const getLayout$1 = () => layout$1 = layout$1 || new Properties({
-	"line-cap": new DataDrivenProperty(latest["layout_line"]["line-cap"], "line-cap"),
-	"line-join": new DataDrivenProperty(latest["layout_line"]["line-join"], "line-join"),
-	"line-miter-limit": new DataDrivenProperty(latest["layout_line"]["line-miter-limit"], "line-miter-limit"),
-	"line-round-limit": new DataDrivenProperty(latest["layout_line"]["line-round-limit"], "line-round-limit"),
-	"line-sort-key": new DataDrivenProperty(latest["layout_line"]["line-sort-key"], "line-sort-key")
-});
-let paint$1;
-const getPaint$1 = () => paint$1 = paint$1 || new Properties({
-	"line-opacity": new DataDrivenProperty(latest["paint_line"]["line-opacity"], "line-opacity"),
-	"line-layer-opacity": new DataConstantProperty(latest["paint_line"]["line-layer-opacity"], "line-layer-opacity"),
-	"line-layer-blend": new DataConstantProperty(latest["paint_line"]["line-layer-blend"], "line-layer-blend"),
-	"line-color": new DataDrivenProperty(latest["paint_line"]["line-color"], "line-color"),
-	"line-translate": new DataConstantProperty(latest["paint_line"]["line-translate"], "line-translate"),
-	"line-translate-anchor": new DataConstantProperty(latest["paint_line"]["line-translate-anchor"], "line-translate-anchor"),
-	"line-width": new DataDrivenProperty(latest["paint_line"]["line-width"], "line-width"),
-	"line-gap-width": new DataDrivenProperty(latest["paint_line"]["line-gap-width"], "line-gap-width"),
-	"line-offset": new DataDrivenProperty(latest["paint_line"]["line-offset"], "line-offset"),
-	"line-blur": new DataDrivenProperty(latest["paint_line"]["line-blur"], "line-blur"),
-	"line-dasharray": new CrossFadedDataDrivenProperty(latest["paint_line"]["line-dasharray"], "line-dasharray"),
-	"line-pattern": new CrossFadedDataDrivenProperty(latest["paint_line"]["line-pattern"], "line-pattern"),
-	"line-gradient": new ColorRampProperty(latest["paint_line"]["line-gradient"], "line-gradient")
-});
-var line_style_layer_properties_g_default = {
-	get paint() {
-		return getPaint$1();
-	},
-	get layout() {
-		return getLayout$1();
-	}
-};
-// src/style/style_layer/line_style_layer.ts
-var LineFloorwidthProperty = class extends DataDrivenProperty {
-	possiblyEvaluate(value, parameters) {
-		parameters = new EvaluationParameters(Math.floor(parameters.zoom), {
-			now: parameters.now,
-			fadeDuration: parameters.fadeDuration,
-			zoomHistory: parameters.zoomHistory,
-			transition: parameters.transition
-		});
-		return super.possiblyEvaluate(value, parameters);
-	}
-	evaluate(value, globals, feature, featureState) {
-		globals = new EvaluationParameters(Math.floor(globals.zoom), globals);
-		return super.evaluate(value, globals, feature, featureState);
-	}
-};
-let lineFloorwidthProperty;
-var LineStyleLayer = class extends StyleLayer {
-	constructor(layer, globalState) {
-		super(layer, line_style_layer_properties_g_default, globalState);
-		this.gradientVersion = 0;
-		if (!lineFloorwidthProperty) {
-			lineFloorwidthProperty = new LineFloorwidthProperty(line_style_layer_properties_g_default.paint.properties["line-width"].specification, "line-floorwidth");
-			lineFloorwidthProperty.useIntegerZoom = true;
-		}
-	}
-	_handleSpecialPaintPropertyUpdate(name) {
-		if (name === "line-gradient") {
-			const expression = this.gradientExpression();
-			if (isZoomExpression(expression)) this.stepInterpolant = expression._styleExpression.expression instanceof Step;
-			else this.stepInterpolant = false;
-			this.gradientVersion = (this.gradientVersion + 1) % Number.MAX_SAFE_INTEGER;
-		}
-	}
-	gradientExpression() {
-		return this._transitionablePaint._values["line-gradient"].value.expression;
-	}
-	recalculate(parameters, availableImages) {
-		super.recalculate(parameters, availableImages);
-		this.paint._values["line-floorwidth"] = lineFloorwidthProperty.possiblyEvaluate(this._transitioningPaint._values["line-width"].value, parameters);
-	}
-	createBucket(parameters) {
-		return new LineBucket(parameters);
-	}
-	queryRadius(bucket) {
-		const lineBucket = bucket;
-		const width = getLineWidth(getMaximumPaintValue("line-width", this, lineBucket), getMaximumPaintValue("line-gap-width", this, lineBucket));
-		const offset = getMaximumPaintValue("line-offset", this, lineBucket);
-		return width / 2 + Math.abs(offset) + translateDistance(this.paint.get("line-translate"));
-	}
-	queryIntersectsFeature({ queryGeometry, feature, featureState, geometry, projectedCamera, pixelsToTileUnits }) {
-		const translatedPolygon = translate(queryGeometry, this.paint.get("line-translate"), this.paint.get("line-translate-anchor"), -projectedCamera.bearingInRadians, pixelsToTileUnits);
-		const halfWidth = pixelsToTileUnits / 2 * getLineWidth(this.paint.get("line-width").evaluate(feature, featureState), this.paint.get("line-gap-width").evaluate(feature, featureState));
-		const lineOffset = this.paint.get("line-offset").evaluate(feature, featureState);
-		if (lineOffset) geometry = offsetLine(geometry, lineOffset * pixelsToTileUnits);
-		return polygonIntersectsBufferedMultiLine(translatedPolygon, geometry, halfWidth);
-	}
-	isTileClipped() {
-		return true;
-	}
-};
-function getLineWidth(lineWidth, lineGapWidth) {
-	if (lineGapWidth > 0) return lineGapWidth + 2 * lineWidth;
-	else return lineWidth;
-}
-// src/data/bucket/symbol_attributes.ts
-const symbolLayoutAttributes = createLayout([
-	{
-		name: "a_pos_offset",
-		components: 4,
-		type: "Int16"
-	},
-	{
-		name: "a_data",
-		components: 4,
-		type: "Uint16"
-	},
-	{
-		name: "a_pixeloffset",
-		components: 4,
-		type: "Int16"
-	},
-	{
-		name: "a_height_offset",
-		components: 1,
-		type: "Float32"
-	}
-], 4);
-const dynamicLayoutAttributes = createLayout([{
-	name: "a_projected_pos",
-	components: 3,
-	type: "Float32"
-}], 4);
-createLayout([{
-	name: "a_fade_opacity",
-	components: 1,
-	type: "Uint32"
-}], 4);
-const collisionVertexAttributes = createLayout([
-	{
-		name: "a_placed",
-		components: 2,
-		type: "Uint8"
-	},
-	{
-		name: "a_shift",
-		components: 2,
-		type: "Float32"
-	},
-	{
-		name: "a_box_real",
-		components: 2,
-		type: "Int16"
-	}
-]);
-createLayout([
-	{
-		type: "Int16",
-		name: "anchorPointX"
-	},
-	{
-		type: "Int16",
-		name: "anchorPointY"
-	},
-	{
-		type: "Int16",
-		name: "x1"
-	},
-	{
-		type: "Int16",
-		name: "y1"
-	},
-	{
-		type: "Int16",
-		name: "x2"
-	},
-	{
-		type: "Int16",
-		name: "y2"
-	},
-	{
-		type: "Uint32",
-		name: "featureIndex"
-	},
-	{
-		type: "Uint16",
-		name: "sourceLayerIndex"
-	},
-	{
-		type: "Uint16",
-		name: "bucketIndex"
-	}
-]);
-const collisionBoxLayout = createLayout([
-	{
-		name: "a_pos",
-		components: 2,
-		type: "Int16"
-	},
-	{
-		name: "a_anchor_pos",
-		components: 2,
-		type: "Int16"
-	},
-	{
-		name: "a_extrude",
-		components: 2,
-		type: "Int16"
-	}
-], 4);
-createLayout([
-	{
-		name: "a_pos",
-		components: 2,
-		type: "Float32"
-	},
-	{
-		name: "a_radius",
-		components: 1,
-		type: "Float32"
-	},
-	{
-		name: "a_flags",
-		components: 2,
-		type: "Int16"
-	}
-], 4);
-createLayout([{
-	name: "triangle",
-	components: 3,
-	type: "Uint16"
-}]);
-createLayout([
-	{
-		type: "Int16",
-		name: "anchorX"
-	},
-	{
-		type: "Int16",
-		name: "anchorY"
-	},
-	{
-		type: "Uint32",
-		name: "glyphStartIndex"
-	},
-	{
-		type: "Uint16",
-		name: "numGlyphs"
-	},
-	{
-		type: "Uint32",
-		name: "vertexStartIndex"
-	},
-	{
-		type: "Uint32",
-		name: "lineStartIndex"
-	},
-	{
-		type: "Uint32",
-		name: "lineLength"
-	},
-	{
-		type: "Uint16",
-		name: "segment"
-	},
-	{
-		type: "Uint16",
-		name: "lowerSize"
-	},
-	{
-		type: "Uint16",
-		name: "upperSize"
-	},
-	{
-		type: "Float32",
-		name: "lineOffsetX"
-	},
-	{
-		type: "Float32",
-		name: "lineOffsetY"
-	},
-	{
-		type: "Uint8",
-		name: "writingMode"
-	},
-	{
-		type: "Uint8",
-		name: "placedOrientation"
-	},
-	{
-		type: "Uint8",
-		name: "hidden"
-	},
-	{
-		type: "Uint32",
-		name: "crossTileID"
-	},
-	{
-		type: "Int16",
-		name: "associatedIconIndex"
-	},
-	{
-		type: "Float32",
-		name: "heightOffset"
-	}
-]);
-createLayout([
-	{
-		type: "Int16",
-		name: "anchorX"
-	},
-	{
-		type: "Int16",
-		name: "anchorY"
-	},
-	{
-		type: "Int16",
-		name: "rightJustifiedTextSymbolIndex"
-	},
-	{
-		type: "Int16",
-		name: "centerJustifiedTextSymbolIndex"
-	},
-	{
-		type: "Int16",
-		name: "leftJustifiedTextSymbolIndex"
-	},
-	{
-		type: "Int16",
-		name: "verticalPlacedTextSymbolIndex"
-	},
-	{
-		type: "Int16",
-		name: "placedIconSymbolIndex"
-	},
-	{
-		type: "Int16",
-		name: "verticalPlacedIconSymbolIndex"
-	},
-	{
-		type: "Uint16",
-		name: "key"
-	},
-	{
-		type: "Uint16",
-		name: "textBoxStartIndex"
-	},
-	{
-		type: "Uint16",
-		name: "textBoxEndIndex"
-	},
-	{
-		type: "Uint16",
-		name: "verticalTextBoxStartIndex"
-	},
-	{
-		type: "Uint16",
-		name: "verticalTextBoxEndIndex"
-	},
-	{
-		type: "Uint16",
-		name: "iconBoxStartIndex"
-	},
-	{
-		type: "Uint16",
-		name: "iconBoxEndIndex"
-	},
-	{
-		type: "Uint16",
-		name: "verticalIconBoxStartIndex"
-	},
-	{
-		type: "Uint16",
-		name: "verticalIconBoxEndIndex"
-	},
-	{
-		type: "Uint16",
-		name: "featureIndex"
-	},
-	{
-		type: "Uint16",
-		name: "numHorizontalGlyphVertices"
-	},
-	{
-		type: "Uint16",
-		name: "numVerticalGlyphVertices"
-	},
-	{
-		type: "Uint16",
-		name: "numIconVertices"
-	},
-	{
-		type: "Uint16",
-		name: "numVerticalIconVertices"
-	},
-	{
-		type: "Uint16",
-		name: "useRuntimeCollisionCircles"
-	},
-	{
-		type: "Uint32",
-		name: "crossTileID"
-	},
-	{
-		type: "Float32",
-		name: "textBoxScale"
-	},
-	{
-		type: "Float32",
-		name: "collisionCircleDiameter"
-	},
-	{
-		type: "Uint16",
-		name: "textAnchorOffsetStartIndex"
-	},
-	{
-		type: "Uint16",
-		name: "textAnchorOffsetEndIndex"
-	},
-	{
-		type: "Float32",
-		name: "heightOffset"
-	}
-]);
-createLayout([{
-	type: "Float32",
-	name: "offsetX"
-}]);
-createLayout([
-	{
-		type: "Int16",
-		name: "x"
-	},
-	{
-		type: "Int16",
-		name: "y"
-	},
-	{
-		type: "Int16",
-		name: "tileUnitDistanceFromAnchor"
-	}
-]);
-createLayout([{
-	type: "Uint16",
-	name: "textAnchor"
-}, {
-	type: "Float32",
-	components: 2,
-	name: "textOffset"
-}]);
 // src/source/rtl_text_plugin_worker.ts
 var RTLWorkerPlugin = class {
 	constructor() {
@@ -27030,1065 +31677,48 @@ function processBidirectionalText(text, lineBreakPoints) {
 function processStyledBidirectionalText(text, styleIndices, lineBreakPoints) {
 	return processLines(text, lineBreakPoints).map((line) => [line.text, line.sourceIndices.map((index) => styleIndices[index] ?? 0)]);
 }
-// node_modules/pbf/index.js
-const SHIFT_LEFT_32 = 4294967296;
-const SHIFT_RIGHT_32 = 1 / SHIFT_LEFT_32;
-const TEXT_DECODER_MIN_LENGTH$1 = 12;
-const TEXT_DECODER_MIN_LENGTH_NON_ASCII = 32;
-const utf8TextDecoder$1 = new TextDecoder();
-const PBF_VARINT = 0;
-const PBF_FIXED64 = 1;
-const PBF_BYTES = 2;
-const PBF_FIXED32 = 5;
-/**
-* The type of objects accepted by write functions in generated code: any subset of fields, recursively.
-* @template T
-* @typedef {T extends Uint8Array ? T : T extends (infer U)[] ? DeepPartial<U>[] :
-*     T extends object ? {[K in keyof T]?: DeepPartial<T[K]>} : T} DeepPartial
-*/
-var PbfReader = class {
-	/**
-	* @param {Uint8Array | ArrayBuffer} buf
-	*/
-	constructor(buf) {
-		this.buf = ArrayBuffer.isView(buf) ? buf : new Uint8Array(buf);
-		this.dataView = new DataView(this.buf.buffer, this.buf.byteOffset, this.buf.byteLength);
-		this.pos = 0;
-		this.type = 0;
-		this._valueStart = -1;
-		this.length = this.buf.length;
-	}
-	/**
-	* @template T
-	* @param {(tag: number, result: T, pbf: PbfReader) => void} readField
-	* @param {T} result
-	* @param {number} [end]
-	*/
-	readFields(readField, result, end = this.length) {
-		let field;
-		while (field = this.nextField(end)) readField(field, result, this);
-		return result;
-	}
-	/**
-	* @template T
-	* @param {(tag: number, result: T, pbf: PbfReader) => void} readField
-	* @param {T} result
-	*/
-	readMessage(readField, result) {
-		return this.readFields(readField, result, this.readVarint() + this.pos);
-	}
-	readFixed32() {
-		const val = this.dataView.getUint32(this.pos, true);
-		this.pos += 4;
-		return val;
-	}
-	readSFixed32() {
-		const val = this.dataView.getInt32(this.pos, true);
-		this.pos += 4;
-		return val;
-	}
-	readFixed64() {
-		const val = this.dataView.getUint32(this.pos, true) + this.dataView.getUint32(this.pos + 4, true) * SHIFT_LEFT_32;
-		this.pos += 8;
-		return val;
-	}
-	readSFixed64() {
-		const val = this.dataView.getUint32(this.pos, true) + this.dataView.getInt32(this.pos + 4, true) * SHIFT_LEFT_32;
-		this.pos += 8;
-		return val;
-	}
-	readFloat() {
-		const val = this.dataView.getFloat32(this.pos, true);
-		this.pos += 4;
-		return val;
-	}
-	readDouble() {
-		const val = this.dataView.getFloat64(this.pos, true);
-		this.pos += 8;
-		return val;
-	}
-	/**
-	* @param {boolean} [isSigned]
-	*/
-	readVarint(isSigned) {
-		const buf = this.buf;
-		const b0 = buf[this.pos++];
-		if (b0 < 128) return b0;
-		let val = b0 & 127, b;
-		b = buf[this.pos++];
-		val |= (b & 127) << 7;
-		if (b < 128) return val;
-		b = buf[this.pos++];
-		val |= (b & 127) << 14;
-		if (b < 128) return val;
-		b = buf[this.pos++];
-		val |= (b & 127) << 21;
-		if (b < 128) return val;
-		b = buf[this.pos];
-		val |= (b & 15) << 28;
-		return readVarintRemainder(val, isSigned, this);
-	}
-	readSVarint() {
-		const num = this.readVarint();
-		if (num < 4294967296) return num >>> 1 ^ -(num & 1);
-		return num % 2 === 1 ? (num + 1) / -2 : num / 2;
-	}
-	readBoolean() {
-		return Boolean(this.readVarint());
-	}
-	readString() {
-		const end = this.readVarint() + this.pos;
-		const pos = this.pos;
-		this.pos = end;
-		if (end - pos >= (this.buf[pos] < 128 ? TEXT_DECODER_MIN_LENGTH$1 : TEXT_DECODER_MIN_LENGTH_NON_ASCII)) return utf8TextDecoder$1.decode(this.buf.subarray(pos, end));
-		return readUtf8$1(this.buf, pos, end);
-	}
-	readBytes() {
-		const end = this.readVarint() + this.pos, buffer = this.buf.subarray(this.pos, end);
-		this.pos = end;
-		return buffer;
-	}
-	/**
-	* @param {number[]} [arr]
-	* @param {boolean} [isSigned]
-	*/
-	readPackedVarint(arr = [], isSigned) {
-		const end = this.readPackedEnd();
-		const buf = this.buf;
-		let pos = this.pos;
-		while (pos < end) {
-			const b0 = buf[pos];
-			if (b0 < 128) {
-				arr.push(b0);
-				pos++;
-				continue;
-			}
-			const b1 = buf[pos + 1];
-			if (b1 < 128) {
-				arr.push(b0 & 127 | b1 << 7);
-				pos += 2;
-				continue;
-			}
-			this.pos = pos;
-			arr.push(this.readVarint(isSigned));
-			pos = this.pos;
-		}
-		this.pos = pos;
-		return arr;
-	}
-	/** @param {number[]} [arr] */
-	readPackedSVarint(arr = []) {
-		const end = this.readPackedEnd();
-		while (this.pos < end) arr.push(this.readSVarint());
-		return arr;
-	}
-	/** @param {boolean[]} [arr] */
-	readPackedBoolean(arr = []) {
-		const end = this.readPackedEnd();
-		while (this.pos < end) arr.push(this.readBoolean());
-		return arr;
-	}
-	/** @param {number[]} [arr] */
-	readPackedFloat(arr = []) {
-		const end = this.readPackedEnd();
-		while (this.pos < end) arr.push(this.readFloat());
-		return arr;
-	}
-	/** @param {number[]} [arr] */
-	readPackedDouble(arr = []) {
-		const end = this.readPackedEnd();
-		while (this.pos < end) arr.push(this.readDouble());
-		return arr;
-	}
-	/** @param {number[]} [arr] */
-	readPackedFixed32(arr = []) {
-		const end = this.readPackedEnd();
-		while (this.pos < end) arr.push(this.readFixed32());
-		return arr;
-	}
-	/** @param {number[]} [arr] */
-	readPackedSFixed32(arr = []) {
-		const end = this.readPackedEnd();
-		while (this.pos < end) arr.push(this.readSFixed32());
-		return arr;
-	}
-	/** @param {number[]} [arr] */
-	readPackedFixed64(arr = []) {
-		const end = this.readPackedEnd();
-		while (this.pos < end) arr.push(this.readFixed64());
-		return arr;
-	}
-	/** @param {number[]} [arr] */
-	readPackedSFixed64(arr = []) {
-		const end = this.readPackedEnd();
-		while (this.pos < end) arr.push(this.readSFixed64());
-		return arr;
-	}
-	readPackedEnd() {
-		return this.type === PBF_BYTES ? this.readVarint() + this.pos : this.pos + 1;
-	}
-	/**
-	* Advance to the next field. Returns the field number, or 0 at end-of-message.
-	* @param {number} [end]
-	*/
-	nextField(end = this.length) {
-		if (this.pos === this._valueStart) this.skip(this.type);
-		if (this.pos >= end) return 0;
-		const tag = this.readVarint();
-		this.type = tag & 7;
-		this._valueStart = this.pos;
-		return tag >>> 3;
-	}
-	/** @param {number} val */
-	skip(val) {
-		const type = val & 7;
-		if (type === PBF_VARINT) while (this.buf[this.pos++] > 127);
-		else if (type === PBF_BYTES) this.pos = this.readVarint() + this.pos;
-		else if (type === PBF_FIXED32) this.pos += 4;
-		else if (type === PBF_FIXED64) this.pos += 8;
-		else throw new Error(`Unimplemented type: ${type}`);
-	}
-};
-var PbfWriter = class {
-	/**
-	* @param {Uint8Array | ArrayBuffer} [buf]
-	*/
-	constructor(buf = /* @__PURE__ */ new Uint8Array(16)) {
-		this.buf = ArrayBuffer.isView(buf) ? buf : new Uint8Array(buf);
-		this.dataView = new DataView(this.buf.buffer, this.buf.byteOffset, this.buf.byteLength);
-		this.pos = 0;
-		this.length = this.buf.length;
-	}
-	/**
-	* @param {number} tag
-	* @param {number} type
-	*/
-	writeTag(tag, type) {
-		this.writeVarint(tag << 3 | type);
-	}
-	/** @param {number} min */
-	realloc(min) {
-		let length = this.length || 16;
-		while (length < this.pos + min) length *= 2;
-		if (length !== this.length) {
-			const buf = new Uint8Array(length);
-			buf.set(this.buf);
-			this.buf = buf;
-			this.dataView = new DataView(buf.buffer);
-			this.length = length;
-		}
-	}
-	finish() {
-		this.length = this.pos;
-		this.pos = 0;
-		return this.buf.subarray(0, this.length);
-	}
-	/** @param {number} val */
-	writeFixed32(val) {
-		this.realloc(4);
-		this.dataView.setInt32(this.pos, val, true);
-		this.pos += 4;
-	}
-	/** @param {number} val */
-	writeSFixed32(val) {
-		this.realloc(4);
-		this.dataView.setInt32(this.pos, val, true);
-		this.pos += 4;
-	}
-	/** @param {number} val */
-	writeFixed64(val) {
-		this.realloc(8);
-		this.dataView.setInt32(this.pos, val & -1, true);
-		this.dataView.setInt32(this.pos + 4, Math.floor(val * SHIFT_RIGHT_32), true);
-		this.pos += 8;
-	}
-	/** @param {number} val */
-	writeSFixed64(val) {
-		this.realloc(8);
-		this.dataView.setInt32(this.pos, val & -1, true);
-		this.dataView.setInt32(this.pos + 4, Math.floor(val * SHIFT_RIGHT_32), true);
-		this.pos += 8;
-	}
-	/** @param {number} val */
-	writeVarint(val) {
-		val = +val || 0;
-		if (val >= 0 && val < 128) {
-			if (this.pos >= this.length) this.realloc(1);
-			this.buf[this.pos++] = val;
-			return;
-		}
-		if (val > 0xfffffff || val < 0) {
-			writeBigVarint(val, this);
-			return;
-		}
-		this.realloc(4);
-		while (val > 127) {
-			this.buf[this.pos++] = val & 127 | 128;
-			val >>>= 7;
-		}
-		this.buf[this.pos++] = val;
-	}
-	/** @param {number} val */
-	writeSVarint(val) {
-		this.writeVarint(val < 0 ? -val * 2 - 1 : val * 2);
-	}
-	/** @param {boolean} val */
-	writeBoolean(val) {
-		this.writeVarint(+val);
-	}
-	/** @param {string} str */
-	writeString(str) {
-		str = String(str);
-		this.realloc(str.length * 4);
-		this.pos++;
-		const startPos = this.pos;
-		this.pos = writeUtf8(this.buf, str, this.pos);
-		const len = this.pos - startPos;
-		if (len >= 128) makeRoomForExtraLength(startPos, len, this);
-		this.pos = startPos - 1;
-		this.writeVarint(len);
-		this.pos += len;
-	}
-	/** @param {number} val */
-	writeFloat(val) {
-		this.realloc(4);
-		this.dataView.setFloat32(this.pos, val, true);
-		this.pos += 4;
-	}
-	/** @param {number} val */
-	writeDouble(val) {
-		this.realloc(8);
-		this.dataView.setFloat64(this.pos, val, true);
-		this.pos += 8;
-	}
-	/** @param {Uint8Array} buffer */
-	writeBytes(buffer) {
-		const len = buffer.length;
-		this.writeVarint(len);
-		this.realloc(len);
-		this.buf.set(buffer, this.pos);
-		this.pos += len;
-	}
-	/**
-	* @template T
-	* @param {(obj: T, pbf: PbfWriter) => void} fn
-	* @param {T} obj
-	*/
-	writeRawMessage(fn, obj) {
-		this.pos++;
-		const startPos = this.pos;
-		fn(obj, this);
-		const len = this.pos - startPos;
-		if (len >= 128) makeRoomForExtraLength(startPos, len, this);
-		this.pos = startPos - 1;
-		this.writeVarint(len);
-		this.pos += len;
-	}
-	/**
-	* @template T
-	* @param {number} tag
-	* @param {(obj: T, pbf: PbfWriter) => void} fn
-	* @param {T} obj
-	*/
-	writeMessage(tag, fn, obj) {
-		this.writeTag(tag, PBF_BYTES);
-		this.writeRawMessage(fn, obj);
-	}
-	/**
-	* @param {number} tag
-	* @param {number[]} arr
-	*/
-	writePackedVarint(tag, arr) {
-		if (arr.length) this.writeMessage(tag, writePackedVarint, arr);
-	}
-	/**
-	* @param {number} tag
-	* @param {number[]} arr
-	*/
-	writePackedSVarint(tag, arr) {
-		if (arr.length) this.writeMessage(tag, writePackedSVarint, arr);
-	}
-	/**
-	* @param {number} tag
-	* @param {boolean[]} arr
-	*/
-	writePackedBoolean(tag, arr) {
-		if (arr.length) this.writeMessage(tag, writePackedBoolean, arr);
-	}
-	/**
-	* @param {number} tag
-	* @param {number[]} arr
-	*/
-	writePackedFloat(tag, arr) {
-		if (arr.length) this.writeMessage(tag, writePackedFloat, arr);
-	}
-	/**
-	* @param {number} tag
-	* @param {number[]} arr
-	*/
-	writePackedDouble(tag, arr) {
-		if (arr.length) this.writeMessage(tag, writePackedDouble, arr);
-	}
-	/**
-	* @param {number} tag
-	* @param {number[]} arr
-	*/
-	writePackedFixed32(tag, arr) {
-		if (arr.length) this.writeMessage(tag, writePackedFixed32, arr);
-	}
-	/**
-	* @param {number} tag
-	* @param {number[]} arr
-	*/
-	writePackedSFixed32(tag, arr) {
-		if (arr.length) this.writeMessage(tag, writePackedSFixed32, arr);
-	}
-	/**
-	* @param {number} tag
-	* @param {number[]} arr
-	*/
-	writePackedFixed64(tag, arr) {
-		if (arr.length) this.writeMessage(tag, writePackedFixed64, arr);
-	}
-	/**
-	* @param {number} tag
-	* @param {number[]} arr
-	*/
-	writePackedSFixed64(tag, arr) {
-		if (arr.length) this.writeMessage(tag, writePackedSFixed64, arr);
-	}
-	/**
-	* @param {number} tag
-	* @param {Uint8Array} buffer
-	*/
-	writeBytesField(tag, buffer) {
-		this.writeTag(tag, PBF_BYTES);
-		this.writeBytes(buffer);
-	}
-	/**
-	* @param {number} tag
-	* @param {number} val
-	*/
-	writeFixed32Field(tag, val) {
-		this.writeTag(tag, PBF_FIXED32);
-		this.writeFixed32(val);
-	}
-	/**
-	* @param {number} tag
-	* @param {number} val
-	*/
-	writeSFixed32Field(tag, val) {
-		this.writeTag(tag, PBF_FIXED32);
-		this.writeSFixed32(val);
-	}
-	/**
-	* @param {number} tag
-	* @param {number} val
-	*/
-	writeFixed64Field(tag, val) {
-		this.writeTag(tag, PBF_FIXED64);
-		this.writeFixed64(val);
-	}
-	/**
-	* @param {number} tag
-	* @param {number} val
-	*/
-	writeSFixed64Field(tag, val) {
-		this.writeTag(tag, PBF_FIXED64);
-		this.writeSFixed64(val);
-	}
-	/**
-	* @param {number} tag
-	* @param {number} val
-	*/
-	writeVarintField(tag, val) {
-		this.writeTag(tag, PBF_VARINT);
-		this.writeVarint(val);
-	}
-	/**
-	* @param {number} tag
-	* @param {number} val
-	*/
-	writeSVarintField(tag, val) {
-		this.writeTag(tag, PBF_VARINT);
-		this.writeSVarint(val);
-	}
-	/**
-	* @param {number} tag
-	* @param {string} str
-	*/
-	writeStringField(tag, str) {
-		this.writeTag(tag, PBF_BYTES);
-		this.writeString(str);
-	}
-	/**
-	* @param {number} tag
-	* @param {number} val
-	*/
-	writeFloatField(tag, val) {
-		this.writeTag(tag, PBF_FIXED32);
-		this.writeFloat(val);
-	}
-	/**
-	* @param {number} tag
-	* @param {number} val
-	*/
-	writeDoubleField(tag, val) {
-		this.writeTag(tag, PBF_FIXED64);
-		this.writeDouble(val);
-	}
-	/**
-	* @param {number} tag
-	* @param {boolean} val
-	*/
-	writeBooleanField(tag, val) {
-		this.writeVarintField(tag, +val);
-	}
-};
-/**
-* @param {number} l
-* @param {boolean | undefined} s
-* @param {PbfReader} p
-*/
-function readVarintRemainder(l, s, p) {
-	const buf = p.buf;
-	let h, b;
-	b = buf[p.pos++];
-	h = (b & 112) >> 4;
-	if (b < 128) return toNum(l, h, s);
-	b = buf[p.pos++];
-	h |= (b & 127) << 3;
-	if (b < 128) return toNum(l, h, s);
-	b = buf[p.pos++];
-	h |= (b & 127) << 10;
-	if (b < 128) return toNum(l, h, s);
-	b = buf[p.pos++];
-	h |= (b & 127) << 17;
-	if (b < 128) return toNum(l, h, s);
-	b = buf[p.pos++];
-	h |= (b & 127) << 24;
-	if (b < 128) return toNum(l, h, s);
-	b = buf[p.pos++];
-	h |= (b & 1) << 31;
-	if (b < 128) return toNum(l, h, s);
-	throw new Error("Expected varint not more than 10 bytes");
-}
-/**
-* @param {number} low
-* @param {number} high
-* @param {boolean} [isSigned]
-*/
-function toNum(low, high, isSigned) {
-	return isSigned ? high * 4294967296 + (low >>> 0) : (high >>> 0) * 4294967296 + (low >>> 0);
-}
-/**
-* @param {number} val
-* @param {PbfWriter} pbf
-*/
-function writeBigVarint(val, pbf) {
-	let low, high;
-	if (val >= 0) {
-		low = val % 4294967296 | 0;
-		high = val / 4294967296 | 0;
-	} else {
-		low = ~(-val % 4294967296);
-		high = ~(-val / 4294967296);
-		if (low ^ 0xffffffff) low = low + 1 | 0;
-		else {
-			low = 0;
-			high = high + 1 | 0;
-		}
-	}
-	if (val >= 0x10000000000000000 || val < -0x10000000000000000) throw new Error("Given varint doesn't fit into 10 bytes");
-	pbf.realloc(10);
-	writeBigVarintLow(low, high, pbf);
-	writeBigVarintHigh(high, pbf);
-}
-/**
-* @param {number} high
-* @param {number} low
-* @param {PbfWriter} pbf
-*/
-function writeBigVarintLow(low, high, pbf) {
-	pbf.buf[pbf.pos++] = low & 127 | 128;
-	low >>>= 7;
-	pbf.buf[pbf.pos++] = low & 127 | 128;
-	low >>>= 7;
-	pbf.buf[pbf.pos++] = low & 127 | 128;
-	low >>>= 7;
-	pbf.buf[pbf.pos++] = low & 127 | 128;
-	low >>>= 7;
-	pbf.buf[pbf.pos] = low & 127;
-}
-/**
-* @param {number} high
-* @param {PbfWriter} pbf
-*/
-function writeBigVarintHigh(high, pbf) {
-	const lsb = (high & 7) << 4;
-	pbf.buf[pbf.pos++] |= lsb | ((high >>>= 3) ? 128 : 0);
-	if (!high) return;
-	pbf.buf[pbf.pos++] = high & 127 | ((high >>>= 7) ? 128 : 0);
-	if (!high) return;
-	pbf.buf[pbf.pos++] = high & 127 | ((high >>>= 7) ? 128 : 0);
-	if (!high) return;
-	pbf.buf[pbf.pos++] = high & 127 | ((high >>>= 7) ? 128 : 0);
-	if (!high) return;
-	pbf.buf[pbf.pos++] = high & 127 | ((high >>>= 7) ? 128 : 0);
-	if (!high) return;
-	pbf.buf[pbf.pos++] = high & 127;
-}
-/**
-* @param {number} startPos
-* @param {number} len
-* @param {PbfWriter} pbf
-*/
-function makeRoomForExtraLength(startPos, len, pbf) {
-	const extraLen = len <= 16383 ? 1 : len <= 2097151 ? 2 : len <= 0xfffffff ? 3 : 4;
-	pbf.realloc(extraLen);
-	pbf.buf.copyWithin(startPos + extraLen, startPos, pbf.pos);
-}
-/**
-* Packed varints often dominate encode time, so write the bytes inline
-* through a local buffer pointer rather than calling writeVarint per element,
-* falling back to writeVarint only for negatives or near the buffer's end.
-* @param {number[]} arr
-* @param {PbfWriter} pbf
-*/
-function writePackedVarint(arr, pbf) {
-	const n = arr.length;
-	let buf = pbf.buf, pos = pbf.pos, limit = pbf.length;
-	for (let i = 0; i < n; i++) {
-		let val = arr[i];
-		if (val < 0 || pos + 10 > limit) {
-			pbf.pos = pos;
-			pbf.writeVarint(val);
-			buf = pbf.buf;
-			pos = pbf.pos;
-			limit = pbf.length;
-			continue;
-		}
-		while (val > 127) {
-			buf[pos++] = val % 128 | 128;
-			val = Math.floor(val / 128);
-		}
-		buf[pos++] = val;
-	}
-	pbf.pos = pos;
-}
-/**
-* @param {number[]} arr
-* @param {PbfWriter} pbf
-*/
-function writePackedSVarint(arr, pbf) {
-	for (let i = 0; i < arr.length; i++) pbf.writeSVarint(arr[i]);
-}
-/**
-* @param {number[]} arr
-* @param {PbfWriter} pbf
-*/
-function writePackedFloat(arr, pbf) {
-	for (let i = 0; i < arr.length; i++) pbf.writeFloat(arr[i]);
-}
-/**
-* @param {number[]} arr
-* @param {PbfWriter} pbf
-*/
-function writePackedDouble(arr, pbf) {
-	for (let i = 0; i < arr.length; i++) pbf.writeDouble(arr[i]);
-}
-/**
-* @param {boolean[]} arr
-* @param {PbfWriter} pbf
-*/
-function writePackedBoolean(arr, pbf) {
-	for (let i = 0; i < arr.length; i++) pbf.writeBoolean(arr[i]);
-}
-/**
-* @param {number[]} arr
-* @param {PbfWriter} pbf
-*/
-function writePackedFixed32(arr, pbf) {
-	for (let i = 0; i < arr.length; i++) pbf.writeFixed32(arr[i]);
-}
-/**
-* @param {number[]} arr
-* @param {PbfWriter} pbf
-*/
-function writePackedSFixed32(arr, pbf) {
-	for (let i = 0; i < arr.length; i++) pbf.writeSFixed32(arr[i]);
-}
-/**
-* @param {number[]} arr
-* @param {PbfWriter} pbf
-*/
-function writePackedFixed64(arr, pbf) {
-	for (let i = 0; i < arr.length; i++) pbf.writeFixed64(arr[i]);
-}
-/**
-* @param {number[]} arr
-* @param {PbfWriter} pbf
-*/
-function writePackedSFixed64(arr, pbf) {
-	for (let i = 0; i < arr.length; i++) pbf.writeSFixed64(arr[i]);
-}
-/**
-* Decodes valid 1–3 byte UTF-8 sequences, handing anything else (invalid bytes, 4-byte chars) to TextDecoder.
-* @param {Uint8Array} buf
-* @param {number} pos
-* @param {number} end
-*/
-function readUtf8$1(buf, pos, end) {
-	let str = "";
-	for (let i = pos; i < end; i++) {
-		let c = buf[i];
-		if (c > 127) {
-			const b1 = buf[i + 1] ^ 128;
-			const b2 = buf[i + 2] ^ 128;
-			if (c >= 194 && c < 224 && b1 < 64 && i + 1 < end) {
-				c = (c & 31) << 6 | b1;
-				i++;
-			} else if ((c & 240) === 224 && b1 < 64 && b2 < 64 && i + 2 < end && (c = (c & 15) << 12 | b1 << 6 | b2) >= 2048 && (c < 55296 || c > 57343)) i += 2;
-			else return utf8TextDecoder$1.decode(buf.subarray(pos, end));
-		}
-		str += String.fromCharCode(c);
-	}
-	return str;
-}
-/**
-* ASCII fast path, kept small so V8 inlines it into writeString; the general encoder takes over from
-* the first non-ASCII char.
-* @param {Uint8Array} buf
-* @param {string} str
-* @param {number} pos
-*/
-function writeUtf8(buf, str, pos) {
-	for (let i = 0; i < str.length; i++) {
-		const c = str.charCodeAt(i);
-		if (c >= 128) return writeUtf8From(buf, str, pos, i);
-		buf[pos++] = c;
-	}
-	return pos;
-}
-/**
-* @param {Uint8Array} buf
-* @param {string} str
-* @param {number} pos
-* @param {number} i
-*/
-function writeUtf8From(buf, str, pos, i) {
-	let lead;
-	for (let c; i < str.length; i++) {
-		c = str.charCodeAt(i);
-		if (c > 55295 && c < 57344) {
-			if (lead) {
-				if (c < 56320) {
-					buf[pos++] = 239;
-					buf[pos++] = 191;
-					buf[pos++] = 189;
-					lead = c;
-					continue;
-				} else {
-					c = (lead - 55296 << 10 | c - 56320) + 65536;
-					lead = null;
-				}
-			} else {
-				if (c > 56319) {
-					buf[pos++] = 239;
-					buf[pos++] = 191;
-					buf[pos++] = 189;
-				} else lead = c;
-				continue;
-			}
-		} else if (lead) {
-			buf[pos++] = 239;
-			buf[pos++] = 191;
-			buf[pos++] = 189;
-			lead = null;
-		}
-		if (c < 128) buf[pos++] = c;
-		else {
-			if (c < 2048) buf[pos++] = c >> 6 | 192;
-			else {
-				if (c < 65536) buf[pos++] = c >> 12 | 224;
-				else {
-					buf[pos++] = c >> 18 | 240;
-					buf[pos++] = c >> 12 & 63 | 128;
-				}
-				buf[pos++] = c >> 6 & 63 | 128;
-			}
-			buf[pos++] = c & 63 | 128;
-		}
-	}
-	if (lead) {
-		buf[pos++] = 239;
-		buf[pos++] = 191;
-		buf[pos++] = 189;
-	}
-	return pos;
-}
-// src/style/style_image.ts
-function isStyleImageWebGLData(data) {
-	return typeof data?.renderWithWebGL === "function";
-}
-// node_modules/potpack/index.js
-/**
-* @typedef {Object} PotpackBox
-* @property {number} w Box width.
-* @property {number} h Box height.
-* @property {number} [x] X coordinate in the resulting container.
-* @property {number} [y] Y coordinate in the resulting container.
-*/
-/**
-* @typedef {Object} PotpackStats
-* @property {number} w Width of the resulting container.
-* @property {number} h Height of the resulting container.
-* @property {number} fill The space utilization value (0 to 1). Higher is better.
-*/
-/**
-* Packs 2D rectangles into a near-square container.
-*
-* Mutates the {@link boxes} array: it's sorted (by height/width),
-* and box objects are augmented with `x`, `y` coordinates.
-*
-* @param {PotpackBox[]} boxes
-* @return {PotpackStats}
-*/
-function potpack(boxes) {
-	let area = 0;
-	let maxWidth = 0;
-	for (const box of boxes) {
-		area += box.w * box.h;
-		maxWidth = Math.max(maxWidth, box.w);
-	}
-	boxes.sort((a, b) => b.h - a.h);
-	const spaces = [{
-		x: 0,
-		y: 0,
-		w: Math.max(Math.ceil(Math.sqrt(area / .95)), maxWidth),
-		h: 1e400
-	}];
-	let width = 0;
-	let height = 0;
-	for (const box of boxes) for (let i = spaces.length - 1; i >= 0; i--) {
-		const space = spaces[i];
-		if (box.w > space.w || box.h > space.h) continue;
-		box.x = space.x;
-		box.y = space.y;
-		height = Math.max(height, box.y + box.h);
-		width = Math.max(width, box.x + box.w);
-		if (box.w === space.w && box.h === space.h) {
-			const last = spaces.pop();
-			if (last && i < spaces.length) spaces[i] = last;
-		} else if (box.h === space.h) {
-			space.x += box.w;
-			space.w -= box.w;
-		} else if (box.w === space.w) {
-			space.y += box.h;
-			space.h -= box.h;
-		} else {
-			spaces.push({
-				x: space.x + box.w,
-				y: space.y,
-				w: space.w - box.w,
-				h: box.h
-			});
-			space.y += box.h;
-			space.h -= box.h;
-		}
-		break;
+// src/symbol/anchor_alignment.ts
+function getAnchorAlignment(anchor) {
+	let horizontalAlign = .5, verticalAlign = .5;
+	switch (anchor) {
+		case "right":
+		case "top-right":
+		case "bottom-right":
+			horizontalAlign = 1;
+			break;
+		case "left":
+		case "top-left":
+		case "bottom-left": horizontalAlign = 0;
+	}
+	switch (anchor) {
+		case "bottom":
+		case "bottom-right":
+		case "bottom-left":
+			verticalAlign = 1;
+			break;
+		case "top":
+		case "top-right":
+		case "top-left": verticalAlign = 0;
 	}
 	return {
-		w: width,
-		h: height,
-		fill: area / (width * height) || 0
+		horizontalAlign,
+		verticalAlign
 	};
 }
-var ImagePosition = class {
-	constructor(paddedRect, { pixelRatio, version, isWebGLImage = false, stretchX, stretchY, content, textFitWidth, textFitHeight }) {
-		this.paddedRect = paddedRect;
-		this.pixelRatio = pixelRatio;
-		this.stretchX = stretchX;
-		this.stretchY = stretchY;
-		this.content = content;
-		this.version = version;
-		this.needsFirstWebGLRender = isWebGLImage;
-		this.textFitWidth = textFitWidth;
-		this.textFitHeight = textFitHeight;
-	}
-	get tl() {
-		return [this.paddedRect.x + 1, this.paddedRect.y + 1];
-	}
-	get br() {
-		return [this.paddedRect.x + this.paddedRect.w - 1, this.paddedRect.y + this.paddedRect.h - 1];
-	}
-	get tlbr() {
-		return this.tl.concat(this.br);
-	}
-	get displaySize() {
-		return [(this.paddedRect.w - 2) / this.pixelRatio, (this.paddedRect.h - 2) / this.pixelRatio];
-	}
-};
 /**
-* A single tile's packed copy of the icons and patterns its features reference, built in the
-* worker so that the symbol layout can bake the positions within it straight into the vertex
-* buffers. Each tile owns one, along with the texture it is uploaded to - as opposed to
-* {@link ImageManager}, which owns the images of the whole style.
-* @internal
+* Chooses the justification that matches the direction of the text anchor.
 */
-var ImageAtlas = class {
-	constructor(icons, patterns) {
-		const iconPositions = {}, patternPositions = {};
-		this.haveRenderCallbacks = [];
-		this.patchedUpdateVersion = -1;
-		const bins = [];
-		this.addImages(icons, iconPositions, bins);
-		this.addImages(patterns, patternPositions, bins);
-		const { w, h } = potpack(bins);
-		const image = new RGBAImage({
-			width: w || 1,
-			height: h || 1
-		});
-		for (const id in icons) {
-			const src = icons[id];
-			if (src.isWebGLImage) continue;
-			const bin = iconPositions[id].paddedRect;
-			RGBAImage.copy(src.data, image, {
-				x: 0,
-				y: 0
-			}, {
-				x: bin.x + 1,
-				y: bin.y + 1
-			}, src.data);
-		}
-		for (const id in patterns) {
-			const src = patterns[id];
-			const bin = patternPositions[id].paddedRect;
-			const x = bin.x + 1, y = bin.y + 1, w = src.data.width, h = src.data.height;
-			RGBAImage.copy(src.data, image, {
-				x: 0,
-				y: 0
-			}, {
-				x,
-				y
-			}, src.data);
-			RGBAImage.copy(src.data, image, {
-				x: 0,
-				y: h - 1
-			}, {
-				x,
-				y: y - 1
-			}, {
-				width: w,
-				height: 1
-			});
-			RGBAImage.copy(src.data, image, {
-				x: 0,
-				y: 0
-			}, {
-				x,
-				y: y + h
-			}, {
-				width: w,
-				height: 1
-			});
-			RGBAImage.copy(src.data, image, {
-				x: w - 1,
-				y: 0
-			}, {
-				x: x - 1,
-				y
-			}, {
-				width: 1,
-				height: h
-			});
-			RGBAImage.copy(src.data, image, {
-				x: 0,
-				y: 0
-			}, {
-				x: x + w,
-				y
-			}, {
-				width: 1,
-				height: h
-			});
-		}
-		this.image = image;
-		this.iconPositions = iconPositions;
-		this.patternPositions = patternPositions;
+function getAnchorJustification(anchor) {
+	switch (anchor) {
+		case "right":
+		case "top-right":
+		case "bottom-right": return "right";
+		case "left":
+		case "top-left":
+		case "bottom-left": return "left";
 	}
-	addImages(images, positions, bins) {
-		for (const id in images) {
-			const src = images[id];
-			const bin = {
-				x: 0,
-				y: 0,
-				w: src.data.width + 2,
-				h: src.data.height + 2
-			};
-			bins.push(bin);
-			positions[id] = new ImagePosition(bin, src);
-			if (src.hasRenderCallback) this.haveRenderCallbacks.push(id);
-		}
-	}
-	/**
-	* Brings this atlas' texture back in sync with the images it was built from, re-uploading the
-	* ones that were replaced in the meantime.
-	*
-	* This runs for every in-view tile on every frame, so the common case of nothing having
-	* changed has to cost nothing: a single comparison against {@link ImageManager.updateVersion}
-	* ends the call. When something did change, only the images this atlas actually holds are
-	* looked at - a handful per tile - and {@link ImageAtlas.patchUpdatedImage} then skips the
-	* ones whose version still matches, leaving just the genuinely stale ones to upload.
-	*
-	* The render callbacks are dispatched first because they may update images themselves, and
-	* those updates have to be part of the version this call catches up with - otherwise an
-	* animated image would always be uploaded a frame late.
-	*/
-	patchUpdatedImages(imageManager, texture) {
-		imageManager.dispatchRenderCallbacks(this.haveRenderCallbacks);
-		if (this.patchedUpdateVersion === imageManager.updateVersion) return;
-		this.patchedUpdateVersion = imageManager.updateVersion;
-		for (const name in this.iconPositions) this.patchUpdatedImage(this.iconPositions[name], imageManager.getImage(name), texture);
-		for (const name in this.patternPositions) this.patchUpdatedImage(this.patternPositions[name], imageManager.getImage(name), texture);
-	}
-	patchUpdatedImage(position, image, texture) {
-		if (!position || !image) return;
-		if (!position.needsFirstWebGLRender && position.version === image.version) return;
-		position.needsFirstWebGLRender = false;
-		position.version = image.version;
-		const [x, y] = position.tl;
-		const data = image.userImage?.data;
-		if (!isStyleImageWebGLData(data)) {
-			texture.update(image.data, void 0, {
-				x,
-				y
-			});
-			return;
-		}
-		const { width, height } = image.data;
-		texture.context.setCustomLayerDefaults();
-		data.renderWithWebGL({
-			gl: texture.context.gl,
-			texture: texture.texture,
-			x,
-			y,
-			width,
-			height
-		});
-		texture.context.setDirty();
-	}
-};
-register("ImagePosition", ImagePosition);
-register("ImageAtlas", ImageAtlas);
-// src/symbol/shaping.ts
-var WritingMode = /* @__PURE__ */ function(WritingMode) {
-	WritingMode[WritingMode["none"] = 0] = "none";
-	WritingMode[WritingMode["horizontal"] = 1] = "horizontal";
-	WritingMode[WritingMode["vertical"] = 2] = "vertical";
-	WritingMode[WritingMode["horizontalOnly"] = 3] = "horizontalOnly";
-	return WritingMode;
-}(WritingMode || {});
+	return "center";
+}
 function isEmpty(positionedLines) {
 	for (const line of positionedLines) if (line.positionedGlyphs.length !== 0) return false;
 	return true;
@@ -28236,33 +31866,6 @@ function shapeText(text, glyphMap, glyphPositions, imagePositions, defaultFontSt
 	shapeLines(shaping, glyphMap, glyphPositions, imagePositions, lines, lineHeight, textAnchor, textJustify, writingMode, spacing, allowVerticalPlacement, layoutTextSizeThisZoom);
 	if (isEmpty(positionedLines)) return false;
 	return shaping;
-}
-function getAnchorAlignment(anchor) {
-	let horizontalAlign = .5, verticalAlign = .5;
-	switch (anchor) {
-		case "right":
-		case "top-right":
-		case "bottom-right":
-			horizontalAlign = 1;
-			break;
-		case "left":
-		case "top-left":
-		case "bottom-left": horizontalAlign = 0;
-	}
-	switch (anchor) {
-		case "bottom":
-		case "bottom-right":
-		case "bottom-left":
-			verticalAlign = 1;
-			break;
-		case "top":
-		case "top-right":
-		case "top-left": verticalAlign = 0;
-	}
-	return {
-		horizontalAlign,
-		verticalAlign
-	};
 }
 function calculateLineContentSize(imagePositions, line, layoutTextSizeFactor) {
 	const maxGlyphSize = line.getMaxScale() * 24;
@@ -28660,68 +32263,6 @@ function fitIconToText(shapedIcon, shapedText, textFit, padding, iconOffset, fon
 		left,
 		collisionPadding
 	};
-}
-const MAX_PACKED_SIZE = 32640;
-/**
-* The maximum number of glyphs per symbol bucket. UInt16 `glyphOffsetArrayStart`
-* is the first index that can overflow at 65,535; see
-* https://github.com/mapbox/mapbox-gl-js/issues/2907 for the motivation.
-* Line and text-box starts could in theory overflow too, but there are far
-* fewer boxes and lines than glyphs.
-*/
-const MAX_GLYPHS = 65535;
-/**
-* Gets the bucket-level size data the painter needs to set symbol size uniforms.
-*/
-function getSizeData(tileZoom, value) {
-	const { expression } = value;
-	if (expression.kind === "constant") return {
-		kind: "constant",
-		layoutSize: expression.evaluate(new EvaluationParameters(tileZoom + 1))
-	};
-	else if (expression.kind === "source") return { kind: "source" };
-	else if (expression.kind === "composite") {
-		const { minZoom, maxZoom } = getCoveringZoomStops(expression.zoomStops, tileZoom);
-		return {
-			kind: "composite",
-			minZoom,
-			maxZoom,
-			interpolationType: expression.interpolationType
-		};
-	} else {
-		const sizes = evaluateSizesAtZoomStops(expression);
-		const layoutSize = expression.evaluate(new EvaluationParameters(tileZoom + 1));
-		return {
-			kind: "camera",
-			zoomStops: expression.zoomStops,
-			sizes,
-			layoutSize,
-			interpolationType: expression.interpolationType
-		};
-	}
-}
-/**
-* Finds the pair of zoom stops covering `[tileZoom, tileZoom + 1]`. A composite size
-* bakes each feature's size at these two zooms into the vertex data.
-*/
-function getCoveringZoomStops(zoomStops, tileZoom) {
-	let lower = 0;
-	while (lower < zoomStops.length && zoomStops[lower] <= tileZoom) lower++;
-	lower = Math.max(0, lower - 1);
-	let upper = lower;
-	while (upper < zoomStops.length && zoomStops[upper] < tileZoom + 1) upper++;
-	upper = Math.min(zoomStops.length - 1, upper);
-	return {
-		minZoom: zoomStops[lower],
-		maxZoom: zoomStops[upper]
-	};
-}
-/**
-* Evaluates a camera size expression at each of its zoom stops. A step's first stop is
-* `-Infinity`, so its base value is sampled just below the second stop instead.
-*/
-function evaluateSizesAtZoomStops(expression) {
-	return expression.zoomStops.map((zoomStop) => expression.evaluate(new EvaluationParameters(zoomStop === -1e400 ? expression.zoomStops[1] - 1 : zoomStop)));
 }
 // src/symbol/anchor.ts
 var Anchor = class Anchor extends Point {
@@ -29494,17 +33035,6 @@ function performSymbolLayout(args) {
 	}
 	if (args.showCollisionBoxes) args.bucket.generateCollisionDebugBuffers();
 }
-function getAnchorJustification(anchor) {
-	switch (anchor) {
-		case "right":
-		case "top-right":
-		case "bottom-right": return "right";
-		case "left":
-		case "top-left":
-		case "bottom-left": return "left";
-	}
-	return "center";
-}
 /**
 * Given a feature and its shaped text and icon data, add a 'symbol
 * instance' for each _possible_ placement of the symbol feature.
@@ -29548,7 +33078,7 @@ function addFeature(bucket, feature, shapedTextOrientations, shapedIcon, imageMa
 			const anchor = getCenterAnchor(subdividedLine, textMaxAngle, shapedTextOrientations.vertical || defaultHorizontalShaping, shapedIcon, glyphSize, textMaxBoxScale);
 			if (anchor) addSymbolAtAnchor(subdividedLine, anchor);
 		}
-	} else if (feature.type === "Polygon") for (const polygon of classifyRings$1(feature.geometry, 0)) {
+	} else if (feature.type === "Polygon") for (const polygon of classifyRings$2(feature.geometry, 0)) {
 		const poi = findPoleOfInaccessibility(polygon, 16);
 		addSymbolAtAnchor(subdivideVertexLine(polygon[0], granularity, true), new Anchor(poi.x, poi.y, 0));
 	}
@@ -29690,32 +33220,7 @@ function keyWithFeatureId(key, feature) {
 	if (feature.id == null || feature.properties?.cluster) return key;
 	return (0, import_murmurhash_js.default)(String(feature.id), key);
 }
-// src/style/style_layer/overlap_mode.ts
-function getOverlapMode(layout, overlapProp, allowOverlapProp) {
-	let result = "never";
-	const overlap = layout.get(overlapProp);
-	if (overlap) result = overlap;
-	else if (layout.get(allowOverlapProp)) result = "always";
-	return result;
-}
-// src/data/bucket/symbol_bucket.ts
-const shaderOpacityAttributes = [{
-	name: "a_fade_opacity",
-	components: 1,
-	type: "Uint8",
-	offset: 0
-}];
-function addVertex(array, anchorX, anchorY, ox, oy, tx, ty, sizeVertex, isSDF, pixelOffsetX, pixelOffsetY, minFontScaleX, minFontScaleY, elevation) {
-	const aSizeX = sizeVertex ? Math.min(MAX_PACKED_SIZE, Math.round(sizeVertex[0])) : 0;
-	const aSizeY = sizeVertex ? Math.min(MAX_PACKED_SIZE, Math.round(sizeVertex[1])) : 0;
-	array.emplaceBack(anchorX, anchorY, Math.round(ox * 32), Math.round(oy * 32), tx, ty, (aSizeX << 1) + (isSDF ? 1 : 0), aSizeY, pixelOffsetX * 16, pixelOffsetY * 16, minFontScaleX * 256, minFontScaleY * 256, elevation);
-}
-function addDynamicAttributes(dynamicLayoutVertexArray, p, angle) {
-	dynamicLayoutVertexArray.emplaceBack(p.x, p.y, angle);
-	dynamicLayoutVertexArray.emplaceBack(p.x, p.y, angle);
-	dynamicLayoutVertexArray.emplaceBack(p.x, p.y, angle);
-	dynamicLayoutVertexArray.emplaceBack(p.x, p.y, angle);
-}
+// src/data/bucket/symbol_bucket_builder.ts
 function containsRTLText(formattedText) {
 	for (const section of formattedText.sections) if (stringContainsRTLText(section.text)) return true;
 	return false;
@@ -29723,132 +33228,14 @@ function containsRTLText(formattedText) {
 function containsCursiveText(formattedText) {
 	return formattedText.sections.some((section) => !allowsLetterSpacing(section.text));
 }
-var SymbolBuffers = class {
-	constructor(programConfigurations) {
-		this.layoutVertexArray = new SymbolLayoutArray();
-		this.indexArray = new TriangleIndexArray();
-		this.programConfigurations = programConfigurations;
-		this.segments = new SegmentVector();
-		this.dynamicLayoutVertexArray = new SymbolDynamicLayoutArray();
-		this.opacityVertexArray = new SymbolOpacityArray();
-		this.hasVisibleVertices = false;
-		this.placedSymbolArray = new PlacedSymbolArray();
-	}
-	isEmpty() {
-		return this.layoutVertexArray.length === 0 && this.indexArray.length === 0 && this.dynamicLayoutVertexArray.length === 0 && this.opacityVertexArray.length === 0;
-	}
-	upload(context, dynamicIndexBuffer, upload, update) {
-		if (this.isEmpty()) return;
-		if (upload) {
-			this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, symbolLayoutAttributes.members);
-			this.indexBuffer = context.createIndexBuffer(this.indexArray, dynamicIndexBuffer);
-			this.dynamicLayoutVertexBuffer = context.createVertexBuffer(this.dynamicLayoutVertexArray, dynamicLayoutAttributes.members, true);
-			this.opacityVertexBuffer = context.createVertexBuffer(this.opacityVertexArray, shaderOpacityAttributes, true);
-			this.opacityVertexBuffer.itemSize = 1;
-		}
-		if (upload || update) this.programConfigurations.upload(context);
-	}
-	destroy() {
-		if (!this.layoutVertexBuffer) return;
-		this.layoutVertexBuffer.destroy();
-		this.indexBuffer.destroy();
-		this.programConfigurations.destroy();
-		this.segments.destroy();
-		this.dynamicLayoutVertexBuffer.destroy();
-		this.opacityVertexBuffer.destroy();
-	}
-};
-register("SymbolBuffers", SymbolBuffers);
-var CollisionBuffers = class {
-	constructor(LayoutArray, layoutAttributes, IndexArray) {
-		this.layoutVertexArray = new LayoutArray();
-		this.layoutAttributes = layoutAttributes;
-		this.indexArray = new IndexArray();
-		this.segments = new SegmentVector();
-		this.collisionVertexArray = new CollisionVertexArray();
-	}
-	upload(context) {
-		this.layoutVertexBuffer = context.createVertexBuffer(this.layoutVertexArray, this.layoutAttributes);
-		this.indexBuffer = context.createIndexBuffer(this.indexArray);
-		this.collisionVertexBuffer = context.createVertexBuffer(this.collisionVertexArray, collisionVertexAttributes.members, true);
-	}
-	destroy() {
-		if (!this.layoutVertexBuffer) return;
-		this.layoutVertexBuffer.destroy();
-		this.indexBuffer.destroy();
-		this.segments.destroy();
-		this.collisionVertexBuffer.destroy();
-	}
-};
-register("CollisionBuffers", CollisionBuffers);
 /**
 * @internal
-* Unlike other buckets, which simply implement `addFeature` with type-specific
-* logic for (essentially) triangulating feature geometries, SymbolBucket
-* requires specialized behavior:
-*
-* 1. WorkerTile.parse(), the logical owner of the bucket creation process,
-*    calls SymbolBucket.populate(), which resolves text and icon tokens on
-*    each feature, adds each glyphs and symbols needed to the passed-in
-*    collections options.glyphDependencies and options.iconDependencies, and
-*    stores the feature data for use in subsequent step (this.features).
-*
-* 2. WorkerTile asynchronously requests from the main thread all of the glyphs
-*    and icons needed (by this bucket and any others).
-*
-* 3. WorkerTile calls SymbolBucket.addFeatures(), which delegates text shaping
-*    and layout to performSymbolLayout(). This step populates:
-*      `this.symbolInstances`: metadata on generated symbols
-*      `this.collisionBoxArray`: collision data for use by foreground
-*      `this.text`: SymbolBuffers for text symbols
-*      `this.icons`: SymbolBuffers for icons
-*      `this.iconCollisionBox`: Debug SymbolBuffers for icon collision boxes
-*      `this.textCollisionBox`: Debug SymbolBuffers for text collision boxes
-*    The results are sent to the foreground for rendering
-*
-* 4. placement.ts is run on the foreground,
-*    and uses the CollisionIndex along with current camera settings to determine
-*    which symbols can actually show on the map. Collided symbols are hidden
-*    using a dynamic "OpacityVertexArray".
+* Builds a {@link SymbolBucket} on the worker, see the steps listed there.
 */
-var SymbolBucket = class {
-	constructor(options) {
-		this.collisionBoxArray = options.collisionBoxArray;
-		this.zoom = options.zoom;
-		this.overscaling = options.overscaling;
-		this.layers = options.layers;
-		this.layerIds = this.layers.map((layer) => layer.id);
-		this.index = options.index;
-		this.pixelRatio = options.pixelRatio;
-		this.sourceLayerIndex = options.sourceLayerIndex;
+var SymbolBucketBuilder = class {
+	constructor(bucket) {
 		this.hasDependencies = true;
-		this.hasRTLText = false;
-		this.hasCursiveText = false;
-		this.maxHeightOffset = 0;
-		this.sortKeyRanges = [];
-		this.collisionCircleArray = [];
-		this.maxGlyphs = MAX_GLYPHS;
-		const unevaluatedLayoutValues = this.layers[0]._unevaluatedLayout._values;
-		this.textSizeData = getSizeData(this.zoom, unevaluatedLayoutValues["text-size"]);
-		this.iconSizeData = getSizeData(this.zoom, unevaluatedLayoutValues["icon-size"]);
-		const layout = this.layers[0].layout;
-		const sortKey = layout.get("symbol-sort-key");
-		const zOrder = layout.get("symbol-z-order");
-		this.canOverlap = getOverlapMode(layout, "text-overlap", "text-allow-overlap") !== "never" || getOverlapMode(layout, "icon-overlap", "icon-allow-overlap") !== "never" || layout.get("text-ignore-placement") || layout.get("icon-ignore-placement");
-		this.sortFeaturesByKey = zOrder !== "viewport-y" && !sortKey.isConstant();
-		const zOrderByViewportY = zOrder === "viewport-y" || zOrder === "auto" && !this.sortFeaturesByKey;
-		this.sortFeaturesByY = zOrderByViewportY && this.canOverlap;
-		if (layout.get("symbol-placement") === "point") this.writingModes = layout.get("text-writing-mode").map((wm) => WritingMode[wm]);
-		this.stateDependentLayerIds = this.layers.filter((l) => l.isStateDependent()).map((l) => l.id);
-		this.sourceID = options.sourceID;
-	}
-	createArrays() {
-		this.text = new SymbolBuffers(new ProgramConfigurationSet(this.layers, this.zoom, (property) => property.startsWith("text")));
-		this.icon = new SymbolBuffers(new ProgramConfigurationSet(this.layers, this.zoom, (property) => property.startsWith("icon")));
-		this.glyphOffsetArray = new GlyphOffsetArray();
-		this.lineVertexArray = new SymbolLineVertexArray();
-		this.symbolInstances = new SymbolInstanceArray();
-		this.textAnchorOffsets = new TextAnchorOffsetArray();
+		this.bucket = bucket;
 	}
 	/**
 	* Collects a label's default and vertical glyph dependencies into `stacks` for the tile to request.
@@ -29879,7 +33266,7 @@ var SymbolBucket = class {
 			};
 			const stack = stacks[section.fontStack];
 			const grapheme = graphemes[i];
-			const needsVerticalGlyph = needsVerticalForms && mayUseVerticalGlyph(grapheme.codePointAt(0), this.allowVerticalPlacement);
+			const needsVerticalGlyph = needsVerticalForms && mayUseVerticalGlyph(grapheme.codePointAt(0), this.bucket.allowVerticalPlacement);
 			if (isCluster(grapheme)) stack.default[grapheme] = true;
 			if (needsVerticalGlyph) stack.vertical[grapheme] = true;
 			for (const char of grapheme) {
@@ -29892,7 +33279,7 @@ var SymbolBucket = class {
 		}
 	}
 	populate(features, options, canonical) {
-		const layer = this.layers[0];
+		const layer = this.bucket.layers[0];
 		const layout = layer.layout;
 		const textFont = layout.get("text-font");
 		const textField = layout.get("text-field");
@@ -29901,12 +33288,12 @@ var SymbolBucket = class {
 		const hasIcon = iconImage.value.kind !== "constant" || !!iconImage.value.value || Object.keys(iconImage.parameters).length > 0;
 		const symbolSortKey = layout.get("symbol-sort-key");
 		const pointPlacement = layout.get("symbol-placement") === "point";
-		this.features = [];
+		this.bucket.features = [];
 		if (!hasText && !hasIcon) return;
 		const icons = options.iconDependencies;
 		const stacks = options.glyphDependencies;
 		const availableImages = options.availableImages;
-		const globalProperties = new EvaluationParameters(this.zoom);
+		const globalProperties = new EvaluationParameters(this.bucket.zoom);
 		const keepUpright = layout.get("text-keep-upright");
 		const tileFilter = layer.getTileFilter();
 		const { needGeometry } = tileFilter;
@@ -29919,8 +33306,8 @@ var SymbolBucket = class {
 			if (hasText) {
 				const resolvedTokens = layer.getValueAndResolveTokens("text-field", evaluationFeature, canonical, availableImages);
 				const formattedText = Formatted.factory(resolvedTokens);
-				this.hasRTLText ||= containsRTLText(formattedText);
-				this.hasCursiveText ||= containsCursiveText(formattedText);
+				this.bucket.hasRTLText ||= containsRTLText(formattedText);
+				this.bucket.hasCursiveText ||= containsCursiveText(formattedText);
 				text = transformText(formattedText, layer, evaluationFeature);
 			}
 			let icon;
@@ -29930,7 +33317,7 @@ var SymbolBucket = class {
 				else icon = ResolvedImage.fromString(resolvedTokens);
 			}
 			if (!text && !icon) continue;
-			const sortKey = this.sortFeaturesByKey ? symbolSortKey.evaluate(evaluationFeature, {}, canonical) : void 0;
+			const sortKey = this.bucket.sortFeaturesByKey ? symbolSortKey.evaluate(evaluationFeature, {}, canonical) : void 0;
 			const symbolFeature = {
 				id,
 				text,
@@ -29942,30 +33329,25 @@ var SymbolBucket = class {
 				type: VectorTileFeature.types[feature.type],
 				sortKey
 			};
-			this.features.push(symbolFeature);
+			this.bucket.features.push(symbolFeature);
 			if (icon) icons[icon.name] = true;
 			if (text) {
 				const fontStack = textFont.evaluate(evaluationFeature, {}, canonical).join(",");
 				const textAlongLine = layout.get("text-rotation-alignment") !== "viewport" && layout.get("symbol-placement") !== "point";
-				this.allowVerticalPlacement = this.writingModes?.includes(2);
-				const needsVerticalForms = (textAlongLine && keepUpright || this.allowVerticalPlacement) && allowsVerticalWritingMode(text.toString());
+				this.bucket.allowVerticalPlacement = this.bucket.writingModes?.includes(2);
+				const needsVerticalForms = (textAlongLine && keepUpright || this.bucket.allowVerticalPlacement) && allowsVerticalWritingMode(text.toString());
 				this.calculateGlyphDependencies(text, stacks, fontStack, needsVerticalForms);
 				for (const section of text.sections) if (section.image) icons[section.image.name] = true;
 			}
 		}
-		if (layout.get("symbol-placement") === "line") this.features = mergeLines(this.features);
-		if (this.sortFeaturesByKey) this.features.sort((a, b) => {
+		if (layout.get("symbol-placement") === "line") this.bucket.features = mergeLines(this.bucket.features);
+		if (this.bucket.sortFeaturesByKey) this.bucket.features.sort((a, b) => {
 			return a.sortKey - b.sortKey;
 		});
 	}
-	update(states, vtLayer, imagePositions) {
-		if (!this.stateDependentLayers.length) return;
-		this.text.programConfigurations.updatePaintArrays(states, vtLayer, this.layers, { imagePositions });
-		this.icon.programConfigurations.updatePaintArrays(states, vtLayer, this.layers, { imagePositions });
-	}
-	addFeatures({ options, canonical, glyphMap, glyphPositions, iconMap, iconPositions, showCollisionBoxes }) {
+	build({ options, canonical, glyphMap, glyphPositions, iconMap, iconPositions, showCollisionBoxes }) {
 		performSymbolLayout({
-			bucket: this,
+			bucket: this.bucket,
 			glyphMap,
 			glyphPositions,
 			imageMap: iconMap,
@@ -29975,278 +33357,7 @@ var SymbolBucket = class {
 			subdivisionGranularity: options.subdivisionGranularity,
 			hasPromoteId: options.featureIndex.promoteId != null
 		});
-	}
-	isEmpty() {
-		return this.symbolInstances.length === 0;
-	}
-	uploadPending() {
-		return !this.uploaded || this.text.programConfigurations.needsUpload || this.icon.programConfigurations.needsUpload;
-	}
-	upload(context) {
-		if (!this.uploaded && this.hasDebugData()) {
-			this.textCollisionBox.upload(context);
-			this.iconCollisionBox.upload(context);
-		}
-		this.text.upload(context, this.sortFeaturesByY, !this.uploaded, this.text.programConfigurations.needsUpload);
-		this.icon.upload(context, this.sortFeaturesByY, !this.uploaded, this.icon.programConfigurations.needsUpload);
-		this.uploaded = true;
-	}
-	destroyDebugData() {
-		this.textCollisionBox.destroy();
-		this.iconCollisionBox.destroy();
-	}
-	destroy() {
-		this.text.destroy();
-		this.icon.destroy();
-		if (this.hasDebugData()) this.destroyDebugData();
-	}
-	addToLineVertexArray(anchor, line) {
-		const lineStartIndex = this.lineVertexArray.length;
-		if (anchor.segment !== void 0) {
-			let sumForwardLength = anchor.dist(line[anchor.segment + 1]);
-			let sumBackwardLength = anchor.dist(line[anchor.segment]);
-			const vertices = {};
-			for (let i = anchor.segment + 1; i < line.length; i++) {
-				vertices[i] = {
-					x: line[i].x,
-					y: line[i].y,
-					tileUnitDistanceFromAnchor: sumForwardLength
-				};
-				if (i < line.length - 1) sumForwardLength += line[i + 1].dist(line[i]);
-			}
-			for (let i = anchor.segment || 0; i >= 0; i--) {
-				vertices[i] = {
-					x: line[i].x,
-					y: line[i].y,
-					tileUnitDistanceFromAnchor: sumBackwardLength
-				};
-				if (i > 0) sumBackwardLength += line[i - 1].dist(line[i]);
-			}
-			for (let i = 0; i < line.length; i++) {
-				const vertex = vertices[i];
-				this.lineVertexArray.emplaceBack(vertex.x, vertex.y, vertex.tileUnitDistanceFromAnchor);
-			}
-		}
-		return {
-			lineStartIndex,
-			lineLength: this.lineVertexArray.length - lineStartIndex
-		};
-	}
-	addSymbols(arrays, quads, sizeVertex, lineOffset, alongLine, feature, writingMode, labelAnchor, lineStartIndex, lineLength, associatedIconIndex, canonical, elevation) {
-		const indexArray = arrays.indexArray;
-		const layoutVertexArray = arrays.layoutVertexArray;
-		const segment = arrays.segments.prepareSegment(4 * quads.length, layoutVertexArray, indexArray, this.canOverlap ? feature.sortKey : void 0);
-		const glyphOffsetArrayStart = this.glyphOffsetArray.length;
-		const vertexStartIndex = segment.vertexLength;
-		const angle = this.allowVerticalPlacement && writingMode === 2 ? Math.PI / 2 : 0;
-		const sections = feature.text && feature.text.sections;
-		for (let i = 0; i < quads.length; i++) {
-			const { tl, tr, bl, br, tex, pixelOffsetTL, pixelOffsetBR, minFontScaleX, minFontScaleY, glyphOffset, isSDF, sectionIndex } = quads[i];
-			const index = segment.vertexLength;
-			const y = glyphOffset[1];
-			addVertex(layoutVertexArray, labelAnchor.x, labelAnchor.y, tl.x, y + tl.y, tex.x, tex.y, sizeVertex, isSDF, pixelOffsetTL.x, pixelOffsetTL.y, minFontScaleX, minFontScaleY, elevation);
-			addVertex(layoutVertexArray, labelAnchor.x, labelAnchor.y, tr.x, y + tr.y, tex.x + tex.w, tex.y, sizeVertex, isSDF, pixelOffsetBR.x, pixelOffsetTL.y, minFontScaleX, minFontScaleY, elevation);
-			addVertex(layoutVertexArray, labelAnchor.x, labelAnchor.y, bl.x, y + bl.y, tex.x, tex.y + tex.h, sizeVertex, isSDF, pixelOffsetTL.x, pixelOffsetBR.y, minFontScaleX, minFontScaleY, elevation);
-			addVertex(layoutVertexArray, labelAnchor.x, labelAnchor.y, br.x, y + br.y, tex.x + tex.w, tex.y + tex.h, sizeVertex, isSDF, pixelOffsetBR.x, pixelOffsetBR.y, minFontScaleX, minFontScaleY, elevation);
-			addDynamicAttributes(arrays.dynamicLayoutVertexArray, labelAnchor, angle);
-			indexArray.emplaceBack(index, index + 2, index + 1);
-			indexArray.emplaceBack(index + 1, index + 2, index + 3);
-			segment.vertexLength += 4;
-			segment.primitiveLength += 2;
-			this.glyphOffsetArray.emplaceBack(glyphOffset[0]);
-			if (i === quads.length - 1 || sectionIndex !== quads[i + 1].sectionIndex) arrays.programConfigurations.populatePaintArrays(layoutVertexArray.length, feature, feature.index, {
-				imagePositions: {},
-				canonical,
-				formattedSection: sections?.[sectionIndex]
-			});
-		}
-		arrays.placedSymbolArray.emplaceBack(labelAnchor.x, labelAnchor.y, glyphOffsetArrayStart, this.glyphOffsetArray.length - glyphOffsetArrayStart, vertexStartIndex, lineStartIndex, lineLength, labelAnchor.segment, sizeVertex ? sizeVertex[0] : 0, sizeVertex ? sizeVertex[1] : 0, lineOffset[0], lineOffset[1], writingMode, 0, false, 0, associatedIconIndex, elevation);
-	}
-	_addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, point, anchorX, anchorY, extrude) {
-		collisionVertexArray.emplaceBack(0, 0);
-		return layoutVertexArray.emplaceBack(point.x, point.y, anchorX, anchorY, Math.round(extrude.x), Math.round(extrude.y));
-	}
-	addCollisionDebugVertices(x1, y1, x2, y2, arrays, boxAnchorPoint, symbolInstance) {
-		const segment = arrays.segments.prepareSegment(4, arrays.layoutVertexArray, arrays.indexArray);
-		const index = segment.vertexLength;
-		const layoutVertexArray = arrays.layoutVertexArray;
-		const collisionVertexArray = arrays.collisionVertexArray;
-		const anchorX = symbolInstance.anchorX;
-		const anchorY = symbolInstance.anchorY;
-		this._addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, boxAnchorPoint, anchorX, anchorY, new Point(x1, y1));
-		this._addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, boxAnchorPoint, anchorX, anchorY, new Point(x2, y1));
-		this._addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, boxAnchorPoint, anchorX, anchorY, new Point(x2, y2));
-		this._addCollisionDebugVertex(layoutVertexArray, collisionVertexArray, boxAnchorPoint, anchorX, anchorY, new Point(x1, y2));
-		segment.vertexLength += 4;
-		const indexArray = arrays.indexArray;
-		indexArray.emplaceBack(index, index + 1);
-		indexArray.emplaceBack(index + 1, index + 2);
-		indexArray.emplaceBack(index + 2, index + 3);
-		indexArray.emplaceBack(index + 3, index);
-		segment.primitiveLength += 4;
-	}
-	addDebugCollisionBoxes(startIndex, endIndex, symbolInstance, isText) {
-		for (let b = startIndex; b < endIndex; b++) {
-			const box = this.collisionBoxArray.get(b);
-			const x1 = box.x1;
-			const y1 = box.y1;
-			const x2 = box.x2;
-			const y2 = box.y2;
-			this.addCollisionDebugVertices(x1, y1, x2, y2, isText ? this.textCollisionBox : this.iconCollisionBox, box.anchorPoint, symbolInstance);
-		}
-	}
-	generateCollisionDebugBuffers() {
-		if (this.hasDebugData()) this.destroyDebugData();
-		this.textCollisionBox = new CollisionBuffers(CollisionBoxLayoutArray, collisionBoxLayout.members, LineIndexArray);
-		this.iconCollisionBox = new CollisionBuffers(CollisionBoxLayoutArray, collisionBoxLayout.members, LineIndexArray);
-		for (let i = 0; i < this.symbolInstances.length; i++) {
-			const symbolInstance = this.symbolInstances.get(i);
-			this.addDebugCollisionBoxes(symbolInstance.textBoxStartIndex, symbolInstance.textBoxEndIndex, symbolInstance, true);
-			this.addDebugCollisionBoxes(symbolInstance.verticalTextBoxStartIndex, symbolInstance.verticalTextBoxEndIndex, symbolInstance, true);
-			this.addDebugCollisionBoxes(symbolInstance.iconBoxStartIndex, symbolInstance.iconBoxEndIndex, symbolInstance, false);
-			this.addDebugCollisionBoxes(symbolInstance.verticalIconBoxStartIndex, symbolInstance.verticalIconBoxEndIndex, symbolInstance, false);
-		}
-	}
-	_deserializeCollisionBoxesForSymbol(collisionBoxArray, textStartIndex, textEndIndex, verticalTextStartIndex, verticalTextEndIndex, iconStartIndex, iconEndIndex, verticalIconStartIndex, verticalIconEndIndex) {
-		const collisionArrays = {};
-		for (let k = textStartIndex; k < textEndIndex; k++) {
-			const box = collisionBoxArray.get(k);
-			collisionArrays.textBox = {
-				x1: box.x1,
-				y1: box.y1,
-				x2: box.x2,
-				y2: box.y2,
-				anchorPointX: box.anchorPointX,
-				anchorPointY: box.anchorPointY
-			};
-			collisionArrays.textFeatureIndex = box.featureIndex;
-			break;
-		}
-		for (let k = verticalTextStartIndex; k < verticalTextEndIndex; k++) {
-			const box = collisionBoxArray.get(k);
-			collisionArrays.verticalTextBox = {
-				x1: box.x1,
-				y1: box.y1,
-				x2: box.x2,
-				y2: box.y2,
-				anchorPointX: box.anchorPointX,
-				anchorPointY: box.anchorPointY
-			};
-			collisionArrays.verticalTextFeatureIndex = box.featureIndex;
-			break;
-		}
-		for (let k = iconStartIndex; k < iconEndIndex; k++) {
-			const box = collisionBoxArray.get(k);
-			collisionArrays.iconBox = {
-				x1: box.x1,
-				y1: box.y1,
-				x2: box.x2,
-				y2: box.y2,
-				anchorPointX: box.anchorPointX,
-				anchorPointY: box.anchorPointY
-			};
-			collisionArrays.iconFeatureIndex = box.featureIndex;
-			break;
-		}
-		for (let k = verticalIconStartIndex; k < verticalIconEndIndex; k++) {
-			const box = collisionBoxArray.get(k);
-			collisionArrays.verticalIconBox = {
-				x1: box.x1,
-				y1: box.y1,
-				x2: box.x2,
-				y2: box.y2,
-				anchorPointX: box.anchorPointX,
-				anchorPointY: box.anchorPointY
-			};
-			collisionArrays.verticalIconFeatureIndex = box.featureIndex;
-			break;
-		}
-		return collisionArrays;
-	}
-	deserializeCollisionBoxes(collisionBoxArray) {
-		this.collisionArrays = [];
-		for (let i = 0; i < this.symbolInstances.length; i++) {
-			const symbolInstance = this.symbolInstances.get(i);
-			this.collisionArrays.push(this._deserializeCollisionBoxesForSymbol(collisionBoxArray, symbolInstance.textBoxStartIndex, symbolInstance.textBoxEndIndex, symbolInstance.verticalTextBoxStartIndex, symbolInstance.verticalTextBoxEndIndex, symbolInstance.iconBoxStartIndex, symbolInstance.iconBoxEndIndex, symbolInstance.verticalIconBoxStartIndex, symbolInstance.verticalIconBoxEndIndex));
-		}
-	}
-	hasTextData() {
-		return this.text.segments.get().length > 0;
-	}
-	hasIconData() {
-		return this.icon.segments.get().length > 0;
-	}
-	hasDebugData() {
-		return this.textCollisionBox && this.iconCollisionBox;
-	}
-	hasTextCollisionBoxData() {
-		return this.hasDebugData() && this.textCollisionBox.segments.get().length > 0;
-	}
-	hasIconCollisionBoxData() {
-		return this.hasDebugData() && this.iconCollisionBox.segments.get().length > 0;
-	}
-	addIndicesForPlacedSymbol(iconOrText, placedSymbolIndex) {
-		const placedSymbol = iconOrText.placedSymbolArray.get(placedSymbolIndex);
-		const endIndex = placedSymbol.vertexStartIndex + placedSymbol.numGlyphs * 4;
-		for (let vertexIndex = placedSymbol.vertexStartIndex; vertexIndex < endIndex; vertexIndex += 4) {
-			iconOrText.indexArray.emplaceBack(vertexIndex, vertexIndex + 2, vertexIndex + 1);
-			iconOrText.indexArray.emplaceBack(vertexIndex + 1, vertexIndex + 2, vertexIndex + 3);
-		}
-	}
-	getSortedSymbolIndexes(angle) {
-		if (this.sortedAngle === angle && this.symbolInstanceIndexes !== void 0) return this.symbolInstanceIndexes;
-		const sin = Math.sin(angle);
-		const cos = Math.cos(angle);
-		const rotatedYs = [];
-		const featureIndexes = [];
-		const result = [];
-		for (let i = 0; i < this.symbolInstances.length; ++i) {
-			result.push(i);
-			const symbolInstance = this.symbolInstances.get(i);
-			rotatedYs.push(Math.round(sin * symbolInstance.anchorX + cos * symbolInstance.anchorY) | 0);
-			featureIndexes.push(symbolInstance.featureIndex);
-		}
-		result.sort((aIndex, bIndex) => {
-			return rotatedYs[aIndex] - rotatedYs[bIndex] || featureIndexes[bIndex] - featureIndexes[aIndex];
-		});
-		return result;
-	}
-	addToSortKeyRanges(symbolInstanceIndex, sortKey) {
-		const last = this.sortKeyRanges[this.sortKeyRanges.length - 1];
-		if (last?.sortKey === sortKey) last.symbolInstanceEnd = symbolInstanceIndex + 1;
-		else this.sortKeyRanges.push({
-			sortKey,
-			symbolInstanceStart: symbolInstanceIndex,
-			symbolInstanceEnd: symbolInstanceIndex + 1
-		});
-	}
-	sortFeatures(angle) {
-		if (!this.sortFeaturesByY) return;
-		if (this.sortedAngle === angle) return;
-		if (this.text.segments.get().length > 1 || this.icon.segments.get().length > 1) return;
-		this.symbolInstanceIndexes = this.getSortedSymbolIndexes(angle);
-		this.sortedAngle = angle;
-		this.text.indexArray.clear();
-		this.icon.indexArray.clear();
-		this.featureSortOrder = [];
-		for (const i of this.symbolInstanceIndexes) {
-			const symbolInstance = this.symbolInstances.get(i);
-			this.featureSortOrder.push(symbolInstance.featureIndex);
-			const textIndices = [
-				symbolInstance.rightJustifiedTextSymbolIndex,
-				symbolInstance.centerJustifiedTextSymbolIndex,
-				symbolInstance.leftJustifiedTextSymbolIndex
-			];
-			for (let i = 0; i < textIndices.length; i++) {
-				const index = textIndices[i];
-				if (index >= 0 && textIndices.indexOf(index) === i) this.addIndicesForPlacedSymbol(this.text, index);
-			}
-			if (symbolInstance.verticalPlacedTextSymbolIndex >= 0) this.addIndicesForPlacedSymbol(this.text, symbolInstance.verticalPlacedTextSymbolIndex);
-			if (symbolInstance.placedIconSymbolIndex >= 0) this.addIndicesForPlacedSymbol(this.icon, symbolInstance.placedIconSymbolIndex);
-			if (symbolInstance.verticalPlacedIconSymbolIndex >= 0) this.addIndicesForPlacedSymbol(this.icon, symbolInstance.verticalPlacedIconSymbolIndex);
-		}
-		if (this.text.indexBuffer) this.text.indexBuffer.updateData(this.text.indexArray);
-		if (this.icon.indexBuffer) this.icon.indexBuffer.updateData(this.icon.indexArray);
+		return this.bucket;
 	}
 };
 /**
@@ -30256,5183 +33367,21 @@ var SymbolBucket = class {
 function isEveryPointOutsideTile(geometry) {
 	return geometry.every((ring) => ring.every(isOutsideTile));
 }
-register("SymbolBucket", SymbolBucket, { omit: [
-	"layers",
-	"collisionBoxArray",
-	"features",
-	"compareText"
-] });
-// src/util/resolve_tokens.ts
-/**
-* Replace tokens in a string template with values in an object
-*
-* @param properties - a key/value relationship between tokens and replacements
-* @param text - the template string
-* @returns the template with tokens replaced
-*/
-function resolveTokens(properties, text) {
-	return text.replace(/{([^{}]+)}/g, (match, key) => {
-		return properties && key in properties ? String(properties[key]) : "";
-	});
+// src/data/bucket/create_bucket_builder.ts
+/** StyleLayerIndex groups layers by type and layout, so the first layer identifies the whole family. */
+function isFamily(parameters, type) {
+	return parameters.layers[0].type === type;
+}
+/** Creates the bucket and its builder for one family of layers on the worker. */
+function createBucketBuilder(parameters) {
+	if (isFamily(parameters, "circle")) return new CircleBucketBuilder(new CircleBucket(parameters));
+	if (isFamily(parameters, "fill")) return new FillBucketBuilder(new FillBucket(parameters));
+	if (isFamily(parameters, "fill-extrusion")) return new FillExtrusionBucketBuilder(new FillExtrusionBucket(parameters));
+	if (isFamily(parameters, "heatmap")) return new HeatmapBucketBuilder(new HeatmapBucket(parameters));
+	if (isFamily(parameters, "line")) return new LineBucketBuilder(new LineBucket(parameters));
+	if (isFamily(parameters, "symbol")) return new SymbolBucketBuilder(new SymbolBucket(parameters));
+	throw new Error(`No bucket builder for layer type "${parameters.layers[0].type}"`);
 }
-// src/style/style_layer/symbol_style_layer_properties.g.ts
-let layout;
-const getLayout = () => layout = layout || new Properties({
-	"symbol-placement": new DataConstantProperty(latest["layout_symbol"]["symbol-placement"], "symbol-placement"),
-	"symbol-spacing": new DataConstantProperty(latest["layout_symbol"]["symbol-spacing"], "symbol-spacing"),
-	"symbol-avoid-edges": new DataConstantProperty(latest["layout_symbol"]["symbol-avoid-edges"], "symbol-avoid-edges"),
-	"symbol-sort-key": new DataDrivenProperty(latest["layout_symbol"]["symbol-sort-key"], "symbol-sort-key"),
-	"symbol-z-order": new DataConstantProperty(latest["layout_symbol"]["symbol-z-order"], "symbol-z-order"),
-	"icon-allow-overlap": new DataConstantProperty(latest["layout_symbol"]["icon-allow-overlap"], "icon-allow-overlap"),
-	"icon-overlap": new DataConstantProperty(latest["layout_symbol"]["icon-overlap"], "icon-overlap"),
-	"icon-ignore-placement": new DataConstantProperty(latest["layout_symbol"]["icon-ignore-placement"], "icon-ignore-placement"),
-	"icon-optional": new DataConstantProperty(latest["layout_symbol"]["icon-optional"], "icon-optional"),
-	"icon-rotation-alignment": new DataDrivenProperty(latest["layout_symbol"]["icon-rotation-alignment"], "icon-rotation-alignment"),
-	"icon-size": new DataDrivenProperty(latest["layout_symbol"]["icon-size"], "icon-size"),
-	"icon-text-fit": new DataConstantProperty(latest["layout_symbol"]["icon-text-fit"], "icon-text-fit"),
-	"icon-text-fit-padding": new DataConstantProperty(latest["layout_symbol"]["icon-text-fit-padding"], "icon-text-fit-padding"),
-	"icon-image": new DataDrivenProperty(latest["layout_symbol"]["icon-image"], "icon-image"),
-	"icon-rotate": new DataDrivenProperty(latest["layout_symbol"]["icon-rotate"], "icon-rotate"),
-	"icon-padding": new DataDrivenProperty(latest["layout_symbol"]["icon-padding"], "icon-padding"),
-	"icon-keep-upright": new DataConstantProperty(latest["layout_symbol"]["icon-keep-upright"], "icon-keep-upright"),
-	"icon-offset": new DataDrivenProperty(latest["layout_symbol"]["icon-offset"], "icon-offset"),
-	"icon-anchor": new DataDrivenProperty(latest["layout_symbol"]["icon-anchor"], "icon-anchor"),
-	"icon-pitch-alignment": new DataConstantProperty(latest["layout_symbol"]["icon-pitch-alignment"], "icon-pitch-alignment"),
-	"text-pitch-alignment": new DataConstantProperty(latest["layout_symbol"]["text-pitch-alignment"], "text-pitch-alignment"),
-	"text-rotation-alignment": new DataConstantProperty(latest["layout_symbol"]["text-rotation-alignment"], "text-rotation-alignment"),
-	"text-field": new DataDrivenProperty(latest["layout_symbol"]["text-field"], "text-field"),
-	"text-font": new DataDrivenProperty(latest["layout_symbol"]["text-font"], "text-font"),
-	"text-size": new DataDrivenProperty(latest["layout_symbol"]["text-size"], "text-size"),
-	"text-max-width": new DataDrivenProperty(latest["layout_symbol"]["text-max-width"], "text-max-width"),
-	"text-line-height": new DataConstantProperty(latest["layout_symbol"]["text-line-height"], "text-line-height"),
-	"text-letter-spacing": new DataDrivenProperty(latest["layout_symbol"]["text-letter-spacing"], "text-letter-spacing"),
-	"text-justify": new DataDrivenProperty(latest["layout_symbol"]["text-justify"], "text-justify"),
-	"text-radial-offset": new DataDrivenProperty(latest["layout_symbol"]["text-radial-offset"], "text-radial-offset"),
-	"text-variable-anchor": new DataConstantProperty(latest["layout_symbol"]["text-variable-anchor"], "text-variable-anchor"),
-	"text-variable-anchor-offset": new DataDrivenProperty(latest["layout_symbol"]["text-variable-anchor-offset"], "text-variable-anchor-offset"),
-	"text-anchor": new DataDrivenProperty(latest["layout_symbol"]["text-anchor"], "text-anchor"),
-	"text-max-angle": new DataConstantProperty(latest["layout_symbol"]["text-max-angle"], "text-max-angle"),
-	"text-writing-mode": new DataConstantProperty(latest["layout_symbol"]["text-writing-mode"], "text-writing-mode"),
-	"text-rotate": new DataDrivenProperty(latest["layout_symbol"]["text-rotate"], "text-rotate"),
-	"text-padding": new DataConstantProperty(latest["layout_symbol"]["text-padding"], "text-padding"),
-	"text-keep-upright": new DataConstantProperty(latest["layout_symbol"]["text-keep-upright"], "text-keep-upright"),
-	"text-transform": new DataDrivenProperty(latest["layout_symbol"]["text-transform"], "text-transform"),
-	"text-offset": new DataDrivenProperty(latest["layout_symbol"]["text-offset"], "text-offset"),
-	"text-allow-overlap": new DataConstantProperty(latest["layout_symbol"]["text-allow-overlap"], "text-allow-overlap"),
-	"text-overlap": new DataConstantProperty(latest["layout_symbol"]["text-overlap"], "text-overlap"),
-	"text-ignore-placement": new DataConstantProperty(latest["layout_symbol"]["text-ignore-placement"], "text-ignore-placement"),
-	"text-optional": new DataConstantProperty(latest["layout_symbol"]["text-optional"], "text-optional"),
-	"symbol-height-offset": new DataDrivenProperty(latest["layout_symbol"]["symbol-height-offset"], "symbol-height-offset"),
-	"symbol-height-anchor": new DataConstantProperty(latest["layout_symbol"]["symbol-height-anchor"], "symbol-height-anchor")
-});
-let paint;
-const getPaint = () => paint = paint || new Properties({
-	"icon-opacity": new DataDrivenProperty(latest["paint_symbol"]["icon-opacity"], "icon-opacity"),
-	"icon-color": new DataDrivenProperty(latest["paint_symbol"]["icon-color"], "icon-color"),
-	"icon-halo-color": new DataDrivenProperty(latest["paint_symbol"]["icon-halo-color"], "icon-halo-color"),
-	"icon-halo-width": new DataDrivenProperty(latest["paint_symbol"]["icon-halo-width"], "icon-halo-width"),
-	"icon-halo-blur": new DataDrivenProperty(latest["paint_symbol"]["icon-halo-blur"], "icon-halo-blur"),
-	"icon-translate": new DataConstantProperty(latest["paint_symbol"]["icon-translate"], "icon-translate"),
-	"icon-translate-anchor": new DataConstantProperty(latest["paint_symbol"]["icon-translate-anchor"], "icon-translate-anchor"),
-	"text-opacity": new DataDrivenProperty(latest["paint_symbol"]["text-opacity"], "text-opacity"),
-	"text-color": new DataDrivenProperty(latest["paint_symbol"]["text-color"], "text-color", {
-		runtimeType: ColorType,
-		getOverride: (o) => o.textColor,
-		hasOverride: (o) => !!o.textColor
-	}),
-	"text-halo-color": new DataDrivenProperty(latest["paint_symbol"]["text-halo-color"], "text-halo-color"),
-	"text-halo-width": new DataDrivenProperty(latest["paint_symbol"]["text-halo-width"], "text-halo-width"),
-	"text-halo-blur": new DataDrivenProperty(latest["paint_symbol"]["text-halo-blur"], "text-halo-blur"),
-	"text-translate": new DataConstantProperty(latest["paint_symbol"]["text-translate"], "text-translate"),
-	"text-translate-anchor": new DataConstantProperty(latest["paint_symbol"]["text-translate-anchor"], "text-translate-anchor")
-});
-var symbol_style_layer_properties_g_default = {
-	get paint() {
-		return getPaint();
-	},
-	get layout() {
-		return getLayout();
-	}
-};
-// src/style/format_section_override.ts
-var FormatSectionOverride = class {
-	constructor(defaultValue) {
-		if (defaultValue.property.overrides === void 0) throw new Error("overrides must be provided to instantiate FormatSectionOverride class");
-		this.type = defaultValue.property.overrides ? defaultValue.property.overrides.runtimeType : NullType;
-		this.defaultValue = defaultValue;
-	}
-	evaluate(ctx) {
-		if (ctx.formattedSection) {
-			const overrides = this.defaultValue.property.overrides;
-			if (overrides?.hasOverride(ctx.formattedSection)) return overrides.getOverride(ctx.formattedSection);
-		}
-		if (ctx.feature && ctx.featureState) return this.defaultValue.evaluate(ctx.feature, ctx.featureState);
-		return this.defaultValue.property.specification.default;
-	}
-	eachChild(fn) {
-		if (!this.defaultValue.isConstant()) fn(this.defaultValue.value._styleExpression.expression);
-	}
-	outputDefined() {
-		return false;
-	}
-	serialize() {
-		return null;
-	}
-};
-register("FormatSectionOverride", FormatSectionOverride, { omit: ["defaultValue"] });
-var SymbolStyleLayer = class SymbolStyleLayer extends StyleLayer {
-	constructor(layer, globalState) {
-		super(layer, symbol_style_layer_properties_g_default, globalState);
-	}
-	recalculate(parameters, availableImages) {
-		super.recalculate(parameters, availableImages);
-		const iconRotationAlignment = this.layout.get("icon-rotation-alignment");
-		if (iconRotationAlignment.value.kind !== "constant" || iconRotationAlignment.value.value === "auto") this.layout._values["icon-rotation-alignment"] = new PossiblyEvaluatedPropertyValue(iconRotationAlignment.property, {
-			kind: "constant",
-			value: this.layout.get("symbol-placement") !== "point" ? "map" : "viewport"
-		}, iconRotationAlignment.parameters);
-		if (this.layout.get("text-rotation-alignment") === "auto") {
-			if (this.layout.get("symbol-placement") !== "point") this.layout._values["text-rotation-alignment"] = "map";
-			else this.layout._values["text-rotation-alignment"] = "viewport";
-		}
-		if (this.layout.get("text-pitch-alignment") === "auto") this.layout._values["text-pitch-alignment"] = this.layout.get("text-rotation-alignment") === "map" ? "map" : "viewport";
-		if (this.layout.get("icon-pitch-alignment") === "auto") this.layout._values["icon-pitch-alignment"] = this.layout.get("icon-rotation-alignment").constantOr("viewport");
-		if (this.layout.get("symbol-placement") === "point") {
-			const writingModes = this.layout.get("text-writing-mode");
-			if (writingModes) {
-				const deduped = [];
-				for (const m of writingModes) if (!deduped.includes(m)) deduped.push(m);
-				this.layout._values["text-writing-mode"] = deduped;
-			} else this.layout._values["text-writing-mode"] = ["horizontal"];
-		}
-		this._setPaintOverrides();
-	}
-	getValueAndResolveTokens(name, feature, canonical, availableImages) {
-		const value = this.layout.get(name).evaluate(feature, {}, canonical, availableImages);
-		const unevaluated = this._unevaluatedLayout._values[name];
-		if (!unevaluated.isDataDriven() && !isExpression(unevaluated.value) && value) return resolveTokens(feature.properties, value);
-		return value;
-	}
-	createBucket(parameters) {
-		return new SymbolBucket(parameters);
-	}
-	queryRadius() {
-		return 0;
-	}
-	queryIntersectsFeature() {
-		throw new Error("Should take a different path in FeatureIndex");
-	}
-	_setPaintOverrides() {
-		for (const overridable of symbol_style_layer_properties_g_default.paint.overridableProperties) {
-			if (!SymbolStyleLayer.hasPaintOverride(this.layout, overridable)) continue;
-			const overridden = this.paint.get(overridable);
-			const styleExpression = new StyleExpression(new FormatSectionOverride(overridden), `layers[${this.id}].paint.${overridden.property.name}`, overridden.property.specification);
-			let expression = null;
-			if (overridden.value.kind === "constant" || overridden.value.kind === "source") expression = new ZoomConstantExpression("source", styleExpression);
-			else expression = new ZoomDependentExpression("composite", styleExpression, overridden.value.zoomStops);
-			this.paint._values[overridable] = new PossiblyEvaluatedPropertyValue(overridden.property, expression, overridden.parameters);
-		}
-	}
-	_paintPropertyRequiresRelayout(name, oldValue, newValue) {
-		if (!this.layout || oldValue.isDataDriven() || newValue.isDataDriven()) return false;
-		return SymbolStyleLayer.hasPaintOverride(this.layout, name);
-	}
-	static hasPaintOverride(layout, propertyName) {
-		const textField = layout.get("text-field");
-		const property = symbol_style_layer_properties_g_default.paint.properties[propertyName];
-		let hasOverrides = false;
-		const checkSections = (sections) => {
-			for (const section of sections) if (property.overrides?.hasOverride(section)) {
-				hasOverrides = true;
-				return;
-			}
-		};
-		if (textField.value.kind === "constant" && textField.value.value instanceof Formatted) checkSections(textField.value.value.sections);
-		else if (textField.value.kind === "source" || textField.value.kind === "composite") {
-			const checkExpression = (expression) => {
-				if (hasOverrides) return;
-				if (expression instanceof Literal && typeOf(expression.value) === FormattedType) {
-					const formatted = expression.value;
-					checkSections(formatted.sections);
-				} else if (expression instanceof FormatExpression) checkSections(expression.sections);
-				else expression.eachChild(checkExpression);
-			};
-			const expr = textField.value;
-			if (expr._styleExpression) checkExpression(expr._styleExpression.expression);
-		}
-		return hasOverrides;
-	}
-};
-function getIconPadding(layout, feature, canonical, pixelRatio = 1) {
-	const values = layout.get("icon-padding").evaluate(feature, {}, canonical)?.values;
-	return [
-		values[0] * pixelRatio,
-		values[1] * pixelRatio,
-		values[2] * pixelRatio,
-		values[3] * pixelRatio
-	];
-}
-// src/style/create_worker_style_layer.ts
-/**
-* Instantiates a style layer for a bucket-producing layer type, or returns `null` for layer types
-* that do not produce vector tile buckets.
-*/
-function createWorkerStyleLayer(layer, globalState) {
-	switch (layer.type) {
-		case "circle": return new CircleStyleLayer(layer, globalState);
-		case "fill": return new FillStyleLayer(layer, globalState);
-		case "fill-extrusion": return new FillExtrusionStyleLayer(layer, globalState);
-		case "heatmap": return new HeatmapStyleLayer(layer, globalState);
-		case "line": return new LineStyleLayer(layer, globalState);
-		case "symbol": return new SymbolStyleLayer(layer, globalState);
-		default: return null;
-	}
-}
-// node_modules/@maplibre/vt-pbf/dist/index.es.js
-var FeatureWrapper = class {
-	constructor(feature, extent) {
-		this.feature = feature;
-		this.type = feature.type;
-		this.properties = feature.tags ? feature.tags : {};
-		this.extent = extent;
-		if ("id" in feature) {
-			if (typeof feature.id === "string") this.id = parseInt(feature.id, 10);
-			else if (typeof feature.id === "number" && !isNaN(feature.id)) this.id = feature.id;
-		}
-	}
-	loadGeometry() {
-		const geometry = [];
-		const rawGeo = this.feature.type === 1 ? [this.feature.geometry] : this.feature.geometry;
-		for (const ring of rawGeo) {
-			const newRing = [];
-			for (const point of ring) newRing.push(new Point(point[0], point[1]));
-			geometry.push(newRing);
-		}
-		return geometry;
-	}
-};
-const GEOJSON_TILE_LAYER_NAME = "_geojsonTileLayer";
-var GeoJSONWrapper = class {
-	constructor(features, options) {
-		this.layers = { [GEOJSON_TILE_LAYER_NAME]: this };
-		this.name = GEOJSON_TILE_LAYER_NAME;
-		this.version = options ? options.version : 1;
-		this.extent = options ? options.extent : 4096;
-		this.length = features.length;
-		this.features = features;
-	}
-	feature(i) {
-		return new FeatureWrapper(this.features[i], this.extent);
-	}
-};
-/**
-* Serialize a vector-tile-js-created tile to pbf
-*
-* @param tile - the tile to serialize
-* @param jsonPrefix - a string prefix to prepend to JSON-stringified non-primitive property values, used to distinguish them from regular string values when parsing the tile later. Default is "".
-* @return uncompressed, pbf-serialized tile data
-*/
-function fromVectorTileJs(tile, jsonPrefix = "") {
-	const out = new PbfWriter();
-	writeTile(tile, out, jsonPrefix);
-	return out.finish();
-}
-function writeTile(tile, pbf, jsonPrefix = "") {
-	for (const key in tile.layers) pbf.writeMessage(3, (layer, pbf) => writeLayer(layer, pbf, jsonPrefix), tile.layers[key]);
-}
-function writeLayer(layer, pbf, jsonPrefix = "") {
-	pbf.writeVarintField(15, layer.version || 1);
-	pbf.writeStringField(1, layer.name || "");
-	pbf.writeVarintField(5, layer.extent || 4096);
-	const context = {
-		jsonPrefix,
-		keys: [],
-		values: [],
-		keycache: {},
-		valuecache: {}
-	};
-	for (let i = 0; i < layer.length; i++) {
-		context.feature = layer.feature(i);
-		pbf.writeMessage(2, writeFeature, context);
-	}
-	const keys = context.keys;
-	for (const key of keys) pbf.writeStringField(3, key);
-	const values = context.values;
-	for (const value of values) pbf.writeMessage(4, writeValue, value);
-}
-function writeFeature(context, pbf) {
-	if (!context.feature) return;
-	const feature = context.feature;
-	if (feature.id !== void 0) pbf.writeVarintField(1, feature.id);
-	pbf.writeMessage(2, writeProperties, context);
-	pbf.writeVarintField(3, feature.type);
-	pbf.writeMessage(4, writeGeometry, feature);
-}
-function writeProperties(context, pbf) {
-	for (const key in context.feature?.properties) {
-		const property = context.feature.properties[key];
-		let value = property instanceof Date ? property.toJSON() : property;
-		let keyIndex = context.keycache[key];
-		if (value == null) continue;
-		if (typeof keyIndex === "undefined") {
-			context.keys.push(key);
-			keyIndex = context.keys.length - 1;
-			context.keycache[key] = keyIndex;
-		}
-		pbf.writeVarint(keyIndex);
-		if (typeof value !== "string" && typeof value !== "boolean" && typeof value !== "number") value = context.jsonPrefix + JSON.stringify(value);
-		const valueKey = typeof value + ":" + value;
-		let valueIndex = context.valuecache[valueKey];
-		if (typeof valueIndex === "undefined") {
-			context.values.push(value);
-			valueIndex = context.values.length - 1;
-			context.valuecache[valueKey] = valueIndex;
-		}
-		pbf.writeVarint(valueIndex);
-	}
-}
-function command(cmd, length) {
-	return (length << 3) + (cmd & 7);
-}
-function zigzag(num) {
-	return num << 1 ^ num >> 31;
-}
-function writeGeometry(feature, pbf) {
-	const geometry = feature.loadGeometry();
-	const type = feature.type;
-	let x = 0;
-	let y = 0;
-	for (const ring of geometry) {
-		let count = 1;
-		if (type === 1) count = ring.length;
-		pbf.writeVarint(command(1, count));
-		const last = ring[ring.length - 1];
-		const lineCount = type === 3 && ring.length > 1 && last.x === ring[0].x && last.y === ring[0].y ? ring.length - 1 : ring.length;
-		for (let i = 0; i < lineCount; i++) {
-			if (i === 1 && type !== 1) pbf.writeVarint(command(2, lineCount - 1));
-			const dx = ring[i].x - x;
-			const dy = ring[i].y - y;
-			pbf.writeVarint(zigzag(dx));
-			pbf.writeVarint(zigzag(dy));
-			x += dx;
-			y += dy;
-		}
-		if (feature.type === 3) pbf.writeVarint(command(7, 1));
-	}
-}
-function writeValue(value, pbf) {
-	const type = typeof value;
-	if (type === "string") pbf.writeStringField(1, value);
-	else if (type === "boolean") pbf.writeBooleanField(7, value);
-	else if (type === "number") {
-		if (value % 1 !== 0) pbf.writeDoubleField(3, value);
-		else if (value < 0) pbf.writeSVarintField(6, value);
-		else pbf.writeVarintField(5, value);
-	}
-}
-// src/util/dictionary_coder.ts
-var DictionaryCoder = class {
-	constructor(strings) {
-		this._stringToNumber = {};
-		this._numberToString = [];
-		for (let i = 0; i < strings.length; i++) {
-			const string = strings[i];
-			this._stringToNumber[string] = i;
-			this._numberToString[i] = string;
-		}
-	}
-	encode(string) {
-		return this._stringToNumber[string];
-	}
-	decode(n) {
-		if (n >= this._numberToString.length) throw new Error(`Out of bounds. Index requested n=${n} can't be >= this._numberToString.length ${this._numberToString.length}`);
-		return this._numberToString[n];
-	}
-};
-// src/util/vectortile_to_geojson.ts
-/**
-* A geojson feature
-*/
-var GeoJSONFeature = class GeoJSONFeature {
-	static {
-		this.worldCoordinateHelpers = /* @__PURE__ */ new WeakMap();
-	}
-	constructor(vectorTileFeature, z, x, y, id, worldCoordinateHelper) {
-		this.type = "Feature";
-		this._vectorTileFeature = vectorTileFeature;
-		this._x = x;
-		this._y = y;
-		this._z = z;
-		if (worldCoordinateHelper !== mercatorWorldCoordinateHelper$1) GeoJSONFeature.worldCoordinateHelpers.set(this, worldCoordinateHelper);
-		for (const key in vectorTileFeature.properties) {
-			if (typeof vectorTileFeature.properties[key] !== "string" || !vectorTileFeature.properties[key].startsWith("__$json__:")) continue;
-			vectorTileFeature.properties[key] = JSON.parse(vectorTileFeature.properties[key].slice(10));
-		}
-		this.properties = vectorTileFeature.properties;
-		this.id = id;
-	}
-	projectPoint(p, x0, y0, size, worldCoordinateHelper) {
-		if (worldCoordinateHelper) {
-			const lngLat = worldCoordinateHelper.lngLatFromWorld((p.x + x0) / size, (p.y + y0) / size);
-			return [lngLat.lng, lngLat.lat];
-		}
-		return [(p.x + x0) * 360 / size - 180, 360 / Math.PI * Math.atan(Math.exp((1 - (p.y + y0) * 2 / size) * Math.PI)) - 90];
-	}
-	projectLine(line, x0, y0, size, worldCoordinateHelper) {
-		return line.map((p) => this.projectPoint(p, x0, y0, size, worldCoordinateHelper));
-	}
-	get geometry() {
-		if (this._geometry) return this._geometry;
-		const feature = this._vectorTileFeature;
-		const worldCoordinateHelper = GeoJSONFeature.worldCoordinateHelpers.get(this);
-		const size = feature.extent * Math.pow(2, this._z);
-		const x0 = feature.extent * this._x;
-		const y0 = feature.extent * this._y;
-		const vtCoords = feature.loadGeometry();
-		switch (feature.type) {
-			case 1: {
-				const points = [];
-				for (const line of vtCoords) points.push(line[0]);
-				const coordinates = this.projectLine(points, x0, y0, size, worldCoordinateHelper);
-				this._geometry = points.length === 1 ? {
-					type: "Point",
-					coordinates: coordinates[0]
-				} : {
-					type: "MultiPoint",
-					coordinates
-				};
-				break;
-			}
-			case 2: {
-				const coordinates = vtCoords.map((coord) => this.projectLine(coord, x0, y0, size, worldCoordinateHelper));
-				this._geometry = coordinates.length === 1 ? {
-					type: "LineString",
-					coordinates: coordinates[0]
-				} : {
-					type: "MultiLineString",
-					coordinates
-				};
-				break;
-			}
-			case 3: {
-				const polygons = classifyRings(vtCoords);
-				const coordinates = [];
-				for (const polygon of polygons) coordinates.push(polygon.map((coord) => this.projectLine(coord, x0, y0, size, worldCoordinateHelper)));
-				this._geometry = coordinates.length === 1 ? {
-					type: "Polygon",
-					coordinates: coordinates[0]
-				} : {
-					type: "MultiPolygon",
-					coordinates
-				};
-				break;
-			}
-			default: throw new Error(`unknown feature type: ${feature.type}`);
-		}
-		return this._geometry;
-	}
-	set geometry(g) {
-		this._geometry = g;
-	}
-	toJSON() {
-		const json = { geometry: this.geometry };
-		for (const i in this) {
-			if (i === "_geometry" || i === "_vectorTileFeature" || i === "_x" || i === "_y" || i === "_z") continue;
-			json[i] = this[i];
-		}
-		return json;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/vector.js
-var Vector = class {
-	constructor(_name, dataBuffer, sizeOrNullabilityBuffer) {
-		this._name = _name;
-		this.dataBuffer = dataBuffer;
-		if (typeof sizeOrNullabilityBuffer === "number") this._size = sizeOrNullabilityBuffer;
-		else {
-			this.nullabilityBuffer = sizeOrNullabilityBuffer;
-			this._size = sizeOrNullabilityBuffer.size();
-		}
-	}
-	getValue(index) {
-		return this.nullabilityBuffer && !this.nullabilityBuffer.get(index) ? null : this.getValueFromBuffer(index);
-	}
-	has(index) {
-		return this.nullabilityBuffer?.get(index) || !this.nullabilityBuffer;
-	}
-	get name() {
-		return this._name;
-	}
-	get size() {
-		return this._size;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/fixedSizeVector.js
-var FixedSizeVector = class extends Vector {};
-// node_modules/@maplibre/mlt/dist/vector/flat/int32FlatVector.js
-var Int32FlatVector = class extends FixedSizeVector {
-	getValueFromBuffer(index) {
-		return this.dataBuffer[index];
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/flat/doubleFlatVector.js
-var DoubleFlatVector = class extends FixedSizeVector {
-	getValueFromBuffer(index) {
-		return this.dataBuffer[index];
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/sequence/sequenceVector.js
-var SequenceVector = class extends Vector {
-	constructor(name, baseValueBuffer, delta, size) {
-		super(name, baseValueBuffer, size);
-		this.delta = delta;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/sequence/int32SequenceVector.js
-var Int32SequenceVector = class extends SequenceVector {
-	constructor(name, baseValue, delta, size, isSigned) {
-		super(name, isSigned ? Int32Array.of(baseValue) : Uint32Array.of(baseValue), delta, size);
-	}
-	getValueFromBuffer(index) {
-		return this.dataBuffer[0] + index * this.delta;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/constant/int32ConstVector.js
-var Int32ConstVector = class extends Vector {
-	constructor(name, value, sizeOrNullabilityBuffer, isSigned) {
-		super(name, isSigned ? Int32Array.of(value) : Uint32Array.of(value), sizeOrNullabilityBuffer);
-	}
-	getValueFromBuffer(_index) {
-		return this.dataBuffer[0];
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/featureTable.js
-var FeatureTable = class {
-	constructor(_name, _geometryVector, _idVector, _propertyVectors, _extent = 4096) {
-		this._name = _name;
-		this._geometryVector = _geometryVector;
-		this._idVector = _idVector;
-		this._propertyVectors = _propertyVectors;
-		this._extent = _extent;
-		if (_name.length === 0) throw new Error("Missing layer name");
-	}
-	get name() {
-		return this._name;
-	}
-	get idVector() {
-		return this._idVector;
-	}
-	get geometryVector() {
-		return this._geometryVector;
-	}
-	get propertyVectors() {
-		return this._propertyVectors ?? [];
-	}
-	getPropertyVector(name) {
-		if (!this.propertyVectorsMap) this.propertyVectorsMap = new Map(this.propertyVectors.map((vector) => [vector.name, vector]));
-		return this.propertyVectorsMap.get(name);
-	}
-	get numFeatures() {
-		return this.geometryVector.numGeometries;
-	}
-	get extent() {
-		return this._extent;
-	}
-	/**
-	* Returns all features as an array
-	*/
-	getFeatures() {
-		const features = [];
-		const geometries = this.geometryVector.getGeometries();
-		for (let i = 0; i < this.numFeatures; i++) {
-			let id;
-			if (this.idVector) {
-				const idValue = this.idVector.getValue(i);
-				if (idValue !== null) id = this.containsMaxSafeIntegerValues(this.idVector) ? Number(idValue) : idValue;
-			}
-			const geometry = {
-				coordinates: geometries[i],
-				type: this.geometryVector.geometryType(i)
-			};
-			const properties = {};
-			for (const propertyColumn of this.propertyVectors) {
-				if (!propertyColumn) continue;
-				const columnName = propertyColumn.name;
-				const propertyValue = propertyColumn.getValue(i);
-				if (propertyValue !== null) properties[columnName] = propertyValue;
-			}
-			features.push({
-				id,
-				geometry,
-				properties
-			});
-		}
-		return features;
-	}
-	containsMaxSafeIntegerValues(idVector) {
-		return idVector instanceof Int32FlatVector || idVector instanceof Int32ConstVector || idVector instanceof Int32SequenceVector || idVector instanceof DoubleFlatVector;
-	}
-};
-// node_modules/@maplibre/mlt/dist/metadata/tileset/tilesetMetadata.js
-const ColumnScope = {
-	FEATURE: 0,
-	VERTEX: 1
-};
-const ScalarType = {
-	BOOLEAN: 0,
-	INT_8: 1,
-	UINT_8: 2,
-	INT_32: 3,
-	UINT_32: 4,
-	INT_64: 5,
-	UINT_64: 6,
-	FLOAT: 7,
-	DOUBLE: 8,
-	STRING: 9
-};
-const ComplexType = {
-	GEOMETRY: 0,
-	STRUCT: 1,
-	MAP: 2
-};
-const LogicalScalarType = { ID: 0 };
-// node_modules/@maplibre/mlt/dist/decoding/intWrapper.js
-var IntWrapper = class {
-	constructor(value) {
-		this.value = value;
-	}
-	get() {
-		return this.value;
-	}
-	set(v) {
-		this.value = v;
-	}
-	increment() {
-		return this.value++;
-	}
-	add(v) {
-		this.value += v;
-	}
-};
-// node_modules/@maplibre/mlt/dist/metadata/tile/logicalLevelTechnique.js
-var LogicalLevelTechnique;
-(function(LogicalLevelTechnique) {
-	LogicalLevelTechnique["NONE"] = "NONE";
-	LogicalLevelTechnique["DELTA"] = "DELTA";
-	LogicalLevelTechnique["COMPONENTWISE_DELTA"] = "COMPONENTWISE_DELTA";
-	LogicalLevelTechnique["RLE"] = "RLE";
-	LogicalLevelTechnique["MORTON"] = "MORTON";
-})(LogicalLevelTechnique || (LogicalLevelTechnique = {}));
-// node_modules/@maplibre/mlt/dist/metadata/tile/physicalLevelTechnique.js
-var PhysicalLevelTechnique;
-(function(PhysicalLevelTechnique) {
-	PhysicalLevelTechnique["NONE"] = "NONE";
-	/**
-	* Preferred option, tends to produce the best compression ratio and decoding performance.
-	* But currently only limited to 32 bit integer.
-	*/
-	PhysicalLevelTechnique["FAST_PFOR"] = "FAST_PFOR";
-	/**
-	* Can produce better results in combination with a heavyweight compression scheme like Gzip.
-	* Simple compression scheme where the decoder are easier to implement compared to FastPfor.
-	*/
-	PhysicalLevelTechnique["VARINT"] = "VARINT";
-})(PhysicalLevelTechnique || (PhysicalLevelTechnique = {}));
-// node_modules/@maplibre/mlt/dist/decoding/fastPforShared.js
-/**
-* Bit masks for each bitwidth 0-32.
-* DO NOT MUTATE - this is a shared constant.
-*/
-const masks = /* @__PURE__ */ new Uint32Array(33);
-masks[0] = 0;
-for (let bitWidth = 1; bitWidth <= 32; bitWidth++) masks[bitWidth] = bitWidth === 32 ? 0xffffffff : 0xffffffff >>> 32 - bitWidth;
-const MASKS = masks;
-const DEFAULT_PAGE_SIZE = 65536;
-function greatestMultiple(value, factor) {
-	return value - value % factor;
-}
-function roundUpToMultipleOf32(value) {
-	return greatestMultiple(value + 31, 32);
-}
-function normalizePageSize(pageSize) {
-	if (!Number.isFinite(pageSize) || pageSize <= 0) return DEFAULT_PAGE_SIZE;
-	const aligned = greatestMultiple(Math.floor(pageSize), 256);
-	return aligned === 0 ? 256 : aligned;
-}
-function bswap32(value) {
-	const x = value >>> 0;
-	return ((x & 255) << 24 | (x & 65280) << 8 | x >>> 8 & 65280 | x >>> 24 & 255) >>> 0;
-}
-function fastUnpack32_2(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	out[op++] = in0 >>> 0 & 3;
-	out[op++] = in0 >>> 2 & 3;
-	out[op++] = in0 >>> 4 & 3;
-	out[op++] = in0 >>> 6 & 3;
-	out[op++] = in0 >>> 8 & 3;
-	out[op++] = in0 >>> 10 & 3;
-	out[op++] = in0 >>> 12 & 3;
-	out[op++] = in0 >>> 14 & 3;
-	out[op++] = in0 >>> 16 & 3;
-	out[op++] = in0 >>> 18 & 3;
-	out[op++] = in0 >>> 20 & 3;
-	out[op++] = in0 >>> 22 & 3;
-	out[op++] = in0 >>> 24 & 3;
-	out[op++] = in0 >>> 26 & 3;
-	out[op++] = in0 >>> 28 & 3;
-	out[op++] = in0 >>> 30 & 3;
-	out[op++] = in1 >>> 0 & 3;
-	out[op++] = in1 >>> 2 & 3;
-	out[op++] = in1 >>> 4 & 3;
-	out[op++] = in1 >>> 6 & 3;
-	out[op++] = in1 >>> 8 & 3;
-	out[op++] = in1 >>> 10 & 3;
-	out[op++] = in1 >>> 12 & 3;
-	out[op++] = in1 >>> 14 & 3;
-	out[op++] = in1 >>> 16 & 3;
-	out[op++] = in1 >>> 18 & 3;
-	out[op++] = in1 >>> 20 & 3;
-	out[op++] = in1 >>> 22 & 3;
-	out[op++] = in1 >>> 24 & 3;
-	out[op++] = in1 >>> 26 & 3;
-	out[op++] = in1 >>> 28 & 3;
-	out[op] = in1 >>> 30 & 3;
-}
-function fastUnpack32_3(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	out[op++] = in0 >>> 0 & 7;
-	out[op++] = in0 >>> 3 & 7;
-	out[op++] = in0 >>> 6 & 7;
-	out[op++] = in0 >>> 9 & 7;
-	out[op++] = in0 >>> 12 & 7;
-	out[op++] = in0 >>> 15 & 7;
-	out[op++] = in0 >>> 18 & 7;
-	out[op++] = in0 >>> 21 & 7;
-	out[op++] = in0 >>> 24 & 7;
-	out[op++] = in0 >>> 27 & 7;
-	out[op++] = (in0 >>> 30 | (in1 & 1) << 2) & 7;
-	out[op++] = in1 >>> 1 & 7;
-	out[op++] = in1 >>> 4 & 7;
-	out[op++] = in1 >>> 7 & 7;
-	out[op++] = in1 >>> 10 & 7;
-	out[op++] = in1 >>> 13 & 7;
-	out[op++] = in1 >>> 16 & 7;
-	out[op++] = in1 >>> 19 & 7;
-	out[op++] = in1 >>> 22 & 7;
-	out[op++] = in1 >>> 25 & 7;
-	out[op++] = in1 >>> 28 & 7;
-	out[op++] = (in1 >>> 31 | (in2 & 3) << 1) & 7;
-	out[op++] = in2 >>> 2 & 7;
-	out[op++] = in2 >>> 5 & 7;
-	out[op++] = in2 >>> 8 & 7;
-	out[op++] = in2 >>> 11 & 7;
-	out[op++] = in2 >>> 14 & 7;
-	out[op++] = in2 >>> 17 & 7;
-	out[op++] = in2 >>> 20 & 7;
-	out[op++] = in2 >>> 23 & 7;
-	out[op++] = in2 >>> 26 & 7;
-	out[op] = in2 >>> 29 & 7;
-}
-function fastUnpack32_4(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	out[op++] = in0 >>> 0 & 15;
-	out[op++] = in0 >>> 4 & 15;
-	out[op++] = in0 >>> 8 & 15;
-	out[op++] = in0 >>> 12 & 15;
-	out[op++] = in0 >>> 16 & 15;
-	out[op++] = in0 >>> 20 & 15;
-	out[op++] = in0 >>> 24 & 15;
-	out[op++] = in0 >>> 28 & 15;
-	out[op++] = in1 >>> 0 & 15;
-	out[op++] = in1 >>> 4 & 15;
-	out[op++] = in1 >>> 8 & 15;
-	out[op++] = in1 >>> 12 & 15;
-	out[op++] = in1 >>> 16 & 15;
-	out[op++] = in1 >>> 20 & 15;
-	out[op++] = in1 >>> 24 & 15;
-	out[op++] = in1 >>> 28 & 15;
-	out[op++] = in2 >>> 0 & 15;
-	out[op++] = in2 >>> 4 & 15;
-	out[op++] = in2 >>> 8 & 15;
-	out[op++] = in2 >>> 12 & 15;
-	out[op++] = in2 >>> 16 & 15;
-	out[op++] = in2 >>> 20 & 15;
-	out[op++] = in2 >>> 24 & 15;
-	out[op++] = in2 >>> 28 & 15;
-	out[op++] = in3 >>> 0 & 15;
-	out[op++] = in3 >>> 4 & 15;
-	out[op++] = in3 >>> 8 & 15;
-	out[op++] = in3 >>> 12 & 15;
-	out[op++] = in3 >>> 16 & 15;
-	out[op++] = in3 >>> 20 & 15;
-	out[op++] = in3 >>> 24 & 15;
-	out[op] = in3 >>> 28 & 15;
-}
-function fastUnpack32_5(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	const in4 = inValues[inPos + 4] >>> 0;
-	out[op++] = in0 >>> 0 & 31;
-	out[op++] = in0 >>> 5 & 31;
-	out[op++] = in0 >>> 10 & 31;
-	out[op++] = in0 >>> 15 & 31;
-	out[op++] = in0 >>> 20 & 31;
-	out[op++] = in0 >>> 25 & 31;
-	out[op++] = (in0 >>> 30 | (in1 & 7) << 2) & 31;
-	out[op++] = in1 >>> 3 & 31;
-	out[op++] = in1 >>> 8 & 31;
-	out[op++] = in1 >>> 13 & 31;
-	out[op++] = in1 >>> 18 & 31;
-	out[op++] = in1 >>> 23 & 31;
-	out[op++] = (in1 >>> 28 | (in2 & 1) << 4) & 31;
-	out[op++] = in2 >>> 1 & 31;
-	out[op++] = in2 >>> 6 & 31;
-	out[op++] = in2 >>> 11 & 31;
-	out[op++] = in2 >>> 16 & 31;
-	out[op++] = in2 >>> 21 & 31;
-	out[op++] = in2 >>> 26 & 31;
-	out[op++] = (in2 >>> 31 | (in3 & 15) << 1) & 31;
-	out[op++] = in3 >>> 4 & 31;
-	out[op++] = in3 >>> 9 & 31;
-	out[op++] = in3 >>> 14 & 31;
-	out[op++] = in3 >>> 19 & 31;
-	out[op++] = in3 >>> 24 & 31;
-	out[op++] = (in3 >>> 29 | (in4 & 3) << 3) & 31;
-	out[op++] = in4 >>> 2 & 31;
-	out[op++] = in4 >>> 7 & 31;
-	out[op++] = in4 >>> 12 & 31;
-	out[op++] = in4 >>> 17 & 31;
-	out[op++] = in4 >>> 22 & 31;
-	out[op] = in4 >>> 27 & 31;
-}
-function fastUnpack32_6(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	const in4 = inValues[inPos + 4] >>> 0;
-	const in5 = inValues[inPos + 5] >>> 0;
-	out[op++] = in0 >>> 0 & 63;
-	out[op++] = in0 >>> 6 & 63;
-	out[op++] = in0 >>> 12 & 63;
-	out[op++] = in0 >>> 18 & 63;
-	out[op++] = in0 >>> 24 & 63;
-	out[op++] = (in0 >>> 30 | (in1 & 15) << 2) & 63;
-	out[op++] = in1 >>> 4 & 63;
-	out[op++] = in1 >>> 10 & 63;
-	out[op++] = in1 >>> 16 & 63;
-	out[op++] = in1 >>> 22 & 63;
-	out[op++] = (in1 >>> 28 | (in2 & 3) << 4) & 63;
-	out[op++] = in2 >>> 2 & 63;
-	out[op++] = in2 >>> 8 & 63;
-	out[op++] = in2 >>> 14 & 63;
-	out[op++] = in2 >>> 20 & 63;
-	out[op++] = in2 >>> 26 & 63;
-	out[op++] = in3 >>> 0 & 63;
-	out[op++] = in3 >>> 6 & 63;
-	out[op++] = in3 >>> 12 & 63;
-	out[op++] = in3 >>> 18 & 63;
-	out[op++] = in3 >>> 24 & 63;
-	out[op++] = (in3 >>> 30 | (in4 & 15) << 2) & 63;
-	out[op++] = in4 >>> 4 & 63;
-	out[op++] = in4 >>> 10 & 63;
-	out[op++] = in4 >>> 16 & 63;
-	out[op++] = in4 >>> 22 & 63;
-	out[op++] = (in4 >>> 28 | (in5 & 3) << 4) & 63;
-	out[op++] = in5 >>> 2 & 63;
-	out[op++] = in5 >>> 8 & 63;
-	out[op++] = in5 >>> 14 & 63;
-	out[op++] = in5 >>> 20 & 63;
-	out[op] = in5 >>> 26 & 63;
-}
-function fastUnpack32_7(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	const in4 = inValues[inPos + 4] >>> 0;
-	const in5 = inValues[inPos + 5] >>> 0;
-	const in6 = inValues[inPos + 6] >>> 0;
-	out[op++] = in0 >>> 0 & 127;
-	out[op++] = in0 >>> 7 & 127;
-	out[op++] = in0 >>> 14 & 127;
-	out[op++] = in0 >>> 21 & 127;
-	out[op++] = (in0 >>> 28 | (in1 & 7) << 4) & 127;
-	out[op++] = in1 >>> 3 & 127;
-	out[op++] = in1 >>> 10 & 127;
-	out[op++] = in1 >>> 17 & 127;
-	out[op++] = in1 >>> 24 & 127;
-	out[op++] = (in1 >>> 31 | (in2 & 63) << 1) & 127;
-	out[op++] = in2 >>> 6 & 127;
-	out[op++] = in2 >>> 13 & 127;
-	out[op++] = in2 >>> 20 & 127;
-	out[op++] = (in2 >>> 27 | (in3 & 3) << 5) & 127;
-	out[op++] = in3 >>> 2 & 127;
-	out[op++] = in3 >>> 9 & 127;
-	out[op++] = in3 >>> 16 & 127;
-	out[op++] = in3 >>> 23 & 127;
-	out[op++] = (in3 >>> 30 | (in4 & 31) << 2) & 127;
-	out[op++] = in4 >>> 5 & 127;
-	out[op++] = in4 >>> 12 & 127;
-	out[op++] = in4 >>> 19 & 127;
-	out[op++] = (in4 >>> 26 | (in5 & 1) << 6) & 127;
-	out[op++] = in5 >>> 1 & 127;
-	out[op++] = in5 >>> 8 & 127;
-	out[op++] = in5 >>> 15 & 127;
-	out[op++] = in5 >>> 22 & 127;
-	out[op++] = (in5 >>> 29 | (in6 & 15) << 3) & 127;
-	out[op++] = in6 >>> 4 & 127;
-	out[op++] = in6 >>> 11 & 127;
-	out[op++] = in6 >>> 18 & 127;
-	out[op] = in6 >>> 25 & 127;
-}
-function fastUnpack32_8(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	const in4 = inValues[inPos + 4] >>> 0;
-	const in5 = inValues[inPos + 5] >>> 0;
-	const in6 = inValues[inPos + 6] >>> 0;
-	const in7 = inValues[inPos + 7] >>> 0;
-	out[op++] = in0 >>> 0 & 255;
-	out[op++] = in0 >>> 8 & 255;
-	out[op++] = in0 >>> 16 & 255;
-	out[op++] = in0 >>> 24 & 255;
-	out[op++] = in1 >>> 0 & 255;
-	out[op++] = in1 >>> 8 & 255;
-	out[op++] = in1 >>> 16 & 255;
-	out[op++] = in1 >>> 24 & 255;
-	out[op++] = in2 >>> 0 & 255;
-	out[op++] = in2 >>> 8 & 255;
-	out[op++] = in2 >>> 16 & 255;
-	out[op++] = in2 >>> 24 & 255;
-	out[op++] = in3 >>> 0 & 255;
-	out[op++] = in3 >>> 8 & 255;
-	out[op++] = in3 >>> 16 & 255;
-	out[op++] = in3 >>> 24 & 255;
-	out[op++] = in4 >>> 0 & 255;
-	out[op++] = in4 >>> 8 & 255;
-	out[op++] = in4 >>> 16 & 255;
-	out[op++] = in4 >>> 24 & 255;
-	out[op++] = in5 >>> 0 & 255;
-	out[op++] = in5 >>> 8 & 255;
-	out[op++] = in5 >>> 16 & 255;
-	out[op++] = in5 >>> 24 & 255;
-	out[op++] = in6 >>> 0 & 255;
-	out[op++] = in6 >>> 8 & 255;
-	out[op++] = in6 >>> 16 & 255;
-	out[op++] = in6 >>> 24 & 255;
-	out[op++] = in7 >>> 0 & 255;
-	out[op++] = in7 >>> 8 & 255;
-	out[op++] = in7 >>> 16 & 255;
-	out[op] = in7 >>> 24 & 255;
-}
-function fastUnpack32_9(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	const in4 = inValues[inPos + 4] >>> 0;
-	const in5 = inValues[inPos + 5] >>> 0;
-	const in6 = inValues[inPos + 6] >>> 0;
-	const in7 = inValues[inPos + 7] >>> 0;
-	const in8 = inValues[inPos + 8] >>> 0;
-	out[op++] = in0 >>> 0 & 511;
-	out[op++] = in0 >>> 9 & 511;
-	out[op++] = in0 >>> 18 & 511;
-	out[op++] = (in0 >>> 27 | (in1 & 15) << 5) & 511;
-	out[op++] = in1 >>> 4 & 511;
-	out[op++] = in1 >>> 13 & 511;
-	out[op++] = in1 >>> 22 & 511;
-	out[op++] = (in1 >>> 31 | (in2 & 255) << 1) & 511;
-	out[op++] = in2 >>> 8 & 511;
-	out[op++] = in2 >>> 17 & 511;
-	out[op++] = (in2 >>> 26 | (in3 & 7) << 6) & 511;
-	out[op++] = in3 >>> 3 & 511;
-	out[op++] = in3 >>> 12 & 511;
-	out[op++] = in3 >>> 21 & 511;
-	out[op++] = (in3 >>> 30 | (in4 & 127) << 2) & 511;
-	out[op++] = in4 >>> 7 & 511;
-	out[op++] = in4 >>> 16 & 511;
-	out[op++] = (in4 >>> 25 | (in5 & 3) << 7) & 511;
-	out[op++] = in5 >>> 2 & 511;
-	out[op++] = in5 >>> 11 & 511;
-	out[op++] = in5 >>> 20 & 511;
-	out[op++] = (in5 >>> 29 | (in6 & 63) << 3) & 511;
-	out[op++] = in6 >>> 6 & 511;
-	out[op++] = in6 >>> 15 & 511;
-	out[op++] = (in6 >>> 24 | (in7 & 1) << 8) & 511;
-	out[op++] = in7 >>> 1 & 511;
-	out[op++] = in7 >>> 10 & 511;
-	out[op++] = in7 >>> 19 & 511;
-	out[op++] = (in7 >>> 28 | (in8 & 31) << 4) & 511;
-	out[op++] = in8 >>> 5 & 511;
-	out[op++] = in8 >>> 14 & 511;
-	out[op] = in8 >>> 23 & 511;
-}
-function fastUnpack32_10(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	const in4 = inValues[inPos + 4] >>> 0;
-	const in5 = inValues[inPos + 5] >>> 0;
-	const in6 = inValues[inPos + 6] >>> 0;
-	const in7 = inValues[inPos + 7] >>> 0;
-	const in8 = inValues[inPos + 8] >>> 0;
-	const in9 = inValues[inPos + 9] >>> 0;
-	out[op++] = in0 >>> 0 & 1023;
-	out[op++] = in0 >>> 10 & 1023;
-	out[op++] = in0 >>> 20 & 1023;
-	out[op++] = (in0 >>> 30 | (in1 & 255) << 2) & 1023;
-	out[op++] = in1 >>> 8 & 1023;
-	out[op++] = in1 >>> 18 & 1023;
-	out[op++] = (in1 >>> 28 | (in2 & 63) << 4) & 1023;
-	out[op++] = in2 >>> 6 & 1023;
-	out[op++] = in2 >>> 16 & 1023;
-	out[op++] = (in2 >>> 26 | (in3 & 15) << 6) & 1023;
-	out[op++] = in3 >>> 4 & 1023;
-	out[op++] = in3 >>> 14 & 1023;
-	out[op++] = (in3 >>> 24 | (in4 & 3) << 8) & 1023;
-	out[op++] = in4 >>> 2 & 1023;
-	out[op++] = in4 >>> 12 & 1023;
-	out[op++] = in4 >>> 22 & 1023;
-	out[op++] = in5 >>> 0 & 1023;
-	out[op++] = in5 >>> 10 & 1023;
-	out[op++] = in5 >>> 20 & 1023;
-	out[op++] = (in5 >>> 30 | (in6 & 255) << 2) & 1023;
-	out[op++] = in6 >>> 8 & 1023;
-	out[op++] = in6 >>> 18 & 1023;
-	out[op++] = (in6 >>> 28 | (in7 & 63) << 4) & 1023;
-	out[op++] = in7 >>> 6 & 1023;
-	out[op++] = in7 >>> 16 & 1023;
-	out[op++] = (in7 >>> 26 | (in8 & 15) << 6) & 1023;
-	out[op++] = in8 >>> 4 & 1023;
-	out[op++] = in8 >>> 14 & 1023;
-	out[op++] = (in8 >>> 24 | (in9 & 3) << 8) & 1023;
-	out[op++] = in9 >>> 2 & 1023;
-	out[op++] = in9 >>> 12 & 1023;
-	out[op] = in9 >>> 22 & 1023;
-}
-function fastUnpack32_11(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	const in4 = inValues[inPos + 4] >>> 0;
-	const in5 = inValues[inPos + 5] >>> 0;
-	const in6 = inValues[inPos + 6] >>> 0;
-	const in7 = inValues[inPos + 7] >>> 0;
-	const in8 = inValues[inPos + 8] >>> 0;
-	const in9 = inValues[inPos + 9] >>> 0;
-	const in10 = inValues[inPos + 10] >>> 0;
-	out[op++] = in0 >>> 0 & 2047;
-	out[op++] = in0 >>> 11 & 2047;
-	out[op++] = (in0 >>> 22 | (in1 & 1) << 10) & 2047;
-	out[op++] = in1 >>> 1 & 2047;
-	out[op++] = in1 >>> 12 & 2047;
-	out[op++] = (in1 >>> 23 | (in2 & 3) << 9) & 2047;
-	out[op++] = in2 >>> 2 & 2047;
-	out[op++] = in2 >>> 13 & 2047;
-	out[op++] = (in2 >>> 24 | (in3 & 7) << 8) & 2047;
-	out[op++] = in3 >>> 3 & 2047;
-	out[op++] = in3 >>> 14 & 2047;
-	out[op++] = (in3 >>> 25 | (in4 & 15) << 7) & 2047;
-	out[op++] = in4 >>> 4 & 2047;
-	out[op++] = in4 >>> 15 & 2047;
-	out[op++] = (in4 >>> 26 | (in5 & 31) << 6) & 2047;
-	out[op++] = in5 >>> 5 & 2047;
-	out[op++] = in5 >>> 16 & 2047;
-	out[op++] = (in5 >>> 27 | (in6 & 63) << 5) & 2047;
-	out[op++] = in6 >>> 6 & 2047;
-	out[op++] = in6 >>> 17 & 2047;
-	out[op++] = (in6 >>> 28 | (in7 & 127) << 4) & 2047;
-	out[op++] = in7 >>> 7 & 2047;
-	out[op++] = in7 >>> 18 & 2047;
-	out[op++] = (in7 >>> 29 | (in8 & 255) << 3) & 2047;
-	out[op++] = in8 >>> 8 & 2047;
-	out[op++] = in8 >>> 19 & 2047;
-	out[op++] = (in8 >>> 30 | (in9 & 511) << 2) & 2047;
-	out[op++] = in9 >>> 9 & 2047;
-	out[op++] = in9 >>> 20 & 2047;
-	out[op++] = (in9 >>> 31 | (in10 & 1023) << 1) & 2047;
-	out[op++] = in10 >>> 10 & 2047;
-	out[op] = in10 >>> 21 & 2047;
-}
-function fastUnpack32_12(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	const in4 = inValues[inPos + 4] >>> 0;
-	const in5 = inValues[inPos + 5] >>> 0;
-	const in6 = inValues[inPos + 6] >>> 0;
-	const in7 = inValues[inPos + 7] >>> 0;
-	const in8 = inValues[inPos + 8] >>> 0;
-	const in9 = inValues[inPos + 9] >>> 0;
-	const in10 = inValues[inPos + 10] >>> 0;
-	const in11 = inValues[inPos + 11] >>> 0;
-	out[op++] = in0 >>> 0 & 4095;
-	out[op++] = in0 >>> 12 & 4095;
-	out[op++] = (in0 >>> 24 | (in1 & 15) << 8) & 4095;
-	out[op++] = in1 >>> 4 & 4095;
-	out[op++] = in1 >>> 16 & 4095;
-	out[op++] = (in1 >>> 28 | (in2 & 255) << 4) & 4095;
-	out[op++] = in2 >>> 8 & 4095;
-	out[op++] = in2 >>> 20 & 4095;
-	out[op++] = in3 >>> 0 & 4095;
-	out[op++] = in3 >>> 12 & 4095;
-	out[op++] = (in3 >>> 24 | (in4 & 15) << 8) & 4095;
-	out[op++] = in4 >>> 4 & 4095;
-	out[op++] = in4 >>> 16 & 4095;
-	out[op++] = (in4 >>> 28 | (in5 & 255) << 4) & 4095;
-	out[op++] = in5 >>> 8 & 4095;
-	out[op++] = in5 >>> 20 & 4095;
-	out[op++] = in6 >>> 0 & 4095;
-	out[op++] = in6 >>> 12 & 4095;
-	out[op++] = (in6 >>> 24 | (in7 & 15) << 8) & 4095;
-	out[op++] = in7 >>> 4 & 4095;
-	out[op++] = in7 >>> 16 & 4095;
-	out[op++] = (in7 >>> 28 | (in8 & 255) << 4) & 4095;
-	out[op++] = in8 >>> 8 & 4095;
-	out[op++] = in8 >>> 20 & 4095;
-	out[op++] = in9 >>> 0 & 4095;
-	out[op++] = in9 >>> 12 & 4095;
-	out[op++] = (in9 >>> 24 | (in10 & 15) << 8) & 4095;
-	out[op++] = in10 >>> 4 & 4095;
-	out[op++] = in10 >>> 16 & 4095;
-	out[op++] = (in10 >>> 28 | (in11 & 255) << 4) & 4095;
-	out[op++] = in11 >>> 8 & 4095;
-	out[op] = in11 >>> 20 & 4095;
-}
-function fastUnpack32_16(inValues, inPos, out, outPos) {
-	let op = outPos;
-	const in0 = inValues[inPos] >>> 0;
-	const in1 = inValues[inPos + 1] >>> 0;
-	const in2 = inValues[inPos + 2] >>> 0;
-	const in3 = inValues[inPos + 3] >>> 0;
-	const in4 = inValues[inPos + 4] >>> 0;
-	const in5 = inValues[inPos + 5] >>> 0;
-	const in6 = inValues[inPos + 6] >>> 0;
-	const in7 = inValues[inPos + 7] >>> 0;
-	const in8 = inValues[inPos + 8] >>> 0;
-	const in9 = inValues[inPos + 9] >>> 0;
-	const in10 = inValues[inPos + 10] >>> 0;
-	const in11 = inValues[inPos + 11] >>> 0;
-	const in12 = inValues[inPos + 12] >>> 0;
-	const in13 = inValues[inPos + 13] >>> 0;
-	const in14 = inValues[inPos + 14] >>> 0;
-	const in15 = inValues[inPos + 15] >>> 0;
-	out[op++] = in0 >>> 0 & 65535;
-	out[op++] = in0 >>> 16 & 65535;
-	out[op++] = in1 >>> 0 & 65535;
-	out[op++] = in1 >>> 16 & 65535;
-	out[op++] = in2 >>> 0 & 65535;
-	out[op++] = in2 >>> 16 & 65535;
-	out[op++] = in3 >>> 0 & 65535;
-	out[op++] = in3 >>> 16 & 65535;
-	out[op++] = in4 >>> 0 & 65535;
-	out[op++] = in4 >>> 16 & 65535;
-	out[op++] = in5 >>> 0 & 65535;
-	out[op++] = in5 >>> 16 & 65535;
-	out[op++] = in6 >>> 0 & 65535;
-	out[op++] = in6 >>> 16 & 65535;
-	out[op++] = in7 >>> 0 & 65535;
-	out[op++] = in7 >>> 16 & 65535;
-	out[op++] = in8 >>> 0 & 65535;
-	out[op++] = in8 >>> 16 & 65535;
-	out[op++] = in9 >>> 0 & 65535;
-	out[op++] = in9 >>> 16 & 65535;
-	out[op++] = in10 >>> 0 & 65535;
-	out[op++] = in10 >>> 16 & 65535;
-	out[op++] = in11 >>> 0 & 65535;
-	out[op++] = in11 >>> 16 & 65535;
-	out[op++] = in12 >>> 0 & 65535;
-	out[op++] = in12 >>> 16 & 65535;
-	out[op++] = in13 >>> 0 & 65535;
-	out[op++] = in13 >>> 16 & 65535;
-	out[op++] = in14 >>> 0 & 65535;
-	out[op++] = in14 >>> 16 & 65535;
-	out[op++] = in15 >>> 0 & 65535;
-	out[op] = in15 >>> 16 & 65535;
-}
-function fastUnpack256_1(inValues, inPos, out, outPos) {
-	let op = outPos;
-	let ip = inPos;
-	for (let c = 0; c < 8; c++) {
-		const in0 = inValues[ip++] >>> 0;
-		out[op++] = in0 >>> 0 & 1;
-		out[op++] = in0 >>> 1 & 1;
-		out[op++] = in0 >>> 2 & 1;
-		out[op++] = in0 >>> 3 & 1;
-		out[op++] = in0 >>> 4 & 1;
-		out[op++] = in0 >>> 5 & 1;
-		out[op++] = in0 >>> 6 & 1;
-		out[op++] = in0 >>> 7 & 1;
-		out[op++] = in0 >>> 8 & 1;
-		out[op++] = in0 >>> 9 & 1;
-		out[op++] = in0 >>> 10 & 1;
-		out[op++] = in0 >>> 11 & 1;
-		out[op++] = in0 >>> 12 & 1;
-		out[op++] = in0 >>> 13 & 1;
-		out[op++] = in0 >>> 14 & 1;
-		out[op++] = in0 >>> 15 & 1;
-		out[op++] = in0 >>> 16 & 1;
-		out[op++] = in0 >>> 17 & 1;
-		out[op++] = in0 >>> 18 & 1;
-		out[op++] = in0 >>> 19 & 1;
-		out[op++] = in0 >>> 20 & 1;
-		out[op++] = in0 >>> 21 & 1;
-		out[op++] = in0 >>> 22 & 1;
-		out[op++] = in0 >>> 23 & 1;
-		out[op++] = in0 >>> 24 & 1;
-		out[op++] = in0 >>> 25 & 1;
-		out[op++] = in0 >>> 26 & 1;
-		out[op++] = in0 >>> 27 & 1;
-		out[op++] = in0 >>> 28 & 1;
-		out[op++] = in0 >>> 29 & 1;
-		out[op++] = in0 >>> 30 & 1;
-		out[op++] = in0 >>> 31 & 1;
-	}
-}
-function fastUnpack256_2(inValues, inPos, out, outPos) {
-	let op = outPos;
-	let ip = inPos;
-	for (let c = 0; c < 8; c++) {
-		const in0 = inValues[ip++] >>> 0;
-		const in1 = inValues[ip++] >>> 0;
-		out[op++] = in0 >>> 0 & 3;
-		out[op++] = in0 >>> 2 & 3;
-		out[op++] = in0 >>> 4 & 3;
-		out[op++] = in0 >>> 6 & 3;
-		out[op++] = in0 >>> 8 & 3;
-		out[op++] = in0 >>> 10 & 3;
-		out[op++] = in0 >>> 12 & 3;
-		out[op++] = in0 >>> 14 & 3;
-		out[op++] = in0 >>> 16 & 3;
-		out[op++] = in0 >>> 18 & 3;
-		out[op++] = in0 >>> 20 & 3;
-		out[op++] = in0 >>> 22 & 3;
-		out[op++] = in0 >>> 24 & 3;
-		out[op++] = in0 >>> 26 & 3;
-		out[op++] = in0 >>> 28 & 3;
-		out[op++] = in0 >>> 30 & 3;
-		out[op++] = in1 >>> 0 & 3;
-		out[op++] = in1 >>> 2 & 3;
-		out[op++] = in1 >>> 4 & 3;
-		out[op++] = in1 >>> 6 & 3;
-		out[op++] = in1 >>> 8 & 3;
-		out[op++] = in1 >>> 10 & 3;
-		out[op++] = in1 >>> 12 & 3;
-		out[op++] = in1 >>> 14 & 3;
-		out[op++] = in1 >>> 16 & 3;
-		out[op++] = in1 >>> 18 & 3;
-		out[op++] = in1 >>> 20 & 3;
-		out[op++] = in1 >>> 22 & 3;
-		out[op++] = in1 >>> 24 & 3;
-		out[op++] = in1 >>> 26 & 3;
-		out[op++] = in1 >>> 28 & 3;
-		out[op++] = in1 >>> 30 & 3;
-	}
-}
-function fastUnpack256_3(inValues, inPos, out, outPos) {
-	let op = outPos;
-	let ip = inPos;
-	for (let c = 0; c < 8; c++) {
-		const in0 = inValues[ip++] >>> 0;
-		const in1 = inValues[ip++] >>> 0;
-		const in2 = inValues[ip++] >>> 0;
-		out[op++] = in0 >>> 0 & 7;
-		out[op++] = in0 >>> 3 & 7;
-		out[op++] = in0 >>> 6 & 7;
-		out[op++] = in0 >>> 9 & 7;
-		out[op++] = in0 >>> 12 & 7;
-		out[op++] = in0 >>> 15 & 7;
-		out[op++] = in0 >>> 18 & 7;
-		out[op++] = in0 >>> 21 & 7;
-		out[op++] = in0 >>> 24 & 7;
-		out[op++] = in0 >>> 27 & 7;
-		out[op++] = (in0 >>> 30 | (in1 & 1) << 2) & 7;
-		out[op++] = in1 >>> 1 & 7;
-		out[op++] = in1 >>> 4 & 7;
-		out[op++] = in1 >>> 7 & 7;
-		out[op++] = in1 >>> 10 & 7;
-		out[op++] = in1 >>> 13 & 7;
-		out[op++] = in1 >>> 16 & 7;
-		out[op++] = in1 >>> 19 & 7;
-		out[op++] = in1 >>> 22 & 7;
-		out[op++] = in1 >>> 25 & 7;
-		out[op++] = in1 >>> 28 & 7;
-		out[op++] = (in1 >>> 31 | (in2 & 3) << 1) & 7;
-		out[op++] = in2 >>> 2 & 7;
-		out[op++] = in2 >>> 5 & 7;
-		out[op++] = in2 >>> 8 & 7;
-		out[op++] = in2 >>> 11 & 7;
-		out[op++] = in2 >>> 14 & 7;
-		out[op++] = in2 >>> 17 & 7;
-		out[op++] = in2 >>> 20 & 7;
-		out[op++] = in2 >>> 23 & 7;
-		out[op++] = in2 >>> 26 & 7;
-		out[op++] = in2 >>> 29 & 7;
-	}
-}
-function fastUnpack256_4(inValues, inPos, out, outPos) {
-	let op = outPos;
-	let ip = inPos;
-	for (let c = 0; c < 8; c++) {
-		const in0 = inValues[ip++] >>> 0;
-		const in1 = inValues[ip++] >>> 0;
-		const in2 = inValues[ip++] >>> 0;
-		const in3 = inValues[ip++] >>> 0;
-		out[op++] = in0 >>> 0 & 15;
-		out[op++] = in0 >>> 4 & 15;
-		out[op++] = in0 >>> 8 & 15;
-		out[op++] = in0 >>> 12 & 15;
-		out[op++] = in0 >>> 16 & 15;
-		out[op++] = in0 >>> 20 & 15;
-		out[op++] = in0 >>> 24 & 15;
-		out[op++] = in0 >>> 28 & 15;
-		out[op++] = in1 >>> 0 & 15;
-		out[op++] = in1 >>> 4 & 15;
-		out[op++] = in1 >>> 8 & 15;
-		out[op++] = in1 >>> 12 & 15;
-		out[op++] = in1 >>> 16 & 15;
-		out[op++] = in1 >>> 20 & 15;
-		out[op++] = in1 >>> 24 & 15;
-		out[op++] = in1 >>> 28 & 15;
-		out[op++] = in2 >>> 0 & 15;
-		out[op++] = in2 >>> 4 & 15;
-		out[op++] = in2 >>> 8 & 15;
-		out[op++] = in2 >>> 12 & 15;
-		out[op++] = in2 >>> 16 & 15;
-		out[op++] = in2 >>> 20 & 15;
-		out[op++] = in2 >>> 24 & 15;
-		out[op++] = in2 >>> 28 & 15;
-		out[op++] = in3 >>> 0 & 15;
-		out[op++] = in3 >>> 4 & 15;
-		out[op++] = in3 >>> 8 & 15;
-		out[op++] = in3 >>> 12 & 15;
-		out[op++] = in3 >>> 16 & 15;
-		out[op++] = in3 >>> 20 & 15;
-		out[op++] = in3 >>> 24 & 15;
-		out[op++] = in3 >>> 28 & 15;
-	}
-}
-function fastUnpack256_5(inValues, inPos, out, outPos) {
-	let op = outPos;
-	let ip = inPos;
-	for (let c = 0; c < 8; c++) {
-		const in0 = inValues[ip++] >>> 0;
-		const in1 = inValues[ip++] >>> 0;
-		const in2 = inValues[ip++] >>> 0;
-		const in3 = inValues[ip++] >>> 0;
-		const in4 = inValues[ip++] >>> 0;
-		out[op++] = in0 >>> 0 & 31;
-		out[op++] = in0 >>> 5 & 31;
-		out[op++] = in0 >>> 10 & 31;
-		out[op++] = in0 >>> 15 & 31;
-		out[op++] = in0 >>> 20 & 31;
-		out[op++] = in0 >>> 25 & 31;
-		out[op++] = (in0 >>> 30 | (in1 & 7) << 2) & 31;
-		out[op++] = in1 >>> 3 & 31;
-		out[op++] = in1 >>> 8 & 31;
-		out[op++] = in1 >>> 13 & 31;
-		out[op++] = in1 >>> 18 & 31;
-		out[op++] = in1 >>> 23 & 31;
-		out[op++] = (in1 >>> 28 | (in2 & 1) << 4) & 31;
-		out[op++] = in2 >>> 1 & 31;
-		out[op++] = in2 >>> 6 & 31;
-		out[op++] = in2 >>> 11 & 31;
-		out[op++] = in2 >>> 16 & 31;
-		out[op++] = in2 >>> 21 & 31;
-		out[op++] = in2 >>> 26 & 31;
-		out[op++] = (in2 >>> 31 | (in3 & 15) << 1) & 31;
-		out[op++] = in3 >>> 4 & 31;
-		out[op++] = in3 >>> 9 & 31;
-		out[op++] = in3 >>> 14 & 31;
-		out[op++] = in3 >>> 19 & 31;
-		out[op++] = in3 >>> 24 & 31;
-		out[op++] = (in3 >>> 29 | (in4 & 3) << 3) & 31;
-		out[op++] = in4 >>> 2 & 31;
-		out[op++] = in4 >>> 7 & 31;
-		out[op++] = in4 >>> 12 & 31;
-		out[op++] = in4 >>> 17 & 31;
-		out[op++] = in4 >>> 22 & 31;
-		out[op++] = in4 >>> 27 & 31;
-	}
-}
-function fastUnpack256_6(inValues, inPos, out, outPos) {
-	let op = outPos;
-	let ip = inPos;
-	for (let c = 0; c < 8; c++) {
-		const in0 = inValues[ip++] >>> 0;
-		const in1 = inValues[ip++] >>> 0;
-		const in2 = inValues[ip++] >>> 0;
-		const in3 = inValues[ip++] >>> 0;
-		const in4 = inValues[ip++] >>> 0;
-		const in5 = inValues[ip++] >>> 0;
-		out[op++] = in0 >>> 0 & 63;
-		out[op++] = in0 >>> 6 & 63;
-		out[op++] = in0 >>> 12 & 63;
-		out[op++] = in0 >>> 18 & 63;
-		out[op++] = in0 >>> 24 & 63;
-		out[op++] = (in0 >>> 30 | (in1 & 15) << 2) & 63;
-		out[op++] = in1 >>> 4 & 63;
-		out[op++] = in1 >>> 10 & 63;
-		out[op++] = in1 >>> 16 & 63;
-		out[op++] = in1 >>> 22 & 63;
-		out[op++] = (in1 >>> 28 | (in2 & 3) << 4) & 63;
-		out[op++] = in2 >>> 2 & 63;
-		out[op++] = in2 >>> 8 & 63;
-		out[op++] = in2 >>> 14 & 63;
-		out[op++] = in2 >>> 20 & 63;
-		out[op++] = in2 >>> 26 & 63;
-		out[op++] = in3 >>> 0 & 63;
-		out[op++] = in3 >>> 6 & 63;
-		out[op++] = in3 >>> 12 & 63;
-		out[op++] = in3 >>> 18 & 63;
-		out[op++] = in3 >>> 24 & 63;
-		out[op++] = (in3 >>> 30 | (in4 & 15) << 2) & 63;
-		out[op++] = in4 >>> 4 & 63;
-		out[op++] = in4 >>> 10 & 63;
-		out[op++] = in4 >>> 16 & 63;
-		out[op++] = in4 >>> 22 & 63;
-		out[op++] = (in4 >>> 28 | (in5 & 3) << 4) & 63;
-		out[op++] = in5 >>> 2 & 63;
-		out[op++] = in5 >>> 8 & 63;
-		out[op++] = in5 >>> 14 & 63;
-		out[op++] = in5 >>> 20 & 63;
-		out[op++] = in5 >>> 26 & 63;
-	}
-}
-function fastUnpack256_7(inValues, inPos, out, outPos) {
-	let op = outPos;
-	let ip = inPos;
-	for (let c = 0; c < 8; c++) {
-		const in0 = inValues[ip++] >>> 0;
-		const in1 = inValues[ip++] >>> 0;
-		const in2 = inValues[ip++] >>> 0;
-		const in3 = inValues[ip++] >>> 0;
-		const in4 = inValues[ip++] >>> 0;
-		const in5 = inValues[ip++] >>> 0;
-		const in6 = inValues[ip++] >>> 0;
-		out[op++] = in0 >>> 0 & 127;
-		out[op++] = in0 >>> 7 & 127;
-		out[op++] = in0 >>> 14 & 127;
-		out[op++] = in0 >>> 21 & 127;
-		out[op++] = (in0 >>> 28 | (in1 & 7) << 4) & 127;
-		out[op++] = in1 >>> 3 & 127;
-		out[op++] = in1 >>> 10 & 127;
-		out[op++] = in1 >>> 17 & 127;
-		out[op++] = in1 >>> 24 & 127;
-		out[op++] = (in1 >>> 31 | (in2 & 63) << 1) & 127;
-		out[op++] = in2 >>> 6 & 127;
-		out[op++] = in2 >>> 13 & 127;
-		out[op++] = in2 >>> 20 & 127;
-		out[op++] = (in2 >>> 27 | (in3 & 3) << 5) & 127;
-		out[op++] = in3 >>> 2 & 127;
-		out[op++] = in3 >>> 9 & 127;
-		out[op++] = in3 >>> 16 & 127;
-		out[op++] = in3 >>> 23 & 127;
-		out[op++] = (in3 >>> 30 | (in4 & 31) << 2) & 127;
-		out[op++] = in4 >>> 5 & 127;
-		out[op++] = in4 >>> 12 & 127;
-		out[op++] = in4 >>> 19 & 127;
-		out[op++] = (in4 >>> 26 | (in5 & 1) << 6) & 127;
-		out[op++] = in5 >>> 1 & 127;
-		out[op++] = in5 >>> 8 & 127;
-		out[op++] = in5 >>> 15 & 127;
-		out[op++] = in5 >>> 22 & 127;
-		out[op++] = (in5 >>> 29 | (in6 & 15) << 3) & 127;
-		out[op++] = in6 >>> 4 & 127;
-		out[op++] = in6 >>> 11 & 127;
-		out[op++] = in6 >>> 18 & 127;
-		out[op++] = in6 >>> 25 & 127;
-	}
-}
-function fastUnpack256_8(inValues, inPos, out, outPos) {
-	let op = outPos;
-	let ip = inPos;
-	for (let c = 0; c < 8; c++) {
-		const in0 = inValues[ip++] >>> 0;
-		const in1 = inValues[ip++] >>> 0;
-		const in2 = inValues[ip++] >>> 0;
-		const in3 = inValues[ip++] >>> 0;
-		const in4 = inValues[ip++] >>> 0;
-		const in5 = inValues[ip++] >>> 0;
-		const in6 = inValues[ip++] >>> 0;
-		const in7 = inValues[ip++] >>> 0;
-		out[op++] = in0 >>> 0 & 255;
-		out[op++] = in0 >>> 8 & 255;
-		out[op++] = in0 >>> 16 & 255;
-		out[op++] = in0 >>> 24 & 255;
-		out[op++] = in1 >>> 0 & 255;
-		out[op++] = in1 >>> 8 & 255;
-		out[op++] = in1 >>> 16 & 255;
-		out[op++] = in1 >>> 24 & 255;
-		out[op++] = in2 >>> 0 & 255;
-		out[op++] = in2 >>> 8 & 255;
-		out[op++] = in2 >>> 16 & 255;
-		out[op++] = in2 >>> 24 & 255;
-		out[op++] = in3 >>> 0 & 255;
-		out[op++] = in3 >>> 8 & 255;
-		out[op++] = in3 >>> 16 & 255;
-		out[op++] = in3 >>> 24 & 255;
-		out[op++] = in4 >>> 0 & 255;
-		out[op++] = in4 >>> 8 & 255;
-		out[op++] = in4 >>> 16 & 255;
-		out[op++] = in4 >>> 24 & 255;
-		out[op++] = in5 >>> 0 & 255;
-		out[op++] = in5 >>> 8 & 255;
-		out[op++] = in5 >>> 16 & 255;
-		out[op++] = in5 >>> 24 & 255;
-		out[op++] = in6 >>> 0 & 255;
-		out[op++] = in6 >>> 8 & 255;
-		out[op++] = in6 >>> 16 & 255;
-		out[op++] = in6 >>> 24 & 255;
-		out[op++] = in7 >>> 0 & 255;
-		out[op++] = in7 >>> 8 & 255;
-		out[op++] = in7 >>> 16 & 255;
-		out[op++] = in7 >>> 24 & 255;
-	}
-}
-function fastUnpack256_16(inValues, inPos, out, outPos) {
-	let op = outPos;
-	let ip = inPos;
-	for (let i = 0; i < 128; i++) {
-		const in0 = inValues[ip++] >>> 0;
-		out[op++] = in0 & 65535;
-		out[op++] = in0 >>> 16 & 65535;
-	}
-}
-function fastUnpack256_Generic(inValues, inPos, out, outPos, bitWidth) {
-	const mask = MASKS[bitWidth] >>> 0;
-	let inputWordIndex = inPos;
-	let bitOffset = 0;
-	let currentWord = inValues[inputWordIndex] >>> 0;
-	let op = outPos;
-	for (let c = 0; c < 8; c++) {
-		for (let i = 0; i < 32; i++) if (bitOffset + bitWidth <= 32) {
-			const value = currentWord >>> bitOffset & mask;
-			out[op + i] = value | 0;
-			bitOffset += bitWidth;
-			if (bitOffset === 32) {
-				bitOffset = 0;
-				inputWordIndex++;
-				if (i !== 31) currentWord = inValues[inputWordIndex] >>> 0;
-			}
-		} else {
-			const lowBits = 32 - bitOffset;
-			const low = currentWord >>> bitOffset;
-			inputWordIndex++;
-			currentWord = inValues[inputWordIndex] >>> 0;
-			const highBits = bitWidth - lowBits;
-			const highMask = -1 >>> 32 - highBits >>> 0;
-			const value = (low | (currentWord & highMask) << lowBits) & mask;
-			out[op + i] = value | 0;
-			bitOffset = highBits;
-		}
-		op += 32;
-		bitOffset = 0;
-		if (c < 7) currentWord = inValues[inputWordIndex] >>> 0;
-	}
-}
-// node_modules/@maplibre/mlt/dist/decoding/fastPforDecoder.js
-const MAX_BIT_WIDTH$1 = 32;
-const BIT_WIDTH_SLOTS$1 = 33;
-const PAGE_SIZE$1 = normalizePageSize(DEFAULT_PAGE_SIZE);
-const BYTE_CONTAINER_SIZE$1 = 3 * PAGE_SIZE$1 / 256 + PAGE_SIZE$1 | 0;
-/**
-* Creates an isolated workspace for decoding.
-* Reusing a workspace across calls avoids repeated allocations.
-*/
-function createDecoderWorkspace() {
-	const byteContainer = new Uint8Array(BYTE_CONTAINER_SIZE$1);
-	return {
-		dataToBePacked: new Array(BIT_WIDTH_SLOTS$1),
-		dataPointers: new Int32Array(BIT_WIDTH_SLOTS$1),
-		byteContainer,
-		byteContainerI32: new Int32Array(byteContainer.buffer, byteContainer.byteOffset, byteContainer.byteLength >>> 2),
-		exceptionSizes: new Int32Array(BIT_WIDTH_SLOTS$1)
-	};
-}
-function createFastPforWireDecodeWorkspace(initialEncodedWordCapacity = 16) {
-	if (initialEncodedWordCapacity < 0) throw new RangeError(`initialEncodedWordCapacity must be >= 0, got ${initialEncodedWordCapacity}`);
-	const capacity = Math.max(16, initialEncodedWordCapacity | 0);
-	return {
-		encodedWords: new Uint32Array(capacity),
-		decoderWorkspace: createDecoderWorkspace()
-	};
-}
-function ensureFastPforWireEncodedWordsCapacity(workspace, requiredWordCount) {
-	if (requiredWordCount <= workspace.encodedWords.length) return workspace.encodedWords;
-	const next = new Uint32Array(Math.max(16, requiredWordCount * 2));
-	workspace.encodedWords = next;
-	return next;
-}
-function materializeByteContainer(inValues, byteContainerStart, byteSize, workspace) {
-	if (workspace.byteContainer.length < byteSize) {
-		workspace.byteContainer = new Uint8Array(byteSize * 2);
-		workspace.byteContainerI32 = void 0;
-	}
-	const byteContainer = workspace.byteContainer;
-	const numFullInts = byteSize >>> 2;
-	if ((byteContainer.byteOffset & 3) === 0) {
-		let intView = workspace.byteContainerI32;
-		if (!intView || intView.buffer !== byteContainer.buffer || intView.byteOffset !== byteContainer.byteOffset || intView.length < numFullInts) intView = workspace.byteContainerI32 = new Int32Array(byteContainer.buffer, byteContainer.byteOffset, byteContainer.byteLength >>> 2);
-		intView.set(inValues.subarray(byteContainerStart, byteContainerStart + numFullInts));
-	} else for (let i = 0; i < numFullInts; i = i + 1 | 0) {
-		const val = inValues[byteContainerStart + i | 0] | 0;
-		const base = i << 2;
-		byteContainer[base] = val & 255;
-		byteContainer[base + 1 | 0] = val >>> 8 & 255;
-		byteContainer[base + 2 | 0] = val >>> 16 & 255;
-		byteContainer[base + 3 | 0] = val >>> 24 & 255;
-	}
-	const remainder = byteSize & 3;
-	if (remainder > 0) {
-		const lastVal = inValues[byteContainerStart + numFullInts | 0] | 0;
-		const base = numFullInts << 2;
-		for (let r = 0; r < remainder; r = r + 1 | 0) byteContainer[base + r | 0] = lastVal >>> (r << 3) & 255;
-	}
-	return byteContainer;
-}
-/**
-* Unpacks the per-bitWidth "exception streams" described by the page's bitmap.
-*
-* @remarks
-* For each bit-width present in the bitmap, a stream header gives the count of outlier values for that
-* bit-width, followed by packed bits representing those values.
-*
-* @param inValues - Packed input (32-bit words).
-* @param inExcept - Offset (32-bit word index) where the exception bitmap starts.
-* @param workspace - Decoder workspace used to store the unpacked exception streams.
-* @returns The new input offset (32-bit word index) after consuming all exception streams.
-*/
-function unpackExceptionStreams(inValues, inExcept, workspace) {
-	const bitmap = inValues[inExcept++] | 0;
-	const dataToBePacked = workspace.dataToBePacked;
-	for (let bitWidth = 2; bitWidth <= MAX_BIT_WIDTH$1; bitWidth = bitWidth + 1 | 0) {
-		if ((bitmap >>> bitWidth - 1 & 1) === 0) continue;
-		if (inExcept >= inValues.length) throw new Error(`FastPFOR decode: truncated exception stream header (bitWidth=${bitWidth}, streamWordIndex=${inExcept}, needWords=1, availableWords=${inValues.length - inExcept}, encodedWords=${inValues.length})`);
-		const size = inValues[inExcept++] >>> 0;
-		const roundedUp = roundUpToMultipleOf32(size);
-		const wordsNeeded = size * bitWidth + 31 >>> 5;
-		if (inExcept + wordsNeeded > inValues.length) throw new Error(`FastPFOR decode: truncated exception stream (bitWidth=${bitWidth}, size=${size}, streamWordIndex=${inExcept}, needWords=${wordsNeeded}, availableWords=${inValues.length - inExcept}, encodedWords=${inValues.length})`);
-		let exceptionStream = dataToBePacked[bitWidth];
-		if (!exceptionStream || exceptionStream.length < roundedUp) exceptionStream = dataToBePacked[bitWidth] = new Uint32Array(roundedUp);
-		let j = 0;
-		for (; j < size; j = j + 32 | 0) {
-			fastUnpack32(inValues, inExcept, exceptionStream, j, bitWidth);
-			inExcept = inExcept + bitWidth | 0;
-		}
-		const overflow = j - size | 0;
-		inExcept = inExcept - (overflow * bitWidth >>> 5) | 0;
-		workspace.exceptionSizes[bitWidth] = size;
-	}
-	return inExcept;
-}
-/**
-* Unpacks one 256-value block from the packed bitstream using a specialized implementation for common widths.
-*
-* @param inValues - Packed input (32-bit words).
-* @param inPos - Input offset (32-bit word index) where the packed block starts.
-* @param out - Output buffer.
-* @param outPos - Output offset where the 256 values will be written.
-* @param bitWidth - Base bit-width used for this block.
-* @returns The new input offset (32-bit word index) right after the packed block data.
-*/
-function unpackBlock256(inValues, inPos, out, outPos, bitWidth) {
-	switch (bitWidth) {
-		case 1:
-			fastUnpack256_1(inValues, inPos, out, outPos);
-			break;
-		case 2:
-			fastUnpack256_2(inValues, inPos, out, outPos);
-			break;
-		case 3:
-			fastUnpack256_3(inValues, inPos, out, outPos);
-			break;
-		case 4:
-			fastUnpack256_4(inValues, inPos, out, outPos);
-			break;
-		case 5:
-			fastUnpack256_5(inValues, inPos, out, outPos);
-			break;
-		case 6:
-			fastUnpack256_6(inValues, inPos, out, outPos);
-			break;
-		case 7:
-			fastUnpack256_7(inValues, inPos, out, outPos);
-			break;
-		case 8:
-			fastUnpack256_8(inValues, inPos, out, outPos);
-			break;
-		case 16:
-			fastUnpack256_16(inValues, inPos, out, outPos);
-			break;
-		default: fastUnpack256_Generic(inValues, inPos, out, outPos, bitWidth);
-	}
-	return inPos + (bitWidth << 3) | 0;
-}
-/**
-* Reads and validates the 2-byte block header from the byteContainer.
-*
-* @remarks
-* The header is `[bitWidth, exceptionCount]`, both stored as single bytes.
-*
-* @param byteContainer - Byte metadata buffer for the page.
-* @param byteContainerLen - The valid byte length in `byteContainer` for this page.
-* @param bytePosIn - Current offset in `byteContainer`.
-* @param block - Block index within the page (for error messages).
-* @returns The parsed header and the updated `bytePosIn`.
-*/
-function readBlockHeader(byteContainer, byteContainerLen, bytePosIn, block) {
-	if (bytePosIn + 2 > byteContainerLen) throw new Error(`FastPFOR decode: byteContainer underflow at block=${block} (need 2 bytes for [bitWidth, exceptionCount], bytePos=${bytePosIn}, byteSize=${byteContainerLen})`);
-	const bitWidth = byteContainer[bytePosIn++];
-	const exceptionCount = byteContainer[bytePosIn++];
-	if (bitWidth > MAX_BIT_WIDTH$1) throw new Error(`FastPFOR decode: invalid bitWidth=${bitWidth} at block=${block} (expected 0..${MAX_BIT_WIDTH$1}). This likely indicates corrupted or truncated input.`);
-	return {
-		bitWidth,
-		exceptionCount,
-		bytePosIn
-	};
-}
-/**
-* Reads and validates the exception header for a block.
-*
-* @remarks
-* The header contains `maxBits` (1 byte), which defines the width of the outlier values as
-* `exceptionBitWidth = maxBits - bitWidth`.
-*
-* @param byteContainer - Byte metadata buffer for the page.
-* @param byteContainerLen - The valid byte length in `byteContainer` for this page.
-* @param bytePosIn - Current offset in `byteContainer`.
-* @param bitWidth - Base bit-width for the block.
-* @param exceptionCount - Number of exceptions/outliers in this block.
-* @param block - Block index within the page (for error messages).
-* @returns Parsed `maxBits`, `exceptionBitWidth`, and the updated `bytePosIn`.
-*/
-function readBlockExceptionHeader(byteContainer, byteContainerLen, bytePosIn, bitWidth, exceptionCount, block) {
-	if (bytePosIn + 1 > byteContainerLen) throw new Error(`FastPFOR decode: exception header underflow at block=${block} (need 1 byte for maxBits, bytePos=${bytePosIn}, byteSize=${byteContainerLen})`);
-	const maxBits = byteContainer[bytePosIn++];
-	if (maxBits < bitWidth || maxBits > MAX_BIT_WIDTH$1) throw new Error(`FastPFOR decode: invalid maxBits=${maxBits} at block=${block} (bitWidth=${bitWidth}, expected ${bitWidth}..${MAX_BIT_WIDTH$1})`);
-	const exceptionBitWidth = maxBits - bitWidth | 0;
-	if (exceptionBitWidth < 1 || exceptionBitWidth > MAX_BIT_WIDTH$1) throw new Error(`FastPFOR decode: invalid exceptionBitWidth=${exceptionBitWidth} at block=${block} (bitWidth=${bitWidth}, maxBits=${maxBits})`);
-	if (bytePosIn + exceptionCount > byteContainerLen) throw new Error(`FastPFOR decode: exception positions underflow at block=${block} (need=${exceptionCount}, have=${byteContainerLen - bytePosIn})`);
-	return {
-		maxBits,
-		exceptionBitWidth,
-		bytePosIn
-	};
-}
-/**
-* Applies (block-local) FastPFOR "exceptions" (outliers) to an already-unpacked base 256-value block.
-*
-* @param out - Output buffer containing the base unpacked values for the block.
-* @param blockOutPos - Offset in `out` where the 256-value block starts.
-* @param bitWidth - Base bit-width for the block.
-* @param exceptionCount - Number of exceptions/outliers in this block.
-* @param byteContainer - Byte metadata buffer for the page.
-* @param byteContainerLen - The valid byte length in `byteContainer` for this page.
-* @param bytePosIn - Current offset in `byteContainer` (right after `[bitWidth, exceptionCount]`).
-* @param workspace - Decoder workspace holding the unpacked exception streams.
-* @param block - Block index within the page (for error messages).
-* @returns The updated `bytePosIn` after consuming the exception metadata bytes.
-*
-* The exception metadata is stored in `byteContainer`:
-* - `maxBits` (1 byte): the maximum bit-width of any value in the block
-* - `exceptionCount` exception positions (1 byte each, 0..255)
-*
-* The exception values themselves are read from the pre-unpacked exception streams stored in `workspace`.
-* Returns the new position in the byteContainer after consuming the exception metadata bytes.
-*/
-function applyBlockExceptions(out, blockOutPos, bitWidth, exceptionCount, byteContainer, byteContainerLen, bytePosIn, workspace, block) {
-	const { maxBits, exceptionBitWidth, bytePosIn: afterHeaderPos } = readBlockExceptionHeader(byteContainer, byteContainerLen, bytePosIn, bitWidth, exceptionCount, block);
-	bytePosIn = afterHeaderPos;
-	if (exceptionBitWidth === 1) {
-		const shift = 1 << bitWidth;
-		for (let k = 0; k < exceptionCount; k = k + 1 | 0) {
-			const pos = byteContainer[bytePosIn++];
-			out[pos + blockOutPos | 0] |= shift;
-		}
-		return bytePosIn;
-	}
-	const exceptionValues = workspace.dataToBePacked[exceptionBitWidth];
-	if (!exceptionValues) throw new Error(`FastPFOR decode: missing exception stream for exceptionBitWidth=${exceptionBitWidth} (bitWidth=${bitWidth}, maxBits=${maxBits}) at block ${block}`);
-	const exceptionPointers = workspace.dataPointers;
-	let exPtr = exceptionPointers[exceptionBitWidth] | 0;
-	const exSize = workspace.exceptionSizes[exceptionBitWidth] | 0;
-	if (exPtr + exceptionCount > exSize) throw new Error(`FastPFOR decode: exception stream overflow for exceptionBitWidth=${exceptionBitWidth} (ptr=${exPtr}, need ${exceptionCount}, size=${exSize}) at block ${block}`);
-	for (let k = 0; k < exceptionCount; k = k + 1 | 0) {
-		const pos = byteContainer[bytePosIn++];
-		const val = exceptionValues[exPtr++] | 0;
-		out[pos + blockOutPos | 0] |= val << bitWidth;
-	}
-	exceptionPointers[exceptionBitWidth] = exPtr;
-	return bytePosIn;
-}
-function decodePageBlocks(inValues, pageStart, inPos, packedEnd, out, outPos, blocks, byteContainer, byteContainerLen, workspace) {
-	let tmpInPos = inPos | 0;
-	let bytePosIn = 0;
-	for (let run = 0; run < blocks; run = run + 1 | 0) {
-		const header = readBlockHeader(byteContainer, byteContainerLen, bytePosIn, run);
-		bytePosIn = header.bytePosIn;
-		const bitWidth = header.bitWidth;
-		const exceptionCount = header.exceptionCount;
-		const blockOutPos = outPos + run * 256 | 0;
-		switch (bitWidth) {
-			case 0:
-				out.fill(0, blockOutPos, blockOutPos + 256);
-				break;
-			case 32:
-				for (let i = 0; i < 256; i = i + 1 | 0) out[blockOutPos + i | 0] = inValues[tmpInPos + i | 0] | 0;
-				tmpInPos = tmpInPos + 256 | 0;
-				break;
-			default: tmpInPos = unpackBlock256(inValues, tmpInPos, out, blockOutPos, bitWidth);
-		}
-		if (exceptionCount > 0) bytePosIn = applyBlockExceptions(out, blockOutPos, bitWidth, exceptionCount, byteContainer, byteContainerLen, bytePosIn, workspace, run);
-	}
-	if (tmpInPos !== packedEnd) throw new Error(`FastPFOR decode: packed region mismatch (pageStart=${pageStart}, packedStart=${inPos}, consumedPackedEnd=${tmpInPos}, expectedPackedEnd=${packedEnd}, packedWords=${packedEnd - inPos}, encoded.length=${inValues.length})`);
-}
-/**
-* Decodes one FastPFOR page (aligned to 256-value blocks).
-*/
-function decodePage(inValues, out, inPos, outPos, thisSize, workspace) {
-	const pageStart = inPos | 0;
-	const whereMeta = inValues[pageStart] | 0;
-	if (whereMeta <= 0 || pageStart + whereMeta > inValues.length - 1) throw new Error(`FastPFOR decode: invalid whereMeta=${whereMeta} at pageStart=${pageStart} (expected > 0 and pageStart+whereMeta < encoded.length=${inValues.length})`);
-	const packedStart = pageStart + 1 | 0;
-	const packedEnd = pageStart + whereMeta | 0;
-	const byteSize = inValues[packedEnd] >>> 0;
-	const metaInts = byteSize + 3 >>> 2;
-	const byteContainerStart = packedEnd + 1;
-	const bitmapPos = byteContainerStart + metaInts;
-	if (bitmapPos >= inValues.length) throw new Error(`FastPFOR decode: invalid byteSize=${byteSize} (metaInts=${metaInts}, pageStart=${pageStart}, packedEnd=${packedEnd}, byteContainerStart=${byteContainerStart}) causes bitmapPos=${bitmapPos} out of bounds (encoded.length=${inValues.length})`);
-	const byteContainer = materializeByteContainer(inValues, byteContainerStart, byteSize, workspace);
-	const byteContainerLen = byteSize;
-	const inExcept = unpackExceptionStreams(inValues, bitmapPos, workspace);
-	workspace.dataPointers.fill(0);
-	decodePageBlocks(inValues, pageStart, packedStart, packedEnd, out, outPos | 0, thisSize / 256 | 0, byteContainer, byteContainerLen, workspace);
-	return inExcept;
-}
-function decodeAlignedPages(inValues, out, inPos, outPos, outLength, workspace) {
-	const finalOut = outPos + greatestMultiple(outLength, 256);
-	let tmpOutPos = outPos;
-	let tmpInPos = inPos;
-	while (tmpOutPos !== finalOut) {
-		const thisSize = Math.min(PAGE_SIZE$1, finalOut - tmpOutPos);
-		tmpInPos = decodePage(inValues, out, tmpInPos, tmpOutPos, thisSize, workspace);
-		tmpOutPos = tmpOutPos + thisSize | 0;
-	}
-	return tmpInPos;
-}
-/**
-* Decodes the VariableByte tail (MSB=1 terminator, opposite of Protobuf Varint).
-*/
-function decodeVByte(inValues, inPos, inLength, out, outPos, expectedCount) {
-	if (expectedCount === 0) return inPos;
-	let bitOffset = 0;
-	let wordIndex = inPos;
-	const finalWordIndex = inPos + inLength;
-	const outPos0 = outPos;
-	let tmpOutPos = outPos;
-	const targetOut = outPos + expectedCount;
-	let accumulator = 0;
-	let accumulatorShift = 0;
-	while (wordIndex < finalWordIndex && tmpOutPos < targetOut) {
-		const byte = inValues[wordIndex] >>> bitOffset & 255;
-		bitOffset += 8;
-		wordIndex += bitOffset >>> 5;
-		bitOffset &= 31;
-		accumulator |= (byte & 127) << accumulatorShift;
-		if ((byte & 128) !== 0) {
-			out[tmpOutPos++] = accumulator | 0;
-			accumulator = 0;
-			accumulatorShift = 0;
-		} else {
-			accumulatorShift += 7;
-			if (accumulatorShift > 28) throw new Error(`FastPFOR VByte: unterminated value (expected MSB=1 terminator within 5 bytes; shift=${accumulatorShift}, partial=${accumulator}, decoded=${tmpOutPos - outPos0}/${expectedCount}, inPos=${wordIndex}, inEnd=${finalWordIndex})`);
-		}
-	}
-	if (tmpOutPos !== targetOut) throw new Error(`FastPFOR VByte: truncated stream (decoded=${tmpOutPos - outPos0}, expected=${expectedCount}, consumedWords=${wordIndex - inPos}/${inLength}, vbyteStart=${inPos}, vbyteEnd=${finalWordIndex})`);
-	return wordIndex;
-}
-/**
-* Decodes a sequence of FastPFOR-encoded integers.
-*
-* @param encoded The input buffer containing FastPFOR encoded data.
-* @param numValues The number of integers expected to be decoded.
-* @param workspace Optional workspace for reuse across calls. If omitted, a new workspace is created per call.
-*/
-function decodeFastPforInt32(encoded, numValues, workspace) {
-	let inPos = 0;
-	let outPos = 0;
-	const decoded = new Uint32Array(numValues);
-	const decoderWorkspace = workspace ?? createDecoderWorkspace();
-	if (encoded.length > 0) {
-		const alignedLength = encoded[inPos] | 0;
-		inPos = inPos + 1 | 0;
-		if ((alignedLength & 255) !== 0) throw new Error(`FastPFOR decode: invalid alignedLength=${alignedLength} (expected multiple of 256)`);
-		if (outPos + alignedLength > decoded.length) throw new Error(`FastPFOR decode: output buffer too small (outPos=${outPos}, alignedLength=${alignedLength}, out.length=${decoded.length})`);
-		inPos = decodeAlignedPages(encoded, decoded, inPos, outPos, alignedLength, decoderWorkspace);
-		outPos = outPos + alignedLength | 0;
-	}
-	const remainingLength = encoded.length - inPos | 0;
-	const expectedTail = numValues - outPos | 0;
-	decodeVByte(encoded, inPos, remainingLength, decoded, outPos, expectedTail);
-	return decoded;
-}
-function fastUnpack32(inValues, inPos, out, outPos, bitWidth) {
-	switch (bitWidth) {
-		case 2:
-			fastUnpack32_2(inValues, inPos, out, outPos);
-			return;
-		case 3:
-			fastUnpack32_3(inValues, inPos, out, outPos);
-			return;
-		case 4:
-			fastUnpack32_4(inValues, inPos, out, outPos);
-			return;
-		case 5:
-			fastUnpack32_5(inValues, inPos, out, outPos);
-			return;
-		case 6:
-			fastUnpack32_6(inValues, inPos, out, outPos);
-			return;
-		case 7:
-			fastUnpack32_7(inValues, inPos, out, outPos);
-			return;
-		case 8:
-			fastUnpack32_8(inValues, inPos, out, outPos);
-			return;
-		case 9:
-			fastUnpack32_9(inValues, inPos, out, outPos);
-			return;
-		case 10:
-			fastUnpack32_10(inValues, inPos, out, outPos);
-			return;
-		case 11:
-			fastUnpack32_11(inValues, inPos, out, outPos);
-			return;
-		case 12:
-			fastUnpack32_12(inValues, inPos, out, outPos);
-			return;
-		case 16:
-			fastUnpack32_16(inValues, inPos, out, outPos);
-			return;
-		case 32:
-			for (let i = 0; i < 32; i = i + 1 | 0) out[outPos + i | 0] = inValues[inPos + i | 0] | 0;
-			return;
-	}
-	const valueMask = MASKS[bitWidth] >>> 0;
-	let inputWordIndex = inPos;
-	let bitOffset = 0;
-	let currentWord = inValues[inputWordIndex] >>> 0;
-	for (let i = 0; i < 32; i++) if (bitOffset + bitWidth <= 32) {
-		const value = currentWord >>> bitOffset & valueMask;
-		out[outPos + i] = value | 0;
-		bitOffset += bitWidth;
-		if (bitOffset === 32) {
-			bitOffset = 0;
-			inputWordIndex++;
-			if (i !== 31) currentWord = inValues[inputWordIndex] >>> 0;
-		}
-	} else {
-		const lowBits = 32 - bitOffset;
-		const low = currentWord >>> bitOffset;
-		inputWordIndex++;
-		currentWord = inValues[inputWordIndex] >>> 0;
-		const highMask = MASKS[bitWidth - lowBits] >>> 0;
-		const value = (low | (currentWord & highMask) << lowBits) & valueMask;
-		out[outPos + i] = value | 0;
-		bitOffset = bitWidth - lowBits;
-	}
-}
-// node_modules/@maplibre/mlt/dist/decoding/bigEndianDecode.js
-/**
-* Decodes big-endian bytes into `out` without allocating the output buffer.
-*
-* This function does not copy `bytes`; it writes decoded words into the provided `out` array.
-* For aligned inputs it may create a temporary typed-array view (`Uint32Array`) over `bytes.buffer`
-* to speed up decoding.
-*
-* If `byteLength` is not a multiple of 4, the final word is padded with zeros.
-*
-* @returns Number of int32 words written.
-* @throws RangeError If `(offset, byteLength)` is out of bounds, or if `out` is too small.
-*/
-function decodeBigEndianInt32sInto(bytes, offset, byteLength, out) {
-	if (offset < 0 || byteLength < 0 || offset + byteLength > bytes.length) throw new RangeError(`decodeBigEndianInt32sInto: out of bounds (offset=${offset}, byteLength=${byteLength}, bytes.length=${bytes.length})`);
-	const numCompleteInts = Math.floor(byteLength / 4);
-	const hasTrailingBytes = byteLength % 4 !== 0;
-	const numInts = hasTrailingBytes ? numCompleteInts + 1 : numCompleteInts;
-	if (out.length < numInts) throw new RangeError(`decodeBigEndianInt32sInto: out.length=${out.length} < ${numInts}`);
-	if (numCompleteInts > 0) {
-		const absoluteOffset = bytes.byteOffset + offset;
-		if ((absoluteOffset & 3) === 0) {
-			const u32 = new Uint32Array(bytes.buffer, absoluteOffset, numCompleteInts);
-			for (let i = 0; i < numCompleteInts; i++) out[i] = bswap32(u32[i]) | 0;
-		} else for (let i = 0; i < numCompleteInts; i++) {
-			const base = offset + i * 4;
-			out[i] = bytes[base] << 24 | bytes[base + 1] << 16 | bytes[base + 2] << 8 | bytes[base + 3] | 0;
-		}
-	}
-	if (hasTrailingBytes) {
-		const base = offset + numCompleteInts * 4;
-		const remaining = byteLength - numCompleteInts * 4;
-		let v = 0;
-		for (let i = 0; i < remaining; i++) v |= bytes[base + i] << 24 - i * 8;
-		out[numCompleteInts] = v | 0;
-	}
-	return numInts;
-}
-// node_modules/@maplibre/mlt/dist/decoding/integerDecodingUtils.js
-function decodeVarintInt32(buf, bufferOffset, numValues) {
-	const dst = new Uint32Array(numValues);
-	let dstOffset = 0;
-	let offset = bufferOffset.get();
-	for (let i = 0; i < dst.length; i++) {
-		let b = buf[offset++];
-		let val = b & 127;
-		if (b < 128) {
-			dst[dstOffset++] = val;
-			continue;
-		}
-		b = buf[offset++];
-		val |= (b & 127) << 7;
-		if (b < 128) {
-			dst[dstOffset++] = val;
-			continue;
-		}
-		b = buf[offset++];
-		val |= (b & 127) << 14;
-		if (b < 128) {
-			dst[dstOffset++] = val;
-			continue;
-		}
-		b = buf[offset++];
-		val |= (b & 127) << 21;
-		if (b < 128) {
-			dst[dstOffset++] = val;
-			continue;
-		}
-		b = buf[offset++];
-		val |= (b & 15) << 28;
-		dst[dstOffset++] = val;
-	}
-	bufferOffset.set(offset);
-	return dst;
-}
-function decodeVarintInt64(src, offset, numValues) {
-	const dst = new BigUint64Array(numValues);
-	for (let i = 0; i < dst.length; i++) dst[i] = decodeVarintInt64Value(src, offset);
-	return dst;
-}
-function decodeVarintInt64Value(bytes, pos) {
-	let value = 0n;
-	let shift = 0;
-	let index = pos.get();
-	while (index < bytes.length) {
-		const b = bytes[index++];
-		value |= BigInt(b & 127) << BigInt(shift);
-		if ((b & 128) === 0) break;
-		shift += 7;
-		if (shift >= 64) throw new Error("Varint too long");
-	}
-	pos.set(index);
-	return value;
-}
-/**
-* Decodes `numValues` unsigned varints of up to 64 bits into doubles, which hold them exactly up to 53 bits, and
-* moves `offset` past the last one. The low 32 bits and the bits above them are accumulated separately, since the
-* bitwise operators only keep 32 bits. Based on https://github.com/mapbox/pbf/blob/main/index.js
-* @throws If a varint is longer than 10 bytes, or if `src` ends before all values are decoded. A varint takes at
-* least one byte, so a `src` with fewer bytes left than `numValues` throws before anything is allocated or decoded.
-*/
-function decodeVarintFloat64(src, offset, numValues) {
-	let position = offset.get();
-	if (numValues > src.length - position) throw truncatedVarintsError(src, numValues);
-	const dst = new Float64Array(numValues);
-	for (let i = 0; i < numValues; i++) {
-		let b = src[position++];
-		let low = b & 127;
-		if (b < 128) {
-			dst[i] = low;
-			continue;
-		}
-		b = src[position++];
-		low |= (b & 127) << 7;
-		if (b < 128) {
-			dst[i] = low;
-			continue;
-		}
-		b = src[position++];
-		low |= (b & 127) << 14;
-		if (b < 128) {
-			dst[i] = low;
-			continue;
-		}
-		b = src[position++];
-		low |= (b & 127) << 21;
-		if (b < 128) {
-			dst[i] = low;
-			continue;
-		}
-		b = src[position++];
-		low |= (b & 15) << 28;
-		let high = (b & 112) >> 4;
-		for (let shift = 3; b >= 128; shift += 7) {
-			if (shift > 31) throw new Error("Expected varint not more than 10 bytes");
-			b = src[position++];
-			high |= (b & 127) << shift;
-		}
-		dst[i] = (high >>> 0) * 4294967296 + (low >>> 0);
-	}
-	if (position > src.length) throw truncatedVarintsError(src, numValues);
-	offset.set(position);
-	return dst;
-}
-function truncatedVarintsError(src, numValues) {
-	return /* @__PURE__ */ new Error(`Unexpected end of buffer while decoding varints (expected ${numValues} values, buffer length ${src.length})`);
-}
-function decodeFastPfor(encodedBytes, expectedValueCount, encodedByteLength, offset) {
-	return decodeFastPforWithWorkspace(encodedBytes, expectedValueCount, encodedByteLength, offset, createFastPforWireDecodeWorkspace(encodedByteLength >>> 2));
-}
-function decodeFastPforWithWorkspace(encodedBytes, expectedValueCount, encodedByteLength, offset, workspace) {
-	const inputByteOffset = offset.get();
-	if ((encodedByteLength & 3) !== 0) throw new Error(`FastPFOR: invalid encodedByteLength=${encodedByteLength} at offset=${inputByteOffset} (encodedBytes.length=${encodedBytes.length}; expected a multiple of 4 bytes for an int32 big-endian word stream)`);
-	const encodedWordCount = encodedByteLength >>> 2;
-	const encodedWordBuffer = ensureFastPforWireEncodedWordsCapacity(workspace, encodedWordCount);
-	decodeBigEndianInt32sInto(encodedBytes, inputByteOffset, encodedByteLength, encodedWordBuffer);
-	const decodedValues = decodeFastPforInt32(encodedWordBuffer.subarray(0, encodedWordCount), expectedValueCount, workspace.decoderWorkspace);
-	offset.add(encodedByteLength);
-	return decodedValues;
-}
-function decodeZigZagInt32Value(encoded) {
-	return encoded >>> 1 ^ -(encoded & 1);
-}
-function decodeZigZagInt64Value(encoded) {
-	return encoded >> 1n ^ -(encoded & 1n);
-}
-function decodeZigZagFloat64Value(encoded) {
-	return encoded % 2 === 1 ? (encoded + 1) / -2 : encoded / 2;
-}
-function decodeZigZagInt32(encodedData) {
-	const decodedValues = new Int32Array(encodedData.length);
-	for (let i = 0; i < encodedData.length; i++) decodedValues[i] = decodeZigZagInt32Value(encodedData[i]);
-	return decodedValues;
-}
-function decodeZigZagInt64(encodedData) {
-	const decodedValues = new BigInt64Array(encodedData.length);
-	for (let i = 0; i < encodedData.length; i++) decodedValues[i] = decodeZigZagInt64Value(encodedData[i]);
-	return decodedValues;
-}
-function decodeZigZagFloat64(encodedData) {
-	for (let i = 0; i < encodedData.length; i++) encodedData[i] = decodeZigZagFloat64Value(encodedData[i]);
-}
-function decodeUnsignedRleInt32(encodedData, numRuns, numTotalValues) {
-	if (numTotalValues === void 0) {
-		numTotalValues = 0;
-		for (let i = 0; i < numRuns; i++) numTotalValues += encodedData[i];
-	}
-	const decodedValues = new Uint32Array(numTotalValues);
-	let offset = 0;
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = encodedData[i];
-		const value = encodedData[i + numRuns];
-		decodedValues.fill(value, offset, offset + runLength);
-		offset += runLength;
-	}
-	return decodedValues;
-}
-function decodeUnsignedRleInt64(encodedData, numRuns, numTotalValues) {
-	if (numTotalValues === void 0) {
-		numTotalValues = 0;
-		for (let i = 0; i < numRuns; i++) numTotalValues += Number(encodedData[i]);
-	}
-	const decodedValues = new BigUint64Array(numTotalValues);
-	let offset = 0;
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = Number(encodedData[i]);
-		const value = encodedData[i + numRuns];
-		decodedValues.fill(value, offset, offset + runLength);
-		offset += runLength;
-	}
-	return decodedValues;
-}
-function decodeUnsignedRleFloat64(encodedData, numRuns, numTotalValues) {
-	const decodedValues = new Float64Array(numTotalValues);
-	let offset = 0;
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = encodedData[i];
-		const value = encodedData[i + numRuns];
-		decodedValues.fill(value, offset, offset + runLength);
-		offset += runLength;
-	}
-	return decodedValues;
-}
-function decodeZigZagDeltaInt32(data) {
-	const decodedValues = new Int32Array(data.length);
-	decodedValues[0] = decodeZigZagInt32Value(data[0]);
-	const sz0 = data.length / 4 * 4;
-	let i = 1;
-	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
-		const data1 = data[i];
-		const data2 = data[i + 1];
-		const data3 = data[i + 2];
-		const data4 = data[i + 3];
-		decodedValues[i] = decodeZigZagInt32Value(data1) + decodedValues[i - 1];
-		decodedValues[i + 1] = decodeZigZagInt32Value(data2) + decodedValues[i];
-		decodedValues[i + 2] = decodeZigZagInt32Value(data3) + decodedValues[i + 1];
-		decodedValues[i + 3] = decodeZigZagInt32Value(data4) + decodedValues[i + 2];
-	}
-	for (; i !== data.length; ++i) decodedValues[i] = decodeZigZagInt32Value(data[i]) + decodedValues[i - 1];
-	return decodedValues;
-}
-function decodeZigZagDeltaInt64(data) {
-	const decodedValues = new BigInt64Array(data.length);
-	decodedValues[0] = decodeZigZagInt64Value(data[0]);
-	const sz0 = data.length / 4 * 4;
-	let i = 1;
-	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
-		const data1 = data[i];
-		const data2 = data[i + 1];
-		const data3 = data[i + 2];
-		const data4 = data[i + 3];
-		decodedValues[i] = decodeZigZagInt64Value(data1) + decodedValues[i - 1];
-		decodedValues[i + 1] = decodeZigZagInt64Value(data2) + decodedValues[i];
-		decodedValues[i + 2] = decodeZigZagInt64Value(data3) + decodedValues[i + 1];
-		decodedValues[i + 3] = decodeZigZagInt64Value(data4) + decodedValues[i + 2];
-	}
-	for (; i !== decodedValues.length; ++i) decodedValues[i] = decodeZigZagInt64Value(data[i]) + decodedValues[i - 1];
-	return decodedValues;
-}
-function decodeZigZagDeltaFloat64(data) {
-	data[0] = decodeZigZagFloat64Value(data[0]);
-	const sz0 = data.length / 4 * 4;
-	let i = 1;
-	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
-		const data1 = data[i];
-		const data2 = data[i + 1];
-		const data3 = data[i + 2];
-		const data4 = data[i + 3];
-		data[i] = decodeZigZagFloat64Value(data1) + data[i - 1];
-		data[i + 1] = decodeZigZagFloat64Value(data2) + data[i];
-		data[i + 2] = decodeZigZagFloat64Value(data3) + data[i + 1];
-		data[i + 3] = decodeZigZagFloat64Value(data4) + data[i + 2];
-	}
-	for (; i !== data.length; ++i) data[i] = decodeZigZagFloat64Value(data[i]) + data[i - 1];
-}
-function decodeZigZagRleInt32(data, numRuns, numTotalValues) {
-	if (numTotalValues === void 0) {
-		numTotalValues = 0;
-		for (let i = 0; i < numRuns; i++) numTotalValues += data[i];
-	}
-	const decodedValues = new Int32Array(numTotalValues);
-	let offset = 0;
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = data[i];
-		let value = data[i + numRuns];
-		value = decodeZigZagInt32Value(value);
-		decodedValues.fill(value, offset, offset + runLength);
-		offset += runLength;
-	}
-	return decodedValues;
-}
-function decodeZigZagRleInt64(data, numRuns, numTotalValues) {
-	if (numTotalValues === void 0) {
-		numTotalValues = 0;
-		for (let i = 0; i < numRuns; i++) numTotalValues += Number(data[i]);
-	}
-	const decodedValues = new BigInt64Array(numTotalValues);
-	let offset = 0;
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = Number(data[i]);
-		let value = data[i + numRuns];
-		value = decodeZigZagInt64Value(value);
-		decodedValues.fill(value, offset, offset + runLength);
-		offset += runLength;
-	}
-	return decodedValues;
-}
-function decodeZigZagRleFloat64(data, numRuns, numTotalValues) {
-	const decodedValues = new Float64Array(numTotalValues);
-	let offset = 0;
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = data[i];
-		let value = data[i + numRuns];
-		value = decodeZigZagFloat64Value(value);
-		decodedValues.fill(value, offset, offset + runLength);
-		offset += runLength;
-	}
-	return decodedValues;
-}
-function fastInverseDelta(data) {
-	const sz0 = data.length / 4 * 4;
-	let i = 1;
-	if (sz0 >= 4) for (let a = data[0]; i < sz0 - 4; i += 4) {
-		a = data[i] += a;
-		a = data[i + 1] += a;
-		a = data[i + 2] += a;
-		a = data[i + 3] += a;
-	}
-	while (i !== data.length) {
-		data[i] += data[i - 1];
-		++i;
-	}
-}
-function inverseDelta(data) {
-	let prevValue = 0;
-	for (let i = 0; i < data.length; i++) {
-		data[i] += prevValue;
-		prevValue = data[i];
-	}
-}
-function decodeComponentwiseDeltaVec2(data) {
-	if (data.length < 2) return new Int32Array(data);
-	const decodedData = new Int32Array(data.length);
-	decodedData[0] = decodeZigZagInt32Value(data[0]);
-	decodedData[1] = decodeZigZagInt32Value(data[1]);
-	const sz0 = data.length / 4 * 4;
-	let i = 2;
-	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
-		const x1 = data[i];
-		const y1 = data[i + 1];
-		const x2 = data[i + 2];
-		const y2 = data[i + 3];
-		decodedData[i] = decodeZigZagInt32Value(x1) + decodedData[i - 2];
-		decodedData[i + 1] = decodeZigZagInt32Value(y1) + decodedData[i - 1];
-		decodedData[i + 2] = decodeZigZagInt32Value(x2) + decodedData[i];
-		decodedData[i + 3] = decodeZigZagInt32Value(y2) + decodedData[i + 1];
-	}
-	for (; i !== data.length; i += 2) {
-		decodedData[i] = decodeZigZagInt32Value(data[i]) + decodedData[i - 2];
-		decodedData[i + 1] = decodeZigZagInt32Value(data[i + 1]) + decodedData[i - 1];
-	}
-	return decodedData;
-}
-function decodeComponentwiseDeltaVec2Scaled(data, scale, min, max) {
-	if (data.length < 2) return new Int32Array(data);
-	const decodedData = new Int32Array(data.length);
-	let previousVertexX = decodeZigZagInt32Value(data[0]);
-	let previousVertexY = decodeZigZagInt32Value(data[1]);
-	decodedData[0] = clamp(Math.round(previousVertexX * scale), min, max);
-	decodedData[1] = clamp(Math.round(previousVertexY * scale), min, max);
-	const sz0 = data.length / 16;
-	let i = 2;
-	if (sz0 >= 4) for (; i < sz0 - 4; i += 4) {
-		const x1 = data[i];
-		const y1 = data[i + 1];
-		const currentVertexX = decodeZigZagInt32Value(x1) + previousVertexX;
-		const currentVertexY = decodeZigZagInt32Value(y1) + previousVertexY;
-		decodedData[i] = clamp(Math.round(currentVertexX * scale), min, max);
-		decodedData[i + 1] = clamp(Math.round(currentVertexY * scale), min, max);
-		const x2 = data[i + 2];
-		const y2 = data[i + 3];
-		previousVertexX = decodeZigZagInt32Value(x2) + currentVertexX;
-		previousVertexY = decodeZigZagInt32Value(y2) + currentVertexY;
-		decodedData[i + 2] = clamp(Math.round(previousVertexX * scale), min, max);
-		decodedData[i + 3] = clamp(Math.round(previousVertexY * scale), min, max);
-	}
-	for (; i !== data.length; i += 2) {
-		previousVertexX += decodeZigZagInt32Value(data[i]);
-		previousVertexY += decodeZigZagInt32Value(data[i + 1]);
-		decodedData[i] = clamp(Math.round(previousVertexX * scale), min, max);
-		decodedData[i + 1] = clamp(Math.round(previousVertexY * scale), min, max);
-	}
-	return decodedData;
-}
-function clamp(n, min, max) {
-	return Math.min(max, Math.max(min, n));
-}
-function decodeZigZagDeltaOfDeltaInt32(data) {
-	const decodedData = new Int32Array(data.length + 1);
-	decodedData[0] = 0;
-	decodedData[1] = decodeZigZagInt32Value(data[0]);
-	let deltaSum = decodedData[1];
-	for (let i = 2; i !== decodedData.length; ++i) {
-		const delta = decodeZigZagInt32Value(data[i - 1]);
-		deltaSum += delta;
-		decodedData[i] = decodedData[i - 1] + deltaSum;
-	}
-	return new Uint32Array(decodedData);
-}
-function decodeZigZagRleDeltaInt32(data, numRuns, numTotalValues) {
-	const decodedValues = new Int32Array(numTotalValues + 1);
-	decodedValues[0] = 0;
-	let offset = 1;
-	let previousValue = decodedValues[0];
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = data[i];
-		let value = data[i + numRuns];
-		value = decodeZigZagInt32Value(value);
-		for (let j = offset; j < offset + runLength; j++) {
-			decodedValues[j] = value + previousValue;
-			previousValue = decodedValues[j];
-		}
-		offset += runLength;
-	}
-	return decodedValues;
-}
-function decodeRleDeltaInt32(data, numRuns, numTotalValues) {
-	const decodedValues = new Uint32Array(numTotalValues + 1);
-	decodedValues[0] = 0;
-	let offset = 1;
-	let previousValue = decodedValues[0];
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = data[i];
-		const value = data[i + numRuns];
-		for (let j = offset; j < offset + runLength; j++) {
-			decodedValues[j] = value + previousValue;
-			previousValue = decodedValues[j];
-		}
-		offset += runLength;
-	}
-	return decodedValues;
-}
-/**
-* Decode Delta-RLE with multiple runs by fully reconstructing values.
-*
-* @param data RLE encoded data: [run1, run2, ..., value1, value2, ...]
-* @param numRuns Number of runs in the RLE encoding
-* @param numValues Total number of values to reconstruct
-* @returns Reconstructed values with deltas applied
-*/
-function decodeDeltaRleInt32(data, numRuns, numValues) {
-	const result = new Int32Array(numValues);
-	let outPos = 0;
-	let previousValue = 0;
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = data[i];
-		const delta = decodeZigZagInt32Value(data[i + numRuns]);
-		for (let j = 0; j < runLength; j++) {
-			previousValue += delta;
-			result[outPos++] = previousValue;
-		}
-	}
-	return result;
-}
-/**
-* Decode Delta-RLE with multiple runs for 64-bit integers.
-*/
-function decodeDeltaRleInt64(data, numRuns, numValues) {
-	const result = new BigInt64Array(numValues);
-	let outPos = 0;
-	let previousValue = 0n;
-	for (let i = 0; i < numRuns; i++) {
-		const runLength = Number(data[i]);
-		const delta = decodeZigZagInt64Value(data[i + numRuns]);
-		for (let j = 0; j < runLength; j++) {
-			previousValue += delta;
-			result[outPos++] = previousValue;
-		}
-	}
-	return result;
-}
-function decodeUnsignedZigZagDeltaInt32(data) {
-	const decodedValues = new Uint32Array(data.length);
-	decodedValues[0] = decodeZigZagInt32Value(data[0]) >>> 0;
-	for (let i = 1; i < data.length; i++) decodedValues[i] = decodedValues[i - 1] + decodeZigZagInt32Value(data[i]) >>> 0;
-	return decodedValues;
-}
-function decodeUnsignedZigZagDeltaInt64(data) {
-	const decodedValues = new BigUint64Array(data.length);
-	decodedValues[0] = BigInt.asUintN(64, decodeZigZagInt64Value(data[0]));
-	for (let i = 1; i < data.length; i++) decodedValues[i] = BigInt.asUintN(64, decodedValues[i - 1] + decodeZigZagInt64Value(data[i]));
-	return decodedValues;
-}
-function decodeUnsignedComponentwiseDeltaVec2(data) {
-	if (data.length < 2) return new Uint32Array(data);
-	const decodedData = new Uint32Array(data.length);
-	decodedData[0] = decodeZigZagInt32Value(data[0]) >>> 0;
-	decodedData[1] = decodeZigZagInt32Value(data[1]) >>> 0;
-	for (let i = 2; i < data.length; i += 2) {
-		decodedData[i] = decodedData[i - 2] + decodeZigZagInt32Value(data[i]) >>> 0;
-		decodedData[i + 1] = decodedData[i - 1] + decodeZigZagInt32Value(data[i + 1]) >>> 0;
-	}
-	return decodedData;
-}
-function decodeUnsignedComponentwiseDeltaVec2Scaled(data, scale, min, max) {
-	const scaledValues = decodeComponentwiseDeltaVec2Scaled(data, scale, min, max);
-	return new Uint32Array(scaledValues);
-}
-function decodeUnsignedConstRleInt32(data) {
-	return data[1];
-}
-function decodeZigZagConstRleInt32(data) {
-	return decodeZigZagInt32Value(data[1]);
-}
-function decodeZigZagSequenceRleInt32(data) {
-	if (data.length === 2) {
-		const value = decodeZigZagInt32Value(data[1]);
-		return [value, value];
-	}
-	return [decodeZigZagInt32Value(data[2]), decodeZigZagInt32Value(data[3])];
-}
-function decodeUnsignedConstRleInt64(data) {
-	return data[1];
-}
-function decodeZigZagConstRleInt64(data) {
-	return decodeZigZagInt64Value(data[1]);
-}
-function decodeZigZagSequenceRleInt64(data) {
-	if (data.length === 2) {
-		const value = decodeZigZagInt64Value(data[1]);
-		return [value, value];
-	}
-	return [decodeZigZagInt64Value(data[2]), decodeZigZagInt64Value(data[3])];
-}
-// node_modules/@maplibre/mlt/dist/metadata/tile/physicalStreamType.js
-var PhysicalStreamType;
-(function(PhysicalStreamType) {
-	PhysicalStreamType["PRESENT"] = "PRESENT";
-	PhysicalStreamType["DATA"] = "DATA";
-	PhysicalStreamType["OFFSET"] = "OFFSET";
-	PhysicalStreamType["LENGTH"] = "LENGTH";
-})(PhysicalStreamType || (PhysicalStreamType = {}));
-// node_modules/@maplibre/mlt/dist/metadata/tile/dictionaryType.js
-var DictionaryType;
-(function(DictionaryType) {
-	DictionaryType["NONE"] = "NONE";
-	DictionaryType["SINGLE"] = "SINGLE";
-	DictionaryType["SHARED"] = "SHARED";
-	DictionaryType["VERTEX"] = "VERTEX";
-	DictionaryType["MORTON"] = "MORTON";
-	DictionaryType["FSST"] = "FSST";
-})(DictionaryType || (DictionaryType = {}));
-// node_modules/@maplibre/mlt/dist/metadata/tile/offsetType.js
-var OffsetType;
-(function(OffsetType) {
-	OffsetType["VERTEX"] = "VERTEX";
-	OffsetType["INDEX"] = "INDEX";
-	OffsetType["STRING"] = "STRING";
-	OffsetType["KEY"] = "KEY";
-})(OffsetType || (OffsetType = {}));
-// node_modules/@maplibre/mlt/dist/metadata/tile/lengthType.js
-var LengthType;
-(function(LengthType) {
-	LengthType["VAR_BINARY"] = "VAR_BINARY";
-	LengthType["GEOMETRIES"] = "GEOMETRIES";
-	LengthType["PARTS"] = "PARTS";
-	LengthType["RINGS"] = "RINGS";
-	LengthType["TRIANGLES"] = "TRIANGLES";
-	LengthType["SYMBOL"] = "SYMBOL";
-	LengthType["DICTIONARY"] = "DICTIONARY";
-})(LengthType || (LengthType = {}));
-// node_modules/@maplibre/mlt/dist/metadata/tile/streamMetadataDecoder.js
-const PHYSICAL_STREAM_TYPE_BY_ID = [
-	PhysicalStreamType.PRESENT,
-	PhysicalStreamType.DATA,
-	PhysicalStreamType.OFFSET,
-	PhysicalStreamType.LENGTH
-];
-const LOGICAL_LEVEL_TECHNIQUE_BY_ID = [
-	LogicalLevelTechnique.NONE,
-	LogicalLevelTechnique.DELTA,
-	LogicalLevelTechnique.COMPONENTWISE_DELTA,
-	LogicalLevelTechnique.RLE,
-	LogicalLevelTechnique.MORTON
-];
-const PHYSICAL_LEVEL_TECHNIQUE_BY_ID = [
-	PhysicalLevelTechnique.NONE,
-	PhysicalLevelTechnique.FAST_PFOR,
-	PhysicalLevelTechnique.VARINT
-];
-const DICTIONARY_TYPE_BY_ID = [
-	DictionaryType.NONE,
-	DictionaryType.SINGLE,
-	DictionaryType.SHARED,
-	DictionaryType.VERTEX,
-	DictionaryType.MORTON,
-	DictionaryType.FSST
-];
-const OFFSET_TYPE_BY_ID = [
-	OffsetType.VERTEX,
-	OffsetType.INDEX,
-	OffsetType.STRING,
-	OffsetType.KEY
-];
-const LENGTH_TYPE_BY_ID = [
-	LengthType.VAR_BINARY,
-	LengthType.GEOMETRIES,
-	LengthType.PARTS,
-	LengthType.RINGS,
-	LengthType.TRIANGLES,
-	LengthType.SYMBOL,
-	LengthType.DICTIONARY
-];
-function decodeStreamMetadata(tile, offset) {
-	const streamMetadata = decodeStreamMetadataInternal(tile, offset);
-	if (streamMetadata.logicalLevelTechnique1 === LogicalLevelTechnique.MORTON) return decodePartialMortonEncodedStreamMetadata(streamMetadata, tile, offset);
-	if ((LogicalLevelTechnique.RLE === streamMetadata.logicalLevelTechnique1 || LogicalLevelTechnique.RLE === streamMetadata.logicalLevelTechnique2) && PhysicalLevelTechnique.NONE !== streamMetadata.physicalLevelTechnique) return decodePartialRleEncodedStreamMetadata(streamMetadata, tile, offset);
-	return streamMetadata;
-}
-function decodePartialMortonEncodedStreamMetadata(streamMetadata, tile, offset) {
-	const mortonInfo = decodeVarintInt32(tile, offset, 2);
-	return {
-		physicalStreamType: streamMetadata.physicalStreamType,
-		logicalStreamType: streamMetadata.logicalStreamType,
-		logicalLevelTechnique1: streamMetadata.logicalLevelTechnique1,
-		logicalLevelTechnique2: streamMetadata.logicalLevelTechnique2,
-		physicalLevelTechnique: streamMetadata.physicalLevelTechnique,
-		numValues: streamMetadata.numValues,
-		byteLength: streamMetadata.byteLength,
-		decompressedCount: streamMetadata.decompressedCount,
-		numBits: mortonInfo[0],
-		coordinateShift: mortonInfo[1]
-	};
-}
-function decodePartialRleEncodedStreamMetadata(streamMetadata, tile, offset) {
-	const rleInfo = decodeVarintInt32(tile, offset, 2);
-	return {
-		physicalStreamType: streamMetadata.physicalStreamType,
-		logicalStreamType: streamMetadata.logicalStreamType,
-		logicalLevelTechnique1: streamMetadata.logicalLevelTechnique1,
-		logicalLevelTechnique2: streamMetadata.logicalLevelTechnique2,
-		physicalLevelTechnique: streamMetadata.physicalLevelTechnique,
-		numValues: streamMetadata.numValues,
-		byteLength: streamMetadata.byteLength,
-		decompressedCount: rleInfo[1],
-		runs: rleInfo[0],
-		numRleValues: rleInfo[1]
-	};
-}
-function decodeStreamMetadataInternal(tile, offset) {
-	const stream_type = tile[offset.get()];
-	const physicalStreamType = PHYSICAL_STREAM_TYPE_BY_ID[stream_type >> 4];
-	let logicalStreamType = {};
-	switch (physicalStreamType) {
-		case PhysicalStreamType.DATA:
-			logicalStreamType = { dictionaryType: DICTIONARY_TYPE_BY_ID[stream_type & 15] };
-			break;
-		case PhysicalStreamType.OFFSET:
-			logicalStreamType = { offsetType: OFFSET_TYPE_BY_ID[stream_type & 15] };
-			break;
-		case PhysicalStreamType.LENGTH: logicalStreamType = { lengthType: LENGTH_TYPE_BY_ID[stream_type & 15] };
-	}
-	offset.increment();
-	const encodings_header = tile[offset.get()];
-	const llt1 = LOGICAL_LEVEL_TECHNIQUE_BY_ID[encodings_header >> 5];
-	const llt2 = LOGICAL_LEVEL_TECHNIQUE_BY_ID[encodings_header >> 2 & 7];
-	const plt = PHYSICAL_LEVEL_TECHNIQUE_BY_ID[encodings_header & 3];
-	offset.increment();
-	const sizeInfo = decodeVarintInt32(tile, offset, 2);
-	const numValues = sizeInfo[0];
-	const byteLength = sizeInfo[1];
-	return {
-		physicalStreamType,
-		logicalStreamType,
-		logicalLevelTechnique1: llt1,
-		logicalLevelTechnique2: llt2,
-		physicalLevelTechnique: plt,
-		numValues,
-		byteLength,
-		decompressedCount: numValues
-	};
-}
-// node_modules/@maplibre/mlt/dist/vector/vectorType.js
-var VectorType;
-(function(VectorType) {
-	VectorType[VectorType["FLAT"] = 0] = "FLAT";
-	VectorType[VectorType["CONST"] = 1] = "CONST";
-	VectorType[VectorType["SEQUENCE"] = 2] = "SEQUENCE";
-	VectorType[VectorType["DICTIONARY"] = 3] = "DICTIONARY";
-	VectorType[VectorType["FSST_DICTIONARY"] = 4] = "FSST_DICTIONARY";
-})(VectorType || (VectorType = {}));
-// node_modules/@maplibre/mlt/dist/vector/flat/bitVector.js
-var BitVector = class {
-	/**
-	* @param values The byte buffer containing the bit values in least-significant bit (LSB)
-	*     numbering
-	*/
-	constructor(values, size) {
-		this.values = values;
-		this._size = size;
-	}
-	get(index) {
-		const byteIndex = Math.floor(index / 8);
-		const bitIndex = index % 8;
-		return (this.values[byteIndex] >> bitIndex & 1) === 1;
-	}
-	set(index, value) {
-		const byteIndex = Math.floor(index / 8);
-		const bitIndex = index % 8;
-		this.values[byteIndex] = this.values[byteIndex] | (value ? 1 : 0) << bitIndex;
-	}
-	getInt(index) {
-		const byteIndex = Math.floor(index / 8);
-		const bitIndex = index % 8;
-		return this.values[byteIndex] >> bitIndex & 1;
-	}
-	size() {
-		return this._size;
-	}
-	getBuffer() {
-		return this.values;
-	}
-};
-// node_modules/@maplibre/mlt/dist/decoding/unpackNullableUtils.js
-/**
-* Reconstructs the full array of a nullable column, placing each value of the compact data stream at the position of
-* its presence bit and the default value at the positions that have none.
-*
-* The presence bits are read a byte at a time, so that eight absent positions cost one comparison and a byte that
-* holds values only visits its set bits.
-*
-* @param dataStream The compact data stream containing only non-null values
-* @param presentBits BitVector indicating which positions have values (null if non-nullable)
-* @param defaultValue The default value to insert at null positions (0, 0n, etc.)
-* @returns Full array with default values at null positions
-*/
-function unpackNullable(dataStream, presentBits, defaultValue) {
-	if (!presentBits) return dataStream;
-	const size = presentBits.size();
-	const result = new dataStream.constructor(size);
-	if (defaultValue !== 0 && defaultValue !== 0n) result.fill(defaultValue);
-	const presence = presentBits.getBuffer();
-	const numBytes = size + 7 >> 3;
-	const lastByteMask = 255 >> (numBytes << 3) - size;
-	let counter = 0;
-	for (let byteIndex = 0; byteIndex < numBytes; byteIndex++) {
-		const position = byteIndex << 3;
-		let bits = presence[byteIndex] & (byteIndex === numBytes - 1 ? lastByteMask : 255);
-		while (bits !== 0) {
-			const bit = 31 - Math.clz32(bits & -bits);
-			result[position + bit] = dataStream[counter++];
-			bits &= bits - 1;
-		}
-	}
-	return result;
-}
-/**
-* Special case for boolean columns because BitVector is not directly compatible with TypedArray.
-*
-* @param dataStream The compact BitVector data containing only non-null boolean values
-* @param dataStreamSize The number of actual values in dataStream
-* @param presentBits BitVector indicating which positions have values (null if non-nullable)
-* @returns Uint8Array buffer for BitVector with false at null positions
-*/
-function unpackNullableBoolean(dataStream, dataStreamSize, presentBits) {
-	if (!presentBits) return dataStream;
-	const numFeatures = presentBits.size();
-	const bitVector = new BitVector(dataStream, dataStreamSize);
-	const result = new BitVector(new Uint8Array(Math.ceil(numFeatures / 8)), numFeatures);
-	let counter = 0;
-	for (let i = 0; i < numFeatures; i++) {
-		const value = presentBits.get(i) ? bitVector.get(counter++) : false;
-		result.set(i, value);
-	}
-	return result.getBuffer();
-}
-// node_modules/@maplibre/mlt/dist/decoding/decodingUtils.js
-function skipColumn(numStreams, tile, offset) {
-	for (let i = 0; i < numStreams; i++) {
-		const streamMetadata = decodeStreamMetadata(tile, offset);
-		offset.add(streamMetadata.byteLength);
-	}
-}
-function decodeBooleanRle(buffer, numBooleans, byteLength, pos, nullabilityBuffer) {
-	const values = decodeByteRle(buffer, Math.ceil(numBooleans / 8), byteLength, pos);
-	if (nullabilityBuffer) return unpackNullableBoolean(values, numBooleans, nullabilityBuffer);
-	return values;
-}
-function decodeByteRle(buffer, numBytes, byteLength, pos) {
-	const values = new Uint8Array(numBytes);
-	let valueOffset = 0;
-	const streamEndPos = pos.get() + byteLength;
-	while (valueOffset < numBytes) {
-		if (pos.get() >= streamEndPos) break;
-		const header = buffer[pos.increment()];
-		if (header <= 127) {
-			const numRuns = header + 3;
-			const value = buffer[pos.increment()];
-			const endValueOffset = Math.min(valueOffset + numRuns, numBytes);
-			values.fill(value, valueOffset, endValueOffset);
-			valueOffset = endValueOffset;
-		} else {
-			const numLiterals = 256 - header;
-			for (let i = 0; i < numLiterals && valueOffset < numBytes; i++) values[valueOffset++] = buffer[pos.increment()];
-		}
-	}
-	pos.set(streamEndPos);
-	return values;
-}
-function decodeFloatsLE(encodedValues, pos, numValues, nullabilityBuffer) {
-	const currentPos = pos.get();
-	const newOffset = currentPos + numValues * Float32Array.BYTES_PER_ELEMENT;
-	const newBuf = new Uint8Array(encodedValues.subarray(currentPos, newOffset)).buffer;
-	const fb = new Float32Array(newBuf);
-	pos.set(newOffset);
-	if (nullabilityBuffer) return unpackNullable(fb, nullabilityBuffer, 0);
-	return fb;
-}
-function decodeDoublesLE(encodedValues, pos, numValues, nullabilityBuffer) {
-	const currentPos = pos.get();
-	const newOffset = currentPos + numValues * Float64Array.BYTES_PER_ELEMENT;
-	const newBuf = new Uint8Array(encodedValues.subarray(currentPos, newOffset)).buffer;
-	const fb = new Float64Array(newBuf);
-	pos.set(newOffset);
-	if (nullabilityBuffer) return unpackNullable(fb, nullabilityBuffer, 0);
-	return fb;
-}
-function decodeUint32sLE(encodedValues, pos, numValues) {
-	const currentPos = pos.get();
-	const byteLength = numValues * Uint32Array.BYTES_PER_ELEMENT;
-	const view = new DataView(encodedValues.buffer, encodedValues.byteOffset, encodedValues.byteLength);
-	const values = new Uint32Array(numValues);
-	for (let i = 0; i < numValues; i++) values[i] = view.getUint32(currentPos + i * Uint32Array.BYTES_PER_ELEMENT, true);
-	pos.add(byteLength);
-	return values;
-}
-function decodeUint64sLE(encodedValues, pos, numValues) {
-	const currentPos = pos.get();
-	const byteLength = numValues * BigUint64Array.BYTES_PER_ELEMENT;
-	const view = new DataView(encodedValues.buffer, encodedValues.byteOffset, encodedValues.byteLength);
-	const values = new BigUint64Array(numValues);
-	for (let i = 0; i < numValues; i++) values[i] = view.getBigUint64(currentPos + i * BigUint64Array.BYTES_PER_ELEMENT, true);
-	pos.add(byteLength);
-	return values;
-}
-const TEXT_DECODER_MIN_LENGTH = 12;
-const utf8TextDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
-function decodeString$2(buf, pos, end) {
-	if (end - pos >= TEXT_DECODER_MIN_LENGTH) return utf8TextDecoder.decode(buf.subarray(pos, end));
-	return readUtf8(buf, pos, end);
-}
-function readUtf8(buf, pos, end) {
-	let str = "";
-	let i = pos;
-	while (i < end) {
-		const b0 = buf[i];
-		let c = null;
-		let bytesPerSequence = b0 > 239 ? 4 : b0 > 223 ? 3 : b0 > 191 ? 2 : 1;
-		if (i + bytesPerSequence > end) break;
-		let b1;
-		let b2;
-		let b3;
-		if (bytesPerSequence === 1) {
-			if (b0 < 128) c = b0;
-		} else if (bytesPerSequence === 2) {
-			b1 = buf[i + 1];
-			if ((b1 & 192) === 128) {
-				c = (b0 & 31) << 6 | b1 & 63;
-				if (c <= 127) c = null;
-			}
-		} else if (bytesPerSequence === 3) {
-			b1 = buf[i + 1];
-			b2 = buf[i + 2];
-			if ((b1 & 192) === 128 && (b2 & 192) === 128) {
-				c = (b0 & 15) << 12 | (b1 & 63) << 6 | b2 & 63;
-				if (c <= 2047 || c >= 55296 && c <= 57343) c = null;
-			}
-		} else if (bytesPerSequence === 4) {
-			b1 = buf[i + 1];
-			b2 = buf[i + 2];
-			b3 = buf[i + 3];
-			if ((b1 & 192) === 128 && (b2 & 192) === 128 && (b3 & 192) === 128) {
-				c = (b0 & 15) << 18 | (b1 & 63) << 12 | (b2 & 63) << 6 | b3 & 63;
-				if (c <= 65535 || c >= 1114112) c = null;
-			}
-		}
-		if (c === null) {
-			c = 65533;
-			bytesPerSequence = 1;
-		} else if (c > 65535) {
-			c -= 65536;
-			str += String.fromCharCode(c >>> 10 & 1023 | 55296);
-			c = 56320 | c & 1023;
-		}
-		str += String.fromCharCode(c);
-		i += bytesPerSequence;
-	}
-	return str;
-}
-// node_modules/@maplibre/mlt/dist/decoding/integerStreamDecoder.js
-function decodeSignedInt32Stream(data, offset, streamMetadata, scalingData, nullabilityBuffer) {
-	return decodeSignedInt32(decodePhysicalLevelTechnique(data, offset, streamMetadata), streamMetadata, scalingData, nullabilityBuffer);
-}
-function decodeUnsignedInt32Stream(data, offset, streamMetadata, scalingData, nullabilityBuffer) {
-	return decodeUnsignedInt32(decodePhysicalLevelTechnique(data, offset, streamMetadata), streamMetadata, scalingData, nullabilityBuffer);
-}
-function decodeLengthStreamToOffsetBuffer(data, offset, streamMetadata) {
-	return decodeLengthToOffsetBuffer(decodePhysicalLevelTechnique(data, offset, streamMetadata), streamMetadata);
-}
-function decodePhysicalLevelTechnique(data, offset, streamMetadata) {
-	const physicalLevelTechnique = streamMetadata.physicalLevelTechnique;
-	switch (physicalLevelTechnique) {
-		case PhysicalLevelTechnique.FAST_PFOR: return decodeFastPfor(data, streamMetadata.numValues, streamMetadata.byteLength, offset);
-		case PhysicalLevelTechnique.VARINT: return decodeVarintInt32(data, offset, streamMetadata.numValues);
-		case PhysicalLevelTechnique.NONE: return decodeUint32sLE(data, offset, streamMetadata.numValues);
-		default: throw new Error(`Specified physicalLevelTechnique ${physicalLevelTechnique} is not supported (yet).`);
-	}
-}
-function decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata) {
-	const physicalLevelTechnique = streamMetadata.physicalLevelTechnique;
-	switch (physicalLevelTechnique) {
-		case PhysicalLevelTechnique.VARINT: return decodeVarintInt64(data, offset, streamMetadata.numValues);
-		case PhysicalLevelTechnique.NONE: return decodeUint64sLE(data, offset, streamMetadata.numValues);
-		default: throw new Error(`Specified physicalLevelTechnique ${physicalLevelTechnique} is not supported (yet).`);
-	}
-}
-function decodeSignedConstInt32Stream(data, offset, streamMetadata) {
-	const values = decodePhysicalLevelTechnique(data, offset, streamMetadata);
-	if (values.length === 1) return decodeZigZagInt32Value(values[0]);
-	return decodeZigZagConstRleInt32(values);
-}
-function decodeUnsignedConstInt32Stream(data, offset, streamMetadata) {
-	const values = decodePhysicalLevelTechnique(data, offset, streamMetadata);
-	if (values.length === 1) {
-		if (streamMetadata.logicalLevelTechnique1 === LogicalLevelTechnique.DELTA) return decodeZigZagInt32Value(values[0]);
-		return values[0];
-	}
-	return decodeUnsignedConstRleInt32(values);
-}
-function decodeSequenceInt32Stream(data, offset, streamMetadata) {
-	return decodeZigZagSequenceRleInt32(decodePhysicalLevelTechnique(data, offset, streamMetadata));
-}
-function decodeSequenceInt64Stream(data, offset, streamMetadata) {
-	return decodeZigZagSequenceRleInt64(decodeVarintInt64(data, offset, streamMetadata.numValues));
-}
-function decodeSignedInt64Stream(data, offset, streamMetadata, nullabilityBuffer) {
-	return decodeSignedInt64(decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata), streamMetadata, nullabilityBuffer);
-}
-function decodeUnsignedInt64Stream(data, offset, streamMetadata, nullabilityBuffer) {
-	return decodeUnsignedInt64(decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata), streamMetadata, nullabilityBuffer);
-}
-function decodeUnsignedInt64AsFloat64Stream(data, offset, streamMetadata, nullabilityBuffer) {
-	const values = decodeInt64AsFloat64(data, offset, streamMetadata, false);
-	return nullabilityBuffer ? unpackNullable(values, nullabilityBuffer, 0) : values;
-}
-function decodeInt64AsFloat64(data, offset, streamMetadata, isSigned) {
-	if (streamMetadata.physicalLevelTechnique === PhysicalLevelTechnique.VARINT) return decodeFloat64Values(decodeVarintFloat64(data, offset, streamMetadata.numValues), streamMetadata, isSigned);
-	const values = decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata);
-	const decodedValues = isSigned ? decodeSignedInt64(values, streamMetadata) : decodeUnsignedInt64(values, streamMetadata);
-	return Float64Array.from(decodedValues, Number);
-}
-function decodeSignedConstInt64Stream(data, offset, streamMetadata) {
-	const values = decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata);
-	if (values.length === 1) return decodeZigZagInt64Value(values[0]);
-	return decodeZigZagConstRleInt64(values);
-}
-function decodeUnsignedConstInt64Stream(data, offset, streamMetadata) {
-	const values = decodePhysicalLevelTechniqueInt64(data, offset, streamMetadata);
-	if (values.length === 1) {
-		if (streamMetadata.logicalLevelTechnique1 === LogicalLevelTechnique.DELTA) return decodeZigZagInt64Value(values[0]);
-		return values[0];
-	}
-	return decodeUnsignedConstRleInt64(values);
-}
-/**
-* This method decodes integer streams.
-* Currently the encoder uses only fixed combinations of encodings.
-* For performance reasons it is also uses a fixed combination of the encodings on the decoding side.
-* The following encodings and combinations are used:
-*   - Morton Delta -> always sorted so not ZigZag encoding needed
-*   - Delta -> currently always in combination with ZigZag encoding
-*   - Rle -> in combination with ZigZag encoding if data type is signed
-*   - Delta Rle
-*   - Componentwise Delta -> always ZigZag encoding is used
-*/
-function decodeSignedInt32(values, streamMetadata, scalingData, nullabilityBuffer) {
-	let decodedValues;
-	switch (streamMetadata.logicalLevelTechnique1) {
-		case LogicalLevelTechnique.DELTA:
-			if (streamMetadata.logicalLevelTechnique2 === LogicalLevelTechnique.RLE) {
-				const rleMetadata = streamMetadata;
-				if (!nullabilityBuffer) return decodeDeltaRleInt32(values, rleMetadata.runs, rleMetadata.numRleValues);
-				values = decodeUnsignedRleInt32(values, rleMetadata.runs, rleMetadata.numRleValues);
-				decodedValues = decodeZigZagDeltaInt32(values);
-			} else decodedValues = decodeZigZagDeltaInt32(values);
-			break;
-		case LogicalLevelTechnique.RLE:
-			decodedValues = decodeZigZagRleInt32(values, streamMetadata.runs, streamMetadata.numRleValues);
-			break;
-		case LogicalLevelTechnique.MORTON:
-			fastInverseDelta(values);
-			decodedValues = new Int32Array(values);
-			break;
-		case LogicalLevelTechnique.COMPONENTWISE_DELTA:
-			if (scalingData && !nullabilityBuffer) return decodeComponentwiseDeltaVec2Scaled(values, scalingData.scale, scalingData.min, scalingData.max);
-			decodedValues = decodeComponentwiseDeltaVec2(values);
-			break;
-		case LogicalLevelTechnique.NONE:
-			decodedValues = decodeZigZagInt32(values);
-			break;
-		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
-	}
-	if (nullabilityBuffer) return unpackNullable(decodedValues, nullabilityBuffer, 0);
-	return decodedValues;
-}
-function decodeUnsignedInt32(values, streamMetadata, scalingData, nullabilityBuffer) {
-	let decodedValues;
-	switch (streamMetadata.logicalLevelTechnique1) {
-		case LogicalLevelTechnique.DELTA:
-			if (streamMetadata.logicalLevelTechnique2 === LogicalLevelTechnique.RLE) {
-				const rleMetadata = streamMetadata;
-				decodedValues = decodeUnsignedZigZagDeltaInt32(decodeUnsignedRleInt32(values, rleMetadata.runs, rleMetadata.numRleValues));
-			} else decodedValues = decodeUnsignedZigZagDeltaInt32(values);
-			break;
-		case LogicalLevelTechnique.RLE:
-			decodedValues = decodeUnsignedRleInt32(values, streamMetadata.runs, streamMetadata.numRleValues);
-			break;
-		case LogicalLevelTechnique.MORTON:
-			fastInverseDelta(values);
-			decodedValues = values;
-			break;
-		case LogicalLevelTechnique.COMPONENTWISE_DELTA:
-			if (scalingData && !nullabilityBuffer) decodedValues = decodeUnsignedComponentwiseDeltaVec2Scaled(values, scalingData.scale, scalingData.min, scalingData.max);
-			else decodedValues = decodeUnsignedComponentwiseDeltaVec2(values);
-			break;
-		case LogicalLevelTechnique.NONE:
-			decodedValues = values;
-			break;
-		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
-	}
-	if (nullabilityBuffer) return unpackNullable(decodedValues, nullabilityBuffer, 0);
-	return decodedValues;
-}
-function decodeSignedInt64(values, streamMetadata, nullabilityBuffer) {
-	let decodedValues;
-	switch (streamMetadata.logicalLevelTechnique1) {
-		case LogicalLevelTechnique.DELTA:
-			if (streamMetadata.logicalLevelTechnique2 === LogicalLevelTechnique.RLE) {
-				const rleMetadata = streamMetadata;
-				if (!nullabilityBuffer) return decodeDeltaRleInt64(values, rleMetadata.runs, rleMetadata.numRleValues);
-				values = decodeUnsignedRleInt64(values, rleMetadata.runs, rleMetadata.numRleValues);
-				decodedValues = decodeZigZagDeltaInt64(values);
-			} else decodedValues = decodeZigZagDeltaInt64(values);
-			break;
-		case LogicalLevelTechnique.RLE:
-			decodedValues = decodeZigZagRleInt64(values, streamMetadata.runs, streamMetadata.numRleValues);
-			break;
-		case LogicalLevelTechnique.NONE:
-			decodedValues = decodeZigZagInt64(values);
-			break;
-		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
-	}
-	if (nullabilityBuffer) return unpackNullable(decodedValues, nullabilityBuffer, 0n);
-	return decodedValues;
-}
-function decodeUnsignedInt64(values, streamMetadata, nullabilityBuffer) {
-	let decodedValues;
-	switch (streamMetadata.logicalLevelTechnique1) {
-		case LogicalLevelTechnique.DELTA:
-			if (streamMetadata.logicalLevelTechnique2 === LogicalLevelTechnique.RLE) {
-				const rleMetadata = streamMetadata;
-				decodedValues = decodeUnsignedZigZagDeltaInt64(decodeUnsignedRleInt64(values, rleMetadata.runs, rleMetadata.numRleValues));
-			} else decodedValues = decodeUnsignedZigZagDeltaInt64(values);
-			break;
-		case LogicalLevelTechnique.RLE:
-			decodedValues = decodeUnsignedRleInt64(values, streamMetadata.runs, streamMetadata.numRleValues);
-			break;
-		case LogicalLevelTechnique.NONE:
-			decodedValues = values;
-			break;
-		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
-	}
-	if (nullabilityBuffer) return unpackNullable(decodedValues, nullabilityBuffer, 0n);
-	return decodedValues;
-}
-function decodeFloat64Values(values, streamMetadata, isSigned) {
-	switch (streamMetadata.logicalLevelTechnique1) {
-		case LogicalLevelTechnique.DELTA:
-			if (streamMetadata.logicalLevelTechnique2 === LogicalLevelTechnique.RLE) {
-				const rleMetadata = streamMetadata;
-				values = decodeUnsignedRleFloat64(values, rleMetadata.runs, rleMetadata.numRleValues);
-			}
-			decodeZigZagDeltaFloat64(values);
-			return values;
-		case LogicalLevelTechnique.RLE: return decodeRleFloat64(values, streamMetadata, isSigned);
-		case LogicalLevelTechnique.NONE:
-			if (isSigned) decodeZigZagFloat64(values);
-			return values;
-		default: throw new Error(`The specified Logical level technique is not supported: ${streamMetadata.logicalLevelTechnique1}`);
-	}
-}
-function decodeLengthToOffsetBuffer(values, streamMetadata) {
-	if (streamMetadata.logicalLevelTechnique1 === LogicalLevelTechnique.DELTA && streamMetadata.logicalLevelTechnique2 === LogicalLevelTechnique.NONE) return decodeZigZagDeltaOfDeltaInt32(values);
-	if (streamMetadata.logicalLevelTechnique1 === LogicalLevelTechnique.RLE && streamMetadata.logicalLevelTechnique2 === LogicalLevelTechnique.NONE) {
-		const rleMetadata = streamMetadata;
-		return decodeRleDeltaInt32(values, rleMetadata.runs, rleMetadata.numRleValues);
-	}
-	if (streamMetadata.logicalLevelTechnique1 === LogicalLevelTechnique.NONE && streamMetadata.logicalLevelTechnique2 === LogicalLevelTechnique.NONE) {
-		inverseDelta(values);
-		const offsets = new Uint32Array(streamMetadata.numValues + 1);
-		offsets[0] = 0;
-		offsets.set(values, 1);
-		return offsets;
-	}
-	if (streamMetadata.logicalLevelTechnique1 === LogicalLevelTechnique.DELTA && streamMetadata.logicalLevelTechnique2 === LogicalLevelTechnique.RLE) {
-		const rleMetadata = streamMetadata;
-		const decodedValues = decodeZigZagRleDeltaInt32(values, rleMetadata.runs, rleMetadata.numRleValues);
-		fastInverseDelta(decodedValues);
-		return new Uint32Array(decodedValues);
-	}
-	throw new Error("Only delta encoding is supported for transforming length to offset streams yet.");
-}
-function getVectorType(streamMetadata, sizeOrNullabilityBuffer, data, offset, varintWidth = "int32") {
-	const logicalLevelTechnique1 = streamMetadata.logicalLevelTechnique1;
-	if (logicalLevelTechnique1 === LogicalLevelTechnique.RLE) return streamMetadata.runs === 1 ? VectorType.CONST : VectorType.FLAT;
-	if (logicalLevelTechnique1 !== LogicalLevelTechnique.DELTA || streamMetadata.logicalLevelTechnique2 !== LogicalLevelTechnique.RLE) return streamMetadata.numValues === 1 ? VectorType.CONST : VectorType.FLAT;
-	const numFeatures = sizeOrNullabilityBuffer instanceof BitVector ? sizeOrNullabilityBuffer.size() : sizeOrNullabilityBuffer;
-	const rleMetadata = streamMetadata;
-	if (rleMetadata.numRleValues !== numFeatures) return VectorType.FLAT;
-	if (rleMetadata.runs === 1) return VectorType.SEQUENCE;
-	if (rleMetadata.runs !== 2) return streamMetadata.numValues === 1 ? VectorType.CONST : VectorType.FLAT;
-	const savedOffset = offset.get();
-	if (streamMetadata.physicalLevelTechnique === PhysicalLevelTechnique.VARINT) {
-		if (isDeltaRleSequenceVarintWidth(data, offset, varintWidth)) return VectorType.SEQUENCE;
-		return streamMetadata.numValues === 1 ? VectorType.CONST : VectorType.FLAT;
-	}
-	const values = decodePhysicalLevelTechnique(data, offset, streamMetadata);
-	offset.set(savedOffset);
-	const zigZagOne = 2;
-	if (values[2] === zigZagOne && values[3] === zigZagOne) return VectorType.SEQUENCE;
-	return streamMetadata.numValues === 1 ? VectorType.CONST : VectorType.FLAT;
-}
-function isDeltaRleSequenceVarintWidth(data, offset, varintWidth) {
-	const peekOffset = new IntWrapper(offset.get());
-	if (varintWidth === "int64") {
-		const values = decodeVarintInt64(data, peekOffset, 4);
-		return values[2] === 2n && values[3] === 2n;
-	}
-	const values = decodeVarintInt32(data, peekOffset, 4);
-	return values[2] === 2 && values[3] === 2;
-}
-function decodeRleFloat64(data, streamMetadata, isSigned) {
-	return isSigned ? decodeZigZagRleFloat64(data, streamMetadata.runs, streamMetadata.numRleValues) : decodeUnsignedRleFloat64(data, streamMetadata.runs, streamMetadata.numRleValues);
-}
-// node_modules/@maplibre/mlt/dist/vector/flat/int64FlatVector.js
-var Int64FlatVector = class extends FixedSizeVector {
-	getValueFromBuffer(index) {
-		return this.dataBuffer[index];
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/sequence/int64SequenceVector.js
-var Int64SequenceVector = class extends SequenceVector {
-	constructor(name, baseValue, delta, size, isSigned) {
-		super(name, isSigned ? BigInt64Array.of(baseValue) : BigUint64Array.of(baseValue), delta, size);
-	}
-	getValueFromBuffer(index) {
-		return this.dataBuffer[0] + BigInt(index) * this.delta;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/geometry/zOrderCurve.js
-function decodeZOrderCurve(mortonCode, numBits, coordinateShift) {
-	return {
-		x: decodeMorton(mortonCode, numBits) - coordinateShift,
-		y: decodeMorton(mortonCode >> 1, numBits) - coordinateShift
-	};
-}
-function decodeMorton(code, numBits) {
-	let coordinate = 0;
-	for (let i = 0; i < numBits; i++) coordinate |= (code & 1 << 2 * i) >> i;
-	return coordinate;
-}
-// node_modules/@maplibre/mlt/dist/vector/geometry/geometryType.js
-var GEOMETRY_TYPE;
-(function(GEOMETRY_TYPE) {
-	GEOMETRY_TYPE[GEOMETRY_TYPE["POINT"] = 0] = "POINT";
-	GEOMETRY_TYPE[GEOMETRY_TYPE["LINESTRING"] = 1] = "LINESTRING";
-	GEOMETRY_TYPE[GEOMETRY_TYPE["POLYGON"] = 2] = "POLYGON";
-	GEOMETRY_TYPE[GEOMETRY_TYPE["MULTIPOINT"] = 3] = "MULTIPOINT";
-	GEOMETRY_TYPE[GEOMETRY_TYPE["MULTILINESTRING"] = 4] = "MULTILINESTRING";
-	GEOMETRY_TYPE[GEOMETRY_TYPE["MULTIPOLYGON"] = 5] = "MULTIPOLYGON";
-})(GEOMETRY_TYPE || (GEOMETRY_TYPE = {}));
-var SINGLE_PART_GEOMETRY_TYPE;
-(function(SINGLE_PART_GEOMETRY_TYPE) {
-	SINGLE_PART_GEOMETRY_TYPE[SINGLE_PART_GEOMETRY_TYPE["POINT"] = 0] = "POINT";
-	SINGLE_PART_GEOMETRY_TYPE[SINGLE_PART_GEOMETRY_TYPE["LINESTRING"] = 1] = "LINESTRING";
-	SINGLE_PART_GEOMETRY_TYPE[SINGLE_PART_GEOMETRY_TYPE["POLYGON"] = 2] = "POLYGON";
-})(SINGLE_PART_GEOMETRY_TYPE || (SINGLE_PART_GEOMETRY_TYPE = {}));
-// node_modules/@maplibre/mlt/dist/vector/geometry/vertexBufferType.js
-var VertexBufferType;
-(function(VertexBufferType) {
-	VertexBufferType[VertexBufferType["MORTON"] = 0] = "MORTON";
-	VertexBufferType[VertexBufferType["VEC_2"] = 1] = "VEC_2";
-	VertexBufferType[VertexBufferType["VEC_3"] = 2] = "VEC_3";
-})(VertexBufferType || (VertexBufferType = {}));
-// node_modules/@maplibre/mlt/dist/vector/geometry/geometryVectorConverter.js
-function convertGeometryVector(geometryVector) {
-	const geometries = new Array(geometryVector.numGeometries);
-	let partOffsetCounter = 1;
-	let ringOffsetsCounter = 1;
-	let geometryOffsetsCounter = 1;
-	let geometryCounter = 0;
-	let vertexBufferOffset = 0;
-	let vertexOffsetsOffset = 0;
-	const mortonSettings = geometryVector.mortonSettings;
-	const topologyVector = geometryVector.topologyVector;
-	const geometryOffsets = topologyVector.geometryOffsets;
-	const partOffsets = topologyVector.partOffsets;
-	const ringOffsets = topologyVector.ringOffsets;
-	const vertexOffsets = geometryVector.vertexOffsets;
-	const nonOffset = !vertexOffsets || vertexOffsets.length === 0;
-	const containsPolygon = geometryVector.containsPolygonGeometry();
-	const vertexBuffer = geometryVector.vertexBuffer;
-	for (let i = 0; i < geometryVector.numGeometries; i++) {
-		const geometryType = geometryVector.geometryType(i);
-		switch (geometryType) {
-			case GEOMETRY_TYPE.POINT:
-				{
-					let x;
-					let y;
-					if (nonOffset) {
-						x = vertexBuffer[vertexBufferOffset++];
-						y = vertexBuffer[vertexBufferOffset++];
-					} else if (geometryVector.vertexBufferType === VertexBufferType.MORTON) {
-						const vertex = decodeZOrderCurve(vertexBuffer[vertexOffsets[vertexOffsetsOffset++]], mortonSettings.numBits, mortonSettings.coordinateShift);
-						x = vertex.x;
-						y = vertex.y;
-					} else {
-						const offset = vertexOffsets[vertexOffsetsOffset++] * 2;
-						x = vertexBuffer[offset];
-						y = vertexBuffer[offset + 1];
-					}
-					geometries[geometryCounter++] = [[new Point(x, y)]];
-					if (geometryOffsets) geometryOffsetsCounter++;
-					if (partOffsets) partOffsetCounter++;
-					if (ringOffsets) ringOffsetsCounter++;
-				}
-				break;
-			case GEOMETRY_TYPE.MULTIPOINT:
-				{
-					const numPoints = geometryOffsets[geometryOffsetsCounter] - geometryOffsets[geometryOffsetsCounter - 1];
-					geometryOffsetsCounter++;
-					let points;
-					if (nonOffset) {
-						points = new Array(numPoints);
-						for (let j = 0; j < numPoints; j++) {
-							const x = vertexBuffer[vertexBufferOffset++];
-							const y = vertexBuffer[vertexBufferOffset++];
-							points[j] = new Point(x, y);
-						}
-					} else {
-						points = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numPoints, false, mortonSettings);
-						vertexOffsetsOffset += numPoints;
-					}
-					geometries[geometryCounter++] = points.map((point) => [point]);
-					partOffsetCounter += numPoints;
-					ringOffsetsCounter += numPoints;
-				}
-				break;
-			case GEOMETRY_TYPE.LINESTRING:
-				{
-					let numVertices;
-					if (containsPolygon) {
-						numVertices = ringOffsets[ringOffsetsCounter] - ringOffsets[ringOffsetsCounter - 1];
-						ringOffsetsCounter++;
-					} else numVertices = partOffsets[partOffsetCounter] - partOffsets[partOffsetCounter - 1];
-					partOffsetCounter++;
-					let vertices;
-					if (nonOffset) {
-						vertices = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, false);
-						vertexBufferOffset += numVertices * 2;
-					} else {
-						vertices = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, false, mortonSettings);
-						vertexOffsetsOffset += numVertices;
-					}
-					geometries[geometryCounter++] = [vertices];
-					if (geometryOffsets) geometryOffsetsCounter++;
-				}
-				break;
-			case GEOMETRY_TYPE.POLYGON:
-				{
-					const numRings = partOffsets[partOffsetCounter] - partOffsets[partOffsetCounter - 1];
-					partOffsetCounter++;
-					const rings = new Array(numRings - 1);
-					let shell;
-					let numVertices = ringOffsets[ringOffsetsCounter] - ringOffsets[ringOffsetsCounter - 1];
-					ringOffsetsCounter++;
-					if (nonOffset) {
-						shell = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, true);
-						vertexBufferOffset += numVertices * 2;
-						for (let j = 0; j < rings.length; j++) {
-							numVertices = ringOffsets[ringOffsetsCounter] - ringOffsets[ringOffsetsCounter - 1];
-							ringOffsetsCounter++;
-							rings[j] = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, true);
-							vertexBufferOffset += numVertices * 2;
-						}
-					} else {
-						shell = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, true, mortonSettings);
-						vertexOffsetsOffset += numVertices;
-						for (let j = 0; j < rings.length; j++) {
-							numVertices = ringOffsets[ringOffsetsCounter] - ringOffsets[ringOffsetsCounter - 1];
-							ringOffsetsCounter++;
-							rings[j] = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, true, mortonSettings);
-							vertexOffsetsOffset += numVertices;
-						}
-					}
-					geometries[geometryCounter++] = [shell].concat(rings);
-					if (geometryOffsets) geometryOffsetsCounter++;
-				}
-				break;
-			case GEOMETRY_TYPE.MULTILINESTRING:
-				{
-					const numLineStrings = geometryOffsets[geometryOffsetsCounter] - geometryOffsets[geometryOffsetsCounter - 1];
-					geometryOffsetsCounter++;
-					const lineStrings = new Array(numLineStrings);
-					for (let j = 0; j < numLineStrings; j++) {
-						let numVertices;
-						if (containsPolygon) {
-							numVertices = ringOffsets[ringOffsetsCounter] - ringOffsets[ringOffsetsCounter - 1];
-							ringOffsetsCounter++;
-						} else numVertices = partOffsets[partOffsetCounter] - partOffsets[partOffsetCounter - 1];
-						partOffsetCounter++;
-						if (nonOffset) {
-							lineStrings[j] = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, false);
-							vertexBufferOffset += numVertices * 2;
-						} else {
-							const vertices = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, false, mortonSettings);
-							lineStrings[j] = vertices;
-							vertexOffsetsOffset += numVertices;
-						}
-					}
-					geometries[geometryCounter++] = lineStrings;
-				}
-				break;
-			case GEOMETRY_TYPE.MULTIPOLYGON:
-				{
-					const numPolygons = geometryOffsets[geometryOffsetsCounter] - geometryOffsets[geometryOffsetsCounter - 1];
-					geometryOffsetsCounter++;
-					const polygons = new Array(numPolygons);
-					for (let j = 0; j < numPolygons; j++) {
-						const numRings = partOffsets[partOffsetCounter] - partOffsets[partOffsetCounter - 1];
-						partOffsetCounter++;
-						let shell;
-						const rings = new Array(numRings - 1);
-						const numVertices = ringOffsets[ringOffsetsCounter] - ringOffsets[ringOffsetsCounter - 1];
-						ringOffsetsCounter++;
-						if (nonOffset) {
-							shell = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numVertices, true);
-							vertexBufferOffset += numVertices * 2;
-						} else {
-							shell = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numVertices, true, mortonSettings);
-							vertexOffsetsOffset += numVertices;
-						}
-						for (let k = 0; k < rings.length; k++) {
-							const numRingVertices = ringOffsets[ringOffsetsCounter] - ringOffsets[ringOffsetsCounter - 1];
-							ringOffsetsCounter++;
-							if (nonOffset) {
-								rings[k] = getLineStringOrRing(vertexBuffer, vertexBufferOffset, numRingVertices, true);
-								vertexBufferOffset += numRingVertices * 2;
-							} else {
-								rings[k] = decodeDictionaryEncodedVertices(geometryVector.vertexBufferType, vertexBuffer, vertexOffsets, vertexOffsetsOffset, numRingVertices, true, mortonSettings);
-								vertexOffsetsOffset += numRingVertices;
-							}
-						}
-						polygons[j] = [shell].concat(rings);
-					}
-					geometries[geometryCounter++] = polygons.flat();
-				}
-				break;
-			default: throw new Error(`The specified geometry type (${geometryType}) is currently not supported.`);
-		}
-	}
-	return geometries;
-}
-function decodeDictionaryEncodedVertices(vertexBufferType, vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing, mortonSettings) {
-	if (vertexBufferType === VertexBufferType.MORTON) return decodeMortonDictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing, mortonSettings);
-	else return decodeVec2DictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing);
-}
-function getLineStringOrRing(vertexBuffer, startIndex, numVertices, isRing) {
-	const vertices = new Array(isRing ? numVertices + 1 : numVertices);
-	for (let i = 0; i < numVertices * 2; i += 2) {
-		const x = vertexBuffer[startIndex + i];
-		const y = vertexBuffer[startIndex + i + 1];
-		vertices[i / 2] = new Point(x, y);
-	}
-	if (isRing) vertices[vertices.length - 1] = vertices[0];
-	return vertices;
-}
-function decodeVec2DictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing) {
-	const vertices = new Array(isRing ? numVertices + 1 : numVertices);
-	for (let i = 0; i < numVertices * 2; i += 2) {
-		const offset = vertexOffsets[vertexOffset + i / 2] * 2;
-		const x = vertexBuffer[offset];
-		const y = vertexBuffer[offset + 1];
-		vertices[i / 2] = new Point(x, y);
-	}
-	if (isRing) vertices[vertices.length - 1] = vertices[0];
-	return vertices;
-}
-function decodeMortonDictionaryEncodedVertices(vertexBuffer, vertexOffsets, vertexOffset, numVertices, isRing, mortonSettings) {
-	const vertices = new Array(isRing ? numVertices + 1 : numVertices);
-	for (let i = 0; i < numVertices; i++) {
-		const vertex = decodeZOrderCurve(vertexBuffer[vertexOffsets[vertexOffset + i]], mortonSettings.numBits, mortonSettings.coordinateShift);
-		vertices[i] = new Point(vertex.x, vertex.y);
-	}
-	if (isRing) vertices[vertices.length - 1] = vertices[0];
-	return vertices;
-}
-// node_modules/@maplibre/mlt/dist/vector/geometry/geometryVector.js
-var GeometryVector = class {
-	constructor(_vertexBufferType, _topologyVector, _vertexOffsets, _vertexBuffer, _mortonSettings) {
-		this._vertexBufferType = _vertexBufferType;
-		this._topologyVector = _topologyVector;
-		this._vertexOffsets = _vertexOffsets;
-		this._vertexBuffer = _vertexBuffer;
-		this._mortonSettings = _mortonSettings;
-	}
-	get vertexBufferType() {
-		return this._vertexBufferType;
-	}
-	get topologyVector() {
-		return this._topologyVector;
-	}
-	get vertexOffsets() {
-		return this._vertexOffsets;
-	}
-	get vertexBuffer() {
-		return this._vertexBuffer;
-	}
-	getSimpleEncodedVertex(index) {
-		const offset = this.vertexOffsets ? this.vertexOffsets[index] * 2 : index * 2;
-		return [this.vertexBuffer[offset], this.vertexBuffer[offset + 1]];
-	}
-	getVertex(index) {
-		if (this.vertexOffsets && this.mortonSettings) {
-			const vertexOffset = this.vertexOffsets[index];
-			const vertex = decodeZOrderCurve(this.vertexBuffer[vertexOffset], this.mortonSettings.numBits, this.mortonSettings.coordinateShift);
-			return [vertex.x, vertex.y];
-		}
-		const offset = this.vertexOffsets ? this.vertexOffsets[index] * 2 : index * 2;
-		return [this.vertexBuffer[offset], this.vertexBuffer[offset + 1]];
-	}
-	getGeometries() {
-		return convertGeometryVector(this);
-	}
-	get mortonSettings() {
-		return this._mortonSettings;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/geometry/constGeometryVector.js
-function createConstGeometryVector(numGeometries, geometryType, topologyVector, vertexOffsets, vertexBuffer) {
-	return new ConstGeometryVector(numGeometries, geometryType, VertexBufferType.VEC_2, topologyVector, vertexOffsets, vertexBuffer);
-}
-function createMortonEncodedConstGeometryVector(numGeometries, geometryType, topologyVector, vertexOffsets, vertexBuffer, mortonInfo) {
-	return new ConstGeometryVector(numGeometries, geometryType, VertexBufferType.MORTON, topologyVector, vertexOffsets, vertexBuffer, mortonInfo);
-}
-var ConstGeometryVector = class extends GeometryVector {
-	constructor(_numGeometries, _geometryType, vertexBufferType, topologyVector, vertexOffsets, vertexBuffer, mortonSettings) {
-		super(vertexBufferType, topologyVector, vertexOffsets, vertexBuffer, mortonSettings);
-		this._numGeometries = _numGeometries;
-		this._geometryType = _geometryType;
-	}
-	geometryType(_index) {
-		return this._geometryType;
-	}
-	get numGeometries() {
-		return this._numGeometries;
-	}
-	containsPolygonGeometry() {
-		return this._geometryType === GEOMETRY_TYPE.POLYGON || this._geometryType === GEOMETRY_TYPE.MULTIPOLYGON;
-	}
-	containsSingleGeometryType() {
-		return true;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/geometry/flatGeometryVector.js
-function createFlatGeometryVector(geometryTypes, topologyVector, vertexOffsets, vertexBuffer) {
-	return new FlatGeometryVector(VertexBufferType.VEC_2, geometryTypes, topologyVector, vertexOffsets, vertexBuffer);
-}
-function createFlatGeometryVectorMortonEncoded(geometryTypes, topologyVector, vertexOffsets, vertexBuffer, mortonInfo) {
-	return new FlatGeometryVector(VertexBufferType.MORTON, geometryTypes, topologyVector, vertexOffsets, vertexBuffer, mortonInfo);
-}
-var FlatGeometryVector = class extends GeometryVector {
-	constructor(vertexBufferType, _geometryTypes, topologyVector, vertexOffsets, vertexBuffer, mortonSettings) {
-		super(vertexBufferType, topologyVector, vertexOffsets, vertexBuffer, mortonSettings);
-		this._geometryTypes = _geometryTypes;
-	}
-	geometryType(index) {
-		return this._geometryTypes[index];
-	}
-	get numGeometries() {
-		return this._geometryTypes.length;
-	}
-	containsPolygonGeometry() {
-		for (let i = 0; i < this.numGeometries; i++) if (this.geometryType(i) === GEOMETRY_TYPE.POLYGON || this.geometryType(i) === GEOMETRY_TYPE.MULTIPOLYGON) return true;
-		return false;
-	}
-	containsSingleGeometryType() {
-		return false;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/geometry/gpuVector.js
-var GpuVector = class {
-	constructor(_triangleOffsets, _indexBuffer, _vertexBuffer, _topologyVector) {
-		this._triangleOffsets = _triangleOffsets;
-		this._indexBuffer = _indexBuffer;
-		this._vertexBuffer = _vertexBuffer;
-		this._topologyVector = _topologyVector;
-	}
-	get triangleOffsets() {
-		return this._triangleOffsets;
-	}
-	get indexBuffer() {
-		return this._indexBuffer;
-	}
-	get vertexBuffer() {
-		return this._vertexBuffer;
-	}
-	get topologyVector() {
-		return this._topologyVector;
-	}
-	getGeometries() {
-		if (!this._topologyVector) throw new Error("Cannot convert GpuVector to coordinates without topology information");
-		const types = new Uint32Array(this.numGeometries);
-		for (let i = 0; i < this.numGeometries; i++) types[i] = this.geometryType(i);
-		return createFlatGeometryVector(types, this._topologyVector, void 0, this._vertexBuffer).getGeometries();
-	}
-	[Symbol.iterator]() {
-		return null;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/geometry/constGpuVector.js
-function createConstGpuVector(numGeometries, geometryType, triangleOffsets, indexBuffer, vertexBuffer, topologyVector) {
-	return new ConstGpuVector(numGeometries, geometryType, triangleOffsets, indexBuffer, vertexBuffer, topologyVector);
-}
-var ConstGpuVector = class extends GpuVector {
-	constructor(_numGeometries, _geometryType, triangleOffsets, indexBuffer, vertexBuffer, topologyVector) {
-		super(triangleOffsets, indexBuffer, vertexBuffer, topologyVector);
-		this._numGeometries = _numGeometries;
-		this._geometryType = _geometryType;
-	}
-	geometryType(_index) {
-		return this._geometryType;
-	}
-	get numGeometries() {
-		return this._numGeometries;
-	}
-	containsSingleGeometryType() {
-		return true;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/geometry/flatGpuVector.js
-function createFlatGpuVector(geometryTypes, triangleOffsets, indexBuffer, vertexBuffer, topologyVector) {
-	return new FlatGpuVector(geometryTypes, triangleOffsets, indexBuffer, vertexBuffer, topologyVector);
-}
-var FlatGpuVector = class extends GpuVector {
-	constructor(_geometryTypes, triangleOffsets, indexBuffer, vertexBuffer, topologyVector) {
-		super(triangleOffsets, indexBuffer, vertexBuffer, topologyVector);
-		this._geometryTypes = _geometryTypes;
-	}
-	geometryType(index) {
-		return this._geometryTypes[index];
-	}
-	get numGeometries() {
-		return this._geometryTypes.length;
-	}
-	containsSingleGeometryType() {
-		return false;
-	}
-};
-// node_modules/@maplibre/mlt/dist/decoding/geometryDecoder.js
-function decodeGeometryColumn(tile, numStreams, offset, numFeatures, scalingData) {
-	const geometryTypeMetadata = decodeStreamMetadata(tile, offset);
-	const geometryTypesVectorType = getVectorType(geometryTypeMetadata, numFeatures, tile, offset);
-	let vertexOffsets;
-	let vertexBuffer;
-	let mortonSettings;
-	let indexBuffer;
-	if (geometryTypesVectorType === VectorType.CONST) {
-		const geometryType = decodeUnsignedConstInt32Stream(tile, offset, geometryTypeMetadata);
-		let geometryOffsets;
-		let partOffsets;
-		let ringOffsets;
-		let triangleOffsets;
-		for (let i = 0; i < numStreams - 1; i++) {
-			const geometryStreamMetadata = decodeStreamMetadata(tile, offset);
-			switch (geometryStreamMetadata.physicalStreamType) {
-				case PhysicalStreamType.LENGTH:
-					switch (geometryStreamMetadata.logicalStreamType.lengthType) {
-						case LengthType.GEOMETRIES:
-							geometryOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
-							break;
-						case LengthType.PARTS:
-							partOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
-							break;
-						case LengthType.RINGS:
-							ringOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
-							break;
-						case LengthType.TRIANGLES: triangleOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
-					}
-					break;
-				case PhysicalStreamType.OFFSET:
-					switch (geometryStreamMetadata.logicalStreamType.offsetType) {
-						case OffsetType.VERTEX:
-							vertexOffsets = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
-							break;
-						case OffsetType.INDEX: indexBuffer = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
-					}
-					break;
-				case PhysicalStreamType.DATA: if (DictionaryType.VERTEX === geometryStreamMetadata.logicalStreamType.dictionaryType) vertexBuffer = decodeSignedInt32Stream(tile, offset, geometryStreamMetadata, scalingData);
-				else {
-					const mortonMetadata = geometryStreamMetadata;
-					mortonSettings = {
-						numBits: mortonMetadata.numBits,
-						coordinateShift: mortonMetadata.coordinateShift
-					};
-					vertexBuffer = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata, scalingData);
-				}
-			}
-		}
-		if (indexBuffer) {
-			if (geometryOffsets !== void 0 || partOffsets !== void 0) return createConstGpuVector(numFeatures, geometryType, triangleOffsets, indexBuffer, vertexBuffer, {
-				geometryOffsets,
-				partOffsets,
-				ringOffsets
-			});
-			return createConstGpuVector(numFeatures, geometryType, triangleOffsets, indexBuffer, vertexBuffer);
-		}
-		return mortonSettings === void 0 ? createConstGeometryVector(numFeatures, geometryType, {
-			geometryOffsets,
-			partOffsets,
-			ringOffsets
-		}, vertexOffsets, vertexBuffer) : createMortonEncodedConstGeometryVector(numFeatures, geometryType, {
-			geometryOffsets,
-			partOffsets,
-			ringOffsets
-		}, vertexOffsets, vertexBuffer, mortonSettings);
-	}
-	const geometryTypeVector = decodeUnsignedInt32Stream(tile, offset, geometryTypeMetadata);
-	let geometryLengths;
-	let partLengths;
-	let ringLengths;
-	let triangleOffsets;
-	for (let i = 0; i < numStreams - 1; i++) {
-		const geometryStreamMetadata = decodeStreamMetadata(tile, offset);
-		switch (geometryStreamMetadata.physicalStreamType) {
-			case PhysicalStreamType.LENGTH:
-				switch (geometryStreamMetadata.logicalStreamType.lengthType) {
-					case LengthType.GEOMETRIES:
-						geometryLengths = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
-						break;
-					case LengthType.PARTS:
-						partLengths = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
-						break;
-					case LengthType.RINGS:
-						ringLengths = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
-						break;
-					case LengthType.TRIANGLES: triangleOffsets = decodeLengthStreamToOffsetBuffer(tile, offset, geometryStreamMetadata);
-				}
-				break;
-			case PhysicalStreamType.OFFSET:
-				switch (geometryStreamMetadata.logicalStreamType.offsetType) {
-					case OffsetType.VERTEX:
-						vertexOffsets = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
-						break;
-					case OffsetType.INDEX: indexBuffer = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata);
-				}
-				break;
-			case PhysicalStreamType.DATA: if (DictionaryType.VERTEX === geometryStreamMetadata.logicalStreamType.dictionaryType) vertexBuffer = decodeSignedInt32Stream(tile, offset, geometryStreamMetadata, scalingData);
-			else {
-				const mortonMetadata = geometryStreamMetadata;
-				mortonSettings = {
-					numBits: mortonMetadata.numBits,
-					coordinateShift: mortonMetadata.coordinateShift
-				};
-				vertexBuffer = decodeUnsignedInt32Stream(tile, offset, geometryStreamMetadata, scalingData);
-			}
-		}
-	}
-	let geometryOffsets;
-	let partOffsets;
-	let ringOffsets;
-	if (geometryLengths) {
-		geometryOffsets = decodeRootLengthStream(geometryTypeVector, geometryLengths, 2);
-		if (partLengths && ringLengths) {
-			partOffsets = decodeLevel1LengthStream(geometryTypeVector, geometryOffsets, partLengths, false);
-			ringOffsets = decodeLevel2LengthStream(geometryTypeVector, geometryOffsets, partOffsets, ringLengths);
-		} else if (partLengths) partOffsets = decodeLevel1WithoutRingBufferLengthStream(geometryTypeVector, geometryOffsets, partLengths);
-	} else if (partLengths && ringLengths) {
-		partOffsets = decodeRootLengthStream(geometryTypeVector, partLengths, 1);
-		ringOffsets = decodeLevel1LengthStream(geometryTypeVector, partOffsets, ringLengths, true);
-	} else if (partLengths) partOffsets = decodeRootLengthStream(geometryTypeVector, partLengths, 0);
-	if (indexBuffer && !partOffsets) return createFlatGpuVector(geometryTypeVector, triangleOffsets, indexBuffer, vertexBuffer);
-	if (indexBuffer) return createFlatGpuVector(geometryTypeVector, triangleOffsets, indexBuffer, vertexBuffer, {
-		geometryOffsets,
-		partOffsets,
-		ringOffsets
-	});
-	return mortonSettings === void 0 ? createFlatGeometryVector(geometryTypeVector, {
-		geometryOffsets,
-		partOffsets,
-		ringOffsets
-	}, vertexOffsets, vertexBuffer) : createFlatGeometryVectorMortonEncoded(geometryTypeVector, {
-		geometryOffsets,
-		partOffsets,
-		ringOffsets
-	}, vertexOffsets, vertexBuffer, mortonSettings);
-}
-function decodeRootLengthStream(geometryTypes, rootLengthStream, bufferId) {
-	const rootBufferOffsets = new Uint32Array(geometryTypes.length + 1);
-	let previousOffset = 0;
-	rootBufferOffsets[0] = previousOffset;
-	let rootLengthCounter = 0;
-	for (let i = 0; i < geometryTypes.length; i++) previousOffset = rootBufferOffsets[i + 1] = previousOffset + (geometryTypes[i] > bufferId ? rootLengthStream[rootLengthCounter++] : 1);
-	return rootBufferOffsets;
-}
-function decodeLevel1LengthStream(geometryTypes, rootOffsetBuffer, level1LengthBuffer, isLineStringPresent) {
-	const level1BufferOffsets = new Uint32Array(rootOffsetBuffer[rootOffsetBuffer.length - 1] + 1);
-	let previousOffset = 0;
-	level1BufferOffsets[0] = previousOffset;
-	let level1BufferCounter = 1;
-	let level1LengthBufferCounter = 0;
-	for (let i = 0; i < geometryTypes.length; i++) {
-		const geometryType = geometryTypes[i];
-		const numGeometries = rootOffsetBuffer[i + 1] - rootOffsetBuffer[i];
-		if (geometryType === 5 || geometryType === 2 || isLineStringPresent && (geometryType === 4 || geometryType === 1)) for (let j = 0; j < numGeometries; j++) previousOffset = level1BufferOffsets[level1BufferCounter++] = previousOffset + level1LengthBuffer[level1LengthBufferCounter++];
-		else for (let j = 0; j < numGeometries; j++) level1BufferOffsets[level1BufferCounter++] = ++previousOffset;
-	}
-	return level1BufferOffsets;
-}
-function decodeLevel1WithoutRingBufferLengthStream(geometryTypes, rootOffsetBuffer, level1LengthBuffer) {
-	const level1BufferOffsets = new Uint32Array(rootOffsetBuffer[rootOffsetBuffer.length - 1] + 1);
-	let previousOffset = 0;
-	level1BufferOffsets[0] = previousOffset;
-	let level1OffsetBufferCounter = 1;
-	let level1LengthCounter = 0;
-	for (let i = 0; i < geometryTypes.length; i++) {
-		const geometryType = geometryTypes[i];
-		const numGeometries = rootOffsetBuffer[i + 1] - rootOffsetBuffer[i];
-		if (geometryType === 4 || geometryType === 1) for (let j = 0; j < numGeometries; j++) previousOffset = level1BufferOffsets[level1OffsetBufferCounter++] = previousOffset + level1LengthBuffer[level1LengthCounter++];
-		else for (let j = 0; j < numGeometries; j++) level1BufferOffsets[level1OffsetBufferCounter++] = ++previousOffset;
-	}
-	return level1BufferOffsets;
-}
-function decodeLevel2LengthStream(geometryTypes, rootOffsetBuffer, level1OffsetBuffer, level2LengthBuffer) {
-	const level2BufferOffsets = new Uint32Array(level1OffsetBuffer[level1OffsetBuffer.length - 1] + 1);
-	let previousOffset = 0;
-	level2BufferOffsets[0] = previousOffset;
-	let level1OffsetBufferCounter = 1;
-	let level2OffsetBufferCounter = 1;
-	let level2LengthBufferCounter = 0;
-	for (let i = 0; i < geometryTypes.length; i++) {
-		const geometryType = geometryTypes[i];
-		const numGeometries = rootOffsetBuffer[i + 1] - rootOffsetBuffer[i];
-		if (geometryType !== 0 && geometryType !== 3) for (let j = 0; j < numGeometries; j++) {
-			const numParts = level1OffsetBuffer[level1OffsetBufferCounter] - level1OffsetBuffer[level1OffsetBufferCounter - 1];
-			level1OffsetBufferCounter++;
-			for (let k = 0; k < numParts; k++) previousOffset = level2BufferOffsets[level2OffsetBufferCounter++] = previousOffset + level2LengthBuffer[level2LengthBufferCounter++];
-		}
-		else for (let j = 0; j < numGeometries; j++) {
-			level2BufferOffsets[level2OffsetBufferCounter++] = ++previousOffset;
-			level1OffsetBufferCounter++;
-		}
-	}
-	return level2BufferOffsets;
-}
-// node_modules/@maplibre/mlt/dist/vector/flat/booleanFlatVector.js
-var BooleanFlatVector = class extends Vector {
-	constructor(name, dataVector, sizeOrNullabilityBuffer) {
-		super(name, dataVector.getBuffer(), sizeOrNullabilityBuffer);
-		this.dataVector = dataVector;
-	}
-	getValueFromBuffer(index) {
-		return this.dataVector.get(index);
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/flat/floatFlatVector.js
-var FloatFlatVector = class extends FixedSizeVector {
-	getValueFromBuffer(index) {
-		return this.dataBuffer[index];
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/constant/int64ConstVector.js
-var Int64ConstVector = class extends Vector {
-	constructor(name, value, sizeOrNullabilityBuffer, isSigned) {
-		super(name, isSigned ? BigInt64Array.of(value) : BigUint64Array.of(value), sizeOrNullabilityBuffer);
-	}
-	getValueFromBuffer(_index) {
-		return this.dataBuffer[0];
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/variableSizeVector.js
-var VariableSizeVector = class extends Vector {
-	constructor(name, offsetBuffer, dataBuffer, sizeOrNullabilityBuffer) {
-		super(name, dataBuffer, sizeOrNullabilityBuffer);
-		this.offsetBuffer = offsetBuffer;
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/flat/stringFlatVector.js
-var StringFlatVector = class extends VariableSizeVector {
-	constructor(name, offsetBuffer, dataBuffer, nullabilityBuffer) {
-		super(name, offsetBuffer, dataBuffer, nullabilityBuffer ?? offsetBuffer.length - 1);
-	}
-	getValueFromBuffer(index) {
-		const start = this.offsetBuffer[index];
-		const end = this.offsetBuffer[index + 1];
-		return decodeString$2(this.dataBuffer, start, end);
-	}
-};
-// node_modules/@maplibre/mlt/dist/vector/dictionary/stringDictionaryVector.js
-var StringDictionaryVector = class extends VariableSizeVector {
-	constructor(name, indexBuffer, offsetBuffer, dictionaryBuffer, nullabilityBuffer) {
-		super(name, offsetBuffer, dictionaryBuffer, nullabilityBuffer ?? indexBuffer.length);
-		this.indexBuffer = indexBuffer;
-		this.indexBuffer = indexBuffer;
-	}
-	getValueFromBuffer(index) {
-		const offset = this.indexBuffer[index];
-		const start = this.offsetBuffer[offset];
-		const end = this.offsetBuffer[offset + 1];
-		return decodeString$2(this.dataBuffer, start, end);
-	}
-};
-// node_modules/@maplibre/mlt/dist/decoding/fsstDecoder.js
-/**
-* Calculates the exact output size before decoding. This allows one final
-* `Uint8Array` allocation and avoids growing a JavaScript number array and
-* copying it into a typed array afterward. Traversing the compressed data
-* twice is always worthwhile here because it avoids those larger temporary
-* allocations.
-*/
-function getDecodedLength(symbolLengths, compressedData) {
-	let decodedLength = 0;
-	for (let i = 0; i < compressedData.length; i++) {
-		const symbolIndex = compressedData[i];
-		if (symbolIndex === 255) {
-			decodedLength++;
-			i++;
-		} else decodedLength += symbolLengths[symbolIndex];
-	}
-	return decodedLength;
-}
-/**
-* Decode FSST compressed data
-*
-* @param symbols           Array of symbols, where each symbol can be between 1 and 8 bytes
-* @param symbolLengths     Array of symbol lengths, length of each symbol in symbols array
-* @param compressedData    FSST Compressed data, where each entry is an index to the symbols array
-* @returns                 Decoded data as Uint8Array
-*/
-function decodeFsst(symbols, symbolLengths, compressedData) {
-	const symbolOffsets = new Uint32Array(symbolLengths.length);
-	for (let i = 1; i < symbolLengths.length; i++) symbolOffsets[i] = symbolOffsets[i - 1] + symbolLengths[i - 1];
-	const decodedData = new Uint8Array(getDecodedLength(symbolLengths, compressedData));
-	let decodedOffset = 0;
-	for (let i = 0; i < compressedData.length; i++) {
-		const symbolIndex = compressedData[i];
-		if (symbolIndex === 255) {
-			i++;
-			decodedData[decodedOffset++] = compressedData[i];
-		} else {
-			let symbolLength = symbolLengths[symbolIndex];
-			let symbolOffset = symbolOffsets[symbolIndex];
-			while (symbolLength-- > 0) decodedData[decodedOffset++] = symbols[symbolOffset++];
-		}
-	}
-	return decodedData;
-}
-// node_modules/@maplibre/mlt/dist/vector/fsst-dictionary/stringFsstDictionaryVector.js
-var StringFsstDictionaryVector = class extends VariableSizeVector {
-	constructor(name, indexBuffer, offsetBuffer, dictionaryBuffer, symbolOffsetBuffer, symbolTableBuffer, nullabilityBuffer, sharedDictionaryCache) {
-		super(name, offsetBuffer, dictionaryBuffer, nullabilityBuffer ?? indexBuffer.length);
-		this.indexBuffer = indexBuffer;
-		this.symbolOffsetBuffer = symbolOffsetBuffer;
-		this.symbolTableBuffer = symbolTableBuffer;
-		this.sharedDictionaryCache = sharedDictionaryCache;
-	}
-	getValueFromBuffer(index) {
-		if (this.decodedDictionary == null) {
-			this.decodedDictionary = this.sharedDictionaryCache?.decodedDictionary;
-			if (this.decodedDictionary == null) {
-				this.decodedDictionary = this.decodeDictionary();
-				if (this.sharedDictionaryCache) this.sharedDictionaryCache.decodedDictionary = this.decodedDictionary;
-			}
-		}
-		const offset = this.indexBuffer[index];
-		const start = this.offsetBuffer[offset];
-		const end = this.offsetBuffer[offset + 1];
-		return decodeString$2(this.decodedDictionary, start, end);
-	}
-	decodeDictionary() {
-		if (this.symbolLengthBuffer == null) this.symbolLengthBuffer = this.offsetToLengthBuffer(this.symbolOffsetBuffer);
-		return decodeFsst(this.symbolTableBuffer, this.symbolLengthBuffer, this.dataBuffer);
-	}
-	offsetToLengthBuffer(offsetBuffer) {
-		const lengthBuffer = new Uint32Array(offsetBuffer.length - 1);
-		let previousOffset = offsetBuffer[0];
-		for (let i = 1; i < offsetBuffer.length; i++) {
-			const offset = offsetBuffer[i];
-			lengthBuffer[i - 1] = offset - previousOffset;
-			previousOffset = offset;
-		}
-		return lengthBuffer;
-	}
-};
-// node_modules/@maplibre/mlt/dist/decoding/stringDecoder.js
-function decodeString$1(name, data, offset, numStreams, bitVector) {
-	let dictionaryLengthStream;
-	let offsetStream;
-	let dictionaryStream;
-	let symbolLengthStream;
-	let symbolTableStream;
-	let nullabilityBuffer = bitVector;
-	let plainLengthStream;
-	let plainDataStream;
-	for (let i = 0; i < numStreams; i++) {
-		const streamMetadata = decodeStreamMetadata(data, offset);
-		switch (streamMetadata.physicalStreamType) {
-			case PhysicalStreamType.PRESENT: {
-				const presentStream = new BitVector(decodeBooleanRle(data, streamMetadata.numValues, streamMetadata.byteLength, offset), streamMetadata.numValues);
-				nullabilityBuffer = bitVector ?? presentStream;
-				break;
-			}
-			case PhysicalStreamType.OFFSET:
-				offsetStream = decodeUnsignedInt32Stream(data, offset, streamMetadata, void 0, nullabilityBuffer);
-				break;
-			case PhysicalStreamType.LENGTH: {
-				const lengthStream = decodeLengthStreamToOffsetBuffer(data, offset, streamMetadata);
-				if (LengthType.DICTIONARY === streamMetadata.logicalStreamType.lengthType) dictionaryLengthStream = lengthStream;
-				else if (LengthType.SYMBOL === streamMetadata.logicalStreamType.lengthType) symbolLengthStream = lengthStream;
-				else plainLengthStream = lengthStream;
-				break;
-			}
-			case PhysicalStreamType.DATA: {
-				const dataStream = data.subarray(offset.get(), offset.get() + streamMetadata.byteLength);
-				offset.add(streamMetadata.byteLength);
-				const dictType = streamMetadata.logicalStreamType.dictionaryType;
-				if (DictionaryType.FSST === dictType) symbolTableStream = dataStream;
-				else if (DictionaryType.SINGLE === dictType || DictionaryType.SHARED === dictType) dictionaryStream = dataStream;
-				else if (DictionaryType.NONE === dictType) plainDataStream = dataStream;
-				break;
-			}
-		}
-	}
-	return decodeFsstDictionaryVector(name, symbolTableStream, offsetStream, dictionaryLengthStream, dictionaryStream, symbolLengthStream, nullabilityBuffer) ?? decodeDictionaryVector(name, dictionaryStream, offsetStream, dictionaryLengthStream, nullabilityBuffer) ?? decodePlainStringVector(name, plainLengthStream, plainDataStream, offsetStream, nullabilityBuffer);
-}
-function decodeFsstDictionaryVector(name, symbolTableStream, offsetStream, dictionaryLengthStream, dictionaryStream, symbolLengthStream, nullabilityBuffer) {
-	if (!symbolTableStream) return;
-	if (!offsetStream || !dictionaryLengthStream || !dictionaryStream || !symbolLengthStream) throw new Error(`Incomplete FSST dictionary string column "${name}"`);
-	return new StringFsstDictionaryVector(name, offsetStream, dictionaryLengthStream, dictionaryStream, symbolLengthStream, symbolTableStream, nullabilityBuffer);
-}
-function decodeDictionaryVector(name, dictionaryStream, offsetStream, dictionaryLengthStream, nullabilityBuffer) {
-	if (!dictionaryStream) return;
-	if (!offsetStream || !dictionaryLengthStream) throw new Error(`Incomplete dictionary string column "${name}"`);
-	return nullabilityBuffer ? new StringDictionaryVector(name, offsetStream, dictionaryLengthStream, dictionaryStream, nullabilityBuffer) : new StringDictionaryVector(name, offsetStream, dictionaryLengthStream, dictionaryStream);
-}
-function decodePlainStringVector(name, plainLengthStream, plainDataStream, offsetStream, nullabilityBuffer) {
-	if (!plainLengthStream || !plainDataStream) return;
-	if (offsetStream) return nullabilityBuffer ? new StringDictionaryVector(name, offsetStream, plainLengthStream, plainDataStream, nullabilityBuffer) : new StringDictionaryVector(name, offsetStream, plainLengthStream, plainDataStream);
-	if (nullabilityBuffer && nullabilityBuffer.size() !== plainLengthStream.length - 1) {
-		const sparseOffsetStream = new Uint32Array(nullabilityBuffer.size());
-		let valueIndex = 0;
-		for (let i = 0; i < nullabilityBuffer.size(); i++) if (nullabilityBuffer.get(i)) sparseOffsetStream[i] = valueIndex++;
-		else sparseOffsetStream[i] = 0;
-		return new StringDictionaryVector(name, sparseOffsetStream, plainLengthStream, plainDataStream, nullabilityBuffer);
-	}
-	return nullabilityBuffer ? new StringFlatVector(name, plainLengthStream, plainDataStream, nullabilityBuffer) : new StringFlatVector(name, plainLengthStream, plainDataStream);
-}
-function decodeSharedDictionary(data, offset, column, propertyColumnNames) {
-	let dictionaryOffsetBuffer;
-	let dictionaryBuffer;
-	let symbolOffsetBuffer;
-	let symbolTableBuffer;
-	let dictionaryStreamDecoded = false;
-	while (!dictionaryStreamDecoded) {
-		const streamMetadata = decodeStreamMetadata(data, offset);
-		switch (streamMetadata.physicalStreamType) {
-			case PhysicalStreamType.LENGTH:
-				if (LengthType.DICTIONARY === streamMetadata.logicalStreamType.lengthType) dictionaryOffsetBuffer = decodeLengthStreamToOffsetBuffer(data, offset, streamMetadata);
-				else symbolOffsetBuffer = decodeLengthStreamToOffsetBuffer(data, offset, streamMetadata);
-				break;
-			case PhysicalStreamType.DATA:
-				if (DictionaryType.SINGLE === streamMetadata.logicalStreamType.dictionaryType || DictionaryType.SHARED === streamMetadata.logicalStreamType.dictionaryType) {
-					dictionaryBuffer = data.subarray(offset.get(), offset.get() + streamMetadata.byteLength);
-					dictionaryStreamDecoded = true;
-				} else symbolTableBuffer = data.subarray(offset.get(), offset.get() + streamMetadata.byteLength);
-				offset.add(streamMetadata.byteLength);
-		}
-	}
-	if (column.type !== "complexType") throw new Error(`Shared dictionary column ${column.name} must be a complex (struct) column.`);
-	if (!dictionaryOffsetBuffer || !dictionaryBuffer) throw new Error(`Incomplete shared dictionary for column "${column.name}"`);
-	const childFields = column.complexType.children;
-	const stringDictionaryVectors = [];
-	/** Shared by every FSST child-column vector in this SharedDict and populated on first access. */
-	const sharedDictionaryCache = symbolTableBuffer ? {} : void 0;
-	let i = 0;
-	for (const childField of childFields) {
-		const numStreams = decodeVarintInt32(data, offset, 1)[0];
-		if (numStreams === 0) continue;
-		const columnName = childField.name ? `${column.name}${childField.name}` : column.name;
-		if (propertyColumnNames) {
-			if (!propertyColumnNames.has(columnName)) {
-				skipColumn(numStreams, data, offset);
-				continue;
-			}
-		}
-		if (childField.type !== "scalarField" || childField.scalarField.physicalType !== ScalarType.STRING) throw new Error("Currently only scalar string fields are implemented for a struct.");
-		if (numStreams > 1 && !childField.nullable || numStreams === 1 && childField.nullable) throw new Error(`The number of streams for the child field ${childField.name} does not match its nullability. nullibilty: ${childField.nullable}, numStreams: ${numStreams}`);
-		let presentStreamBitVector;
-		if (childField.nullable) {
-			const presentStreamMetadata = decodeStreamMetadata(data, offset);
-			presentStreamBitVector = new BitVector(decodeBooleanRle(data, presentStreamMetadata.numValues, presentStreamMetadata.byteLength, offset), presentStreamMetadata.numValues);
-		}
-		const offsetStream = decodeUnsignedInt32Stream(data, offset, decodeStreamMetadata(data, offset), void 0, presentStreamBitVector);
-		if (symbolTableBuffer) {
-			if (!symbolOffsetBuffer) throw new Error(`Incomplete shared FSST dictionary for column "${columnName}"`);
-			stringDictionaryVectors[i++] = new StringFsstDictionaryVector(columnName, offsetStream, dictionaryOffsetBuffer, dictionaryBuffer, symbolOffsetBuffer, symbolTableBuffer, presentStreamBitVector, sharedDictionaryCache);
-		} else stringDictionaryVectors[i++] = new StringDictionaryVector(columnName, offsetStream, dictionaryOffsetBuffer, dictionaryBuffer, presentStreamBitVector);
-	}
-	return stringDictionaryVectors;
-}
-// node_modules/@maplibre/mlt/dist/vector/flat/objectFlatVector.js
-/**
-* Holds already-decoded values of arbitrary shape, one per feature.
-*
-* Unlike the other vectors there is no packed buffer to index into: nested property (MAP) columns
-* decode to plain JavaScript maps, arrays and scalars, so the values are kept as-is. Features
-* without a value are marked absent in the nullability buffer, so `has` reports them as missing and
-* `getValue` returns `null`.
-*/
-var ObjectFlatVector = class extends Vector {
-	constructor(name, values, nullabilityBuffer) {
-		super(name, /* @__PURE__ */ new Uint8Array(0), nullabilityBuffer ?? values.length);
-		this.values = values;
-	}
-	getValueFromBuffer(index) {
-		return this.values[index];
-	}
-};
-// node_modules/@maplibre/mlt/dist/metadata/tile/mapMask.js
-/**
-* Bitmask written ahead of a nested property (MAP) column, marking which optional streams follow
-* the mandatory length stream. Only one of INT32/INT64 and one of UINT32/UINT64 is ever set: the
-* encoder picks the narrower width that fits every value.
-*/
-var MapMask;
-(function(MapMask) {
-	MapMask[MapMask["STRING"] = 1] = "STRING";
-	MapMask[MapMask["INT32"] = 2] = "INT32";
-	MapMask[MapMask["UINT32"] = 4] = "UINT32";
-	MapMask[MapMask["INT64"] = 8] = "INT64";
-	MapMask[MapMask["UINT64"] = 16] = "UINT64";
-	MapMask[MapMask["FLOAT"] = 32] = "FLOAT";
-	MapMask[MapMask["DOUBLE"] = 64] = "DOUBLE";
-	MapMask[MapMask["PRESENCE"] = 128] = "PRESENCE";
-})(MapMask || (MapMask = {}));
-// node_modules/@maplibre/mlt/dist/metadata/tile/mapControlValue.js
-/**
-* Tokens in the data stream of a nested property (MAP) column. Values below `COUNT` describe the
-* structure; anything else is an index into the combined dictionary, offset by `COUNT`. Booleans are
-* encoded directly as tokens rather than being added to a dictionary.
-*/
-var MapControlValue;
-(function(MapControlValue) {
-	MapControlValue[MapControlValue["FALSE"] = 0] = "FALSE";
-	MapControlValue[MapControlValue["TRUE"] = 1] = "TRUE";
-	/** A nested map follows: this token, the payload length including these two tokens, the payload. */
-	MapControlValue[MapControlValue["START_MAP"] = 2] = "START_MAP";
-	/** A list follows, laid out the same way as START_MAP. */
-	MapControlValue[MapControlValue["START_LIST"] = 3] = "START_LIST";
-	/** Number of reserved tokens, i.e. the first dictionary index. */
-	MapControlValue[MapControlValue["COUNT"] = 4] = "COUNT";
-})(MapControlValue || (MapControlValue = {}));
-// node_modules/@maplibre/mlt/dist/decoding/mapPropertyDecoder.js
-/**
-* Decodes a nested property (MAP) column into one vector per child column.
-*
-* The column is stored as a length stream (values per feature), a dictionary stream per value type
-* present, an optional presence stream, and a data stream of dictionary indices interleaved with
-* the control tokens that describe the map/list structure.
-*
-* Ported from the Java reference implementation (`MapPropertyDecoder`).
-*/
-function decodeMapPropertyColumn(data, offset, columnMetadata, numStreams) {
-	const columnNames = getMapColumnNames(columnMetadata);
-	if (numStreams === 0) return columnNames.map((name) => new ObjectFlatVector(name, []));
-	const streams = decodeMapStreams(data, offset, numStreams);
-	const featureCount = (streams.presentStream ? streams.presentCount : streams.lengthStream.length) / columnNames.length;
-	const vectors = [];
-	let countsCursor = 0;
-	let valuesCursor = 0;
-	for (let childIndex = 0; childIndex < columnNames.length; childIndex++) {
-		const child = decodeChildColumn(streams, childIndex, featureCount, countsCursor, valuesCursor);
-		vectors.push(new ObjectFlatVector(columnNames[childIndex], child.value, child.nullabilityBuffer));
-		countsCursor = child.countsEnd;
-		valuesCursor = child.valuesEnd;
-	}
-	return vectors;
-}
-/**
-* A single map column carries its own name. A shared column carries one child per sibling, whose
-* full name is the parent name followed by the child name.
-*/
-function getMapColumnNames(columnMetadata) {
-	const children = columnMetadata.type === "complexType" ? columnMetadata.complexType.children : void 0;
-	if (!children || children.length === 0) return [columnMetadata.name];
-	return children.map((child) => columnMetadata.name + (child.name ?? ""));
-}
-/** Reads the stream mask and every stream it announces, in the order the encoder wrote them. */
-function decodeMapStreams(data, offset, numStreams) {
-	const dictionaryMask = data[offset.get()];
-	offset.add(1);
-	const lengthStream = decodeUnsignedInt32Stream(data, offset, decodeStreamMetadata(data, offset));
-	let remainingStreams = numStreams - 1;
-	const dictionary = [];
-	if (dictionaryMask & MapMask.STRING) remainingStreams -= decodeStringDictionary(data, offset, dictionary);
-	remainingStreams -= decodeIntegerDictionaries(data, offset, dictionaryMask, dictionary);
-	remainingStreams -= decodeFloatingPointDictionaries(data, offset, dictionaryMask, dictionary);
-	let presentStream;
-	let presentCount = 0;
-	if (dictionaryMask & MapMask.PRESENCE) {
-		const presence = decodePresenceStream(data, offset);
-		presentStream = presence.value;
-		presentCount = presence.count;
-		remainingStreams--;
-	}
-	let flattenedValues = /* @__PURE__ */ new Uint32Array(0);
-	if (remainingStreams > 0) {
-		flattenedValues = decodeUnsignedInt32Stream(data, offset, decodeStreamMetadata(data, offset));
-		remainingStreams--;
-	}
-	if (remainingStreams !== 0) throw new Error(`Unexpected number of remaining streams while decoding map column: ${remainingStreams}`);
-	return {
-		lengthStream,
-		dictionary,
-		presentStream,
-		presentCount,
-		flattenedValues
-	};
-}
-/** @returns the number of streams consumed, which the string encoding decides for itself. */
-function decodeStringDictionary(data, offset, dictionary) {
-	const stringStreamCount = data[offset.get()];
-	offset.add(1);
-	const strings = decodeString$1("", data, offset, stringStreamCount);
-	if (strings) for (let i = 0; i < strings.size; i++) dictionary.push(strings.getValue(i));
-	return stringStreamCount;
-}
-/**
-* Signed and unsigned integers each get at most one stream, whose width the encoder chose to fit
-* the widest value.
-*
-* @returns the number of streams consumed.
-*/
-function decodeIntegerDictionaries(data, offset, dictionaryMask, dictionary) {
-	let consumed = 0;
-	if (dictionaryMask & MapMask.INT32) {
-		pushAll(dictionary, decodeSignedInt32Stream(data, offset, decodeStreamMetadata(data, offset)));
-		consumed++;
-	} else if (dictionaryMask & MapMask.INT64) {
-		pushAll(dictionary, decodeSignedInt64Stream(data, offset, decodeStreamMetadata(data, offset)));
-		consumed++;
-	}
-	if (dictionaryMask & MapMask.UINT32) {
-		pushAll(dictionary, decodeUnsignedInt32Stream(data, offset, decodeStreamMetadata(data, offset)));
-		consumed++;
-	} else if (dictionaryMask & MapMask.UINT64) {
-		pushAll(dictionary, decodeUnsignedInt64Stream(data, offset, decodeStreamMetadata(data, offset)));
-		consumed++;
-	}
-	return consumed;
-}
-/** @returns the number of streams consumed. */
-function decodeFloatingPointDictionaries(data, offset, dictionaryMask, dictionary) {
-	let consumed = 0;
-	if (dictionaryMask & MapMask.FLOAT) {
-		pushAll(dictionary, decodeFloatsLE(data, offset, decodeStreamMetadata(data, offset).numValues));
-		consumed++;
-	}
-	if (dictionaryMask & MapMask.DOUBLE) {
-		pushAll(dictionary, decodeDoublesLE(data, offset, decodeStreamMetadata(data, offset).numValues));
-		consumed++;
-	}
-	return consumed;
-}
-function decodePresenceStream(data, offset) {
-	const streamMetadata = decodeStreamMetadata(data, offset);
-	if (streamMetadata.physicalStreamType !== PhysicalStreamType.PRESENT) throw new Error(`Expected PRESENT stream for map column but found: ${streamMetadata.physicalStreamType}`);
-	const count = streamMetadata.numValues;
-	const streamDataStart = offset.get();
-	const value = new BitVector(decodeBooleanRle(data, count, streamMetadata.byteLength, offset), count);
-	offset.set(streamDataStart + streamMetadata.byteLength);
-	return {
-		value,
-		count
-	};
-}
-/**
-* Decodes one child column's per-feature values.
-*
-* Lengths, presence bits and tokens are all laid out child-major, so each child picks up where the
-* previous one left off.
-*/
-function decodeChildColumn(streams, childIndex, featureCount, countsCursor, valuesCursor) {
-	const { lengthStream, flattenedValues, presentStream, dictionary } = streams;
-	const presentOffset = childIndex * featureCount;
-	let presentInChild = featureCount;
-	let nullabilityBuffer;
-	if (presentStream) {
-		nullabilityBuffer = new BitVector(new Uint8Array(Math.ceil(featureCount / 8)), featureCount);
-		presentInChild = 0;
-		for (let i = 0; i < featureCount; i++) if (presentStream.get(presentOffset + i)) {
-			nullabilityBuffer.set(i, true);
-			presentInChild++;
-		}
-	}
-	const countsEnd = countsCursor + presentInChild;
-	if (countsEnd > lengthStream.length) throw new Error("Merged map counts underflow while decoding child streams");
-	const value = new Array(featureCount);
-	let countCursor = countsCursor;
-	let flattenedIndex = valuesCursor;
-	for (let featureIndex = 0; featureIndex < featureCount; featureIndex++) {
-		if (presentStream && !presentStream.get(presentOffset + featureIndex)) {
-			value[featureIndex] = null;
-			continue;
-		}
-		const endIndex = flattenedIndex + lengthStream[countCursor++];
-		if (endIndex > flattenedValues.length) throw new Error("Map value stream underflow while decoding feature payload");
-		const decoded = decodeFeatureValue(flattenedValues, flattenedIndex, endIndex, dictionary);
-		value[featureIndex] = decoded.value;
-		flattenedIndex = decoded.nextIndex;
-	}
-	let childValueCount = 0;
-	for (let i = countsCursor; i < countsEnd; i++) childValueCount += lengthStream[i];
-	const valuesEnd = valuesCursor + childValueCount;
-	if (flattenedIndex !== valuesEnd) throw new Error("Unused flattened map values remain after decode");
-	return {
-		value,
-		nullabilityBuffer,
-		countsEnd,
-		valuesEnd
-	};
-}
-/**
-* A feature's payload is a bare sequence of map entries, unless it is a single token - a root-level
-* scalar - or opens with a list token. Those two shapes are what distinguish it from map entries.
-*/
-function decodeFeatureValue(flattenedValues, startIndex, endIndex, dictionary) {
-	if (endIndex - startIndex === 1 || flattenedValues[startIndex] === MapControlValue.START_LIST) return decodeValue(flattenedValues, startIndex, endIndex, dictionary);
-	return decodeMapEntries(flattenedValues, startIndex, endIndex, dictionary);
-}
-function decodeMapEntries(flattenedValues, startIndex, endIndex, dictionary) {
-	const value = Object.create(null);
-	let index = startIndex;
-	while (index < endIndex) {
-		const key = decodeScalarByIndex(flattenedValues[index++], dictionary);
-		if (typeof key !== "string") throw new Error(`Map key dictionary index does not resolve to a string: ${key}`);
-		const decoded = decodeValue(flattenedValues, index, endIndex, dictionary);
-		value[key] = decoded.value;
-		index = decoded.nextIndex;
-	}
-	return {
-		value,
-		nextIndex: index
-	};
-}
-function decodeValue(flattenedValues, startIndex, endIndex, dictionary) {
-	if (startIndex >= endIndex) throw new Error("Unexpected end of map value stream");
-	const token = flattenedValues[startIndex];
-	if (token === MapControlValue.FALSE) return {
-		value: false,
-		nextIndex: startIndex + 1
-	};
-	if (token === MapControlValue.TRUE) return {
-		value: true,
-		nextIndex: startIndex + 1
-	};
-	if (token === MapControlValue.START_MAP) {
-		const valueEndIndex = decodeNestedPayloadEnd(flattenedValues, startIndex, endIndex);
-		return {
-			value: decodeMapEntries(flattenedValues, startIndex + 2, valueEndIndex, dictionary).value,
-			nextIndex: valueEndIndex
-		};
-	}
-	if (token === MapControlValue.START_LIST) {
-		const valueEndIndex = decodeNestedPayloadEnd(flattenedValues, startIndex, endIndex);
-		const value = [];
-		let index = startIndex + 2;
-		while (index < valueEndIndex) {
-			const nested = decodeValue(flattenedValues, index, valueEndIndex, dictionary);
-			value.push(nested.value);
-			index = nested.nextIndex;
-		}
-		return {
-			value,
-			nextIndex: valueEndIndex
-		};
-	}
-	return {
-		value: decodeScalarByIndex(token, dictionary),
-		nextIndex: startIndex + 1
-	};
-}
-/**
-* Reads the length prefix of a nested payload and returns where it ends, the counterpart of
-* `encodeNestedPayloadLength`. The length covers the two header tokens as well.
-*/
-function decodeNestedPayloadEnd(flattenedValues, startIndex, endIndex) {
-	if (startIndex + 1 >= endIndex) throw new Error("Missing length for nested map/list payload");
-	const encodedLength = flattenedValues[startIndex + 1];
-	if (encodedLength < 2) throw new Error(`Invalid nested payload length: ${encodedLength}`);
-	const valueEndIndex = startIndex + encodedLength;
-	if (valueEndIndex > endIndex) throw new Error("Nested payload exceeds containing payload bounds");
-	return valueEndIndex;
-}
-function decodeScalarByIndex(token, dictionary) {
-	const dictionaryIndex = token - MapControlValue.COUNT;
-	if (dictionaryIndex < 0 || dictionaryIndex >= dictionary.length) throw new Error(`Scalar dictionary index out of range: ${token}`);
-	return dictionary[dictionaryIndex];
-}
-function pushAll(dictionary, values) {
-	for (const value of values) dictionary.push(value);
-}
-// node_modules/@maplibre/mlt/dist/decoding/propertyDecoder.js
-function decodePropertyColumn(data, offset, columnMetadata, numStreams, numFeatures, propertyColumnNames) {
-	if (columnMetadata.type === "scalarType") {
-		if (propertyColumnNames && !propertyColumnNames.has(columnMetadata.name)) {
-			skipColumn(numStreams, data, offset);
-			return null;
-		}
-		return decodeScalarPropertyColumn(numStreams, data, offset, numFeatures, columnMetadata.scalarType, columnMetadata);
-	}
-	if (columnMetadata.complexType?.physicalType === ComplexType.MAP) return decodeMapPropertyColumn(data, offset, columnMetadata, numStreams);
-	if (numStreams === 0) return null;
-	return decodeSharedDictionary(data, offset, columnMetadata, propertyColumnNames);
-}
-function decodeScalarPropertyColumn(numStreams, data, offset, numFeatures, column, columnMetadata) {
-	let nullabilityBuffer;
-	if (numStreams === 0) return null;
-	if (columnMetadata.nullable) {
-		const presentStreamMetadata = decodeStreamMetadata(data, offset);
-		const numValues = presentStreamMetadata.numValues;
-		const streamDataStart = offset.get();
-		const presentVector = decodeBooleanRle(data, numValues, presentStreamMetadata.byteLength, offset);
-		offset.set(streamDataStart + presentStreamMetadata.byteLength);
-		nullabilityBuffer = new BitVector(presentVector, presentStreamMetadata.numValues);
-	}
-	const sizeOrNullabilityBuffer = nullabilityBuffer ?? numFeatures;
-	switch (column.physicalType) {
-		case ScalarType.UINT_32:
-		case ScalarType.INT_32: return decodeInt32Column(data, offset, columnMetadata, column, sizeOrNullabilityBuffer);
-		case ScalarType.STRING: {
-			const stringDataStreams = columnMetadata.nullable ? numStreams - 1 : numStreams;
-			return decodeString$1(columnMetadata.name, data, offset, stringDataStreams, nullabilityBuffer) ?? null;
-		}
-		case ScalarType.BOOLEAN: return decodeBooleanColumn(data, offset, columnMetadata, numFeatures, sizeOrNullabilityBuffer);
-		case ScalarType.UINT_64:
-		case ScalarType.INT_64: return decodeInt64Column(data, offset, columnMetadata, sizeOrNullabilityBuffer, column);
-		case ScalarType.FLOAT: return decodeFloatColumn(data, offset, columnMetadata, sizeOrNullabilityBuffer);
-		case ScalarType.DOUBLE: return decodeDoubleColumn(data, offset, columnMetadata, sizeOrNullabilityBuffer);
-		default: throw new Error(`The specified data type for the field is currently not supported: ${column}`);
-	}
-}
-function decodeBooleanColumn(data, offset, column, _numFeatures, sizeOrNullabilityBuffer) {
-	const dataStreamMetadata = decodeStreamMetadata(data, offset);
-	const numValues = dataStreamMetadata.numValues;
-	const streamDataStart = offset.get();
-	const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
-	const dataStream = decodeBooleanRle(data, numValues, dataStreamMetadata.byteLength, offset, nullabilityBuffer);
-	offset.set(streamDataStart + dataStreamMetadata.byteLength);
-	const dataVector = new BitVector(dataStream, numValues);
-	return new BooleanFlatVector(column.name, dataVector, sizeOrNullabilityBuffer);
-}
-function decodeFloatColumn(data, offset, column, sizeOrNullabilityBuffer) {
-	const dataStreamMetadata = decodeStreamMetadata(data, offset);
-	const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
-	const dataStream = decodeFloatsLE(data, offset, dataStreamMetadata.numValues, nullabilityBuffer);
-	return new FloatFlatVector(column.name, dataStream, sizeOrNullabilityBuffer);
-}
-function decodeDoubleColumn(data, offset, column, sizeOrNullabilityBuffer) {
-	const dataStreamMetadata = decodeStreamMetadata(data, offset);
-	const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
-	const dataStream = decodeDoublesLE(data, offset, dataStreamMetadata.numValues, nullabilityBuffer);
-	return new DoubleFlatVector(column.name, dataStream, sizeOrNullabilityBuffer);
-}
-function decodeInt64Column(data, offset, column, sizeOrNullabilityBuffer, scalarColumn) {
-	const dataStreamMetadata = decodeStreamMetadata(data, offset);
-	const vectorType = getVectorType(dataStreamMetadata, sizeOrNullabilityBuffer, data, offset, "int64");
-	const isSigned = scalarColumn.physicalType === ScalarType.INT_64;
-	if (vectorType === VectorType.FLAT) {
-		const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
-		const dataStream = isSigned ? decodeSignedInt64Stream(data, offset, dataStreamMetadata, nullabilityBuffer) : decodeUnsignedInt64Stream(data, offset, dataStreamMetadata, nullabilityBuffer);
-		return new Int64FlatVector(column.name, dataStream, sizeOrNullabilityBuffer);
-	}
-	if (vectorType === VectorType.SEQUENCE) {
-		const id = decodeSequenceInt64Stream(data, offset, dataStreamMetadata);
-		return new Int64SequenceVector(column.name, id[0], id[1], dataStreamMetadata.numRleValues, isSigned);
-	}
-	const constValue = isSigned ? decodeSignedConstInt64Stream(data, offset, dataStreamMetadata) : decodeUnsignedConstInt64Stream(data, offset, dataStreamMetadata);
-	return new Int64ConstVector(column.name, constValue, sizeOrNullabilityBuffer, isSigned);
-}
-function decodeInt32Column(data, offset, column, scalarColumn, sizeOrNullabilityBuffer) {
-	const dataStreamMetadata = decodeStreamMetadata(data, offset);
-	const vectorType = getVectorType(dataStreamMetadata, sizeOrNullabilityBuffer, data, offset);
-	const isSigned = scalarColumn.physicalType === ScalarType.INT_32;
-	if (vectorType === VectorType.FLAT) {
-		const nullabilityBuffer = isNullabilityBuffer(sizeOrNullabilityBuffer) ? sizeOrNullabilityBuffer : void 0;
-		const dataStream = isSigned ? decodeSignedInt32Stream(data, offset, dataStreamMetadata, void 0, nullabilityBuffer) : decodeUnsignedInt32Stream(data, offset, dataStreamMetadata, void 0, nullabilityBuffer);
-		return new Int32FlatVector(column.name, dataStream, sizeOrNullabilityBuffer);
-	}
-	if (vectorType === VectorType.SEQUENCE) {
-		const id = decodeSequenceInt32Stream(data, offset, dataStreamMetadata);
-		return new Int32SequenceVector(column.name, id[0], id[1], dataStreamMetadata.numRleValues, isSigned);
-	}
-	const constValue = isSigned ? decodeSignedConstInt32Stream(data, offset, dataStreamMetadata) : decodeUnsignedConstInt32Stream(data, offset, dataStreamMetadata);
-	return new Int32ConstVector(column.name, constValue, sizeOrNullabilityBuffer, isSigned);
-}
-function isNullabilityBuffer(sizeOrNullabilityBuffer) {
-	return sizeOrNullabilityBuffer instanceof BitVector;
-}
-// node_modules/@maplibre/mlt/dist/metadata/tileset/typeMap.js
-/**
-* The single varint32 that introduces every column in the tile metadata, identifying what kind of
-* column follows. Ids occupy a small range of flagged codes, geometry has one code of its own, and
-* scalar properties are laid out from `SCALAR_BASE` upwards, two codes per type.
-*/
-const ColumnTypeCode = {
-	/** Id columns occupy 0..3. */
-	ID: 0,
-	/** Set on an id column whose values can be null. */
-	ID_NULLABLE: 1,
-	/** Set on an id column holding 64-bit rather than 32-bit ids. */
-	ID_LONG: 2,
-	GEOMETRY: 4,
-	/** Scalar properties are `SCALAR_BASE + scalarType * 2 + (nullable ? 1 : 0)`. */
-	SCALAR_BASE: 10,
-	STRUCT: 30,
-	MAP: 31
-};
-/**
-* The type code is a single varint32 that encodes:
-* - Physical or logical type
-* - Nullable flag
-* - Whether the column has a name (typeCode >= ColumnTypeCode.SCALAR_BASE)
-* - Whether the column has children (typeCode == 30 for STRUCT)
-* - For ID types: whether it uses long (64-bit) IDs
-*/
-/**
-* Decodes a type code into a Column structure.
-*
-* ID type codes (0..3):
-* - Bit 0: nullable
-* - Bit 1: longID (0/1 -> uint32 IDs, 2/3 -> uint64 IDs)
-*
-* ID columns are kept as logical types so they remain distinguishable
-* from feature properties that may also be named "id".
-*/
-function decodeColumnType(typeCode) {
-	switch (typeCode) {
-		case ColumnTypeCode.ID:
-		case ColumnTypeCode.ID | ColumnTypeCode.ID_NULLABLE:
-		case ColumnTypeCode.ID | ColumnTypeCode.ID_LONG:
-		case ColumnTypeCode.ID | ColumnTypeCode.ID_LONG | ColumnTypeCode.ID_NULLABLE: return {
-			nullable: (typeCode & ColumnTypeCode.ID_NULLABLE) !== 0,
-			columnScope: ColumnScope.FEATURE,
-			type: "scalarType",
-			scalarType: {
-				longID: (typeCode & ColumnTypeCode.ID_LONG) !== 0,
-				type: "logicalType",
-				logicalType: LogicalScalarType.ID
-			}
-		};
-		case ColumnTypeCode.GEOMETRY: return {
-			nullable: false,
-			columnScope: ColumnScope.FEATURE,
-			type: "complexType",
-			complexType: {
-				type: "physicalType",
-				physicalType: ComplexType.GEOMETRY,
-				children: []
-			}
-		};
-		case ColumnTypeCode.STRUCT: return {
-			nullable: false,
-			columnScope: ColumnScope.FEATURE,
-			type: "complexType",
-			complexType: {
-				type: "physicalType",
-				physicalType: ComplexType.STRUCT,
-				children: []
-			}
-		};
-		case ColumnTypeCode.MAP: return {
-			nullable: true,
-			columnScope: ColumnScope.FEATURE,
-			type: "complexType",
-			complexType: {
-				type: "physicalType",
-				physicalType: ComplexType.MAP,
-				children: []
-			}
-		};
-		default: return mapScalarType(typeCode);
-	}
-}
-/**
-* Returns true if this type code requires a name to be stored.
-* ID (0-3) and GEOMETRY (4) columns have implicit names.
-* All other types (>= ColumnTypeCode.SCALAR_BASE) require explicit names.
-*/
-function columnTypeHasName(typeCode) {
-	return typeCode >= ColumnTypeCode.SCALAR_BASE;
-}
-/**
-* Returns true if this type code has child fields.
-* STRUCT (typeCode 30) and MAP (typeCode 31) have children.
-*/
-function columnTypeHasChildren(typeCode) {
-	return typeCode === ColumnTypeCode.STRUCT || typeCode === ColumnTypeCode.MAP;
-}
-/**
-* Determines if a stream count needs to be read for this column.
-* Mirrors the logic in cpp/include/mlt/metadata/type_map.hpp lines 85-122
-*/
-function hasStreamCount(column) {
-	if (column.type === "scalarType") {
-		const scalarCol = column.scalarType;
-		if (scalarCol.type === "physicalType") switch (scalarCol.physicalType) {
-			case ScalarType.BOOLEAN:
-			case ScalarType.INT_8:
-			case ScalarType.UINT_8:
-			case ScalarType.INT_32:
-			case ScalarType.UINT_32:
-			case ScalarType.INT_64:
-			case ScalarType.UINT_64:
-			case ScalarType.FLOAT:
-			case ScalarType.DOUBLE: return false;
-			case ScalarType.STRING: return true;
-			default: return false;
-		}
-		if (scalarCol.type === "logicalType") return false;
-	} else if (column.type === "complexType") {
-		const complexCol = column.complexType;
-		if (complexCol.type === "physicalType") switch (complexCol.physicalType) {
-			case ComplexType.GEOMETRY:
-			case ComplexType.STRUCT:
-			case ComplexType.MAP: return true;
-			default: return false;
-		}
-	}
-	console.warn("Unexpected column type in hasStreamCount", column);
-	return false;
-}
-function isLogicalIdColumn(column) {
-	return column.type === "scalarType" && column.scalarType?.type === "logicalType" && column.scalarType.logicalType === LogicalScalarType.ID;
-}
-function isGeometryColumn(column) {
-	return column.type === "complexType" && column.complexType?.type === "physicalType" && column.complexType.physicalType === ComplexType.GEOMETRY;
-}
-/**
-* Maps a scalar type code to a Column with ScalarType.
-* Type codes 10-29 encode scalar types with nullable flag.
-* Even codes are non-nullable, odd codes are nullable.
-*/
-function mapScalarType(typeCode) {
-	let physicalType;
-	switch (typeCode) {
-		case 10:
-		case 11:
-			physicalType = ScalarType.BOOLEAN;
-			break;
-		case 12:
-		case 13:
-			physicalType = ScalarType.INT_8;
-			break;
-		case 14:
-		case 15:
-			physicalType = ScalarType.UINT_8;
-			break;
-		case 16:
-		case 17:
-			physicalType = ScalarType.INT_32;
-			break;
-		case 18:
-		case 19:
-			physicalType = ScalarType.UINT_32;
-			break;
-		case 20:
-		case 21:
-			physicalType = ScalarType.INT_64;
-			break;
-		case 22:
-		case 23:
-			physicalType = ScalarType.UINT_64;
-			break;
-		case 24:
-		case 25:
-			physicalType = ScalarType.FLOAT;
-			break;
-		case 26:
-		case 27:
-			physicalType = ScalarType.DOUBLE;
-			break;
-		case 28:
-		case 29:
-			physicalType = ScalarType.STRING;
-			break;
-		default: return null;
-	}
-	return {
-		nullable: (typeCode & 1) !== 0,
-		columnScope: ColumnScope.FEATURE,
-		type: "scalarType",
-		scalarType: {
-			longID: false,
-			type: "physicalType",
-			physicalType
-		}
-	};
-}
-// node_modules/@maplibre/mlt/dist/metadata/tileset/embeddedTilesetMetadataDecoder.js
-const textDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
-const SUPPORTED_COLUMN_TYPES = "0-3(ID), 4(GEOMETRY), 10-29(scalars), 30(STRUCT), 31(MAP)";
-const SUPPORTED_FIELD_TYPES = "10-29(scalars), 30(STRUCT), 31(MAP)";
-/**
-* Decodes a length-prefixed UTF-8 string.
-* Layout: [len: varint32][bytes: len]
-*/
-function decodeString(src, offset) {
-	const length = decodeVarintInt32(src, offset, 1)[0];
-	if (length === 0) return "";
-	const start = offset.get();
-	const end = start + length;
-	const view = src.subarray(start, end);
-	offset.add(length);
-	return textDecoder.decode(view);
-}
-/**
-* Converts a Column to a Field.
-* Used when decoding Field metadata which has the same format as Column.
-*/
-function columnToField(column) {
-	const name = column.name;
-	const nullable = column.nullable;
-	return column.type === "scalarType" ? {
-		type: "scalarField",
-		scalarField: column.scalarType,
-		name,
-		nullable
-	} : {
-		type: "complexField",
-		complexField: column.complexType,
-		name,
-		nullable
-	};
-}
-/**
-* Decodes a Field used as part of complex types (STRUCT children).
-*/
-function decodeField(src, offset) {
-	const typeCode = decodeVarintInt32(src, offset, 1)[0] >>> 0;
-	const base = typeCode >= ColumnTypeCode.SCALAR_BASE ? decodeColumnType(typeCode) : null;
-	if (!base) throw new Error(`Unsupported field type code ${typeCode}. Supported: ${SUPPORTED_FIELD_TYPES}`);
-	const column = {
-		...base,
-		name: decodeString(src, offset)
-	};
-	if (column.type === "complexType" && columnTypeHasChildren(typeCode)) {
-		const complexCol = column.complexType;
-		const childCount = decodeVarintInt32(src, offset, 1)[0] >>> 0;
-		complexCol.children = new Array(childCount);
-		for (let i = 0; i < childCount; i++) complexCol.children[i] = decodeField(src, offset);
-	}
-	return columnToField(column);
-}
-/**
-* The typeCode encodes the column type, nullable flag, and whether it has name/children.
-*/
-function decodeColumn(src, offset) {
-	const typeCode = decodeVarintInt32(src, offset, 1)[0] >>> 0;
-	const base = decodeColumnType(typeCode);
-	if (!base) throw new Error(`Unsupported column type code ${typeCode}. Supported: ${SUPPORTED_COLUMN_TYPES}`);
-	let name;
-	if (columnTypeHasName(typeCode)) name = decodeString(src, offset);
-	else if (typeCode < ColumnTypeCode.GEOMETRY) name = "id";
-	else if (typeCode === ColumnTypeCode.GEOMETRY) name = "geometry";
-	else throw new Error(`Unsupported column type code ${typeCode}. Supported: ${SUPPORTED_COLUMN_TYPES}`);
-	const column = {
-		...base,
-		name
-	};
-	if (column.type === "complexType" && columnTypeHasChildren(typeCode)) {
-		const childCount = decodeVarintInt32(src, offset, 1)[0] >>> 0;
-		const complexCol = column.complexType;
-		complexCol.children = new Array(childCount);
-		for (let i = 0; i < childCount; i++) complexCol.children[i] = decodeField(src, offset);
-	}
-	return column;
-}
-/**
-* Top-level decoder for embedded tileset metadata.
-* Reads exactly ONE FeatureTableSchema from the stream.
-*
-* @param bytes The byte array containing the metadata
-* @param offset The current offset in the byte array (will be advanced)
-*/
-function decodeEmbeddedTileSetMetadata(bytes, offset) {
-	const meta = {};
-	meta.featureTables = [];
-	const table = {};
-	table.name = decodeString(bytes, offset);
-	if (table.name.length === 0) throw new Error("Missing layer name");
-	const extent = decodeVarintInt32(bytes, offset, 1)[0] >>> 0;
-	const columnCount = decodeVarintInt32(bytes, offset, 1)[0] >>> 0;
-	table.columns = new Array(columnCount);
-	for (let j = 0; j < columnCount; j++) table.columns[j] = decodeColumn(bytes, offset);
-	meta.featureTables.push(table);
-	return [meta, extent];
-}
-// node_modules/@maplibre/mlt/dist/mltDecoder.js
-/**
-* Decodes a tile with embedded metadata (Tag 0x01 format).
-* This is the primary decoder function for MLT tiles.
-*
-* @param tile The tile data to decode (will be decompressed if gzip-compressed)
-* @param geometryScaling Optional geometry scaling parameters
-* @param idWithinMaxSafeInteger If true, limits ID values to JavaScript safe integer range (53 bits)
-*/
-function decodeTile(tile, geometryScaling, idWithinMaxSafeInteger = true) {
-	const offset = new IntWrapper(0);
-	const featureTables = [];
-	while (offset.get() < tile.length) {
-		const blockLength = decodeVarintInt32(tile, offset, 1)[0] >>> 0;
-		const blockEnd = offset.get() + blockLength;
-		if (blockEnd > tile.length) throw new Error(`Block overruns tile: ${blockEnd} > ${tile.length}`);
-		const tag = decodeVarintInt32(tile, offset, 1)[0] >>> 0;
-		if (tag !== 1 && tag !== 2) {
-			offset.set(blockEnd);
-			continue;
-		}
-		const [metadata, extent] = decodeEmbeddedTileSetMetadata(tile, offset);
-		const featureTableMetadata = metadata.featureTables[0];
-		let idVector = null;
-		let geometryVector = null;
-		const propertyVectors = [];
-		let numFeatures = 0;
-		for (const columnMetadata of featureTableMetadata.columns) {
-			const columnName = columnMetadata.name;
-			if (isLogicalIdColumn(columnMetadata)) {
-				let nullabilityBuffer = null;
-				if (columnMetadata.nullable) {
-					const presentStreamMetadata = decodeStreamMetadata(tile, offset);
-					const streamDataStart = offset.get();
-					const values = decodeBooleanRle(tile, presentStreamMetadata.numValues, presentStreamMetadata.byteLength, offset);
-					offset.set(streamDataStart + presentStreamMetadata.byteLength);
-					nullabilityBuffer = new BitVector(values, presentStreamMetadata.numValues);
-				}
-				const idDataStreamMetadata = decodeStreamMetadata(tile, offset);
-				numFeatures = nullabilityBuffer ? nullabilityBuffer.size() : idDataStreamMetadata.decompressedCount;
-				idVector = decodeIdColumn(tile, columnMetadata, offset, columnName, idDataStreamMetadata, nullabilityBuffer ?? numFeatures, idWithinMaxSafeInteger);
-			} else if (isGeometryColumn(columnMetadata)) {
-				const numStreams = decodeVarintInt32(tile, offset, 1)[0];
-				if (numFeatures === 0) {
-					const savedOffset = offset.get();
-					numFeatures = decodeStreamMetadata(tile, offset).decompressedCount;
-					offset.set(savedOffset);
-				}
-				if (geometryScaling) geometryScaling.scale = geometryScaling.extent / extent;
-				geometryVector = decodeGeometryColumn(tile, numStreams, offset, numFeatures, geometryScaling);
-			} else {
-				const numStreams = hasStreamCount(columnMetadata) ? decodeVarintInt32(tile, offset, 1)[0] : 1;
-				if (numStreams === 0) continue;
-				const propertyVector = decodePropertyColumn(tile, offset, columnMetadata, numStreams, numFeatures, void 0);
-				if (propertyVector) {
-					if (Array.isArray(propertyVector)) for (const property of propertyVector) propertyVectors.push(property);
-					else propertyVectors.push(propertyVector);
-				}
-			}
-		}
-		const featureTable = new FeatureTable(featureTableMetadata.name, geometryVector, idVector, propertyVectors, extent);
-		featureTables.push(featureTable);
-		offset.set(blockEnd);
-	}
-	return featureTables;
-}
-function decodeIdColumn(tile, columnMetadata, offset, columnName, idDataStreamMetadata, sizeOrNullabilityBuffer, idWithinMaxSafeInteger = false) {
-	const idDataType = columnMetadata.scalarType?.longID ? ScalarType.UINT_64 : ScalarType.UINT_32;
-	const nullabilityBuffer = typeof sizeOrNullabilityBuffer === "number" ? void 0 : sizeOrNullabilityBuffer;
-	const vectorType = getVectorType(idDataStreamMetadata, sizeOrNullabilityBuffer, tile, offset, idDataType === ScalarType.UINT_64 ? "int64" : "int32");
-	if (idDataType === ScalarType.UINT_32) switch (vectorType) {
-		case VectorType.FLAT: return new Int32FlatVector(columnName, decodeUnsignedInt32Stream(tile, offset, idDataStreamMetadata, void 0, nullabilityBuffer), sizeOrNullabilityBuffer);
-		case VectorType.SEQUENCE: {
-			const id = decodeSequenceInt32Stream(tile, offset, idDataStreamMetadata);
-			return new Int32SequenceVector(columnName, id[0], id[1], idDataStreamMetadata.numRleValues, false);
-		}
-		case VectorType.CONST: return new Int32ConstVector(columnName, decodeUnsignedConstInt32Stream(tile, offset, idDataStreamMetadata), sizeOrNullabilityBuffer, false);
-	}
-	switch (vectorType) {
-		case VectorType.FLAT:
-			if (idWithinMaxSafeInteger) return new DoubleFlatVector(columnName, decodeUnsignedInt64AsFloat64Stream(tile, offset, idDataStreamMetadata, nullabilityBuffer), sizeOrNullabilityBuffer);
-			return new Int64FlatVector(columnName, decodeUnsignedInt64Stream(tile, offset, idDataStreamMetadata, nullabilityBuffer), sizeOrNullabilityBuffer);
-		case VectorType.SEQUENCE: {
-			const id = decodeSequenceInt64Stream(tile, offset, idDataStreamMetadata);
-			return new Int64SequenceVector(columnName, id[0], id[1], idDataStreamMetadata.numRleValues, false);
-		}
-		case VectorType.CONST: return new Int64ConstVector(columnName, decodeUnsignedConstInt64Stream(tile, offset, idDataStreamMetadata), sizeOrNullabilityBuffer, false);
-	}
-	throw new Error("Vector type not supported for id column.");
-}
-new TextEncoder();
-const PAGE_SIZE = normalizePageSize(DEFAULT_PAGE_SIZE);
-PAGE_SIZE / 32 * 4;
-3 * PAGE_SIZE / 256 + PAGE_SIZE | 0;
-BigInt(Number.MAX_SAFE_INTEGER);
-// src/source/vector_tile_mlt.ts
-/** Returns a copy of an MLT feature's properties with every `bigint` turned into a `number`. */
-function toNumberProperties(properties) {
-	const result = {};
-	for (const key in properties) {
-		const value = properties[key];
-		result[key] = typeof value === "bigint" ? Number(value) : value;
-	}
-	return result;
-}
-var MLTVectorTileFeature = class {
-	constructor(feature, extent) {
-		this._featureData = feature;
-		this.properties = toNumberProperties(this._featureData.properties);
-		switch (this._featureData.geometry?.type) {
-			case GEOMETRY_TYPE.POINT:
-			case GEOMETRY_TYPE.MULTIPOINT:
-				this.type = 1;
-				break;
-			case GEOMETRY_TYPE.LINESTRING:
-			case GEOMETRY_TYPE.MULTILINESTRING:
-				this.type = 2;
-				break;
-			case GEOMETRY_TYPE.POLYGON:
-			case GEOMETRY_TYPE.MULTIPOLYGON:
-				this.type = 3;
-				break;
-			default: this.type = 0;
-		}
-		this.extent = extent;
-		this.id = Number(this._featureData.id);
-	}
-	loadGeometry() {
-		const points = [];
-		for (const ring of this._featureData.geometry.coordinates) {
-			const pointRing = [];
-			for (const coord of ring) pointRing.push(new Point(coord.x, coord.y));
-			points.push(pointRing);
-		}
-		return points;
-	}
-};
-var MLTVectorTileLayer = class {
-	constructor(featureTable) {
-		this.features = [];
-		this.featureTable = featureTable;
-		this.name = featureTable.name;
-		this.extent = featureTable.extent;
-		this.version = 2;
-		this.features = featureTable.getFeatures();
-		this.length = this.features.length;
-	}
-	feature(i) {
-		return new MLTVectorTileFeature(this.features[i], this.extent);
-	}
-};
-var MLTVectorTile = class {
-	constructor(buffer) {
-		this.layers = {};
-		const features = decodeTile(new Uint8Array(buffer));
-		this.layers = features.reduce((acc, f) => ({
-			...acc,
-			[f.name]: new MLTVectorTileLayer(f)
-		}), {});
-	}
-};
-// src/data/feature_index.ts
-/**
-* An in memory index class to allow fast interaction with features
-*/
-var FeatureIndex = class {
-	constructor(tileID, promoteId) {
-		this.tileID = tileID;
-		this.x = tileID.canonical.x;
-		this.y = tileID.canonical.y;
-		this.z = tileID.canonical.z;
-		this.grid = new TransferableGridIndex(EXTENT$1, 16, 0);
-		this.grid3D = new TransferableGridIndex(EXTENT$1, 16, 0);
-		this.featureIndexArray = new FeatureIndexArray();
-		this.promoteId = promoteId;
-	}
-	insert(feature, geometry, featureIndex, sourceLayerIndex, bucketIndex, is3D) {
-		const key = this.featureIndexArray.length;
-		this.featureIndexArray.emplaceBack(featureIndex, sourceLayerIndex, bucketIndex);
-		const grid = is3D ? this.grid3D : this.grid;
-		for (const ring of geometry) {
-			const bbox = [
-				1e400,
-				1e400,
-				-1e400,
-				-1e400
-			];
-			for (const p of ring) {
-				bbox[0] = Math.min(bbox[0], p.x);
-				bbox[1] = Math.min(bbox[1], p.y);
-				bbox[2] = Math.max(bbox[2], p.x);
-				bbox[3] = Math.max(bbox[3], p.y);
-			}
-			if (bbox[0] < 8192 && bbox[1] < 8192 && bbox[2] >= 0 && bbox[3] >= 0) grid.insert(key, bbox[0], bbox[1], bbox[2], bbox[3]);
-		}
-	}
-	loadVTLayers() {
-		if (!this.vtLayers) {
-			switch (this.encoding) {
-				case "mlt":
-					this.vtLayers = new MLTVectorTile(this.rawTileData).layers;
-					break;
-				default: this.vtLayers = new VectorTile(new PbfReader(this.rawTileData)).layers;
-			}
-			this.sourceLayerCoder = new DictionaryCoder(this.vtLayers ? Object.keys(this.vtLayers).sort() : [GEOJSON_TILE_LAYER_NAME]);
-		}
-		return this.vtLayers;
-	}
-	query(args, styleLayers, serializedLayers, sourceFeatureState) {
-		this.loadVTLayers();
-		const params = args.params;
-		const pixelsToTileUnits = EXTENT$1 / args.tileSize / args.scale;
-		const filter = featureFilter(params.filter, "queryRenderedFeatures filter", params.globalState);
-		const queryGeometry = args.queryGeometry;
-		const queryPadding = args.queryPadding * pixelsToTileUnits;
-		const bounds = Bounds.fromPoints(queryGeometry);
-		const matching = this.grid.query(bounds.minX - queryPadding, bounds.minY - queryPadding, bounds.maxX + queryPadding, bounds.maxY + queryPadding);
-		const cameraBounds = Bounds.fromPoints(args.cameraQueryGeometry).expandBy(queryPadding);
-		const matching3D = this.grid3D.query(cameraBounds.minX, cameraBounds.minY, cameraBounds.maxX, cameraBounds.maxY, (bx1, by1, bx2, by2) => {
-			return polygonIntersectsBox(args.cameraQueryGeometry, bx1 - queryPadding, by1 - queryPadding, bx2 + queryPadding, by2 + queryPadding);
-		});
-		for (const key of matching3D) matching.push(key);
-		matching.sort(topDownFeatureComparator);
-		const result = {};
-		let previousIndex;
-		for (const index of matching) {
-			if (index === previousIndex) continue;
-			previousIndex = index;
-			const match = this.featureIndexArray.get(index);
-			let featureGeometry = null;
-			this.loadMatchingFeature(result, match.bucketIndex, match.sourceLayerIndex, match.featureIndex, filter, params.layers, params.availableImages, styleLayers, serializedLayers, args.worldCoordinateHelper, sourceFeatureState, (feature, styleLayer, featureState) => {
-				featureGeometry ||= loadGeometry(feature);
-				return styleLayer.queryIntersectsFeature({
-					queryGeometry,
-					feature,
-					featureState,
-					geometry: featureGeometry,
-					zoom: this.z,
-					projectedCamera: args.projectedCamera,
-					pixelsToTileUnits,
-					unwrappedTileID: this.tileID.toUnwrapped(),
-					getElevation: args.getElevation
-				});
-			});
-		}
-		return result;
-	}
-	loadMatchingFeature(result, bucketIndex, sourceLayerIndex, featureIndex, filter, filterLayerIDs, availableImages, styleLayers, serializedLayers, worldCoordinateHelper, sourceFeatureState, intersectionTest) {
-		const layerIDs = this.bucketLayerIDs[bucketIndex];
-		if (filterLayerIDs && !layerIDs.some((id) => filterLayerIDs.has(id))) return;
-		const sourceLayerName = this.sourceLayerCoder.decode(sourceLayerIndex);
-		const feature = this.vtLayers[sourceLayerName].feature(featureIndex);
-		const id = this.getId(feature, sourceLayerName);
-		this.setPromotedId(feature, sourceLayerName, id);
-		const canonical = this.tileID.canonical;
-		const filterFeature = filter.needGeometry ? queryEvaluationFeature(feature) : void 0;
-		if (!filter.filter(new EvaluationParameters(this.tileID.overscaledZ), filterFeature ?? feature, canonical)) return;
-		const evaluationFeature = filterFeature ?? queryEvaluationFeature(feature);
-		for (const layerID of layerIDs) {
-			if (filterLayerIDs && !filterLayerIDs.has(layerID)) continue;
-			const styleLayer = styleLayers[layerID];
-			if (!styleLayer) continue;
-			let featureState = {};
-			if (id && sourceFeatureState) featureState = sourceFeatureState.getState(styleLayer.sourceLayer || "_geojsonTileLayer", id);
-			const serializedLayer = { ...serializedLayers[layerID] };
-			serializedLayer.paint = evaluateProperties(serializedLayer.paint, styleLayer.paint, evaluationFeature, featureState, canonical, availableImages);
-			serializedLayer.layout = evaluateProperties(serializedLayer.layout, styleLayer.layout, evaluationFeature, featureState, canonical, availableImages);
-			const intersectionZ = !intersectionTest || intersectionTest(feature, styleLayer, featureState);
-			if (!intersectionZ) continue;
-			const geojsonFeature = new GeoJSONFeature(feature, this.z, this.x, this.y, id, worldCoordinateHelper);
-			geojsonFeature.layer = serializedLayer;
-			let layerResult = result[layerID];
-			if (layerResult === void 0) layerResult = result[layerID] = [];
-			layerResult.push({
-				featureIndex,
-				feature: geojsonFeature,
-				intersectionZ
-			});
-		}
-	}
-	lookupSymbolFeatures(symbolFeatureIndexes, serializedLayers, bucketIndex, sourceLayerIndex, filterParams, filterLayerIDs, availableImages, styleLayers) {
-		const result = {};
-		this.loadVTLayers();
-		const filter = featureFilter(filterParams.filterSpec, "queryRenderedFeatures symbol filter", filterParams.globalState);
-		for (const symbolFeatureIndex of symbolFeatureIndexes) this.loadMatchingFeature(result, bucketIndex, sourceLayerIndex, symbolFeatureIndex, filter, filterLayerIDs, availableImages, styleLayers, serializedLayers, filterParams.worldCoordinateHelper);
-		return result;
-	}
-	hasLayer(id) {
-		for (const layerIDs of this.bucketLayerIDs) for (const layerID of layerIDs) if (id === layerID) return true;
-		return false;
-	}
-	getId(feature, sourceLayerId) {
-		let id = feature.id;
-		if (this.promoteId) {
-			const propName = typeof this.promoteId === "string" ? this.promoteId : this.promoteId[sourceLayerId];
-			id = feature.properties[propName];
-			if (typeof id === "boolean") id = Number(id);
-			if (id === void 0 && feature.properties?.cluster && this.promoteId) id = Number(feature.properties.cluster_id);
-		}
-		return id;
-	}
-	setPromotedId(feature, sourceLayerId, id) {
-		if (this.promoteId && sourceLayerId === "_geojsonTileLayer" && id !== void 0) feature.id = id;
-	}
-};
-register("FeatureIndex", FeatureIndex, { omit: ["rawTileData", "sourceLayerCoder"] });
-/** Supplies geometry to spatial expressions only when the feature contains coordinates. */
-function queryEvaluationFeature(feature) {
-	const evaluated = toEvaluationFeature(feature, true);
-	return evaluated.geometry.some((ring) => ring.length > 0) ? evaluated : feature;
-}
-/**
-* Whether a possibly-evaluated property still has to be evaluated against a feature, as a
-* data-driven one does.
-*
-* A data-constant property is already the value it will be drawn with, and that value is often a
-* primitive -- `'map'` for an alignment, a number for an opacity -- which the `in` operator throws
-* on, so it is not reached for until the value is known to be an object.
-*/
-function needsEvaluating(value) {
-	return typeof value === "object" && value !== null && "evaluate" in value;
-}
-/**
-* Evaluates a serialized layer's paint or layout properties against one feature, so that a queried
-* feature reports the values it was actually drawn with.
-*
-* A property the layer does not carry as a possibly-evaluated value, or one that is already a plain
-* value, is passed through as it is.
-*/
-function evaluateProperties(serializedProperties, styleLayerProperties, feature, featureState, canonical, availableImages) {
-	return Object.fromEntries(Object.keys(serializedProperties ?? {}).map((key) => {
-		const value = styleLayerProperties instanceof PossiblyEvaluated ? styleLayerProperties.get(key) : null;
-		return [key, needsEvaluating(value) ? value.evaluate(feature, featureState, canonical, availableImages) : value];
-	}));
-}
-function topDownFeatureComparator(a, b) {
-	return b - a;
-}
-// src/style/style_layer_index.ts
-var StyleLayerIndex = class {
-	constructor(layerConfigs, globalState) {
-		this.keyCache = {};
-		if (layerConfigs) this.replace(layerConfigs, globalState);
-	}
-	replace(layerConfigs, globalState) {
-		this._layerConfigs = {};
-		this._layers = {};
-		this.update(layerConfigs, [], globalState);
-	}
-	update(layerConfigs, removedIds, globalState) {
-		for (const layerConfig of layerConfigs) {
-			const layer = createWorkerStyleLayer(layerConfig, globalState);
-			if (!layer) {
-				this._remove(layerConfig.id);
-				continue;
-			}
-			this._layerConfigs[layerConfig.id] = layerConfig;
-			this._layers[layerConfig.id] = layer;
-			layer._featureFilter = featureFilter(layer.filter, `layers[${layerConfig.id}].filter`, globalState);
-			if (this.keyCache[layerConfig.id]) delete this.keyCache[layerConfig.id];
-		}
-		for (const id of removedIds) this._remove(id);
-		this.familiesBySource = Object.create(null);
-		const groups = groupByLayout(Object.values(this._layerConfigs), this.keyCache);
-		for (const layerConfigs of groups) {
-			const layers = layerConfigs.map((layerConfig) => this._layers[layerConfig.id]);
-			const layer = layers[0];
-			if (layer.isHidden()) continue;
-			const sourceId = layer.source || "";
-			let sourceGroup = this.familiesBySource[sourceId];
-			sourceGroup ||= this.familiesBySource[sourceId] = Object.create(null);
-			const sourceLayerId = layer.sourceLayer || "_geojsonTileLayer";
-			let sourceLayerFamilies = sourceGroup[sourceLayerId];
-			sourceLayerFamilies ||= sourceGroup[sourceLayerId] = [];
-			sourceLayerFamilies.push(layers);
-		}
-	}
-	_remove(id) {
-		delete this.keyCache[id];
-		delete this._layerConfigs[id];
-		delete this._layers[id];
-	}
-};
-// src/render/glyph_atlas.ts
-const padding = 1;
-var GlyphAtlas = class {
-	constructor(stacks) {
-		const positions = {};
-		const bins = [];
-		for (const stack in stacks) {
-			const stackPositions = positions[stack] = {};
-			for (const variant in stacks[stack]) {
-				const glyphs = stacks[stack][variant];
-				stackPositions[variant] = {};
-				for (const id in glyphs) {
-					const src = glyphs[id];
-					if (!src || src.bitmap.width === 0 || src.bitmap.height === 0) continue;
-					const bin = {
-						x: 0,
-						y: 0,
-						w: src.bitmap.width + 2,
-						h: src.bitmap.height + 2
-					};
-					bins.push(bin);
-					stackPositions[variant][id] = {
-						rect: bin,
-						metrics: src.metrics
-					};
-				}
-			}
-		}
-		const { w, h } = potpack(bins);
-		const image = new AlphaImage({
-			width: w || 1,
-			height: h || 1
-		});
-		for (const stack in stacks) for (const variant in stacks[stack]) {
-			const glyphs = stacks[stack][variant];
-			for (const id in glyphs) {
-				const src = glyphs[id];
-				if (!src || src.bitmap.width === 0 || src.bitmap.height === 0) continue;
-				const bin = positions[stack][variant][id].rect;
-				AlphaImage.copy(src.bitmap, image, {
-					x: 0,
-					y: 0
-				}, {
-					x: bin.x + padding,
-					y: bin.y + padding
-				}, src.bitmap);
-			}
-		}
-		this.image = image;
-		this.positions = positions;
-	}
-};
-register("GlyphAtlas", GlyphAtlas);
 // src/source/worker_tile.ts
 var WorkerTile = class {
 	constructor(params) {
@@ -35454,8 +33403,9 @@ var WorkerTile = class {
 		this.collisionBoxArray = new CollisionBoxArray();
 		const sourceLayerCoder = new DictionaryCoder(Object.keys(data.layers).sort());
 		const featureIndex = new FeatureIndex(this.tileID, this.promoteId);
-		featureIndex.bucketLayerIDs = [];
-		const buckets = {};
+		const buckets = [];
+		const pendingBuilders = [];
+		let nextBucketIndex = 0;
 		const options = {
 			featureIndex,
 			iconDependencies: {},
@@ -35488,8 +33438,9 @@ var WorkerTile = class {
 				if (layer.source !== this.source) warnOnce(`layer.source = ${layer.source} does not equal this.source = ${this.source}`);
 				if (layer.isHidden(this.zoom, true)) continue;
 				recalculateLayers(family, this.zoom, availableImages);
-				(buckets[layer.id] = layer.createBucket({
-					index: featureIndex.bucketLayerIDs.length,
+				const index = nextBucketIndex++;
+				const builder = createBucketBuilder({
+					index,
 					layers: family,
 					zoom: this.zoom,
 					pixelRatio: this.pixelRatio,
@@ -35497,8 +33448,14 @@ var WorkerTile = class {
 					collisionBoxArray: this.collisionBoxArray,
 					sourceLayerIndex,
 					sourceID: this.source
-				})).populate(features, options, this.tileID.canonical);
-				featureIndex.bucketLayerIDs.push(family.map((l) => l.id));
+				});
+				builder.populate(features, options, this.tileID.canonical);
+				if (builder.hasDependencies) pendingBuilders.push({
+					builder,
+					family,
+					index
+				});
+				else buckets[index] = builder.build();
 			}
 		}
 		const stacks = Object.fromEntries(Object.entries(options.glyphDependencies).map(([stack, variants]) => [stack, Object.fromEntries(Object.entries(variants).map(([variant, glyphs]) => [variant, Object.keys(glyphs)]))]));
@@ -35566,25 +33523,25 @@ var WorkerTile = class {
 		]);
 		const glyphAtlas = new GlyphAtlas(glyphMap);
 		const imageAtlas = new ImageAtlas(iconMap, patternMap);
-		for (const key in buckets) {
-			const bucket = buckets[key];
-			if (!bucket.hasDependencies) continue;
-			recalculateLayers(bucket.layers, this.zoom, availableImages);
-			bucket.addFeatures({
-				options,
-				canonical: this.tileID.canonical,
-				glyphMap,
-				glyphPositions: glyphAtlas.positions,
-				iconMap,
-				iconPositions: imageAtlas.iconPositions,
-				patternMap,
-				patternPositions: imageAtlas.patternPositions,
-				dashPositions,
-				showCollisionBoxes: this.showCollisionBoxes
-			});
+		const dependencies = {
+			options,
+			canonical: this.tileID.canonical,
+			glyphMap,
+			glyphPositions: glyphAtlas.positions,
+			iconMap,
+			iconPositions: imageAtlas.iconPositions,
+			patternMap,
+			patternPositions: imageAtlas.patternPositions,
+			dashPositions,
+			showCollisionBoxes: this.showCollisionBoxes
+		};
+		for (const { builder, family, index } of pendingBuilders) {
+			recalculateLayers(family, this.zoom, availableImages);
+			buckets[index] = builder.build(dependencies);
 		}
+		featureIndex.bucketLayerIDs = buckets.map((bucket) => bucket.layerIds);
 		return {
-			buckets: Object.values(buckets).filter((b) => !b.isEmpty()),
+			buckets: buckets.filter((bucket) => !bucket.isEmpty()),
 			featureIndex,
 			collisionBoxArray: this.collisionBoxArray,
 			glyphAtlasImage: glyphAtlas.image,
