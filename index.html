@@ -14,6 +14,7 @@
     <p>A live build of the MapLibre GL JS <code>heatmap-geometry</code> branch (<code>64f7cb1f2</code>).</p>
     <ul>
         <li><a href="test/examples/create-a-heatmap-layer.html">Create a heatmap layer</a>: Atlantic storm wind swaths, tracks and landfalls, with colour, radius, intensity and opacity controls and a <code>heatmap-geometry-mode</code> switch</li>
+        <li><a href="exact/test/examples/create-a-heatmap-layer.html">Create a heatmap layer, exact polygons</a>: the same page built from the <code>heatmap-polygon-exact</code> branch (<code>f826554ea</code>), which works out each polygon's Gaussian edge falloff in the shader instead of blurring a coverage texture</li>
     </ul>
     <p>Tick <em>Scale radius by storm category</em> to blur each wind swath with the radius of its own category.</p>
     <p>Storm data derived from NOAA National Hurricane Center HURDAT2 and best track archives; not an official NHC product.</p>
