@@ -39975,7 +39975,7 @@ var heatmap_fill_fragment_glsl_g_default = "uniform highp float u_intensity;in h
 // src/shaders/glsl/heatmap_fill.vertex.glsl.g.ts
 var heatmap_fill_vertex_glsl_g_default = "uniform highp float u_level;uniform highp float u_levels_per_doubling;uniform highp vec2 u_radius_range;layout(location=0) in vec2 a_pos;out highp float v_share;\n#pragma maplibre: define highp float weight\n#pragma maplibre: define highp float radius\nvoid main() {\n#pragma maplibre: initialize highp float weight\n#pragma maplibre: initialize highp float radius\nfloat level=u_levels_per_doubling*log2(clamp(radius,u_radius_range.x,u_radius_range.y));v_share=max(1.0-abs(level-u_level),0.0);if (v_share==0.0) {gl_Position=vec4(2.0,2.0,2.0,1.0);return;}float elevation=get_elevation(a_pos);\n#ifdef GLOBE\ngl_Position=interpolateProjection(a_pos,projectToSphereOffset(a_pos,a_pos),elevation);\n#else\ngl_Position=projectTileWithElevation(a_pos,elevation);if (a_pos.y <-32767.5 || a_pos.y > 32766.5) {gl_Position.z=-10000000.0;}\n#endif\n}";
 // src/shaders/glsl/heatmap_blur.fragment.glsl.g.ts
-var heatmap_blur_fragment_glsl_g_default = "uniform sampler2D u_image;uniform highp vec2 u_step;uniform highp float u_sigma;in vec2 v_pos;void main() {if (u_sigma < 0.01) {fragColor=vec4(texture(u_image,v_pos).r,1.0,1.0,1.0);return;}int reach=min(int(ceil(3.0*u_sigma)),32);highp float sum=0.0;highp float total=0.0;for (int i=-reach; i <=reach; i++) {float offset=float(i);float w=exp(-0.5*offset*offset/(u_sigma*u_sigma));sum+=w*texture(u_image,v_pos+offset*u_step).r;total+=w;}fragColor=vec4(sum/total,1.0,1.0,1.0);}";
+var heatmap_blur_fragment_glsl_g_default = "uniform sampler2D u_image;uniform highp vec2 u_step;uniform highp float u_sigma;in vec2 v_pos;void main() {if (u_sigma < 0.01) {fragColor=vec4(texture(u_image,v_pos).r,1.0,1.0,1.0);return;}int reach=min(int(ceil(3.0*u_sigma)),32);highp float k=-0.5/(u_sigma*u_sigma);highp float sum=texture(u_image,v_pos).r;highp float total=1.0;for (int i=1; i <=reach; i+=2) {highp float a=float(i);highp float wa=exp(k*a*a);highp float wb=i+1 <=reach ? exp(k*(a+1.0)*(a+1.0)) : 0.0;highp float w=wa+wb;highp float offset=a+wb/w;sum+=w*(texture(u_image,v_pos+offset*u_step).r+texture(u_image,v_pos-offset*u_step).r);total+=2.0*w;}fragColor=vec4(sum/total,1.0,1.0,1.0);}";
 // src/shaders/glsl/heatmap_blur.vertex.glsl.g.ts
 var heatmap_blur_vertex_glsl_g_default = "layout(location=0) in vec2 a_pos;out vec2 v_pos;void main() {gl_Position=vec4(a_pos*2.0-1.0,0.0,1.0);v_pos=a_pos;}";
 // src/shaders/shaders.ts
@@ -43063,7 +43063,7 @@ var Context = class {
 		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, textureFilter);
 		if (format === "rgba8unorm") this.resizeBoundRenderTexture(width, height);
 		else {
-			const internalFormat = format === "rg8unorm" ? gl.RG8 : gl.RGBA16F;
+			const internalFormat = format === "rg8unorm" ? gl.RG8 : format === "r16float" ? gl.R16F : gl.RGBA16F;
 			gl.texStorage2D(gl.TEXTURE_2D, 1, internalFormat, width, height);
 		}
 		return texture;
@@ -45191,7 +45191,7 @@ function useFramebuffer(context, fbo) {
 }
 function createHeatmapFbo(context, width, height) {
 	const fbo = context.createFramebuffer(width, height, false, false);
-	fbo.createColorAttachment("rgba16float", "linear");
+	fbo.createColorAttachment("r16float", "linear");
 	return fbo;
 }
 function getColorRampTexture(context, layer) {
