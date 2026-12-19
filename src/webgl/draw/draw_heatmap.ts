@@ -7,15 +7,11 @@ import {
     heatmapPointUniformValues,
     heatmapTextureUniformValues,
     heatmapLineUniformValues,
-    heatmapFillUniformValues,
-    heatmapBlurUniformValues,
-    heatmapAreaUniformValues
+    heatmapFillUniformValues
 } from '../program/heatmap_program.ts';
 import {HEATMAP_FULL_RENDER_FBO_KEY} from '../../style/style_layer/heatmap_style_layer.ts';
 import {getCameraMath} from '../../camera/camera_math_factory.ts';
 import {pixelsToTileUnits} from '../../source/pixels_to_tile_units.ts';
-import {clamp} from '../../util/util.ts';
-import {VALUE_LEVELS_PER_DOUBLING} from '../../data/program_configuration.ts';
 
 import type {Texture} from '../texture.ts';
 import type {FrameRenderContext} from '../../render/frame_render_context.ts';
@@ -38,68 +34,11 @@ const POINT_DENSITY_SCALE = 4;
  */
 const LINE_DENSITY_SCALE = 2;
 
-/**
- * The spread of the polygon blur in texels of its own textures. Their size is chosen from the
- * radius so that the blur always spans about this many texels, which keeps its cost the same at
- * every radius.
- */
-const POLYGON_BLUR_TEXELS = 3;
-
-/** The coarsest the polygon textures get, as a fraction of the screen, unless the blur needs coarser. */
-const MAX_POLYGON_SCALE = 16;
-
-/**
- * The most texels, across and down, of the texture polygons are drawn into that one texel of the
- * texture they are blurred in spans. Polygons are drawn at `LINE_DENSITY_SCALE`, or as much finer
- * than the blur's texture as this allows, and averaged down to it, so that a polygon narrower than
- * a texel of the blur's texture adds the part of the texel it covers. Drawn into that texture
- * itself, it would add all of a texel or none, depending on where the texels fall, and as they are
- * fixed to the screen, its heat would change from frame to frame as the map moved.
- */
-const MAX_POLYGON_AREA_RATIO = 8;
-
-/**
- * The widest spread, in texels, that the blur shader reaches 3σ for: it samples at most 32 texels
- * to each side. Past this the polygon textures get coarser rather than the blur getting cut short.
- */
-const MAX_POLYGON_BLUR_TEXELS = 10;
-
-/**
- * The most blurs a layer's polygons are drawn with in a frame. Each one draws every polygon again
- * and blurs the whole screen, so when the polygons use more levels than this at
- * `VALUE_LEVELS_PER_DOUBLING`, they are drawn at levels spaced further apart instead. Each blur
- * whose textures are a different size keeps a coverage and a blur texture of its own between
- * frames, as well as the finer texture its polygons are drawn into, which blurs of nearby sizes
- * share, so a layer holds at most this many pairs of them and as many finer textures.
- */
-const MAX_POLYGON_BLURS = 8;
-
-/** The start of the keys in `heatmapFbos` of the polygon coverage and blur textures. */
-const POLYGON_FBO_PREFIX = 'polygon-';
-
-/** One of the blurs that a layer's polygons are drawn with. */
-type PolygonBlur = {
-    /** The radius, in pixels, as a level of its `PolygonBlurLadder`: 0 at 1 px. */
-    level: number;
-    /** The radius, in pixels, that the blur spreads polygon edges over. */
-    radius: number;
-};
-
-/** The blurs that a layer's polygons are drawn with in a frame. */
-type PolygonBlurLadder = {
-    /** How many levels there are to each doubling of the radius. */
-    levelsPerDoubling: number;
-    /** One blur for each level, from the smallest radius to the largest. */
-    blurs: PolygonBlur[];
-};
-
 export function drawHeatmap(painter: Painter, tileManager: TileManager, layer: HeatmapStyleLayer, tileIDs: OverscaledTileID[], frameRenderContext: FrameRenderContext): void {
     if (layer.paint.get('heatmap-opacity') === 0) {
         return;
     }
     const context = frameRenderContext.context;
-
-    if (!layer.isFillingPolygons()) releasePolygonFramebuffers(layer);
 
     if (frameRenderContext.terrain && !layer.isSpreadingLines()) {
         for (const coord of tileIDs) {
@@ -202,8 +141,7 @@ function drawPointKernelsFlat(tileManager: TileManager, layer: HeatmapStyleLayer
 
 /**
  * Builds the density texture of a layer with `heatmap-geometry-mode: line` or `polygon`: polygons
- * first, because their blur passes use framebuffers of their own and end by adding into the density
- * texture, then lines (and, with `line`, polygon outlines) and points straight into it.
+ * (with `polygon`), lines (and, with `line`, polygon outlines) and points, each straight into it.
  *
  * The texture is an image of the screen, with or without terrain: every vertex is projected at its
  * elevation, so lines and polygons that cross tiles land where the terrain puts them.
@@ -217,224 +155,9 @@ function prepareLinesAndPolygonsFlat(painter: Painter, tileManager: TileManager,
     context.clear({color: Color.transparent});
 
     const buckets = bucketsToDraw(tileManager, layer, coords);
-    drawPolygonDensityFlat(painter, layer, buckets, density, frameRenderContext);
-
-    useFramebuffer(context, density);
+    drawPolygonKernels(layer, buckets, Math.max(painter.width, painter.height) / frameRenderContext.data.pixelRatio, frameRenderContext);
     drawLineKernels(layer, buckets, frameRenderContext);
     drawPointKernelsFlat(tileManager, layer, coords, frameRenderContext);
-}
-
-/**
- * Returns the blurs that polygons are drawn with.
- *
- * A radius that does not depend on feature properties is a single blur at exactly that radius, as
- * is one that does when every polygon in `buckets` has the same radius. Otherwise the polygons are
- * drawn at a ladder of fixed radii, `VALUE_LEVELS_PER_DOUBLING` to each doubling from 1 px, and each
- * polygon into the two levels around its own radius, so how it looks depends on its radius alone,
- * and not on which other polygons are loaded. Only the levels some polygon is drawn into are
- * blurred, and if there are more of those than `MAX_POLYGON_BLURS`, the ladder is spaced further
- * apart, so that the smallest radius to the largest spans no more than that many levels.
- *
- * A radius that depends on feature properties is held between 1 px and the longer side of the
- * screen, `screenSize` pixels, which keeps an infinite radius from calling for infinitely many
- * levels, and a polygon with a radius outside them is blurred as though its radius were the nearer
- * of the two. A constant radius is held only at 1 px or more.
- */
-function polygonBlurs(layer: HeatmapStyleLayer, buckets: ReturnType<typeof bucketsToDraw>, screenSize: number): PolygonBlurLadder {
-    const radius = layer.paint.get('heatmap-radius');
-    if (radius.value.kind === 'constant') return exactPolygonBlur(Math.max(radius.value.value, 1));
-
-    let smallest = Infinity;
-    let largest = -Infinity;
-    let levels = 0;
-    for (const {bucket} of buckets) {
-        const recorded = bucket.fills.programConfigurations.get(layer.id).getRecordedValues('heatmap-radius');
-        smallest = Math.min(smallest, recorded.min);
-        largest = Math.max(largest, recorded.max);
-        levels |= recorded.levels;
-    }
-    if (!(smallest <= largest)) return {levelsPerDoubling: VALUE_LEVELS_PER_DOUBLING, blurs: []};
-
-    smallest = clamp(smallest, 1, screenSize);
-    largest = clamp(largest, 1, screenSize);
-    if (smallest === largest) return exactPolygonBlur(smallest);
-
-    const fineFirst = Math.floor(VALUE_LEVELS_PER_DOUBLING * Math.log2(smallest));
-    const fineLast = Math.ceil(VALUE_LEVELS_PER_DOUBLING * Math.log2(largest));
-    const fine = polygonBlurLadder(levels, VALUE_LEVELS_PER_DOUBLING, fineFirst, fineLast);
-    if (fine.blurs.length <= MAX_POLYGON_BLURS) return fine;
-
-    const levelsPerDoubling = (MAX_POLYGON_BLURS - 2) / Math.log2(largest / smallest);
-    const first = Math.floor(levelsPerDoubling * Math.log2(smallest));
-    const last = Math.min(Math.ceil(levelsPerDoubling * Math.log2(largest)), first + MAX_POLYGON_BLURS - 1);
-    return polygonBlurLadder(levels, levelsPerDoubling, first, last);
-}
-
-/**
- * Returns the ladder of `levelsPerDoubling` levels to each doubling that runs from level `first`
- * to level `last`, with a blur at each level that a polygon drawn at one of `levels` is drawn into.
- * `levels` is a bitmask of the levels at `VALUE_LEVELS_PER_DOUBLING`, as `RecordedValues` holds
- * them, and a level outside the ladder is drawn at its nearer end.
- *
- * At `VALUE_LEVELS_PER_DOUBLING` the levels are the ones in `levels`. On a coarser ladder, level `k`
- * of `levels` stands for radii anywhere between level `k - 1` and level `k + 1`, so it calls for
- * every level of the ladder that those radii are drawn into.
- */
-function polygonBlurLadder(levels: number, levelsPerDoubling: number, first: number, last: number): PolygonBlurLadder {
-    const scale = levelsPerDoubling / VALUE_LEVELS_PER_DOUBLING;
-    const used = new Set<number>();
-    for (let level = 0; levels >> level; level++) {
-        if (!(levels & (1 << level))) continue;
-        const lowest = scale === 1 ? level : Math.floor((level - 1) * scale);
-        const highest = scale === 1 ? level : Math.ceil((level + 1) * scale);
-        for (let rung = lowest; rung <= highest; rung++) {
-            used.add(clamp(rung, first, last));
-        }
-    }
-    const blurs = [...used].sort((a, b) => a - b).map(level => ({level, radius: 2 ** (level / levelsPerDoubling)}));
-    return {levelsPerDoubling, blurs};
-}
-
-/** Returns a ladder of the one blur at `radius`, which every polygon is drawn with in full. */
-function exactPolygonBlur(radius: number): PolygonBlurLadder {
-    return {levelsPerDoubling: VALUE_LEVELS_PER_DOUBLING, blurs: [{level: VALUE_LEVELS_PER_DOUBLING * Math.log2(radius), radius}]};
-}
-
-/**
- * Draws the polygons of `buckets` into `target`, through one blur for each of `polygonBlurs`, and
- * frees the textures of any blur the frame did not use.
- */
-function drawPolygonDensityFlat(painter: Painter, layer: HeatmapStyleLayer, buckets: ReturnType<typeof bucketsToDraw>, target: Framebuffer, frameRenderContext: FrameRenderContext) {
-    const withPolygons = buckets.filter(({bucket}) => bucket.fills.segments.get().length > 0);
-    const usedFramebuffers = new Set<string>();
-    if (withPolygons.length) {
-        const screenSize = Math.max(painter.width, painter.height) / frameRenderContext.data.pixelRatio;
-        const ladder = polygonBlurs(layer, withPolygons, screenSize);
-        for (const blur of ladder.blurs) {
-            drawPolygonBlur(painter, layer, withPolygons, ladder, blur, target, usedFramebuffers, frameRenderContext);
-        }
-    }
-    releasePolygonFramebuffers(layer, usedFramebuffers);
-}
-
-/**
- * Draws each polygon's share of `blur`, one of the blurs of `ladder`, as coverage into a texture
- * finer than the blur's, averages it down to a texture sized from the blur, then blurs that in two
- * passes, the second adding the result into `target`. Each tile holds only its own part of a
- * polygon, so no part is drawn twice. The keys of the textures it draws with are added to
- * `usedFramebuffers`.
- *
- * The blur's spread is a third of its radius, as for the point kernel, and the same everywhere on
- * the screen, whereas a line or point kernel is sized in tile units and shrinks with distance, so
- * under pitch or on the globe a polygon's edge fades over more of the map towards the horizon than
- * a line of the same radius does.
- */
-function drawPolygonBlur(painter: Painter, layer: HeatmapStyleLayer, buckets: ReturnType<typeof bucketsToDraw>, ladder: PolygonBlurLadder, blur: PolygonBlur, target: Framebuffer, usedFramebuffers: Set<string>, frameRenderContext: FrameRenderContext) {
-    const context = frameRenderContext.context;
-    const gl = context.gl;
-    const sigma = blur.radius / 3 * frameRenderContext.data.pixelRatio;
-    const scale = polygonTextureScale(sigma);
-
-    const area = polygonFramebuffer(painter, layer, 'coverage', polygonAreaScale(scale), usedFramebuffers, context);
-    useFramebuffer(context, area);
-    context.clear({color: Color.transparent});
-
-    const zoom = frameRenderContext.projectedCamera.zoom;
-    const radiusRange: [number, number] = [ladder.blurs[0].radius, ladder.blurs[ladder.blurs.length - 1].radius];
-    const uniformValues = heatmapFillUniformValues(layer.paint.get('heatmap-intensity'), blur.level, ladder.levelsPerDoubling, radiusRange);
-    const colorMode = additiveColorMode(context);
-    for (const {coord, bucket} of buckets) {
-        const programConfiguration = bucket.fills.programConfigurations.get(layer.id);
-        frameRenderContext.useProgram('heatmapFill', programConfiguration).draw(context, gl.TRIANGLES,
-            DepthMode.disabled, StencilMode.disabled, colorMode, CullFaceMode.disabled,
-            uniformValues, frameRenderContext.getTerrainDataForTile(coord), frameRenderContext.getProjectionDataForTile(coord, {applyTerrainMatrix: false}),
-            layer.id, bucket.fills.layoutVertexBuffer, bucket.fills.indexBuffer, bucket.fills.segments,
-            layer.paint, zoom, programConfiguration);
-    }
-
-    const coverage = polygonFramebuffer(painter, layer, 'coverage', scale, usedFramebuffers, context);
-    if (coverage !== area) averagePolygonCoverage(painter, layer, area, coverage, frameRenderContext);
-
-    const blurred = polygonFramebuffer(painter, layer, 'blur', scale, usedFramebuffers, context);
-    blurPolygonCoverage(painter, layer, coverage, blurred, target, sigma / scale, frameRenderContext);
-}
-
-/**
- * Returns the polygon texture of `kind` that is `scale` times smaller than the screen, and adds its
- * key to `usedFramebuffers`.
- */
-function polygonFramebuffer(painter: Painter, layer: HeatmapStyleLayer, kind: 'coverage' | 'blur', scale: number, usedFramebuffers: Set<string>, context: Context): Framebuffer {
-    const key = `${POLYGON_FBO_PREFIX}${kind}-${scale}`;
-    usedFramebuffers.add(key);
-    return layerFramebuffer(context, layer, key, Math.ceil(painter.width / scale), Math.ceil(painter.height / scale));
-}
-
-/**
- * Returns how many times smaller than the screen the texture is that polygons are drawn into before
- * they are averaged down to a blur's textures `scale` times smaller than the screen.
- */
-function polygonAreaScale(scale: number): number {
-    return Math.max(LINE_DENSITY_SCALE, Math.ceil(scale / MAX_POLYGON_AREA_RATIO));
-}
-
-/**
- * Averages `source` down into `destination`, a coarser texture of the same screen, each texel of
- * `destination` taking the mean of the part of `source` it spans.
- */
-function averagePolygonCoverage(painter: Painter, layer: HeatmapStyleLayer, source: Framebuffer, destination: Framebuffer, frameRenderContext: FrameRenderContext) {
-    const context = frameRenderContext.context;
-    const gl = context.gl;
-    useFramebuffer(context, destination);
-    context.activeTexture.set(gl.TEXTURE0);
-    source.bindColorTexture();
-    frameRenderContext.useProgram('heatmapArea').draw(context, gl.TRIANGLES, DepthMode.disabled, StencilMode.disabled, ColorMode.unblended, CullFaceMode.disabled,
-        heatmapAreaUniformValues(0, [source.width / destination.width, source.height / destination.height]), null, null,
-        layer.id, painter.viewportBuffer, painter.quadTriangleIndexBuffer, painter.viewportSegments, layer.paint, frameRenderContext.projectedCamera.zoom);
-}
-
-/**
- * Returns how many times smaller than the screen the polygon textures are for a blur of `sigma`
- * screen pixels: about `POLYGON_BLUR_TEXELS` texels per σ, and never so fine that the blur shader
- * falls short of 3σ.
- */
-function polygonTextureScale(sigma: number): number {
-    const scale = clamp(Math.round(sigma / POLYGON_BLUR_TEXELS), LINE_DENSITY_SCALE, MAX_POLYGON_SCALE);
-    return Math.max(scale, Math.ceil(sigma / MAX_POLYGON_BLUR_TEXELS));
-}
-
-/** Frees the polygon coverage and blur textures, except those whose keys are in `keep`. */
-function releasePolygonFramebuffers(layer: HeatmapStyleLayer, keep: ReadonlySet<string> = new Set()) {
-    for (const [key, fbo] of layer.heatmapFbos) {
-        if (!key.startsWith(POLYGON_FBO_PREFIX) || keep.has(key)) continue;
-        fbo.destroy();
-        layer.heatmapFbos.delete(key);
-    }
-}
-
-/**
- * Blurs `coverage` in place, horizontally into `scratch` and vertically back, then adds it into
- * `target` with one filtered sample per pixel. `sigma` is in texels of `coverage`. Both blur passes
- * run at the coverage texture's size, which coarsens as the radius grows, so a large radius blurs
- * fewer texels than a small one.
- */
-function blurPolygonCoverage(painter: Painter, layer: HeatmapStyleLayer, coverage: Framebuffer, scratch: Framebuffer, target: Framebuffer, sigma: number, frameRenderContext: FrameRenderContext) {
-    const context = frameRenderContext.context;
-    const gl = context.gl;
-    const program = frameRenderContext.useProgram('heatmapBlur');
-    const zoom = frameRenderContext.projectedCamera.zoom;
-
-    const pass = (source: Framebuffer, destination: Framebuffer, step: [number, number], passSigma: number, colorMode: Readonly<ColorMode>) => {
-        useFramebuffer(context, destination);
-        context.activeTexture.set(gl.TEXTURE0);
-        source.bindColorTexture();
-        program.draw(context, gl.TRIANGLES, DepthMode.disabled, StencilMode.disabled, colorMode, CullFaceMode.disabled,
-            heatmapBlurUniformValues(0, step, passSigma), null, null,
-            layer.id, painter.viewportBuffer, painter.quadTriangleIndexBuffer, painter.viewportSegments, layer.paint, zoom);
-    };
-
-    pass(coverage, scratch, [1 / coverage.width, 0], sigma, ColorMode.unblended);
-    pass(scratch, coverage, [0, 1 / scratch.height], sigma, ColorMode.unblended);
-    pass(coverage, target, [0, 0], 0, additiveColorMode(context));
 }
 
 /**
@@ -445,7 +168,6 @@ function drawLineKernels(layer: HeatmapStyleLayer, buckets: ReturnType<typeof bu
     const context = frameRenderContext.context;
     const gl = context.gl;
     const projectedCamera = frameRenderContext.projectedCamera;
-    const pixelScale = getCameraMath(projectedCamera).getPixelScale(projectedCamera);
     const intensity = layer.paint.get('heatmap-intensity');
     const colorMode = additiveColorMode(context);
 
@@ -453,16 +175,47 @@ function drawLineKernels(layer: HeatmapStyleLayer, buckets: ReturnType<typeof bu
         if (!bucket.lines.segments.get().length) continue;
 
         const programConfiguration = bucket.lines.programConfigurations.get(layer.id);
-        const program = frameRenderContext.useProgram('heatmapLine', programConfiguration);
-        const projectionData = frameRenderContext.getProjectionDataForTile(coord, {applyTerrainMatrix: false});
-        const extrudeScale = pixelsToTileUnits(tile, 1, projectedCamera.zoom) / pixelScale;
-
-        program.draw(context, gl.TRIANGLES, DepthMode.disabled, StencilMode.disabled, colorMode, CullFaceMode.disabled,
-            heatmapLineUniformValues(extrudeScale, intensity),
-            frameRenderContext.getTerrainDataForTile(coord), projectionData,
+        frameRenderContext.useProgram('heatmapLine', programConfiguration).draw(context, gl.TRIANGLES,
+            DepthMode.disabled, StencilMode.disabled, colorMode, CullFaceMode.disabled,
+            heatmapLineUniformValues(shapeExtrudeScale(tile, frameRenderContext), intensity),
+            frameRenderContext.getTerrainDataForTile(coord), frameRenderContext.getProjectionDataForTile(coord, {applyTerrainMatrix: false}),
             layer.id, bucket.lines.layoutVertexBuffer, bucket.lines.indexBuffer, bucket.lines.segments,
             layer.paint, projectedCamera.zoom, programConfiguration);
     }
+}
+
+/**
+ * Draws each polygon into the bound density texture: its triangles at its whole weight, and the
+ * quads along its edges that spread that weight by the kernel. A polygon's radius is held to the
+ * longer side of the screen, `radiusMax` pixels.
+ */
+function drawPolygonKernels(layer: HeatmapStyleLayer, buckets: ReturnType<typeof bucketsToDraw>, radiusMax: number, frameRenderContext: FrameRenderContext) {
+    const context = frameRenderContext.context;
+    const gl = context.gl;
+    const projectedCamera = frameRenderContext.projectedCamera;
+    const intensity = layer.paint.get('heatmap-intensity');
+    const colorMode = additiveColorMode(context);
+
+    for (const {coord, tile, bucket} of buckets) {
+        if (!bucket.fills.segments.get().length) continue;
+
+        const programConfiguration = bucket.fills.programConfigurations.get(layer.id);
+        frameRenderContext.useProgram('heatmapFill', programConfiguration).draw(context, gl.TRIANGLES,
+            DepthMode.disabled, StencilMode.disabled, colorMode, CullFaceMode.disabled,
+            heatmapFillUniformValues(shapeExtrudeScale(tile, frameRenderContext), intensity, radiusMax),
+            frameRenderContext.getTerrainDataForTile(coord), frameRenderContext.getProjectionDataForTile(coord, {applyTerrainMatrix: false}),
+            layer.id, bucket.fills.layoutVertexBuffer, bucket.fills.indexBuffer, bucket.fills.segments,
+            layer.paint, projectedCamera.zoom, programConfiguration);
+    }
+}
+
+/**
+ * Returns how many tile units of `tile` a pixel spans, for the kernels of lines and polygons. On the
+ * globe their shaders scale it by each shape's own latitude, so this carries only the camera's part.
+ */
+function shapeExtrudeScale(tile: Tile, frameRenderContext: FrameRenderContext): number {
+    const projectedCamera = frameRenderContext.projectedCamera;
+    return pixelsToTileUnits(tile, 1, projectedCamera.zoom) / getCameraMath(projectedCamera).getPixelScale(projectedCamera);
 }
 
 function renderHeatmapFlat(painter: Painter, layer: HeatmapStyleLayer, frameRenderContext: FrameRenderContext) {

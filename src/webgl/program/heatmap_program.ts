@@ -2,7 +2,6 @@ import {mat4} from 'gl-matrix';
 import {
     Uniform1i,
     Uniform1f,
-    Uniform2f,
     UniformMatrix4f
 } from '../uniform_binding.ts';
 import {pixelsToTileUnits} from '../../source/pixels_to_tile_units.ts';
@@ -33,21 +32,9 @@ export type HeatmapLineUniformsType = {
 };
 
 export type HeatmapFillUniformsType = {
+    'u_extrude_scale': Uniform1f;
     'u_intensity': Uniform1f;
-    'u_level': Uniform1f;
-    'u_levels_per_doubling': Uniform1f;
-    'u_radius_range': Uniform2f;
-};
-
-export type HeatmapBlurUniformsType = {
-    'u_image': Uniform1i;
-    'u_step': Uniform2f;
-    'u_sigma': Uniform1f;
-};
-
-export type HeatmapAreaUniformsType = {
-    'u_image': Uniform1i;
-    'u_ratio': Uniform2f;
+    'u_radius_max': Uniform1f;
 };
 
 const heatmapPointUniforms = (context: Context, locations: UniformLocations): HeatmapPointUniformsType => ({
@@ -69,21 +56,9 @@ const heatmapLineUniforms = (context: Context, locations: UniformLocations): Hea
 });
 
 const heatmapFillUniforms = (context: Context, locations: UniformLocations): HeatmapFillUniformsType => ({
+    'u_extrude_scale': new Uniform1f(context, locations.u_extrude_scale),
     'u_intensity': new Uniform1f(context, locations.u_intensity),
-    'u_level': new Uniform1f(context, locations.u_level),
-    'u_levels_per_doubling': new Uniform1f(context, locations.u_levels_per_doubling),
-    'u_radius_range': new Uniform2f(context, locations.u_radius_range)
-});
-
-const heatmapBlurUniforms = (context: Context, locations: UniformLocations): HeatmapBlurUniformsType => ({
-    'u_image': new Uniform1i(context, locations.u_image),
-    'u_step': new Uniform2f(context, locations.u_step),
-    'u_sigma': new Uniform1f(context, locations.u_sigma)
-});
-
-const heatmapAreaUniforms = (context: Context, locations: UniformLocations): HeatmapAreaUniformsType => ({
-    'u_image': new Uniform1i(context, locations.u_image),
-    'u_ratio': new Uniform2f(context, locations.u_ratio)
+    'u_radius_max': new Uniform1f(context, locations.u_radius_max)
 });
 
 const heatmapPointUniformValues = (tile: Tile, zoom: number, intensity: number, radiusCorrectionFactor: number): UniformValues<HeatmapPointUniformsType> => {
@@ -115,7 +90,7 @@ const heatmapTextureUniformValues = (
 };
 
 /**
- * Returns the uniforms of a line's kernel. `extrudeScale` converts pixels to tile units, including
+ * Returns the uniforms of a line's or a polygon's kernel. `extrudeScale` converts pixels to tile units, including
  * any correction the projection needs at the tile, so that lines and points share one kernel size.
  */
 const heatmapLineUniformValues = (extrudeScale: number, intensity: number): UniformValues<HeatmapLineUniformsType> => ({
@@ -124,38 +99,15 @@ const heatmapLineUniformValues = (extrudeScale: number, intensity: number): Unif
 });
 
 /**
- * Returns the uniforms of the polygon coverage drawn for the blur at `level`. Radii are measured in
- * levels, `levelsPerDoubling` to each doubling of the radius, and each polygon is drawn with the
- * share of its weight that falls to `level`: all of it at its own level, falling linearly to none
- * one level away, so that the shares of the two levels around a radius add up to the whole.
- *
- * A polygon's radius is held within `radiusRange`, the radii of the first and last levels drawn,
- * so that a radius outside them is drawn at the nearer one rather than not at all.
+ * Returns the uniforms of a polygon's kernel, as `heatmapLineUniformValues` does for a line's, with
+ * `radiusMax` the most pixels a polygon's radius is held to: a radius beyond the screen spreads its
+ * weight over more than the screen shows, and a radius far beyond it, more than the shader can place.
+ * A radius under 1 pixel is held at 1.
  */
-const heatmapFillUniformValues = (intensity: number, level: number, levelsPerDoubling: number, radiusRange: [number, number]): UniformValues<HeatmapFillUniformsType> => ({
+const heatmapFillUniformValues = (extrudeScale: number, intensity: number, radiusMax: number): UniformValues<HeatmapFillUniformsType> => ({
+    'u_extrude_scale': extrudeScale,
     'u_intensity': intensity,
-    'u_level': level,
-    'u_levels_per_doubling': levelsPerDoubling,
-    'u_radius_range': radiusRange
-});
-
-/**
- * Returns the uniforms of one direction of the blur: `step` is one texel of the source texture in
- * the blur's direction, in texture coordinates, and `sigma` the kernel's spread in those texels.
- */
-const heatmapBlurUniformValues = (textureUnit: number, step: [number, number], sigma: number): UniformValues<HeatmapBlurUniformsType> => ({
-    'u_image': textureUnit,
-    'u_step': step,
-    'u_sigma': sigma
-});
-
-/**
- * Returns the uniforms of averaging a texture down to a coarser one: `ratio` is how many texels of
- * the source each texel of the destination spans, across and down.
- */
-const heatmapAreaUniformValues = (textureUnit: number, ratio: [number, number]): UniformValues<HeatmapAreaUniformsType> => ({
-    'u_image': textureUnit,
-    'u_ratio': ratio
+    'u_radius_max': radiusMax
 });
 
 export {
@@ -163,12 +115,8 @@ export {
     heatmapTextureUniforms,
     heatmapLineUniforms,
     heatmapFillUniforms,
-    heatmapBlurUniforms,
-    heatmapAreaUniforms,
     heatmapPointUniformValues,
     heatmapTextureUniformValues,
     heatmapLineUniformValues,
-    heatmapFillUniformValues,
-    heatmapBlurUniformValues,
-    heatmapAreaUniformValues
+    heatmapFillUniformValues
 };

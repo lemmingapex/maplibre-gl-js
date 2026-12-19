@@ -1,6 +1,5 @@
 import {CircleBucket} from './circle_bucket.ts';
-import {FillLayoutArray, HeatmapLineLayoutArray} from '../array_types.g.ts';
-import {members as fillLayoutAttributes} from './fill_attributes.ts';
+import {HeatmapLineLayoutArray} from '../array_types.g.ts';
 import {members as lineLayoutAttributes} from './heatmap_line_attributes.ts';
 import {SegmentVector} from '../segment.ts';
 import {ProgramConfigurationSet} from '../program_configuration.ts';
@@ -68,21 +67,22 @@ export class HeatmapBuffers<LayoutArray extends StructArray> {
  * which is what `CircleBucket` holds. With `line` and `polygon`, points are still drawn that way,
  * but each segment of a line becomes a quad whose shader integrates the kernel along the segment.
  * With `line`, the rings of a polygon are drawn as lines; with `polygon`, each polygon is
- * triangulated so its coverage can be drawn and then blurred by the kernel.
+ * triangulated and its edges given quads that spread its weight by the kernel.
  */
 export class HeatmapBucket extends CircleBucket<HeatmapStyleLayer> {
     /** Each segment of a line as a quad, with `line` and `polygon`. */
     lines: HeatmapBuffers<HeatmapLineLayoutArray>;
     /**
-     * The triangles of each polygon, with `polygon`, whose paint arrays record the values of
-     * `heatmap-radius` that pick the levels the polygons are blurred at.
+     * The triangles of each polygon, with `polygon`, and on each side of each of its edges a quad that
+     * corrects the polygon's weight near the edge to the kernel's spread. They share the layout of
+     * line segments: a triangle's corners carry their own position as both ends and a zero corner.
      */
-    fills: HeatmapBuffers<FillLayoutArray>;
+    fills: HeatmapBuffers<HeatmapLineLayoutArray>;
 
     constructor(options: BucketParameters<HeatmapStyleLayer>) {
         super(options);
         this.lines = new HeatmapBuffers(new HeatmapLineLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
-        this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom, () => true, property => property === 'heatmap-radius'));
+        this.fills = new HeatmapBuffers(new HeatmapLineLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
     }
 
     update(states: FeatureStates, vtLayer: VectorTileLayerLike, imagePositions: Record<string, ImagePosition>): void {
@@ -102,7 +102,7 @@ export class HeatmapBucket extends CircleBucket<HeatmapStyleLayer> {
 
     upload(context: Context): void {
         this.lines.upload(context, lineLayoutAttributes);
-        this.fills.upload(context, fillLayoutAttributes);
+        this.fills.upload(context, lineLayoutAttributes);
         super.upload(context);
     }
 
