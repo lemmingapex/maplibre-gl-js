@@ -23070,7 +23070,7 @@ var HeatmapStyleLayer = class extends StyleLayer {
 	queryRadius(bucket) {
 		const heatmapBucket = bucket;
 		return Math.max(...[
-			heatmapBucket,
+			heatmapBucket.points,
 			heatmapBucket.lines,
 			heatmapBucket.fills
 		].map((buffers) => getMaximumPaintValue("heatmap-radius", this, buffers)));
@@ -28872,8 +28872,8 @@ layout$3.size;
 layout$3.alignment;
 // src/data/bucket/heatmap_bucket.ts
 /**
-* The geometry of one kind of shape in a heatmap bucket, its lines or its polygons: triangles with
-* their vertices, the GPU buffers they are uploaded to, and their paint attributes.
+* The geometry of one kind of shape in a heatmap bucket, its points, its lines or its polygons:
+* triangles with their vertices, the GPU buffers they are uploaded to, and their paint attributes.
 */
 var HeatmapBuffers = class {
 	constructor(layoutVertexArray, programConfigurations) {
@@ -28905,41 +28905,49 @@ var HeatmapBuffers = class {
 	}
 };
 /**
+* @internal
 * The bucket of a `heatmap` layer, which `HeatmapBucketBuilder` fills on the worker.
 *
-* With `heatmap-geometry-mode: point`, every vertex of every feature is drawn as a point kernel,
-* which is what `CircleBucket` holds. With `line` and `polygon`, points are still drawn that way,
-* but each segment of a line becomes a quad whose shader integrates the kernel along the segment.
-* With `line`, the rings of a polygon are drawn as lines; with `polygon`, each polygon is
-* triangulated so its coverage can be drawn and then blurred by the kernel.
+* With `heatmap-geometry-mode: point`, every vertex of every feature is drawn as a point kernel.
+* With `line` and `polygon`, points are still drawn that way, but each segment of a line becomes a
+* quad whose shader integrates the kernel along the segment. With `line`, the rings of a polygon are
+* drawn as lines; with `polygon`, each polygon is triangulated so its coverage can be drawn and then
+* blurred by the kernel.
 */
-var HeatmapBucket = class extends CircleBucket {
+var HeatmapBucket = class {
 	constructor(options) {
-		super(options);
+		this.zoom = options.zoom;
+		this.overscaling = options.overscaling;
+		this.layers = options.layers;
+		this.layerIds = this.layers.map((layer) => layer.id);
+		this.index = options.index;
+		this.stateDependentLayerIds = this.layers.filter((layer) => layer.isStateDependent()).map((layer) => layer.id);
+		this.points = new HeatmapBuffers(new CircleLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
 		this.lines = new HeatmapBuffers(new HeatmapLineLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
 		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom, () => true, (property) => property === "heatmap-radius"));
 	}
 	update(states, vtLayer, imagePositions) {
-		super.update(states, vtLayer, imagePositions);
 		if (!this.stateDependentLayers.length) return;
+		this.points.update(states, vtLayer, this.stateDependentLayers, imagePositions);
 		this.lines.update(states, vtLayer, this.stateDependentLayers, imagePositions);
 		this.fills.update(states, vtLayer, this.stateDependentLayers, imagePositions);
 	}
 	isEmpty() {
-		return super.isEmpty() && this.lines.isEmpty() && this.fills.isEmpty();
+		return this.points.isEmpty() && this.lines.isEmpty() && this.fills.isEmpty();
 	}
 	uploadPending() {
-		return super.uploadPending() || this.lines.programConfigurations.needsUpload || this.fills.programConfigurations.needsUpload;
+		return !this.uploaded || this.points.programConfigurations.needsUpload || this.lines.programConfigurations.needsUpload || this.fills.programConfigurations.needsUpload;
 	}
 	upload(context) {
+		this.points.upload(context, members$5);
 		this.lines.upload(context, members$3);
 		this.fills.upload(context, members$4);
-		super.upload(context);
+		this.uploaded = true;
 	}
 	destroy() {
+		this.points.destroy();
 		this.lines.destroy();
 		this.fills.destroy();
-		super.destroy();
 	}
 };
 // src/data/bucket/line_attributes.ts
@@ -44844,12 +44852,12 @@ function drawPointKernelsFlat(tileManager, layer, coords, frameRenderContext) {
 		if (tileManager.hasRenderableParent(coord)) continue;
 		const tile = tileManager.getTile(coord);
 		const bucket = tile.getBucket(layer);
-		if (!bucket) continue;
-		const programConfiguration = bucket.programConfigurations.get(layer.id);
+		if (!bucket?.points.segments.get().length) continue;
+		const programConfiguration = bucket.points.programConfigurations.get(layer.id);
 		const program = frameRenderContext.useProgram("heatmapPoint", programConfiguration);
 		const projectionData = frameRenderContext.getProjectionDataForTile(coord, { applyTerrainMatrix: false });
 		const radiusCorrectionFactor = getCameraMath(projectedCamera).getCircleRadiusCorrection(projectedCamera);
-		program.draw(context, gl.TRIANGLES, DepthMode.disabled, stencilMode, colorMode, CullFaceMode.backCCW, heatmapPointUniformValues(tile, projectedCamera.zoom, layer.paint.get("heatmap-intensity"), radiusCorrectionFactor), frameRenderContext.getTerrainDataForTile(coord), projectionData, layer.id, bucket.layoutVertexBuffer, bucket.indexBuffer, bucket.segments, layer.paint, projectedCamera.zoom, programConfiguration);
+		program.draw(context, gl.TRIANGLES, DepthMode.disabled, stencilMode, colorMode, CullFaceMode.backCCW, heatmapPointUniformValues(tile, projectedCamera.zoom, layer.paint.get("heatmap-intensity"), radiusCorrectionFactor), frameRenderContext.getTerrainDataForTile(coord), projectionData, layer.id, bucket.points.layoutVertexBuffer, bucket.points.indexBuffer, bucket.points.segments, layer.paint, projectedCamera.zoom, programConfiguration);
 	}
 }
 /**
@@ -45123,11 +45131,12 @@ function prepareHeatmapTerrain(tile, layer, coord, frameRenderContext) {
 		tile.tileSize
 	]);
 	context.clear({ color: Color.transparent });
-	const programConfiguration = bucket.programConfigurations.get(layer.id);
+	if (!bucket.points.segments.get().length) return;
+	const programConfiguration = bucket.points.programConfigurations.get(layer.id);
 	const program = frameRenderContext.useProgram("heatmapPoint", programConfiguration, !frameRenderContext.data.isRenderingGlobe);
 	const projectionData = frameRenderContext.getProjectionDataForTile(tile.tileID);
 	const terrainData = frameRenderContext.getTerrainDataForTile(coord);
-	program.draw(context, gl.TRIANGLES, DepthMode.disabled, stencilMode, colorMode, CullFaceMode.disabled, heatmapPointUniformValues(tile, frameRenderContext.projectedCamera.zoom, layer.paint.get("heatmap-intensity"), 1), terrainData, projectionData, layer.id, bucket.layoutVertexBuffer, bucket.indexBuffer, bucket.segments, layer.paint, frameRenderContext.projectedCamera.zoom, programConfiguration);
+	program.draw(context, gl.TRIANGLES, DepthMode.disabled, stencilMode, colorMode, CullFaceMode.disabled, heatmapPointUniformValues(tile, frameRenderContext.projectedCamera.zoom, layer.paint.get("heatmap-intensity"), 1), terrainData, projectionData, layer.id, bucket.points.layoutVertexBuffer, bucket.points.indexBuffer, bucket.points.segments, layer.paint, frameRenderContext.projectedCamera.zoom, programConfiguration);
 }
 function renderHeatmapTerrain(painter, layer, coord, frameRenderContext) {
 	const context = frameRenderContext.context;
