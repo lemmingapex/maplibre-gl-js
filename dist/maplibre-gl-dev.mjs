@@ -22179,46 +22179,17 @@ var UniformMatrix4f = class extends Uniform {
 		}
 	}
 };
-/** The highest level a binder records a value at; a larger value is recorded at this one. */
-const MAX_VALUE_LEVEL = 30;
-/**
-* Returns the levels that the values from `a` to `b` lie on or between, as a bitmask with bit `k`
-* for level `k`: for a single value, the level just below it and the one just above, which are
-* one and the same when it lies on a level. A value under 1 counts as 1.
-*/
-function valueLevels(a, b) {
-	const first = valueLevel(Math.min(a, b));
-	const last = valueLevel(Math.max(a, b));
-	let levels = 0;
-	for (let level = Math.floor(first); level <= Math.ceil(last); level++) levels |= 1 << level;
-	return levels;
-}
-/** Returns `value` as a level of `VALUE_LEVELS_PER_DOUBLING` to each doubling, between 0 and `MAX_VALUE_LEVEL`. */
-function valueLevel(value) {
-	return clamp$2(2 * Math.log2(Math.max(value, 1)), 0, MAX_VALUE_LEVEL);
-}
-/** Returns a record of no values. */
-function noRecordedValues() {
-	return {
-		min: 1e400,
-		max: -1e400,
-		levels: 0
-	};
-}
-/** Adds the values from `a` to `b` to `record`. */
-function recordValues(record, a, b) {
-	record.min = Math.min(record.min, a, b);
-	record.max = Math.max(record.max, a, b);
-	record.levels |= valueLevels(a, b);
-}
+// src/data/program_configuration.ts
 function packColor(color) {
 	return [packUint8ToFloat(255 * color.r, 255 * color.g), packUint8ToFloat(255 * color.b, 255 * color.a)];
 }
 var ConstantBinder = class {
-	constructor(value, names, type) {
+	constructor(value, names, type, recorder = null) {
 		this.value = value;
 		this.uniformNames = names.map((name) => `u_${name}`);
 		this.type = type;
+		this.recorder = recorder;
+		recorder?.record(value, value);
 	}
 	setUniform(uniform, globals, currentValue) {
 		uniform.set(currentValue.constantOr(this.value));
@@ -22272,11 +22243,11 @@ var CrossFadedConstantBinder = class {
 	}
 };
 var SourceExpressionBinder = class {
-	constructor(expression, names, type, PaintVertexArray, recordsValues = false) {
+	constructor(expression, names, type, PaintVertexArray, recorder = null) {
 		this.expression = expression;
 		this.type = type;
 		this.maxValue = 0;
-		this.recorded = recordsValues ? noRecordedValues() : null;
+		this.recorder = recorder;
 		this.paintVertexAttributes = names.map((name) => ({
 			name: `a_${name}`,
 			type: "Float32",
@@ -22302,7 +22273,7 @@ var SourceExpressionBinder = class {
 		} else {
 			for (let i = start; i < end; i++) this.paintVertexArray.emplace(i, value);
 			this.maxValue = Math.max(this.maxValue, Math.abs(value));
-			if (this.recorded) recordValues(this.recorded, value, value);
+			this.recorder?.record(value, value);
 		}
 	}
 	upload(context) {
@@ -22316,14 +22287,14 @@ var SourceExpressionBinder = class {
 	}
 };
 var CompositeExpressionBinder = class {
-	constructor(expression, names, type, useIntegerZoom, zoom, PaintVertexArray, recordsValues = false) {
+	constructor(expression, names, type, useIntegerZoom, zoom, PaintVertexArray, recorder = null) {
 		this.expression = expression;
 		this.uniformNames = names.map((name) => `u_${name}_t`);
 		this.type = type;
 		this.useIntegerZoom = useIntegerZoom;
 		this.zoom = zoom;
 		this.maxValue = 0;
-		this.recorded = recordsValues ? noRecordedValues() : null;
+		this.recorder = recorder;
 		this.paintVertexAttributes = names.map((name) => ({
 			name: `a_${name}`,
 			type: "Float32",
@@ -22352,7 +22323,7 @@ var CompositeExpressionBinder = class {
 		} else {
 			for (let i = start; i < end; i++) this.paintVertexArray.emplace(i, min, max);
 			this.maxValue = Math.max(this.maxValue, Math.abs(min), Math.abs(max));
-			if (this.recorded) recordValues(this.recorded, min, max);
+			this.recorder?.record(min, max);
 		}
 	}
 	upload(context) {
@@ -22466,9 +22437,9 @@ var CrossFadedDasharrayBinder = class extends CrossFadedBinder {
 var ProgramConfiguration = class {
 	/**
 	* @param filterProperties - Says which paint properties to bind.
-	* @param recordsValues - Says which paint properties to record the values of, for `getRecordedValues`.
+	* @param createRecorder - Returns the recorder of a numeric paint property's values, for `getValueRecorder`, or `null` for none.
 	*/
-	constructor(layer, zoom, filterProperties, recordsValues = () => false) {
+	constructor(layer, zoom, filterProperties, createRecorder = () => null) {
 		this.binders = {};
 		this._buffers = [];
 		const keys = [];
@@ -22483,15 +22454,15 @@ var ProgramConfiguration = class {
 			const propType = value.property.specification["property-type"];
 			const isCrossFaded = propType === "cross-faded" || propType === "cross-faded-data-driven";
 			if (expression.kind === "constant") {
-				this.binders[property] = isCrossFaded ? new CrossFadedConstantBinder(expression.value, names) : new ConstantBinder(expression.value, names, type);
+				this.binders[property] = isCrossFaded ? new CrossFadedConstantBinder(expression.value, names) : new ConstantBinder(expression.value, names, type, createRecorder(property));
 				keys.push(`/u_${property}`);
 			} else if (expression.kind === "source" || isCrossFaded) {
 				const StructArrayLayout = layoutType(property, type, "source");
-				this.binders[property] = isCrossFaded ? property === "line-dasharray" ? new CrossFadedDasharrayBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new CrossFadedPatternBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new SourceExpressionBinder(expression, names, type, StructArrayLayout, recordsValues(property));
+				this.binders[property] = isCrossFaded ? property === "line-dasharray" ? new CrossFadedDasharrayBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new CrossFadedPatternBinder(expression, type, useIntegerZoom, zoom, StructArrayLayout, layer.id) : new SourceExpressionBinder(expression, names, type, StructArrayLayout, createRecorder(property));
 				keys.push(`/a_${property}`);
 			} else {
 				const StructArrayLayout = layoutType(property, type, "composite");
-				this.binders[property] = new CompositeExpressionBinder(expression, names, type, useIntegerZoom, zoom, StructArrayLayout, recordsValues(property));
+				this.binders[property] = new CompositeExpressionBinder(expression, names, type, useIntegerZoom, zoom, StructArrayLayout, createRecorder(property));
 				keys.push(`/z_${property}`);
 			}
 		}
@@ -22501,25 +22472,10 @@ var ProgramConfiguration = class {
 		const binder = this.binders[property];
 		return binder instanceof SourceExpressionBinder || binder instanceof CompositeExpressionBinder ? binder.maxValue : 0;
 	}
-	/**
-	* Returns the values a numeric property is drawn with for the features in the paint arrays: the
-	* ones recorded, when it depends on feature properties and the configuration was built to record
-	* its values, and none when it was not; and the constant the arrays were built with when it does
-	* not depend on feature properties, which is what the uniform carries once the layer's value has
-	* come to and until the arrays are built again.
-	*/
-	getRecordedValues(property) {
+	/** Returns the recorder that `createRecorder` gave `property`, or `null` if it gave none. */
+	getValueRecorder(property) {
 		const binder = this.binders[property];
-		if (binder instanceof SourceExpressionBinder || binder instanceof CompositeExpressionBinder) return binder.recorded ?? noRecordedValues();
-		if (binder instanceof ConstantBinder) {
-			const value = binder.value;
-			return {
-				min: value,
-				max: value,
-				levels: valueLevels(value, value)
-			};
-		}
-		return noRecordedValues();
+		return binder instanceof ConstantBinder || binder instanceof SourceExpressionBinder || binder instanceof CompositeExpressionBinder ? binder.recorder : null;
 	}
 	populatePaintArrays(newLength, feature, options) {
 		for (const property in this.binders) {
@@ -22634,11 +22590,11 @@ var ProgramConfiguration = class {
 var ProgramConfigurationSet = class {
 	/**
 	* @param filterProperties - Says which paint properties to bind.
-	* @param recordsValues - Says which paint properties to record the values of, for `ProgramConfiguration.getRecordedValues`.
+	* @param createRecorder - Returns the recorder of a numeric paint property's values, for `ProgramConfiguration.getValueRecorder`, or `null` for none.
 	*/
-	constructor(layers, zoom, filterProperties = () => true, recordsValues = () => false) {
+	constructor(layers, zoom, filterProperties = () => true, createRecorder = () => null) {
 		this.programConfigurations = {};
-		for (const layer of layers) this.programConfigurations[layer.id] = new ProgramConfiguration(layer, zoom, filterProperties, recordsValues);
+		for (const layer of layers) this.programConfigurations[layer.id] = new ProgramConfiguration(layer, zoom, filterProperties, createRecorder);
 		this.needsUpload = false;
 		this._featureMap = new FeaturePositionMap();
 		this._bufferOffset = 0;
@@ -28870,7 +28826,31 @@ const layout$3 = createLayout([{
 const members$3 = layout$3.members;
 layout$3.size;
 layout$3.alignment;
-// src/data/bucket/heatmap_bucket.ts
+/** The highest level `PolygonRadii` records a radius at; a larger radius is recorded at this one. */
+const MAX_RADIUS_LEVEL = 30;
+/**
+* The values of `heatmap-radius` that a layer's polygons in one bucket are drawn with. A
+* feature-state update adds its radii to those already recorded and takes none away, so until the
+* bucket is built again they cover every radius a polygon has had.
+*/
+var PolygonRadii = class {
+	constructor() {
+		this.min = 1e400;
+		this.max = -1e400;
+		this.levels = 0;
+	}
+	record(a, b) {
+		this.min = Math.min(this.min, a, b);
+		this.max = Math.max(this.max, a, b);
+		const first = radiusLevel(Math.min(a, b));
+		const last = radiusLevel(Math.max(a, b));
+		for (let level = Math.floor(first); level <= Math.ceil(last); level++) this.levels |= 1 << level;
+	}
+};
+/** Returns `radius` as a level of `RADIUS_LEVELS_PER_DOUBLING` to each doubling, between 0 and `MAX_RADIUS_LEVEL`. */
+function radiusLevel(radius) {
+	return clamp$2(2 * Math.log2(Math.max(radius, 1)), 0, MAX_RADIUS_LEVEL);
+}
 /**
 * The geometry of one kind of shape in a heatmap bucket, its points, its lines or its polygons:
 * triangles with their vertices, the GPU buffers they are uploaded to, and their paint attributes.
@@ -28924,7 +28904,11 @@ var HeatmapBucket = class {
 		this.stateDependentLayerIds = this.layers.filter((layer) => layer.isStateDependent()).map((layer) => layer.id);
 		this.points = new HeatmapBuffers(new CircleLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
 		this.lines = new HeatmapBuffers(new HeatmapLineLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom));
-		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom, () => true, (property) => property === "heatmap-radius"));
+		this.fills = new HeatmapBuffers(new FillLayoutArray(), new ProgramConfigurationSet(options.layers, options.zoom, () => true, (property) => property === "heatmap-radius" ? new PolygonRadii() : null));
+	}
+	/** Returns the radii that the polygons of the layer `layerId` are drawn with. */
+	polygonRadii(layerId) {
+		return this.fills.programConfigurations.get(layerId).getValueRecorder("heatmap-radius");
 	}
 	update(states, vtLayer, imagePositions) {
 		if (!this.stateDependentLayers.length) return;
@@ -29948,6 +29932,7 @@ register("CircleBucket", CircleBucket, { omit: ["layers"] });
 register("FillBucket", FillBucket, { omit: ["layers"] });
 register("FillExtrusionBucket", FillExtrusionBucket, { omit: ["layers"] });
 register("HeatmapBuffers", HeatmapBuffers);
+register("PolygonRadii", PolygonRadii);
 register("HeatmapBucket", HeatmapBucket, { omit: ["layers"] });
 register("LineBucket", LineBucket, { omit: ["layers"] });
 register("SymbolBucket", SymbolBucket, { omit: [
@@ -39983,7 +39968,7 @@ var heatmap_fill_fragment_glsl_g_default = "uniform highp float u_intensity;in h
 // src/shaders/glsl/heatmap_fill.vertex.glsl.g.ts
 var heatmap_fill_vertex_glsl_g_default = "uniform highp float u_level;uniform highp float u_levels_per_doubling;uniform highp vec2 u_radius_range;layout(location=0) in vec2 a_pos;out highp float v_share;\n#pragma maplibre: define highp float weight\n#pragma maplibre: define highp float radius\nvoid main() {\n#pragma maplibre: initialize highp float weight\n#pragma maplibre: initialize highp float radius\nfloat level=u_levels_per_doubling*log2(clamp(radius,u_radius_range.x,u_radius_range.y));v_share=max(1.0-abs(level-u_level),0.0);if (v_share==0.0) {gl_Position=vec4(2.0,2.0,2.0,1.0);return;}float elevation=get_elevation(a_pos);\n#ifdef GLOBE\ngl_Position=interpolateProjection(a_pos,projectToSphereOffset(a_pos,a_pos),elevation);\n#else\ngl_Position=projectTileWithElevation(a_pos,elevation);if (a_pos.y <-32767.5 || a_pos.y > 32766.5) {gl_Position.z=-10000000.0;}\n#endif\n}";
 // src/shaders/glsl/heatmap_blur.fragment.glsl.g.ts
-var heatmap_blur_fragment_glsl_g_default = "uniform sampler2D u_image;uniform highp vec2 u_step;uniform highp float u_sigma;in vec2 v_pos;void main() {if (u_sigma < 0.01) {fragColor=vec4(texture(u_image,v_pos).r,1.0,1.0,1.0);return;}int reach=min(int(ceil(3.0*u_sigma)),32);highp float k=-0.5/(u_sigma*u_sigma);highp float sum=texture(u_image,v_pos).r;highp float total=1.0;for (int i=1; i <=reach; i+=2) {highp float a=float(i);highp float wa=exp(k*a*a);highp float wb=i+1 <=reach ? exp(k*(a+1.0)*(a+1.0)) : 0.0;highp float w=wa+wb;highp float offset=a+wb/w;sum+=w*(texture(u_image,v_pos+offset*u_step).r+texture(u_image,v_pos-offset*u_step).r);total+=2.0*w;}fragColor=vec4(sum/total,1.0,1.0,1.0);}";
+var heatmap_blur_fragment_glsl_g_default = "uniform sampler2D u_image;uniform sampler2D u_scale;uniform highp vec2 u_step;uniform highp float u_sigma;uniform highp vec2 u_axis;in vec2 v_pos;void main() {highp float sigma=u_sigma*dot(texture(u_scale,v_pos).rg,u_axis);if (sigma < 0.01) {fragColor=vec4(texture(u_image,v_pos).r,1.0,1.0,1.0);return;}int reach=min(int(ceil(3.0*sigma)),32);highp float k=-0.5/(sigma*sigma);highp float sum=texture(u_image,v_pos).r;highp float total=1.0;for (int i=1; i <=reach; i+=2) {highp float a=float(i);highp float wa=exp(k*a*a);highp float wb=i+1 <=reach ? exp(k*(a+1.0)*(a+1.0)) : 0.0;highp float w=wa+wb;highp float offset=a+wb/w;sum+=w*(texture(u_image,v_pos+offset*u_step).r+texture(u_image,v_pos-offset*u_step).r);total+=2.0*w;}fragColor=vec4(sum/total,1.0,1.0,1.0);}";
 // src/shaders/glsl/heatmap_blur.vertex.glsl.g.ts
 var heatmap_blur_vertex_glsl_g_default = "layout(location=0) in vec2 a_pos;out vec2 v_pos;void main() {gl_Position=vec4(a_pos*2.0-1.0,0.0,1.0);v_pos=a_pos;}";
 // src/shaders/shaders.ts
@@ -40001,6 +39986,7 @@ const shaders = {
 	heatmapFill: prepare(heatmap_fill_fragment_glsl_g_default, heatmap_fill_vertex_glsl_g_default),
 	heatmapBlur: prepare(heatmap_blur_fragment_glsl_g_default, heatmap_blur_vertex_glsl_g_default),
 	heatmapArea: prepare("uniform sampler2D u_image;uniform highp vec2 u_ratio;void main() {highp vec2 lo=(gl_FragCoord.xy-0.5)*u_ratio;highp vec2 hi=lo+u_ratio;ivec2 first=ivec2(floor(lo));ivec2 last=ivec2(ceil(hi))-1;ivec2 size=textureSize(u_image,0);highp float sum=0.0;for (int y=first.y; y <=last.y; y++) {highp float wy=min(hi.y,float(y+1))-max(lo.y,float(y));for (int x=first.x; x <=last.x; x++) {highp float wx=min(hi.x,float(x+1))-max(lo.x,float(x));sum+=wx*wy*texelFetch(u_image,clamp(ivec2(x,y),ivec2(0),size-1),0).r;}}fragColor=vec4(sum/(u_ratio.x*u_ratio.y),1.0,1.0,1.0);}", heatmap_blur_vertex_glsl_g_default),
+	heatmapScale: prepare("uniform highp float u_texel_size;in highp vec2 v_pos;in highp float v_tile_units_per_pixel;\n#ifdef GLOBE\nin highp vec2 v_pole_scale;in highp float v_pole;\n#endif\nvoid main() {\n#ifdef GLOBE\nif (v_pole > 0.0) {fragColor=vec4(v_pole_scale*u_texel_size,0.0,1.0);return;}\n#endif\nhighp vec2 across=dFdx(v_pos);highp vec2 down=dFdy(v_pos);highp float area=abs(across.x*down.y-across.y*down.x);highp float scale=v_tile_units_per_pixel*u_texel_size/max(area,1e-20);fragColor=vec4(scale*length(down),scale*length(across),0.0,1.0);}", "uniform highp float u_tile_units_per_pixel;uniform highp vec2 u_texture_size;layout(location=0) in vec2 a_pos;out highp vec2 v_pos;out highp float v_tile_units_per_pixel;\n#ifdef GLOBE\nout highp vec2 v_pole_scale;out highp float v_pole;\n#endif\n#ifdef GLOBE\nvec2 projectToTexels(vec2 pos) {vec4 clip=interpolateProjection(pos,projectToSphereOffset(pos,pos),get_elevation(pos));return (clip.xy/clip.w*0.5+0.5)*u_texture_size;}\n#endif\nvoid main() {bool pole=a_pos.y <-32767.5 || a_pos.y > 32766.5;vec2 pos=pole ? clamp(a_pos,0.0,8192.0) : a_pos;v_pos=pos;v_tile_units_per_pixel=u_tile_units_per_pixel*projectLineThickness(pos.y);float elevation=get_elevation(a_pos);\n#ifdef GLOBE\nvec2 here=projectToTexels(pos);vec2 across=(projectToTexels(pos+vec2(16.0,0.0))-here)/16.0;vec2 down=(projectToTexels(pos+vec2(0.0,16.0))-here)/16.0;v_pole_scale=v_tile_units_per_pixel*vec2(length(vec2(across.x,down.x)),length(vec2(across.y,down.y)));v_pole=pole ? 1.0 : 0.0;gl_Position=interpolateProjection(a_pos,projectToSphereOffset(a_pos,a_pos),elevation);\n#else\ngl_Position=projectTileWithElevation(a_pos,elevation);\n#endif\n}"),
 	collisionBox: prepare("in float v_placed;in float v_notUsed;void main() {float alpha=0.5;fragColor=vec4(1.0,0.0,0.0,1.0)*alpha;if (v_placed > 0.5) {fragColor=vec4(0.0,0.0,1.0,0.5)*alpha;}if (v_notUsed > 0.5) {fragColor*=.1;}}", "layout(location=0) in vec2 a_anchor_pos;layout(location=1) in vec2 a_placed;layout(location=2) in vec2 a_box_real;out float v_placed;out float v_notUsed;void main() {gl_Position=projectTileWithElevation(a_anchor_pos,get_elevation(a_anchor_pos));gl_Position.xy=((a_box_real+0.5)*u_pixel_extrude_scale*2.0-1.0)*vec2(1.0,-1.0)*gl_Position.w;if (gl_Position.z/gl_Position.w < 1.1) {gl_Position.z=0.5;}v_placed=a_placed.x;v_notUsed=a_placed.y;}"),
 	collisionCircle: prepare("in float v_radius;in vec2 v_extrude;in float v_collision;void main() {float alpha=0.5;float stroke_radius=0.9;float distance_to_center=length(v_extrude);float distance_to_edge=abs(distance_to_center-v_radius);float opacity_t=smoothstep(-stroke_radius,0.0,-distance_to_edge);vec4 color=mix(vec4(0.0,0.0,1.0,0.5),vec4(1.0,0.0,0.0,1.0),v_collision);fragColor=color*alpha*opacity_t;}", "layout(location=0) in vec2 a_pos;layout(location=1) in float a_radius;layout(location=2) in vec2 a_flags;out float v_radius;out vec2 v_extrude;out float v_collision;void main() {float radius=a_radius;float collision=a_flags.x;float vertexIdx=a_flags.y;vec2 quadVertexOffset=vec2(mix(-1.0,1.0,float(vertexIdx >=2.0)),mix(-1.0,1.0,float(vertexIdx >=1.0 && vertexIdx <=2.0)));vec2 quadVertexExtent=quadVertexOffset*radius;float padding_factor=1.2;v_radius=radius;v_extrude=quadVertexExtent*padding_factor;v_collision=collision;gl_Position=vec4((a_pos/u_viewport_size*2.0-1.0)*vec2(1.0,-1.0),0.0,1.0)+vec4(quadVertexExtent*padding_factor/u_viewport_size*2.0,0.0,0.0);}"),
 	colorRelief: prepare("#ifdef GL_ES\nprecision highp float;\n#endif\nuniform sampler2D u_image;uniform vec4 u_unpack;uniform sampler2D u_elevation_stops;uniform sampler2D u_color_stops;uniform int u_color_ramp_size;uniform float u_opacity;uniform bool u_resampling_nearest;in vec2 v_pos;float getTexelElevation(ivec2 texel) {vec4 data=texelFetch(u_image,texel,0)*255.0;data.a=-1.0;return dot(data,u_unpack);}float getElevation(vec2 coord) {ivec2 size=textureSize(u_image,0);if (u_resampling_nearest) {return getTexelElevation(clamp(ivec2(floor(coord*vec2(size))),ivec2(0),size-1));}vec2 pos=coord*vec2(size)-0.5;vec2 f=fract(pos);ivec2 p0=clamp(ivec2(floor(pos)),ivec2(0),size-1);ivec2 p1=clamp(ivec2(floor(pos))+1,ivec2(0),size-1);float e00=getTexelElevation(p0);float e10=getTexelElevation(ivec2(p1.x,p0.y));float e01=getTexelElevation(ivec2(p0.x,p1.y));float e11=getTexelElevation(p1);return mix(mix(e00,e10,f.x),mix(e01,e11,f.x),f.y);}float getElevationStop(int stop) {vec4 data=texelFetch(u_elevation_stops,ivec2(stop,0),0)*255.0;data.a=-1.0;return dot(data,u_unpack);}void main() {float el=getElevation(v_pos);int r=(u_color_ramp_size-1);int l=0;float el_l=getElevationStop(l);float el_r=getElevationStop(r);while(r-l > 1){int m=(r+l)/2;float el_m=getElevationStop(m);if(el < el_m){r=m;el_r=el_m;}else\n{l=m;el_l=el_m;}}float x=(float(l)+(el-el_l)/(el_r-el_l)+0.5)/float(u_color_ramp_size);fragColor=u_opacity*texture(u_color_stops,vec2(x,0));\n#ifdef OVERDRAW_INSPECTOR\nfragColor=vec4(1.0);\n#endif\n}", "uniform vec2 u_dimension;layout(location=0) in vec2 a_pos;out vec2 v_pos;void main() {gl_Position=projectTile(a_pos,a_pos);highp vec2 epsilon=2.0/u_dimension;float scale=(u_dimension.x-4.0)/u_dimension.x;v_pos=(a_pos/8192.0)*scale+epsilon;if (a_pos.y <-32767.5) {v_pos.y=0.0;}if (a_pos.y > 32766.5) {v_pos.y=1.0;}}"),
@@ -43071,7 +43057,7 @@ var Context = class {
 		gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, textureFilter);
 		if (format === "rgba8unorm") this.resizeBoundRenderTexture(width, height);
 		else {
-			const internalFormat = format === "rg8unorm" ? gl.RG8 : format === "r16float" ? gl.R16F : gl.RGBA16F;
+			const internalFormat = format === "rg8unorm" ? gl.RG8 : format === "r16float" ? gl.R16F : format === "rg16float" ? gl.RG16F : gl.RGBA16F;
 			gl.texStorage2D(gl.TEXTURE_2D, 1, internalFormat, width, height);
 		}
 		return texture;
@@ -43656,8 +43642,15 @@ const heatmapFillUniforms = (context, locations) => ({
 });
 const heatmapBlurUniforms = (context, locations) => ({
 	"u_image": new Uniform1i(context, locations.u_image),
+	"u_scale": new Uniform1i(context, locations.u_scale),
 	"u_step": new Uniform2f(context, locations.u_step),
-	"u_sigma": new Uniform1f(context, locations.u_sigma)
+	"u_sigma": new Uniform1f(context, locations.u_sigma),
+	"u_axis": new Uniform2f(context, locations.u_axis)
+});
+const heatmapScaleUniforms = (context, locations) => ({
+	"u_tile_units_per_pixel": new Uniform1f(context, locations.u_tile_units_per_pixel),
+	"u_texel_size": new Uniform1f(context, locations.u_texel_size),
+	"u_texture_size": new Uniform2f(context, locations.u_texture_size)
 });
 const heatmapAreaUniforms = (context, locations) => ({
 	"u_image": new Uniform1i(context, locations.u_image),
@@ -43706,12 +43699,28 @@ const heatmapFillUniformValues = (intensity, level, levelsPerDoubling, radiusRan
 });
 /**
 * Returns the uniforms of one direction of the blur: `step` is one texel of the source texture in
-* the blur's direction, in texture coordinates, and `sigma` the kernel's spread in those texels.
+* the blur's direction, in texture coordinates, and `sigma` the kernel's spread in those texels
+* where a pixel of ground spans a pixel of screen. At each pixel the spread is scaled by the ground
+* scale that the texture on `scaleUnit` holds there along `axis`, `[1, 0]` across the screen and
+* `[0, 1]` down it; `[0, 0]` copies the source without blurring it.
 */
-const heatmapBlurUniformValues = (textureUnit, step, sigma) => ({
+const heatmapBlurUniformValues = (textureUnit, scaleUnit, step, sigma, axis) => ({
 	"u_image": textureUnit,
+	"u_scale": scaleUnit,
 	"u_step": step,
-	"u_sigma": sigma
+	"u_sigma": sigma,
+	"u_axis": axis
+});
+/**
+* Returns the uniforms of drawing a tile's ground scale: `tileUnitsPerPixel` is how many of its
+* units a pixel of ground is at the camera's zoom, before the globe's scaling by latitude,
+* `texelSize` how many screen pixels, in CSS pixels, a texel of the scale texture spans, and
+* `textureSize` the texture's width and height in texels.
+*/
+const heatmapScaleUniformValues = (tileUnitsPerPixel, texelSize, textureSize) => ({
+	"u_tile_units_per_pixel": tileUnitsPerPixel,
+	"u_texel_size": texelSize,
+	"u_texture_size": textureSize
 });
 /**
 * Returns the uniforms of averaging a texture down to a coarser one: `ratio` is how many texels of
@@ -44239,6 +44248,7 @@ const programUniforms = {
 	heatmapFill: heatmapFillUniforms,
 	heatmapBlur: heatmapBlurUniforms,
 	heatmapArea: heatmapAreaUniforms,
+	heatmapScale: heatmapScaleUniforms,
 	hillshade: hillshadeUniforms,
 	hillshadePrepare: hillshadePrepareUniforms,
 	colorRelief: colorReliefUniforms,
@@ -44763,7 +44773,7 @@ const MAX_POLYGON_BLUR_TEXELS = 10;
 /**
 * The most blurs a layer's polygons are drawn with in a frame. Each one draws every polygon again
 * and blurs the whole screen, so when the polygons use more levels than this at
-* `VALUE_LEVELS_PER_DOUBLING`, they are drawn at levels spaced further apart instead. Each blur
+* `RADIUS_LEVELS_PER_DOUBLING`, they are drawn at levels spaced further apart instead. Each blur
 * whose textures are a different size keeps a coverage and a blur texture of its own between
 * frames, as well as the finer texture its polygons are drawn into, which blurs of nearby sizes
 * share, so a layer holds at most this many pairs of them and as many finer textures.
@@ -44771,6 +44781,25 @@ const MAX_POLYGON_BLUR_TEXELS = 10;
 const MAX_POLYGON_BLURS = 8;
 /** The start of the keys in `heatmapFbos` of the polygon coverage and blur textures. */
 const POLYGON_FBO_PREFIX = "polygon-";
+/** The key in `heatmapFbos` of the texture of the ground scale that the polygon blur follows. */
+const GROUND_SCALE_FBO_KEY = `${POLYGON_FBO_PREFIX}ground-scale`;
+/**
+* How many times smaller than the screen the ground scale texture is. The scale changes slowly
+* across the screen, and the blur reads it with linear filtering.
+*/
+const GROUND_SCALE_TEXTURE_SCALE = 4;
+/**
+* The most screen pixels that a pixel of ground is taken to span when the polygon textures are
+* sized, which keeps a camera at a pitch near the horizon from making them as coarse as the screen.
+*/
+const MAX_GROUND_SCALE = 8;
+/**
+* For each context, the quads that carry the ground of the top and bottom rows of Mercator tiles on
+* past the north and south edges of the world, where there are no tiles, so that the ground scale
+* reaches as far as the blur of a polygon on an edge does. Each spans the part of the 16-bit range
+* of tile coordinates that lies past its edge, about four tiles.
+*/
+const pastWorldEdgeMeshes = /* @__PURE__ */ new WeakMap();
 function drawHeatmap(painter, tileManager, layer, tileIDs, frameRenderContext) {
 	if (layer.paint.get("heatmap-opacity") === 0) return;
 	const context = frameRenderContext.context;
@@ -44886,7 +44915,7 @@ function prepareLinesAndPolygonsFlat(painter, tileManager, layer, coords, frameR
 *
 * A radius that does not depend on feature properties is a single blur at exactly that radius, as
 * is one that does when every polygon in `buckets` has the same radius. Otherwise the polygons are
-* drawn at a ladder of fixed radii, `VALUE_LEVELS_PER_DOUBLING` to each doubling from 1 px, and each
+* drawn at a ladder of fixed radii, `RADIUS_LEVELS_PER_DOUBLING` to each doubling from 1 px, and each
 * polygon into the two levels around its own radius, so how it looks depends on its radius alone,
 * and not on which other polygons are loaded. Only the levels some polygon is drawn into are
 * blurred, and if there are more of those than `MAX_POLYGON_BLURS`, the ladder is spaced further
@@ -44904,7 +44933,7 @@ function polygonBlurs(layer, buckets, screenSize) {
 	let largest = -1e400;
 	let levels = 0;
 	for (const { bucket } of buckets) {
-		const recorded = bucket.fills.programConfigurations.get(layer.id).getRecordedValues("heatmap-radius");
+		const recorded = bucket.polygonRadii(layer.id);
 		smallest = Math.min(smallest, recorded.min);
 		largest = Math.max(largest, recorded.max);
 		levels |= recorded.levels;
@@ -44928,10 +44957,10 @@ function polygonBlurs(layer, buckets, screenSize) {
 /**
 * Returns the ladder of `levelsPerDoubling` levels to each doubling that runs from level `first`
 * to level `last`, with a blur at each level that a polygon drawn at one of `levels` is drawn into.
-* `levels` is a bitmask of the levels at `VALUE_LEVELS_PER_DOUBLING`, as `RecordedValues` holds
+* `levels` is a bitmask of the levels at `RADIUS_LEVELS_PER_DOUBLING`, as `PolygonRadii` holds
 * them, and a level outside the ladder is drawn at its nearer end.
 *
-* At `VALUE_LEVELS_PER_DOUBLING` the levels are the ones in `levels`. On a coarser ladder, level `k`
+* At `RADIUS_LEVELS_PER_DOUBLING` the levels are the ones in `levels`. On a coarser ladder, level `k`
 * of `levels` stands for radii anywhere between level `k - 1` and level `k + 1`, so it calls for
 * every level of the ladder that those radii are drawn into.
 */
@@ -44963,17 +44992,95 @@ function exactPolygonBlur(radius) {
 	};
 }
 /**
-* Draws the polygons of `buckets` into `target`, through one blur for each of `polygonBlurs`, and
-* frees the textures of any blur the frame did not use.
+* Draws the polygons of `buckets` into `target`, through one blur for each of `polygonBlurs` that
+* follows the ground scale, and frees the textures of any blur the frame did not use.
 */
 function drawPolygonDensityFlat(painter, layer, buckets, target, frameRenderContext) {
 	const withPolygons = buckets.filter(({ bucket }) => bucket.fills.segments.get().length > 0);
 	const usedFramebuffers = /* @__PURE__ */ new Set();
 	if (withPolygons.length) {
+		const groundScale = drawGroundScale(painter, layer, usedFramebuffers, frameRenderContext);
+		const largestScale = largestGroundScale(frameRenderContext.projectedCamera);
 		const ladder = polygonBlurs(layer, withPolygons, Math.max(painter.width, painter.height) / frameRenderContext.data.pixelRatio);
-		for (const blur of ladder.blurs) drawPolygonBlur(painter, layer, withPolygons, ladder, blur, target, usedFramebuffers, frameRenderContext);
+		for (const blur of ladder.blurs) drawPolygonBlur(painter, layer, withPolygons, ladder, blur, groundScale, largestScale, target, usedFramebuffers, frameRenderContext);
 	}
 	releasePolygonFramebuffers(layer, usedFramebuffers);
+}
+/**
+* Draws the ground of the tiles that cover the screen, whatever source they would come from, into a
+* texture `GROUND_SCALE_TEXTURE_SCALE` times smaller than the screen, holding how many screen pixels
+* a pixel of ground spans there, across the screen and down it, and returns it. A pixel of ground is
+* the length that a radius of 1 px is for a line kernel. On Mercator the ground goes on past the
+* north and south edges of the world, as kernels drawn there do; on the globe it covers the caps
+* around the poles, and the texture holds 0 off the edge of the globe, so the polygon blur leaves
+* it as it is. On terrain a Mercator tile's ground is raised only at its corners, as each polygon
+* is raised only at its own vertices.
+*/
+function drawGroundScale(painter, layer, usedFramebuffers, frameRenderContext) {
+	const context = frameRenderContext.context;
+	const gl = context.gl;
+	const projectedCamera = frameRenderContext.projectedCamera;
+	const tileSize = projectedCamera.tileSize;
+	const tileIDs = coveringTiles(projectedCamera, frameRenderContext.worldCoordinateHelper, {
+		tileSize,
+		terrain: frameRenderContext.terrain
+	});
+	const pastEdges = frameRenderContext.data.isRenderingGlobe ? null : getPastWorldEdgeMeshes(context);
+	const pixelScale = getCameraMath(projectedCamera).getPixelScale(projectedCamera);
+	const texelSize = GROUND_SCALE_TEXTURE_SCALE / frameRenderContext.data.pixelRatio;
+	usedFramebuffers.add(GROUND_SCALE_FBO_KEY);
+	const groundScale = layerFramebuffer(context, layer, GROUND_SCALE_FBO_KEY, Math.ceil(painter.width / GROUND_SCALE_TEXTURE_SCALE), Math.ceil(painter.height / GROUND_SCALE_TEXTURE_SCALE), "rg16float");
+	useFramebuffer(context, groundScale);
+	context.clear({ color: Color.transparent });
+	const program = frameRenderContext.useProgram("heatmapScale");
+	for (const tileID of tileIDs) {
+		const meshes = [frameRenderContext.getMeshFromTileID(tileID.canonical, false, true, "raster")];
+		const lastRow = (1 << tileID.canonical.z) - 1;
+		if (pastEdges && tileID.canonical.y === 0) meshes.push(pastEdges.north);
+		if (pastEdges && tileID.canonical.y === lastRow) meshes.push(pastEdges.south);
+		const uniformValues = heatmapScaleUniformValues(pixelsToTileUnits({
+			tileID,
+			tileSize
+		}, 1, projectedCamera.zoom) / pixelScale, texelSize, [groundScale.width, groundScale.height]);
+		const terrainData = frameRenderContext.getTerrainDataForTile(tileID);
+		const projectionData = frameRenderContext.getProjectionDataForTile(tileID, { applyTerrainMatrix: false });
+		for (const mesh of meshes) program.draw(context, gl.TRIANGLES, DepthMode.disabled, StencilMode.disabled, ColorMode.unblended, CullFaceMode.disabled, uniformValues, terrainData, projectionData, layer.id, mesh.vertexBuffer, mesh.indexBuffer, mesh.segments);
+	}
+	return groundScale;
+}
+/** Returns the quads of `pastWorldEdgeMeshes` for `context`, creating them the first time. */
+function getPastWorldEdgeMeshes(context) {
+	let meshes = pastWorldEdgeMeshes.get(context);
+	if (!meshes) {
+		meshes = {
+			north: createTileStripMesh(context, -32767, 0),
+			south: createTileStripMesh(context, EXTENT, 32767)
+		};
+		pastWorldEdgeMeshes.set(context, meshes);
+	}
+	return meshes;
+}
+/** Returns a quad as wide as a tile, from tile coordinate `top` down to `bottom`. */
+function createTileStripMesh(context, top, bottom) {
+	const vertices = new PosArray();
+	vertices.emplaceBack(0, top);
+	vertices.emplaceBack(EXTENT, top);
+	vertices.emplaceBack(0, bottom);
+	vertices.emplaceBack(EXTENT, bottom);
+	const indices = new TriangleIndexArray();
+	indices.emplaceBack(1, 0, 2);
+	indices.emplaceBack(1, 2, 3);
+	return new Mesh(context.createVertexBuffer(vertices, posAttributes.members), context.createIndexBuffer(indices), SegmentVector.simpleSegment(0, 0, 4, 2));
+}
+/**
+* Returns about the most screen pixels that a pixel of ground spans anywhere on the screen, at most
+* `MAX_GROUND_SCALE`: 1 seen from straight above, and under pitch the ratio of the depth of the
+* center to that of the bottom of the screen, which is nearer the camera. It takes the ground to be
+* flat, so terrain that rises towards the camera can span more, and the blur is cut short there.
+*/
+function largestGroundScale(camera) {
+	const below = Math.atan((camera.height - camera.centerPoint.y) / camera.cameraToCenterDistance);
+	return clamp$2(Math.cos(camera.pitchInRadians - below) / (Math.cos(camera.pitchInRadians) * Math.cos(below)), 1, MAX_GROUND_SCALE);
 }
 /**
 * Draws each polygon's share of `blur`, one of the blurs of `ladder`, as coverage into a texture
@@ -44982,16 +45089,17 @@ function drawPolygonDensityFlat(painter, layer, buckets, target, frameRenderCont
 * polygon, so no part is drawn twice. The keys of the textures it draws with are added to
 * `usedFramebuffers`.
 *
-* The blur's spread is a third of its radius, as for the point kernel, and the same everywhere on
-* the screen, whereas a line or point kernel is sized in tile units and shrinks with distance, so
-* under pitch or on the globe a polygon's edge fades over more of the map towards the horizon than
-* a line of the same radius does.
+* The blur's spread is a third of its radius, as for the point kernel, in pixels of ground: at each
+* pixel it is scaled by the ground scale there, which `groundScale` holds, so that a polygon's edge
+* narrows with distance under pitch and on the globe as a line's does. The textures are sized for
+* the spread seen from straight above, and coarser only if the blur shader would otherwise fall
+* short where the spread is widest, `largestScale` times that.
 */
-function drawPolygonBlur(painter, layer, buckets, ladder, blur, target, usedFramebuffers, frameRenderContext) {
+function drawPolygonBlur(painter, layer, buckets, ladder, blur, groundScale, largestScale, target, usedFramebuffers, frameRenderContext) {
 	const context = frameRenderContext.context;
 	const gl = context.gl;
 	const sigma = blur.radius / 3 * frameRenderContext.data.pixelRatio;
-	const scale = polygonTextureScale(sigma);
+	const scale = polygonTextureScale(sigma, largestScale);
 	const area = polygonFramebuffer(painter, layer, "coverage", polygonAreaScale(scale), usedFramebuffers, context);
 	useFramebuffer(context, area);
 	context.clear({ color: Color.transparent });
@@ -45005,7 +45113,7 @@ function drawPolygonBlur(painter, layer, buckets, ladder, blur, target, usedFram
 	}
 	const coverage = polygonFramebuffer(painter, layer, "coverage", scale, usedFramebuffers, context);
 	if (coverage !== area) averagePolygonCoverage(painter, layer, area, coverage, frameRenderContext);
-	blurPolygonCoverage(painter, layer, coverage, polygonFramebuffer(painter, layer, "blur", scale, usedFramebuffers, context), target, sigma / scale, frameRenderContext);
+	blurPolygonCoverage(painter, layer, coverage, polygonFramebuffer(painter, layer, "blur", scale, usedFramebuffers, context), groundScale, target, sigma / scale, frameRenderContext);
 }
 /**
 * Returns the polygon texture of `kind` that is `scale` times smaller than the screen, and adds its
@@ -45037,12 +45145,13 @@ function averagePolygonCoverage(painter, layer, source, destination, frameRender
 }
 /**
 * Returns how many times smaller than the screen the polygon textures are for a blur of `sigma`
-* screen pixels: about `POLYGON_BLUR_TEXELS` texels per σ, and never so fine that the blur shader
-* falls short of 3σ.
+* screen pixels where a pixel of ground spans a pixel of screen: about `POLYGON_BLUR_TEXELS` texels
+* per σ, and never so fine that the blur shader falls short of 3σ where a pixel of ground spans
+* `largestScale` pixels of screen.
 */
-function polygonTextureScale(sigma) {
+function polygonTextureScale(sigma, largestScale) {
 	const scale = clamp$2(Math.round(sigma / POLYGON_BLUR_TEXELS), LINE_DENSITY_SCALE, MAX_POLYGON_SCALE);
-	return Math.max(scale, Math.ceil(sigma / MAX_POLYGON_BLUR_TEXELS));
+	return Math.max(scale, Math.ceil(sigma * largestScale / MAX_POLYGON_BLUR_TEXELS));
 }
 /** Frees the polygon coverage and blur textures, except those whose keys are in `keep`. */
 function releasePolygonFramebuffers(layer, keep = /* @__PURE__ */ new Set()) {
@@ -45054,24 +45163,29 @@ function releasePolygonFramebuffers(layer, keep = /* @__PURE__ */ new Set()) {
 }
 /**
 * Blurs `coverage` in place, horizontally into `scratch` and vertically back, then adds it into
-* `target` with one filtered sample per pixel. `sigma` is in texels of `coverage`. Both blur passes
-* run at the coverage texture's size, which coarsens as the radius grows, so a large radius blurs
-* fewer texels than a small one.
+* `target` with one filtered sample per pixel. `sigma` is in texels of `coverage` where a pixel of
+* ground spans a pixel of screen, and each pass scales it by the ground scale that `groundScale`
+* holds along its direction. Each pixel gathers its neighbours with the spread at that pixel, which
+* is close to spreading each one with its own as long as the scale changes slowly across the
+* spread. Both blur passes run at the coverage texture's size, which coarsens as the radius grows,
+* so a large radius blurs fewer texels than a small one.
 */
-function blurPolygonCoverage(painter, layer, coverage, scratch, target, sigma, frameRenderContext) {
+function blurPolygonCoverage(painter, layer, coverage, scratch, groundScale, target, sigma, frameRenderContext) {
 	const context = frameRenderContext.context;
 	const gl = context.gl;
 	const program = frameRenderContext.useProgram("heatmapBlur");
 	const zoom = frameRenderContext.projectedCamera.zoom;
-	const pass = (source, destination, step, passSigma, colorMode) => {
+	context.activeTexture.set(gl.TEXTURE1);
+	groundScale.bindColorTexture();
+	const pass = (source, destination, step, axis, colorMode) => {
 		useFramebuffer(context, destination);
 		context.activeTexture.set(gl.TEXTURE0);
 		source.bindColorTexture();
-		program.draw(context, gl.TRIANGLES, DepthMode.disabled, StencilMode.disabled, colorMode, CullFaceMode.disabled, heatmapBlurUniformValues(0, step, passSigma), null, null, layer.id, painter.viewportBuffer, painter.quadTriangleIndexBuffer, painter.viewportSegments, layer.paint, zoom);
+		program.draw(context, gl.TRIANGLES, DepthMode.disabled, StencilMode.disabled, colorMode, CullFaceMode.disabled, heatmapBlurUniformValues(0, 1, step, sigma, axis), null, null, layer.id, painter.viewportBuffer, painter.quadTriangleIndexBuffer, painter.viewportSegments, layer.paint, zoom);
 	};
-	pass(coverage, scratch, [1 / coverage.width, 0], sigma, ColorMode.unblended);
-	pass(scratch, coverage, [0, 1 / scratch.height], sigma, ColorMode.unblended);
-	pass(coverage, target, [0, 0], 0, additiveColorMode(context));
+	pass(coverage, scratch, [1 / coverage.width, 0], [1, 0], ColorMode.unblended);
+	pass(scratch, coverage, [0, 1 / scratch.height], [0, 1], ColorMode.unblended);
+	pass(coverage, target, [0, 0], [0, 0], additiveColorMode(context));
 }
 /**
 * Draws each line segment's kernel into the bound density texture. On the globe the shader scales
@@ -45181,11 +45295,11 @@ function bindFramebuffer(context, painter, layer) {
 	}
 }
 /** Returns the layer's framebuffer under `key`, creating it, or replacing one of another size. */
-function layerFramebuffer(context, layer, key, width, height) {
+function layerFramebuffer(context, layer, key, width, height, format = "r16float") {
 	let fbo = layer.heatmapFbos.get(key);
 	if (fbo?.width === width && fbo.height === height) return fbo;
 	fbo?.destroy();
-	fbo = createHeatmapFbo(context, width, height);
+	fbo = createHeatmapFbo(context, width, height, format);
 	layer.heatmapFbos.set(key, fbo);
 	return fbo;
 }
@@ -45198,9 +45312,9 @@ function useFramebuffer(context, fbo) {
 		fbo.height
 	]);
 }
-function createHeatmapFbo(context, width, height) {
+function createHeatmapFbo(context, width, height, format = "r16float") {
 	const fbo = context.createFramebuffer(width, height, false, false);
-	fbo.createColorAttachment("r16float", "linear");
+	fbo.createColorAttachment(format, "linear");
 	return fbo;
 }
 function getColorRampTexture(context, layer) {
