@@ -15,6 +15,7 @@
     <ul>
         <li><a href="test/examples/create-a-heatmap-layer.html">Create a heatmap layer</a>: Atlantic storm wind swaths, tracks and landfalls, with colour, radius, intensity and opacity controls and a <code>heatmap-geometry-mode</code> switch</li>
         <li><a href="exact/test/examples/create-a-heatmap-layer.html">Create a heatmap layer, exact polygons</a>: the same page built from the <code>heatmap-polygon-exact</code> branch (<code>f826554ea</code>), which works out each polygon's Gaussian edge falloff in the shader instead of blurring a coverage texture</li>
+        <li><a href="pitch/test/examples/create-a-heatmap-layer.html">Create a heatmap layer, polygons blurred on the ground</a>: the same page built from the <code>heatmap-polygon-pitch</code> branch (<code>92ae134e5</code>), which scales the polygon blur by how much screen a pixel of ground spans, so polygon edges narrow with distance under pitch and on the globe as line edges do. Hold Ctrl and drag, or drag with the right mouse button, to pitch the map.</li>
     </ul>
     <p>Tick <em>Scale radius by storm category</em> to blur each wind swath with the radius of its own category.</p>
     <p>Storm data derived from NOAA National Hurricane Center HURDAT2 and best track archives; not an official NHC product.</p>
