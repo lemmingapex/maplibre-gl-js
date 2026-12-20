@@ -17,6 +17,12 @@ import {getCameraMath} from '../../camera/camera_math_factory.ts';
 import {pixelsToTileUnits} from '../../source/pixels_to_tile_units.ts';
 import {clamp} from '../../util/util.ts';
 import {RADIUS_LEVELS_PER_DOUBLING} from '../../data/bucket/heatmap_bucket.ts';
+import {coveringTiles} from '../../geo/projection/covering_tiles.ts';
+import {EXTENT} from '../../data/extent.ts';
+import {Mesh} from '../../render/mesh.ts';
+import {PosArray, TriangleIndexArray} from '../../data/array_types.g.ts';
+import {SegmentVector} from '../../data/segment.ts';
+import posAttributes from '../../data/pos_attributes.ts';
 
 import type {Texture} from '../texture.ts';
 import type {FrameRenderContext} from '../../render/frame_render_context.ts';
@@ -94,6 +100,14 @@ const GROUND_SCALE_TEXTURE_SCALE = 4;
  * sized, which keeps a camera at a pitch near the horizon from making them as coarse as the screen.
  */
 const MAX_GROUND_SCALE = 8;
+
+/**
+ * For each context, the quads that carry the ground of the top and bottom rows of Mercator tiles on
+ * past the north and south edges of the world, where there are no tiles, so that the ground scale
+ * reaches as far as the blur of a polygon on an edge does. Each spans the part of the 16-bit range
+ * of tile coordinates that lies past its edge, about four tiles.
+ */
+const pastWorldEdgeMeshes = new WeakMap<Context, {north: Mesh; south: Mesh}>();
 
 /** One of the blurs that a layer's polygons are drawn with. */
 type PolygonBlur = {
@@ -235,7 +249,7 @@ function prepareLinesAndPolygonsFlat(painter: Painter, tileManager: TileManager,
     context.clear({color: Color.transparent});
 
     const buckets = bucketsToDraw(tileManager, layer, coords);
-    drawPolygonDensityFlat(painter, tileManager, layer, coords, buckets, density, frameRenderContext);
+    drawPolygonDensityFlat(painter, layer, buckets, density, frameRenderContext);
 
     useFramebuffer(context, density);
     drawLineKernels(layer, buckets, frameRenderContext);
@@ -320,14 +334,13 @@ function exactPolygonBlur(radius: number): PolygonBlurLadder {
 
 /**
  * Draws the polygons of `buckets` into `target`, through one blur for each of `polygonBlurs` that
- * follows the ground scale of the tiles in `coords`, and frees the textures of any blur the frame
- * did not use.
+ * follows the ground scale, and frees the textures of any blur the frame did not use.
  */
-function drawPolygonDensityFlat(painter: Painter, tileManager: TileManager, layer: HeatmapStyleLayer, coords: OverscaledTileID[], buckets: ReturnType<typeof bucketsToDraw>, target: Framebuffer, frameRenderContext: FrameRenderContext) {
+function drawPolygonDensityFlat(painter: Painter, layer: HeatmapStyleLayer, buckets: ReturnType<typeof bucketsToDraw>, target: Framebuffer, frameRenderContext: FrameRenderContext) {
     const withPolygons = buckets.filter(({bucket}) => bucket.fills.segments.get().length > 0);
     const usedFramebuffers = new Set<string>();
     if (withPolygons.length) {
-        const groundScale = drawGroundScale(painter, tileManager, layer, coords, usedFramebuffers, frameRenderContext);
+        const groundScale = drawGroundScale(painter, layer, usedFramebuffers, frameRenderContext);
         const largestScale = largestGroundScale(frameRenderContext.projectedCamera);
         const screenSize = Math.max(painter.width, painter.height) / frameRenderContext.data.pixelRatio;
         const ladder = polygonBlurs(layer, withPolygons, screenSize);
@@ -339,15 +352,20 @@ function drawPolygonDensityFlat(painter: Painter, tileManager: TileManager, laye
 }
 
 /**
- * Draws the ground of every tile in `coords` into a texture `GROUND_SCALE_TEXTURE_SCALE` times
- * smaller than the screen, holding how many screen pixels a pixel of ground spans there, across the
- * screen and down it, and returns it. A pixel of ground is the length that a radius of 1 px is for a
- * line kernel. Where there is no ground the texture holds 0, so the polygon blur leaves it as it is.
+ * Draws the ground of the tiles that cover the screen, whatever source they would come from, into a
+ * texture `GROUND_SCALE_TEXTURE_SCALE` times smaller than the screen, holding how many screen pixels
+ * a pixel of ground spans there, across the screen and down it, and returns it. A pixel of ground is
+ * the length that a radius of 1 px is for a line kernel. On Mercator the ground goes on past the
+ * north and south edges of the world, as kernels drawn there do; on the globe, the texture holds 0
+ * off the edge of the globe, so the polygon blur leaves it as it is.
  */
-function drawGroundScale(painter: Painter, tileManager: TileManager, layer: HeatmapStyleLayer, coords: OverscaledTileID[], usedFramebuffers: Set<string>, frameRenderContext: FrameRenderContext): Framebuffer {
+function drawGroundScale(painter: Painter, layer: HeatmapStyleLayer, usedFramebuffers: Set<string>, frameRenderContext: FrameRenderContext): Framebuffer {
     const context = frameRenderContext.context;
     const gl = context.gl;
     const projectedCamera = frameRenderContext.projectedCamera;
+    const tileSize = projectedCamera.tileSize;
+    const tileIDs = coveringTiles(projectedCamera, frameRenderContext.worldCoordinateHelper, {tileSize, terrain: frameRenderContext.terrain});
+    const pastEdges = frameRenderContext.data.isRenderingGlobe ? null : getPastWorldEdgeMeshes(context);
     const pixelScale = getCameraMath(projectedCamera).getPixelScale(projectedCamera);
     const texelSize = GROUND_SCALE_TEXTURE_SCALE / frameRenderContext.data.pixelRatio;
 
@@ -358,16 +376,44 @@ function drawGroundScale(painter: Painter, tileManager: TileManager, layer: Heat
     context.clear({color: Color.transparent});
 
     const program = frameRenderContext.useProgram('heatmapScale');
-    for (const coord of coords) {
-        if (tileManager.hasRenderableParent(coord)) continue;
-        const tile = tileManager.getTile(coord);
-        const mesh = frameRenderContext.getMeshFromTileID(coord.canonical, false, false, 'raster');
-        program.draw(context, gl.TRIANGLES, DepthMode.disabled, StencilMode.disabled, ColorMode.unblended, CullFaceMode.disabled,
-            heatmapScaleUniformValues(pixelsToTileUnits(tile, 1, projectedCamera.zoom) / pixelScale, texelSize),
-            frameRenderContext.getTerrainDataForTile(coord), frameRenderContext.getProjectionDataForTile(coord, {applyTerrainMatrix: false}),
-            layer.id, mesh.vertexBuffer, mesh.indexBuffer, mesh.segments);
+    for (const tileID of tileIDs) {
+        const meshes = [frameRenderContext.getMeshFromTileID(tileID.canonical, false, false, 'raster')];
+        const lastRow = (1 << tileID.canonical.z) - 1;
+        if (pastEdges && tileID.canonical.y === 0) meshes.push(pastEdges.north);
+        if (pastEdges && tileID.canonical.y === lastRow) meshes.push(pastEdges.south);
+
+        const uniformValues = heatmapScaleUniformValues(pixelsToTileUnits({tileID, tileSize}, 1, projectedCamera.zoom) / pixelScale, texelSize);
+        const terrainData = frameRenderContext.getTerrainDataForTile(tileID);
+        const projectionData = frameRenderContext.getProjectionDataForTile(tileID, {applyTerrainMatrix: false});
+        for (const mesh of meshes) {
+            program.draw(context, gl.TRIANGLES, DepthMode.disabled, StencilMode.disabled, ColorMode.unblended, CullFaceMode.disabled,
+                uniformValues, terrainData, projectionData, layer.id, mesh.vertexBuffer, mesh.indexBuffer, mesh.segments);
+        }
     }
     return groundScale;
+}
+
+/** Returns the quads of `pastWorldEdgeMeshes` for `context`, creating them the first time. */
+function getPastWorldEdgeMeshes(context: Context): {north: Mesh; south: Mesh} {
+    let meshes = pastWorldEdgeMeshes.get(context);
+    if (!meshes) {
+        meshes = {north: createTileStripMesh(context, -32767, 0), south: createTileStripMesh(context, EXTENT, 32767)};
+        pastWorldEdgeMeshes.set(context, meshes);
+    }
+    return meshes;
+}
+
+/** Returns a quad as wide as a tile, from tile coordinate `top` down to `bottom`. */
+function createTileStripMesh(context: Context, top: number, bottom: number): Mesh {
+    const vertices = new PosArray();
+    vertices.emplaceBack(0, top);
+    vertices.emplaceBack(EXTENT, top);
+    vertices.emplaceBack(0, bottom);
+    vertices.emplaceBack(EXTENT, bottom);
+    const indices = new TriangleIndexArray();
+    indices.emplaceBack(1, 0, 2);
+    indices.emplaceBack(1, 2, 3);
+    return new Mesh(context.createVertexBuffer(vertices, posAttributes.members), context.createIndexBuffer(indices), SegmentVector.simpleSegment(0, 0, 4, 2));
 }
 
 /**
